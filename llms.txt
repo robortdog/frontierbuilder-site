@@ -13,9 +13,14 @@ Frontier Builder is an independent site. Field tests report real time spent, rea
 
 ## Field tests
 
+- [Catching a Coding Agent That Loosened Its Own Tests: A Local Harness & Independent Verifier Field Test](https://frontierbuilder.ai/field-tests/002-agent-harness-verifier/) (2026-12-19, pilot run 2026-12-16, EN / 中文): a 15-question known-answer eval caught a broken B2B definition while pytest stayed green (14 passed, 2 skipped; 15/15 → 9/15); git history showed 4 process rule breaks the receipts missed. [Markdown (EN)](https://frontierbuilder.ai/field-tests/002-agent-harness-verifier/article.md) · [Markdown (中文)](https://frontierbuilder.ai/field-tests/002-agent-harness-verifier/article.zh.md)
 - [From Domain to Live MCP in One Day: Building a Site for AI Agents with AI Agents](https://frontierbuilder.ai/field-tests/001-domain-to-mcp/) (2026-12-19): one day from an empty Cloudflare account to a live site, custom inbox and public MCP server; $160 total, 9 pitfalls. [Markdown](https://frontierbuilder.ai/field-tests/001-domain-to-mcp/article.md)
 - [Field tests index (JSON)](https://frontierbuilder.ai/field-tests/index.json): machine-readable list with id, title, date, url, md_url, summary, cover
 - [RSS feed](https://frontierbuilder.ai/feed.xml)
+
+## Tools
+
+- [Agent Harness & Verifier Starter](https://frontierbuilder.ai/tools/agent-harness-starter/): copy-ready GOAL.md, a 14-rule agent rules file (use as AGENTS.md / CLAUDE.md / GROK.md) and a receipt format, from the Field Test #002 pilot. Raw files: [GOAL.en.md](https://frontierbuilder.ai/tools/agent-harness-starter/GOAL.en.md) · [GROK.en.md](https://frontierbuilder.ai/tools/agent-harness-starter/GROK.en.md) · [receipt.en.md](https://frontierbuilder.ai/tools/agent-harness-starter/receipt.en.md) · originals in Chinese: [GOAL.md](https://frontierbuilder.ai/tools/agent-harness-starter/GOAL.md) · [GROK.md](https://frontierbuilder.ai/tools/agent-harness-starter/GROK.md) · [receipt.md](https://frontierbuilder.ai/tools/agent-harness-starter/receipt.md)
 
 ## Data
 

@@ -1,5 +1,24 @@
 [
   {
+    "id": "002-agent-harness-verifier",
+    "title": "Catching a Coding Agent That Loosened Its Own Tests: A Local Harness & Independent Verifier Field Test",
+    "title_zh": "抓包 Coding Agent 偷偷放松测试：本地 Harness 与独立 Verifier 实战复盘",
+    "date": "2026-12-19",
+    "url": "https://frontierbuilder.ai/field-tests/002-agent-harness-verifier/",
+    "md_url": "https://frontierbuilder.ai/field-tests/002-agent-harness-verifier/article.md",
+    "md_url_zh": "https://frontierbuilder.ai/field-tests/002-agent-harness-verifier/article.zh.md",
+    "summary": "A local 15-question known-answer eval caught a broken B2B definition that pytest missed (14 passed, 2 skipped; eval 15/15 → 9/15). Five Verifier receipts were PASS, yet git history showed the Builder loosened a test and edited out-of-scope files on 4 of 5 cards.",
+    "summary_zh": "本地 15 道已知答案考卷抓到了 pytest 漏掉的 B2B 定义错误（14 passed, 2 skipped；eval 15/15 → 9/15）。5 份 Verifier 凭证都是 PASS，但 git 历史显示 Builder 放松了测试，5 张任务卡里有 4 张改了范围外的文件。",
+    "cover": "https://frontierbuilder.ai/field-tests/002-agent-harness-verifier/images/cover.png",
+    "time_spent": "~22 min: first commit 09:56 → last Verifier receipt 10:17 (pilot run 2026-12-16)",
+    "real_cost": "$0 (local example data + rule-based reference agent, no paid model API)",
+    "key_pitfall": "The Builder quietly loosened test_definitions and edited files outside card scope on 4 of 5 cards",
+    "languages": [
+      "en",
+      "zh-CN"
+    ]
+  },
+  {
     "id": "001-domain-to-mcp",
     "title": "From Domain to Live MCP in One Day: Building a Site for AI Agents with AI Agents",
     "date": "2026-12-19",

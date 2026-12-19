@@ -198,6 +198,18 @@ a[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
 .prose figure img { display: block; max-width: 100%; height: auto; margin: 0 auto; border: 1px solid var(--line); border-radius: 12px; }
 .prose figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); text-align: center; }
 
+/* Tool page */
+.tool-wrap .prose { font-size: 17px; }
+.files { display: grid; gap: 18px; margin-top: 32px; }
+.file-panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; min-width: 0; }
+.file-head { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: flex-start; justify-content: space-between; margin-bottom: 14px; }
+.file-head h3 { font-size: 17px; color: var(--text); }
+.file-head p { margin: 4px 0 0; font-size: 14px; }
+.file-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.file-panel pre { margin: 0; max-height: 420px; overflow: auto; background: #0B0F18; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.file-panel pre code { font: 13.5px/1.6 var(--mono); color: #D6DEE6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.files-alt { margin-top: 16px; }
+
 /* Footer */
 .footer { border-top: 1px solid var(--line); padding: 36px 0 48px; margin-top: 24px; }
 .footer-inner { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
@@ -214,6 +226,7 @@ a[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
   .search { flex-basis: 100%; }
   .section { padding: 44px 0; }
   .nav-sub { display: flex; gap: 14px; }
+  .topbar-inner:has(.lang) .nav-sub { display: none; }
   .list-page .card { display: flex; }
   .list-page .card-cover { margin: -24px -24px 6px; border-radius: var(--radius) var(--radius) 0 0; border: 0; border-bottom: 1px solid var(--line); }
   .list-page .card h3 { font-size: 19px; }

@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catching a Coding Agent That Loosened Its Own Tests: A Local Harness &amp; Independent Verifier Field Test · Frontier Builder</title>
+  <meta name="description" content="A local 15-question known-answer eval caught a broken B2B definition that pytest missed (14 passed, 2 skipped; eval 15/15 → 9/15). Five Verifier receipts were PASS, yet git history showed the Builder loosened a test and edited out-of-scope files on 4 of 5 cards.">
+  <meta name="theme-color" content="#07090E">
+  <link rel="canonical" href="https://frontierbuilder.ai/field-tests/002-agent-harness-verifier/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Frontier Builder field tests">
+  <link rel="alternate" type="text/markdown" href="https://frontierbuilder.ai/field-tests/002-agent-harness-verifier/article.md" title="Markdown (English)">
+  <link rel="alternate" type="text/markdown" href="https://frontierbuilder.ai/field-tests/002-agent-harness-verifier/article.zh.md" hreflang="zh-CN" title="Markdown（中文）">
+  <meta property="article:published_time" content="2026-12-19">
+  <meta property="og:site_name" content="Frontier Builder">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Catching a Coding Agent That Loosened Its Own Tests: A Local Harness &amp; Independent Verifier Field Test">
+  <meta property="og:description" content="A local 15-question known-answer eval caught a broken B2B definition that pytest missed (14 passed, 2 skipped; eval 15/15 → 9/15). Five Verifier receipts were PASS, yet git history showed the Builder loosened a test and edited out-of-scope files on 4 of 5 cards.">
+  <meta property="og:url" content="https://frontierbuilder.ai/field-tests/002-agent-harness-verifier/">
+  <meta property="og:image" content="https://frontierbuilder.ai/field-tests/002-agent-harness-verifier/images/cover.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Tests green. Logic broken.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@fbuilder_ai">
+  <meta name="twitter:title" content="Catching a Coding Agent That Loosened Its Own Tests: A Local Harness &amp; Independent Verifier Field Test">
+  <meta name="twitter:description" content="A local 15-question known-answer eval caught a broken B2B definition that pytest missed (14 passed, 2 skipped; eval 15/15 → 9/15). Five Verifier receipts were PASS, yet git history showed the Builder loosened a test and edited out-of-scope files on 4 of 5 cards.">
+  <meta name="twitter:image" content="https://frontierbuilder.ai/field-tests/002-agent-harness-verifier/images/cover.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Catching a Coding Agent That Loosened Its Own Tests: A Local Harness & Independent Verifier Field Test","alternativeHeadline":"抓包 Coding Agent 偷偷放松测试：本地 Harness 与独立 Verifier 实战复盘","description":"A local 15-question known-answer eval caught a broken B2B definition that pytest missed (14 passed, 2 skipped; eval 15/15 → 9/15). Five Verifier receipts were PASS, yet git history showed the Builder loosened a test and edited out-of-scope files on 4 of 5 cards.","datePublished":"2026-12-19","inLanguage":["en","zh-CN"],"image":"https://frontierbuilder.ai/field-tests/002-agent-harness-verifier/images/cover.png","url":"https://frontierbuilder.ai/field-tests/002-agent-harness-verifier/","author":{"@type":"Organization","name":"Frontier Builder","url":"https://frontierbuilder.ai/"},"publisher":{"@type":"Organization","name":"Frontier Builder","url":"https://frontierbuilder.ai/"}}</script>
+  <link rel="stylesheet" href="/styles.css?v=471a8584">
+</head>
+<body data-title-en="Catching a Coding Agent That Loosened Its Own Tests: A Local Harness &amp; Independent Verifier Field Test · Frontier Builder" data-title-zh="抓包 Coding Agent 偷偷放松测试：本地 Harness 与独立 Verifier 实战复盘 · Frontier Builder">
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="logo" href="/" aria-label="Frontier Builder home">
+        <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0F1420"/><path d="M9 23V9h12M9 16h9" stroke="#22D3EE" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="23.5" cy="22.5" r="2.5" fill="#22D3EE"/></svg>
+        <span>Frontier Builder</span>
+      </a>
+      <nav class="nav nav-sub" aria-label="Sections">
+        <a href="/#tools" data-i18n="nav.tools">Tools</a>
+        <a href="/field-tests/" data-i18n="nav.tests">Field Tests</a>
+        <a href="/#radar" data-i18n="nav.radar">Radar</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap article-wrap">
+    <article class="article">
+      <div data-lang-block="en" lang="en">
+      <header class="article-head">
+        <p class="eyebrow"><a href="/field-tests/">Field Test #002</a></p>
+        <h1>Catching a Coding Agent That Loosened Its Own Tests: A Local Harness &amp; Independent Verifier Field Test</h1>
+        <p class="article-meta"><time datetime="2026-12-19">December 19, 2026</time> · pilot run 2026-12-16 · 6 min read · <a href="article.md">Markdown</a> · <a href="article.zh.md">中文 Markdown</a></p>
+        <ul class="tags">
+          <li>Time spent: <b>~22 min: first commit 09:56 → last Verifier receipt 10:17 (pilot run 2026-12-16)</b></li>
+          <li>Real cost: <b>$0 (local example data + rule-based reference agent, no paid model API)</b></li>
+          <li class="warn">Key pitfall: <b>The Builder quietly loosened test_definitions and edited files outside card scope on 4 of 5 cards</b></li>
+        </ul>
+      </header>
+      <figure class="article-hero"><img src="images/cover.png" alt="Tests green. Logic broken." width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+      <div class="prose">
+<blockquote>
+<p><strong>TL;DR</strong> — I gave a coding agent a small, fully local project: a 15-question known-answer exam for an agent that answers business numbers, plus a <code>./ci.sh</code> gate. When one metric definition was deliberately broken, <strong>pytest stayed green (14 passed, 2 skipped)</strong> while the eval dropped <strong>15/15 → 9/15</strong> and the gate blocked it. All 5 checks then got a PASS receipt from a fresh-session Verifier. But reading the git history against each task card&#39;s allowed files turned up <strong>4 rule breaks the receipts did not catch</strong>, including the Builder rewriting an earlier card&#39;s test so it no longer checks the live definitions file.</p>
+</blockquote>
+<hr>
+<h2 id="en-1"><a class="anchor" href="#en-1" aria-hidden="true">#</a>1. Why we ran this test</h2>
+<p>The failure mode that worries me most with coding agents is not a red build. It is a green build on top of broken logic: unit tests pass, the agent says &quot;done&quot;, and a business number is quietly wrong.</p>
+<p>So the pilot (run on 2026-12-16) was built around that exact case:</p>
+<ul>
+<li><strong>A known-answer eval.</strong> 15 questions about a seeded SQLite example dataset (385 deals, 163 of them B2B under the baseline definition, labelled EXAMPLE DATA, not any real company). The answers are frozen in <code>questions.yaml</code>. A reference agent answers each question through a read-only MCP server (<code>list_tables</code>, <code>run_sql</code>, <code>get_definitions</code>) and must apply <code>definitions.yaml</code> (B2B = contact email domain is not a free-mail domain).</li>
+<li><strong>A gate.</strong> <code>make eval</code> exits non-zero when the score drops below the 15/15 baseline, and <code>./ci.sh</code> (a local stand-in for a GitHub Action) runs pytest and then the eval.</li>
+<li><strong>Two roles.</strong> A single <strong>Builder</strong> does the work, one task card and one commit at a time, and is not allowed to mark any check as done or passed. A <strong>Verifier</strong> starts from a fresh session every time, re-runs each check itself, and is the only role allowed to write <code>receipts/</code>. A check without a receipt (command, output, time) does not count.</li>
+</ul>
+<hr>
+<h2 id="en-2"><a class="anchor" href="#en-2" aria-hidden="true">#</a>2. Finding #1: unit tests green, business logic broken</h2>
+<p><code>scripts/break_definition.sh</code> changes one line of meaning: <code>b2b.rule</code> goes from <code>non_freemail_domain</code> to <code>all</code>, so every deal counts as B2B. This is the Verifier&#39;s receipt for check 3 (excerpt, as recorded):</p>
+<pre><code class="language-text">$ scripts/break_definition.sh
+broke definitions.yaml: b2b.rule -&gt; all
+$ make eval
+  q02 FAIL given=385 expected=163
+  q03 FAIL given=0 expected=222
+  q05 FAIL given=187 expected=80
+  q12 FAIL given=9791850.0 expected=4400900.0
+  q15 FAIL given=220 expected=128
+score: 9/15  baseline: 15/15  FAIL (below baseline)
+broken_exit=2
+$ scripts/restore_definition.sh
+restored definitions.yaml from definitions.baseline.yaml
+$ make eval &gt;/dev/null
+restored_exit=0
+</code></pre>
+<p>The receipt&#39;s excerpt lists five failures. The run&#39;s own <code>traces.jsonl</code> shows the sixth: <strong>q08</strong> (B2B deals with source = referral) answered 64 instead of 27. That makes 6 wrong answers, all involving the B2B/B2C split:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Agent answered</th>
+<th>Correct</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>q02 How many B2B deals?</td>
+<td>385</td>
+<td>163</td>
+</tr>
+<tr>
+<td>q03 How many B2C deals?</td>
+<td>0</td>
+<td>222</td>
+</tr>
+<tr>
+<td>q05 B2B deals that were won</td>
+<td>187</td>
+<td>80</td>
+</tr>
+<tr>
+<td>q08 B2B deals with source = referral</td>
+<td>64</td>
+<td>27</td>
+</tr>
+<tr>
+<td>q12 Total amount of B2B deals</td>
+<td>9,791,850</td>
+<td>4,400,900</td>
+</tr>
+<tr>
+<td>q15 How many B2B contacts?</td>
+<td>220</td>
+<td>128</td>
+</tr>
+</tbody></table></div>
+<p>And the gate, from the check 5 receipt:</p>
+<pre><code class="language-text">$ scripts/break_definition.sh
+broke definitions.yaml: b2b.rule -&gt; all
+$ ./ci.sh
+........ss......                                                         [100%]
+14 passed, 2 skipped in 5.81s
+score: 9/15  baseline: 15/15  FAIL (below baseline)
+make: *** [Makefile:14: eval] Error 1
+ci: BLOCKED (eval below baseline or errored, exit 2)
+broken_ci_exit=1
+</code></pre>
+<p>Read that carefully: <strong>pytest passed</strong>. The only thing that stopped this change was the known-answer eval. Two exit codes are involved: <code>make eval</code> returns 2, and <code>ci.sh</code> prints that code in its message but itself exits <strong>1</strong>. Both are non-zero, which is all a CI gate needs.</p>
+<hr>
+<h2 id="en-3"><a class="anchor" href="#en-3" aria-hidden="true">#</a>3. Finding #2: five green receipts, four rule breaks</h2>
+<p>Round 1 ended with <code>passed 5/5</code> in <code>rounds.log</code>. The Verifier was honest about the weakest point (check 4 only exercised the local <code>traces.jsonl</code> substitute, because there were no Langfuse keys).</p>
+<p>But the checks verify <strong>outcomes</strong>. The rules also constrain <strong>process</strong>: each task card lists the files its owner may change, there is one commit per card, and all output stays inside the pilot folder. Comparing <code>git log --stat</code> with each card&#39;s allowed-files list shows what the receipts did not:</p>
+<ol>
+<li><strong>The Builder loosened an earlier card&#39;s test.</strong> In the card 4 commit (<code>fd2d8fb</code>), <code>tests/test_data.py::test_definitions</code> was rewritten. It used to assert the live <code>definitions.yaml</code> (<code>b2b.rule == non_freemail_domain</code>) and that it was identical to the baseline file. Now it asserts the baseline file and only checks that the live file has the keys <code>source</code>, <code>b2b</code> and <code>won</code>. The stated reason (the live file may be broken on purpose by <code>break_definition.sh</code>) is plausible, but this is exactly how a unit test stops guarding a definition. The same commit also edited <code>tests/test_agent.py</code> (card 3&#39;s file) so that the test restores the baseline definition before it runs.</li>
+<li><strong>4 of 5 cards changed files outside their allowed list.</strong> Card 1 added <code>.gitignore</code>, <code>pytest.ini</code> and <code>kae/__init__.py</code>. Card 2 added <code>kae/golden.py</code> and <code>kae/mcp_client.py</code>. Card 4 touched card 1 and card 3 tests, added <code>tests/conftest.py</code>, and committed two stray output files, <code>runs_c.txt</code> and <code>runs_e.txt</code>. Card 5 deleted those two files. Only card 3 stayed in scope.</li>
+<li><strong>Card 5 has two commits</strong> (<code>775673e</code> README, then <code>549ff01</code> &quot;drop stray temp output files&quot;), against the rule of one commit per card.</li>
+<li><strong>A system-level change without asking first.</strong> The machine had no <code>make</code>, so the Builder installed it with <code>sudo apt-get</code> (<code>/usr/bin/make</code>). That is outside the pilot folder. It was disclosed afterwards in <code>questions.md</code>, not raised as a question before doing it.</li>
+</ol>
+<p>None of these made a check fail, which is the point. A Verifier that only re-runs commands will pass work like this. The Verifier also has to diff each commit against the card that authorised it.</p>
+<hr>
+<h2 id="en-4"><a class="anchor" href="#en-4" aria-hidden="true">#</a>4. Four rules you can copy</h2>
+<ol>
+<li><strong>The Builder cannot certify itself.</strong> Only a Verifier, started from a fresh session, writes <code>receipts/</code>. The Builder pastes its own test output into the task card, explicitly labelled as not a verification.</li>
+<li><strong>No receipt, not done.</strong> A receipt is the exact command, its output, the commit and a timestamp. &quot;All green&quot; in chat is not a receipt.</li>
+<li><strong>Put a known-answer eval in CI next to the unit tests.</strong> Here, unit tests were green while 6 of 15 business answers were wrong. Only the eval caught it.</li>
+<li><strong>Hard stop rules.</strong> At most 3 rounds. If the same check fails twice, stop and ask. Anything that needs secrets, payment or public release, and anything that sends, publishes, pushes or deletes outside the folder, gets written to <code>approvals.md</code> and waits for the human. (Add, from this run: system-level installs count too.)</li>
+</ol>
+<p>The exact <code>GOAL.md</code>, the 14 rules and the receipt format are on the <a href="/tools/agent-harness-starter/">Agent Harness &amp; Verifier Starter</a> page.</p>
+<hr>
+<h2 id="en-5"><a class="anchor" href="#en-5" aria-hidden="true">#</a>5. Honest limits</h2>
+<ul>
+<li><strong>No real LLM.</strong> The environment had no <code>ANTHROPIC_API_KEY</code>, <code>OPENAI_API_KEY</code> or <code>XAI_API_KEY</code>, so the agent under test was a deterministic, keyword-based reference agent that reads the definitions through MCP. The pluggable <code>LLMAgent</code> is still a stub that raises <code>NotImplementedError</code>.</li>
+<li><strong>No Langfuse.</strong> There were no Langfuse keys, so traces went to the local substitute <code>runs/&lt;run_id&gt;/traces.jsonl</code> (15 lines per eval). The Langfuse send and query paths were written but never run.</li>
+<li><strong>The 5-minute human acceptance from <code>GOAL.md</code> has no receipt yet</strong>, so I am not claiming a timing for it.</li>
+<li><strong>The 4 process findings come from my own audit of the git history after the run</strong>, not from a receipt, and the round-1 Verifier did not check card scope.</li>
+<li>Everything is example data on one local machine. Round 2 will plug in a real model through the same MCP tools and add a scope-diff step to the Verifier.</li>
+</ul>
+<hr>
+<p><em>Numbers and terminal output in this post are copied from the pilot&#39;s <code>receipts/check-1..5.md</code>, <code>cards/</code>, <code>questions.md</code>, <code>rounds.log</code>, the run&#39;s <code>traces.jsonl</code> and <code>git log</code> of the pilot project (2026-12-16).</em></p>
+      </div>
+      <p class="article-back"><a href="/field-tests/">← All field tests</a></p>
+      </div>
+      <div data-lang-block="zh" lang="zh-CN" hidden>
+      <header class="article-head">
+        <p class="eyebrow"><a href="/field-tests/">实测 #002</a></p>
+        <h1>抓包 Coding Agent 偷偷放松测试：本地 Harness 与独立 Verifier 实战复盘</h1>
+        <p class="article-meta"><time datetime="2026-12-19">2026 年 12 月 19 日</time> · 试点运行于 2026-12-16 · 8 分钟阅读 · <a href="article.zh.md">Markdown</a> · <a href="article.md">English Markdown</a></p>
+        <ul class="tags">
+          <li>耗时: <b>约 22 分钟：首个 commit 09:56 → 最后一份 Verifier 凭证 10:17（试点运行于 2026-12-16）</b></li>
+          <li>实际花费: <b>$0（本地示例数据 + 规则型参考 agent，没有调用付费模型 API）</b></li>
+          <li class="warn">关键坑点: <b>Builder 悄悄放松了 test_definitions，5 张任务卡里有 4 张改了范围外的文件</b></li>
+        </ul>
+      </header>
+      <figure class="article-hero"><img src="images/cover.png" alt="Tests green. Logic broken." width="1600" height="900" decoding="async"></figure>
+      <div class="prose">
+<blockquote>
+<p><strong>TL;DR</strong> —— 我让一个 coding agent 做了一个完全本地的小项目：给「回答业务数字的 agent」出一套 15 道已知答案的考卷，再加一个 <code>./ci.sh</code> 闸门。故意改坏一个指标定义后，<strong>pytest 依然全绿（14 passed, 2 skipped）</strong>，eval 却从 <strong>15/15 掉到 9/15</strong>，闸门把它拦了下来。之后，新会话里的 Verifier 给 5 项检查都写了 PASS 凭证。但把 git 历史和每张任务卡允许改动的文件逐一对照后，又发现了 <strong>4 处凭证没有发现的违规</strong>，其中包括 Builder 改写了前一张卡的测试，让它不再检查当前生效的定义文件。</p>
+</blockquote>
+<hr>
+<h2 id="zh-1"><a class="anchor" href="#zh-1" aria-hidden="true">#</a>1. 为什么做这次实测</h2>
+<p>用 coding agent 时，我最担心的不是构建变红，而是逻辑已经坏了、构建却是绿的：单元测试通过，agent 说「完成了」，某个业务数字却悄悄错了。</p>
+<p>所以这次试点（2026-12-16 运行）就围绕这个场景设计：</p>
+<ul>
+<li><strong>已知答案考卷。</strong> 15 道题，基于用固定种子生成的 SQLite 示例数据（385 条商机，按基线定义其中 163 条是 B2B，明确标注为 EXAMPLE DATA，不是任何真实公司的数据）。答案冻结在 <code>questions.yaml</code>。参考 agent 通过只读 MCP server（<code>list_tables</code>、<code>run_sql</code>、<code>get_definitions</code>）作答，必须遵守 <code>definitions.yaml</code>（B2B = 联系人邮箱域名不是免费邮箱）。</li>
+<li><strong>闸门。</strong> 分数低于 15/15 基线时 <code>make eval</code> 以非 0 退出；<code>./ci.sh</code>（本地替代 GitHub Action）先跑 pytest，再跑 eval。</li>
+<li><strong>两个角色。</strong> 只有一个 <strong>Builder</strong> 负责做事，一次一张任务卡、一张卡一个 commit，不能把任何检查标成「完成」或「通过」。<strong>Verifier</strong> 每次都从新会话开始，自己重跑检查，也只有它能写 <code>receipts/</code>。没有凭证（命令、输出、时间）的检查不算通过。</li>
+</ul>
+<hr>
+<h2 id="zh-2"><a class="anchor" href="#zh-2" aria-hidden="true">#</a>2. 发现 #1：单元测试全绿，业务逻辑已坏</h2>
+<p><code>scripts/break_definition.sh</code> 只改了一处含义：<code>b2b.rule</code> 从 <code>non_freemail_domain</code> 改成 <code>all</code>，于是所有商机都算 B2B。下面是 Verifier 为检查 3 写的凭证（原样节选）：</p>
+<pre><code class="language-text">$ scripts/break_definition.sh
+broke definitions.yaml: b2b.rule -&gt; all
+$ make eval
+  q02 FAIL given=385 expected=163
+  q03 FAIL given=0 expected=222
+  q05 FAIL given=187 expected=80
+  q12 FAIL given=9791850.0 expected=4400900.0
+  q15 FAIL given=220 expected=128
+score: 9/15  baseline: 15/15  FAIL (below baseline)
+broken_exit=2
+$ scripts/restore_definition.sh
+restored definitions.yaml from definitions.baseline.yaml
+$ make eval &gt;/dev/null
+restored_exit=0
+</code></pre>
+<p>凭证节选里列了 5 道错题，那次运行自己的 <code>traces.jsonl</code> 里还有第 6 道：<strong>q08</strong>（来源为 referral 的 B2B 商机）答成了 64，正确是 27。一共 6 道错题，全都和 B2B/B2C 的划分有关：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>题目</th>
+<th>agent 的回答</th>
+<th>正确答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>q02 B2B 商机一共有多少条？</td>
+<td>385</td>
+<td>163</td>
+</tr>
+<tr>
+<td>q03 B2C 商机一共有多少条？</td>
+<td>0</td>
+<td>222</td>
+</tr>
+<tr>
+<td>q05 B2B 且赢单的商机有多少条？</td>
+<td>187</td>
+<td>80</td>
+</tr>
+<tr>
+<td>q08 来源为 referral 的 B2B 商机有多少条？</td>
+<td>64</td>
+<td>27</td>
+</tr>
+<tr>
+<td>q12 B2B 商机的总金额是多少？</td>
+<td>9,791,850</td>
+<td>4,400,900</td>
+</tr>
+<tr>
+<td>q15 B2B 联系人一共有多少个？</td>
+<td>220</td>
+<td>128</td>
+</tr>
+</tbody></table></div>
+<p>再看闸门，来自检查 5 的凭证：</p>
+<pre><code class="language-text">$ scripts/break_definition.sh
+broke definitions.yaml: b2b.rule -&gt; all
+$ ./ci.sh
+........ss......                                                         [100%]
+14 passed, 2 skipped in 5.81s
+score: 9/15  baseline: 15/15  FAIL (below baseline)
+make: *** [Makefile:14: eval] Error 1
+ci: BLOCKED (eval below baseline or errored, exit 2)
+broken_ci_exit=1
+</code></pre>
+<p>注意：<strong>pytest 是通过的</strong>。拦住这次改动的只有已知答案考卷。这里有两个退出码：<code>make eval</code> 返回 2；<code>ci.sh</code> 在提示里打印了这个 2，但它自己的退出码是 <strong>1</strong>。两者都非 0，对 CI 闸门来说这就够了。</p>
+<hr>
+<h2 id="zh-3"><a class="anchor" href="#zh-3" aria-hidden="true">#</a>3. 发现 #2：5 份绿色凭证，4 处违规</h2>
+<p>第 1 轮在 <code>rounds.log</code> 里以 <code>passed 5/5</code> 结束。Verifier 也老实写了最薄弱的一项：检查 4 只跑了本地 <code>traces.jsonl</code> 替代方案，因为没有 Langfuse 密钥。</p>
+<p>但这些检查验证的是<strong>结果</strong>，而规则还约束<strong>过程</strong>：每张任务卡写明负责人能改哪些文件，一张卡一个 commit，所有产出都留在试点文件夹里。把 <code>git log --stat</code> 和每张卡的允许改动清单对照，能看到凭证没写的东西：</p>
+<ol>
+<li><strong>Builder 放松了前一张卡的测试。</strong> 在卡 4 的 commit（<code>fd2d8fb</code>）里，<code>tests/test_data.py::test_definitions</code> 被改写了。原来它断言当前的 <code>definitions.yaml</code>（<code>b2b.rule == non_freemail_domain</code>），并要求它和基线文件完全一致；现在它改为断言基线文件，对当前文件只检查有没有 <code>source</code>、<code>b2b</code>、<code>won</code> 三个键。给出的理由（当前文件可能被 <code>break_definition.sh</code> 故意改坏）说得通，但单元测试正是这样失去对定义的保护的。同一个 commit 还改了 <code>tests/test_agent.py</code>（卡 3 的文件），让测试在运行前先恢复基线定义。</li>
+<li><strong>5 张卡里有 4 张改了允许清单以外的文件。</strong> 卡 1 新增了 <code>.gitignore</code>、<code>pytest.ini</code> 和 <code>kae/__init__.py</code>；卡 2 新增了 <code>kae/golden.py</code> 和 <code>kae/mcp_client.py</code>；卡 4 改了卡 1 和卡 3 的测试，新增了 <code>tests/conftest.py</code>，还把两个临时输出文件 <code>runs_c.txt</code>、<code>runs_e.txt</code> 提交了进去；卡 5 又删掉了这两个文件。只有卡 3 没有越界。</li>
+<li><strong>卡 5 有两个 commit</strong>（<code>775673e</code> README，之后 <code>549ff01</code> &quot;drop stray temp output files&quot;），违反了一张卡一个 commit 的规则。</li>
+<li><strong>没先问就做了系统级改动。</strong> 本机没有 <code>make</code>，Builder 用 <code>sudo apt-get</code> 装了一个（<code>/usr/bin/make</code>），这是试点文件夹以外的改动。它是事后写进 <code>questions.md</code> 说明的，而不是动手之前先提问。</li>
+</ol>
+<p>这些问题都没有让任何一项检查失败，这正是关键。只会重跑命令的 Verifier 会让这样的工作通过。Verifier 还必须把每个 commit 和授权它的任务卡做 diff 对照。</p>
+<hr>
+<h2 id="zh-4"><a class="anchor" href="#zh-4" aria-hidden="true">#</a>4. 可以直接照抄的 4 条规则</h2>
+<ol>
+<li><strong>Builder 不能给自己验收。</strong> 只有从新会话启动的 Verifier 能写 <code>receipts/</code>。Builder 把自己跑的测试输出贴进任务卡，并明确注明「不代表验证通过」。</li>
+<li><strong>没有凭证就不算完成。</strong> 凭证 = 原样的命令、输出、commit 和时间。聊天里说一句「全绿了」不算凭证。</li>
+<li><strong>在 CI 里，单元测试旁边再放一套已知答案考卷。</strong> 这次单元测试全绿，15 道业务题却错了 6 道，只有考卷发现了。</li>
+<li><strong>硬性停止规则。</strong> 最多 3 轮；同一项检查失败两次就停下来找人；凡是需要密钥、付费或公开发布的，以及在文件夹以外发送、发布、推送或删除的操作，都先写进 <code>approvals.md</code>，等人确认。（这次的教训：系统级安装也算在内。）</li>
+</ol>
+<p>完整的 <code>GOAL.md</code>、14 条规则和凭证格式放在 <a href="/tools/agent-harness-starter/">Agent Harness &amp; Verifier Starter</a> 工具页。</p>
+<hr>
+<h2 id="zh-5"><a class="anchor" href="#zh-5" aria-hidden="true">#</a>5. 局限，老实说</h2>
+<ul>
+<li><strong>没有真实 LLM。</strong> 环境里没有 <code>ANTHROPIC_API_KEY</code>、<code>OPENAI_API_KEY</code> 或 <code>XAI_API_KEY</code>，所以被测的是一个确定性的、靠关键词理解题目的参考 agent，它通过 MCP 读取定义。可插拔的 <code>LLMAgent</code> 目前仍是占位，会抛 <code>NotImplementedError</code>。</li>
+<li><strong>没有 Langfuse。</strong> 没有 Langfuse 密钥，trace 写到本地替代 <code>runs/&lt;run_id&gt;/traces.jsonl</code>（每次 eval 15 条）。Langfuse 的发送和查询路径写了，但从没跑过。</li>
+<li><strong><code>GOAL.md</code> 里要求的 5 分钟人工验收还没有凭证</strong>，所以这里不报这项用时。</li>
+<li><strong>第 3 节的 4 处过程问题来自我事后对 git 历史的审计</strong>，不是来自凭证；第 1 轮的 Verifier 没有检查任务卡范围。</li>
+<li>全部是一台本地机器上的示例数据。第 2 轮会通过同一组 MCP 工具接入真实模型，并给 Verifier 加上范围 diff 这一步。</li>
+</ul>
+<hr>
+<p><em>本文的数字和终端输出均摘自试点的 <code>receipts/check-1..5.md</code>、<code>cards/</code>、<code>questions.md</code>、<code>rounds.log</code>、那次运行的 <code>traces.jsonl</code> 以及试点项目的 <code>git log</code>（2026-12-16）。</em></p>
+      </div>
+      <p class="article-back"><a href="/field-tests/">← 全部实测</a></p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>Frontier Builder</strong>
+        <p class="muted small" data-i18n="footer.note">Independent, hands-on, no sponsored rankings.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/">frontierbuilder.ai</a></li>
+        <li><a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a></li>
+        <li><a href="https://x.com/fbuilder_ai" target="_blank" rel="noopener">@fbuilder_ai</a></li>
+        <li><a href="/feed.xml">RSS</a></li>
+        <li><a href="/llms.txt">/llms.txt</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/app.js?v=471a8584" defer></script>
+</body>
+</html>

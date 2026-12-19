@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://frontierbuilder.ai/field-tests/001-domain-to-mcp/images/cover.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@fbuilder_ai">
-  <link rel="stylesheet" href="/styles.css?v=93d1e340">
+  <link rel="stylesheet" href="/styles.css?v=471a8584">
 </head>
 <body>
   <header class="topbar">
@@ -42,6 +42,18 @@
         <p>We run the agent so you don’t have to. Real time, real cost, real pitfalls. Machine-readable list: <a href="/field-tests/index.json">index.json</a> · <a href="/feed.xml">RSS</a></p>
       </div>
       <div class="grid">
+        <article class="card">
+          <a class="card-cover" href="/field-tests/002-agent-harness-verifier/" tabindex="-1" aria-hidden="true"><img src="/field-tests/002-agent-harness-verifier/images/cover.png" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
+          <p class="label">Field Test #002 · <time datetime="2026-12-19">2026-12-19</time> · EN / 中文</p>
+          <h3><a href="/field-tests/002-agent-harness-verifier/">Catching a Coding Agent That Loosened Its Own Tests: A Local Harness &amp; Independent Verifier Field Test</a></h3>
+          <p>A local 15-question known-answer eval caught a broken B2B definition that pytest missed (14 passed, 2 skipped; eval 15/15 → 9/15). Five Verifier receipts were PASS, yet git history showed the Builder loosened a test and edited out-of-scope files on 4 of 5 cards.</p>
+          <ul class="tags">
+            <li>Time spent: <b>~22 min (build to receipts)</b></li>
+            <li>Real cost: <b>$0 (local, no paid API)</b></li>
+            <li class="warn">Key pitfall: <b>Builder loosened test_definitions; 4/5 cards out of scope</b></li>
+          </ul>
+          <a class="more" href="/field-tests/002-agent-harness-verifier/">Read →</a>
+        </article>
         <article class="card">
           <a class="card-cover" href="/field-tests/001-domain-to-mcp/" tabindex="-1" aria-hidden="true"><img src="/field-tests/001-domain-to-mcp/images/cover.png" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
           <p class="label">Field Test #001 · <time datetime="2026-12-19">2026-12-19</time></p>

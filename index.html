@@ -15,7 +15,7 @@
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:site" content="@fbuilder_ai">
-  <link rel="stylesheet" href="/styles.css?v=93d1e340">
+  <link rel="stylesheet" href="/styles.css?v=471a8584">
 </head>
 <body>
   <header class="topbar">
@@ -60,13 +60,14 @@
       </div>
       <div class="grid">
         <article class="card">
-          <span class="badge" data-i18n="common.example">Example</span>
-          <h3 data-i18n="tools.t1.name">Prompt Diff Checker</h3>
+          <a class="card-cover" href="/tools/agent-harness-starter/" tabindex="-1" aria-hidden="true"><img src="/field-tests/002-agent-harness-verifier/images/cover.png" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
+          <p class="label"><span>Tool #001</span> · <span data-i18n="tools.t1.files">GOAL.md · rules · receipt.md</span></p>
+          <h3><a href="/tools/agent-harness-starter/" data-i18n="tools.t1.name">Agent Harness &amp; Verifier Starter</a></h3>
           <p class="label" data-i18n="common.painPoint">Pain point</p>
-          <p data-i18n="tools.t1.pain">Tiny prompt edits silently change agent output, and nobody notices until production.</p>
+          <p data-i18n="tools.t1.pain">Coding agents quietly loosen tests, edit out-of-scope files, or report “all green” when business logic silently breaks.</p>
           <div class="card-actions">
-            <a class="btn btn-primary btn-sm" href="#" aria-disabled="true" data-i18n="common.demo">Live Demo</a>
-            <a class="btn btn-ghost btn-sm" href="#" aria-disabled="true">GitHub</a>
+            <a class="btn btn-primary btn-sm" href="/tools/agent-harness-starter/" data-i18n="tools.t1.open">Open tool</a>
+            <a class="btn btn-ghost btn-sm" href="/field-tests/002-agent-harness-verifier/" data-i18n="tests.a2.no">Field Test #002</a>
           </div>
         </article>
         <article class="card">
@@ -88,6 +89,17 @@
         <p data-i18n="tests.desc">We run the agent so you don't have to. Real time, real cost, real pitfalls.</p>
       </div>
       <div class="grid">
+        <article class="card card-link">
+          <a class="card-cover" href="/field-tests/002-agent-harness-verifier/" tabindex="-1" aria-hidden="true"><img src="/field-tests/002-agent-harness-verifier/images/cover.png" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
+          <p class="label"><span data-i18n="tests.a2.no">Field Test #002</span> · 2026-12-19</p>
+          <h3><a href="/field-tests/002-agent-harness-verifier/" data-i18n="tests.a2.title">Catching a Coding Agent That Loosened Its Own Tests: A Local Harness &amp; Independent Verifier Field Test</a></h3>
+          <ul class="tags">
+            <li><span data-i18n="common.time">Time spent</span>: <b data-i18n="tests.a2.time">~22 min (build to receipts)</b></li>
+            <li><span data-i18n="common.cost">Real cost</span>: <b data-i18n="tests.a2.cost">$0 (local, no paid API)</b></li>
+            <li class="warn"><span data-i18n="common.pitfall">Key pitfall</span>: <b data-i18n="tests.a2.pit">Builder loosened test_definitions; 4/5 cards out of scope</b></li>
+          </ul>
+          <a class="more" href="/field-tests/002-agent-harness-verifier/" data-i18n="common.read">Read →</a>
+        </article>
         <article class="card card-link">
           <a class="card-cover" href="/field-tests/001-domain-to-mcp/" tabindex="-1" aria-hidden="true"><img src="/field-tests/001-domain-to-mcp/images/cover.png" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
           <p class="label"><span data-i18n="tests.a1.no">Field Test #001</span> · 2026-12-19</p>
@@ -133,6 +145,6 @@
     </div>
   </footer>
 
-  <script src="/app.js?v=93d1e340" defer></script>
+  <script src="/app.js?v=471a8584" defer></script>
 </body>
 </html>

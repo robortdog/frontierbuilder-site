@@ -6,7 +6,15 @@
     <atom:link href="https://frontierbuilder.ai/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Hands-on AI agent field tests: real time spent, real cost, real pitfalls.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 19 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 10:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Catching a Coding Agent That Loosened Its Own Tests: A Local Harness &amp; Independent Verifier Field Test</title>
+      <link>https://frontierbuilder.ai/field-tests/002-agent-harness-verifier/</link>
+      <guid isPermaLink="true">https://frontierbuilder.ai/field-tests/002-agent-harness-verifier/</guid>
+      <pubDate>Sat, 19 Dec 2026 10:00:00 GMT</pubDate>
+      <description>A local 15-question known-answer eval caught a broken B2B definition that pytest missed (14 passed, 2 skipped; eval 15/15 → 9/15). Five Verifier receipts were PASS, yet git history showed the Builder loosened a test and edited out-of-scope files on 4 of 5 cards.</description>
+      <enclosure url="https://frontierbuilder.ai/field-tests/002-agent-harness-verifier/images/cover.png" length="224049" type="image/png"/>
+    </item>
     <item>
       <title>From Domain to Live MCP in One Day: Building a Site for AI Agents with AI Agents</title>
       <link>https://frontierbuilder.ai/field-tests/001-domain-to-mcp/</link>

@@ -38,8 +38,10 @@
       'common.read': 'Read →',
       'tools.title': 'Tools',
       'tools.desc': 'Micro-tools built from real pain points. Free, small, and ready to use.',
-      'tools.t1.name': 'Prompt Diff Checker',
-      'tools.t1.pain': 'Tiny prompt edits silently change agent output, and nobody notices until production.',
+      'tools.t1.name': 'Agent Harness & Verifier Starter',
+      'tools.t1.pain': 'Coding agents quietly loosen tests, edit out-of-scope files, or report “all green” when business logic silently breaks.',
+      'tools.t1.open': 'Open tool',
+      'tools.t1.files': 'GOAL.md · rules · receipt.md',
       'tools.t2.name': 'Agent Cost Meter',
       'tools.t2.pain': 'Multi-step agent runs burn tokens with no per-task cost visibility.',
       'tests.title': 'Field Tests',
@@ -50,6 +52,14 @@
       'tests.a1.cost': '$160 (domain only)',
       'tests.a1.pit': 'half the MCP listing advice online is out of date',
       'tests.all': 'All field tests →',
+      'tests.a2.no': 'Field Test #002',
+      'tests.a2.title': 'Catching a Coding Agent That Loosened Its Own Tests: A Local Harness & Independent Verifier Field Test',
+      'tests.a2.time': '~22 min (build to receipts)',
+      'tests.a2.cost': '$0 (local, no paid API)',
+      'tests.a2.pit': 'Builder loosened test_definitions; 4/5 cards out of scope',
+      'common.copy': 'Copy',
+      'common.copied': 'Copied',
+      'common.download': 'Download',
       'radar.title': 'Pain-Point Radar',
       'radar.desc': 'AI products we track, what hurts when using them, and the tool that could fix it.',
       'radar.search': 'Search name, pain point, idea…',
@@ -85,8 +95,10 @@
       'common.read': '阅读 →',
       'tools.title': '工具',
       'tools.desc': '从真实痛点出发的小工具：免费、轻量、拿来即用。',
-      'tools.t1.name': 'Prompt 差异检查器',
-      'tools.t1.pain': 'Prompt 的微小改动会悄悄改变 Agent 输出，直到上线才被发现。',
+      'tools.t1.name': 'Agent Harness 与 Verifier 起步包',
+      'tools.t1.pain': 'Coding agent 会悄悄放松测试、改动范围外的文件，或在业务逻辑已坏时报告「全绿」。',
+      'tools.t1.open': '打开工具',
+      'tools.t1.files': 'GOAL.md · 规则文件 · receipt.md',
       'tools.t2.name': 'Agent 成本计量器',
       'tools.t2.pain': '多步 Agent 任务大量消耗 token，却看不到每个任务的成本。',
       'tests.title': '实测',
@@ -97,6 +109,14 @@
       'tests.a1.cost': '$160（仅域名）',
       'tests.a1.pit': '网上一半的 MCP 上架教程已经过时',
       'tests.all': '全部实测 →',
+      'tests.a2.no': '实测 #002',
+      'tests.a2.title': '抓包 Coding Agent 偷偷放松测试：本地 Harness 与独立 Verifier 实战复盘',
+      'tests.a2.time': '约 22 分钟（构建到凭证）',
+      'tests.a2.cost': '$0（本地，无付费 API）',
+      'tests.a2.pit': 'Builder 放松了 test_definitions；4/5 张卡越界',
+      'common.copy': '复制',
+      'common.copied': '已复制',
+      'common.download': '下载',
       'radar.title': '痛点雷达',
       'radar.desc': '我们追踪的 AI 产品、用起来哪里痛，以及能解决它的工具点子。',
       'radar.search': '搜索名称、痛点、点子…',
@@ -141,6 +161,11 @@
     document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
       el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
     });
+    document.querySelectorAll('[data-lang-block]').forEach(function (el) {
+      el.hidden = el.getAttribute('data-lang-block') !== lang;
+    });
+    var tt = document.body.getAttribute('data-title-' + lang);
+    if (tt) document.title = tt;
     document.querySelectorAll('.lang button').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
     });
@@ -151,7 +176,9 @@
   // Hero: submit link + waitlist form
   // ---------------------------------------------------------------------------
   function initHero() {
-    document.getElementById('submit-link').setAttribute('href', CONFIG.SUBMIT_URL);
+    var submit = document.getElementById('submit-link');
+    if (!submit) return;
+    submit.setAttribute('href', CONFIG.SUBMIT_URL);
 
     var toggle = document.getElementById('waitlist-toggle');
     var form = document.getElementById('waitlist-form');
@@ -291,6 +318,7 @@
 
   function initRadar() {
     var search = document.getElementById('radar-search');
+    if (!search) return;
     search.addEventListener('input', function () { radar.query = search.value; renderRadar(); });
 
     fetch(CONFIG.RADAR_URL, { headers: { 'Accept': 'application/json' } })
@@ -312,6 +340,34 @@
   }
 
   // ---------------------------------------------------------------------------
+  // Copy buttons: <button data-copy-target="id">
+  // ---------------------------------------------------------------------------
+  function initCopy() {
+    document.querySelectorAll('[data-copy-target]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var src = document.getElementById(b.getAttribute('data-copy-target'));
+        if (!src) return;
+        var text = src.textContent;
+        var done = function () {
+          b.textContent = t('common.copied');
+          setTimeout(function () { b.textContent = t('common.copy'); }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+        } else { fallbackCopy(text); done(); }
+      });
+    });
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) { /* ignore */ }
+    document.body.removeChild(ta);
+  }
+
+  // ---------------------------------------------------------------------------
   // Boot
   // ---------------------------------------------------------------------------
   document.querySelectorAll('.lang button').forEach(function (b) {
@@ -324,5 +380,6 @@
 
   initHero();
   initRadar();
+  initCopy();
   applyLang(readLang() || 'en');
 })();
