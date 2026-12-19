@@ -1,4 +1,4 @@
-﻿# Frontier Builder · 前沿实测
+﻿# Frontier Builder
 
 Hands-on AI Agent field tests, pain-point radar, and micro-tools you can actually use.
 Live site: https://frontierbuilder.ai

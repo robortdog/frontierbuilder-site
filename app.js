@@ -1,4 +1,4 @@
-/* Frontier Builder · 前沿实测 — vanilla JS, no dependencies. */
+/* Frontier Builder — vanilla JS, no dependencies. */
 (function () {
   'use strict';
 
@@ -44,12 +44,12 @@
       'tools.t2.pain': 'Multi-step agent runs burn tokens with no per-task cost visibility.',
       'tests.title': 'Field Tests',
       'tests.desc': 'We run the agent so you don’t have to. Real time, real cost, real pitfalls.',
-      'tests.a1.title': 'Building a landing page with a coding agent in one evening',
-      'tests.a1.time': '3.5 h',
-      'tests.a1.pit': 'context loss after 40+ files',
-      'tests.a2.title': 'Letting a browser agent book a restaurant: what broke',
-      'tests.a2.time': '1.2 h',
-      'tests.a2.pit': 'bot detection on checkout',
+      'tests.a1.no': 'Field Test #001',
+      'tests.a1.title': 'From Domain to Live MCP in One Day: Building a Site for AI Agents with AI Agents',
+      'tests.a1.time': '~1 day',
+      'tests.a1.cost': '$160 (domain only)',
+      'tests.a1.pit': 'half the MCP listing advice online is out of date',
+      'tests.all': 'All field tests →',
       'radar.title': 'Pain-Point Radar',
       'radar.desc': 'AI products we track, what hurts when using them, and the tool that could fix it.',
       'radar.search': 'Search name, pain point, idea…',
@@ -91,12 +91,12 @@
       'tools.t2.pain': '多步 Agent 任务大量消耗 token，却看不到每个任务的成本。',
       'tests.title': '实测',
       'tests.desc': '我们替你跑 Agent：真实耗时、真实花费、真实踩坑。',
-      'tests.a1.title': '用编程 Agent 一晚上搭一个落地页',
-      'tests.a1.time': '3.5 小时',
-      'tests.a1.pit': '文件超过 40 个后丢失上下文',
-      'tests.a2.title': '让浏览器 Agent 帮我订餐厅：哪里崩了',
-      'tests.a2.time': '1.2 小时',
-      'tests.a2.pit': '结账环节被反爬拦截',
+      'tests.a1.no': '实测 #001（英文）',
+      'tests.a1.title': '一天从域名到上线 MCP：用 AI Agent 给 AI Agent 建网站',
+      'tests.a1.time': '约 1 天',
+      'tests.a1.cost': '$160（仅域名）',
+      'tests.a1.pit': '网上一半的 MCP 上架教程已经过时',
+      'tests.all': '全部实测 →',
       'radar.title': '痛点雷达',
       'radar.desc': '我们追踪的 AI 产品、用起来哪里痛，以及能解决它的工具点子。',
       'radar.search': '搜索名称、痛点、点子…',

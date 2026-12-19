@@ -1,6 +1,6 @@
 # Frontier Builder
 
-> Frontier Builder (前沿实测, https://frontierbuilder.ai) publishes hands-on AI Agent field tests, a pain-point radar of AI products, and small micro-tools built from those pain points. Content is bilingual (English / 中文). Contact: hi@frontierbuilder.ai, X: @fbuilder_ai.
+> Frontier Builder (https://frontierbuilder.ai) publishes hands-on AI Agent field tests, a pain-point radar of AI products, and small micro-tools built from those pain points. Content is bilingual (English / 中文). Contact: hi@frontierbuilder.ai, X: @fbuilder_ai.
 
 Frontier Builder is an independent site. Field tests report real time spent, real cost, and the key pitfall hit while using an AI agent or product. The Pain-Point Radar is a machine-readable JSON list of tracked products. Entries with `"status": "example"` are placeholders, not real findings.
 
@@ -8,8 +8,14 @@ Frontier Builder is an independent site. Field tests report real time spent, rea
 
 - [Home](https://frontierbuilder.ai/): overview with Tools, Field Tests, and Pain-Point Radar sections
 - [Tools](https://frontierbuilder.ai/#tools): micro-tools, each with the pain point it solves, a live demo, and source on GitHub
-- [Field Tests](https://frontierbuilder.ai/#field-tests): hands-on agent tests tagged with time spent, real cost, and key pitfall
+- [Field Tests](https://frontierbuilder.ai/field-tests/): hands-on agent tests tagged with time spent, real cost, and key pitfall
 - [Pain-Point Radar](https://frontierbuilder.ai/#radar): browsable, filterable view of the radar data
+
+## Field tests
+
+- [From Domain to Live MCP in One Day: Building a Site for AI Agents with AI Agents](https://frontierbuilder.ai/field-tests/001-domain-to-mcp/) (2026-12-20): one day from an empty Cloudflare account to a live site, custom inbox and public MCP server; $160 total, 9 pitfalls. [Markdown](https://frontierbuilder.ai/field-tests/001-domain-to-mcp/article.md)
+- [Field tests index (JSON)](https://frontierbuilder.ai/field-tests/index.json): machine-readable list with id, title, date, url, md_url, summary, cover
+- [RSS feed](https://frontierbuilder.ai/feed.xml)
 
 ## Data
 
