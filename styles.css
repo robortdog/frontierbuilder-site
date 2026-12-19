@@ -130,6 +130,13 @@ a[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
 .list-page .card h3 { font-size: 22px; line-height: 1.3; padding-right: 0; }
 .list-page .card .more { margin-top: 4px; }
 
+/* Empty state */
+.empty-state { max-width: 620px; background: var(--card); border: 1px dashed #2A3550; border-radius: var(--radius); padding: 28px; }
+.empty-state p { margin: 0; }
+.empty-title { font-size: 19px; font-weight: 700; color: var(--text); }
+.empty-desc { margin-top: 8px !important; color: var(--muted); }
+.empty-links { margin-top: 14px !important; font-size: 14px; font-weight: 600; }
+
 /* Article — single reading column */
 .article-wrap { width: min(680px, 100% - 40px); margin-inline: auto; padding: 64px 0 32px; }
 .article-head { margin-bottom: 32px; }

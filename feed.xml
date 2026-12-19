@@ -6,14 +6,5 @@
     <atom:link href="https://frontierbuilder.ai/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Hands-on AI agent field tests: real time spent, real cost, real pitfalls.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 19 Dec 2026 08:00:00 GMT</lastBuildDate>
-    <item>
-      <title>From Domain to Live MCP in One Day: Building a Site for AI Agents with AI Agents</title>
-      <link>https://frontierbuilder.ai/field-tests/001-domain-to-mcp/</link>
-      <guid isPermaLink="true">https://frontierbuilder.ai/field-tests/001-domain-to-mcp/</guid>
-      <pubDate>Sat, 19 Dec 2026 08:00:00 GMT</pubDate>
-      <description>One day from an empty Cloudflare account to a live website, a custom inbox and a public MCP server in the official MCP Registry. $160 for the domain, $0 for everything else, every line of code written by AI agents, and 9 pitfalls along the way.</description>
-      <enclosure url="https://frontierbuilder.ai/field-tests/001-domain-to-mcp/images/cover.png" length="223771" type="image/png"/>
-    </item>
   </channel>
 </rss>
