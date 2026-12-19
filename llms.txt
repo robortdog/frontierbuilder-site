@@ -27,7 +27,7 @@ Frontier Builder is an independent site. Field tests report real time spent, rea
 
 ## Contribute
 
-- [Submit a tool or pain point](https://github.com/YOUR_GITHUB_USERNAME/frontierbuilder-site/issues/new?template=submit-tool.yml): GitHub issue form with fields aligned to radar.json
+- [Submit a tool or pain point](https://github.com/robortdog/frontierbuilder-site/issues/new?template=submit-tool.yml): GitHub issue form with fields aligned to radar.json
 - [Email](mailto:hi@frontierbuilder.ai): hi@frontierbuilder.ai
 
 ## Optional

@@ -6,8 +6,7 @@
   // CONFIG — edit these values in one place.
   // ---------------------------------------------------------------------------
   var CONFIG = {
-    // Replace YOUR_GITHUB_USERNAME with your GitHub username (or org).
-    SUBMIT_URL: 'https://github.com/YOUR_GITHUB_USERNAME/frontierbuilder-site/issues/new?template=submit-tool.yml',
+    SUBMIT_URL: 'https://github.com/robortdog/frontierbuilder-site/issues/new?template=submit-tool.yml',
     EMAIL: 'hi@frontierbuilder.ai',
     WAITLIST_SUBJECT: 'Frontier Builder Pro Waitlist',
     RADAR_URL: '/data/radar.json',
