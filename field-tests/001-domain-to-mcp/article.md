@@ -1,7 +1,7 @@
 ---
 title: "From Domain to Live MCP in One Day: Building a Site for AI Agents with AI Agents"
 slug: domain-to-mcp-in-one-day
-date: 2026-12-20
+date: 2026-12-19
 type: field-test
 time_spent: "~1 day (most of it waiting on a human for logins)"
 real_cost: "$160 domain (2-year minimum for .ai) · $0 hosting · $0 MCP hosting"
@@ -77,8 +77,6 @@ The search result for my name:
 | frontierbuilder.com.ai / .net.ai / .org.ai | $160.00 | $80.00 |
 | frontierbuilder.airforce | $89.20 | $89.20 |
 
-![Cloudflare domain search for frontierbuilder.ai](images/01-cloudflare-domain-search.jpg)
-
 **Pitfall #1: the `.ai` sticker shock.** The first payment is double the yearly price because `.ai` registrations typically require a **two-year minimum**. Budget $160, not $80.
 
 **Naming decision: `frontierbuilder.ai` vs `fbuilder.ai`.** The short one was tempting. I went with the long one:
@@ -103,8 +101,6 @@ What I set up:
 - Everything else on the domain → dropped (the catch-all stays off for now)
 
 Clicking "Enable" added the MX, SPF and DKIM records automatically. The destination inbox normally needs an email verification — mine was **auto-verified** because it was the same address as my Cloudflare login. (I spent a few minutes waiting for a verification email that was never going to come.)
-
-![Email routing rule: hi@frontierbuilder.ai → Gmail, Active](images/02-email-routing-rule.jpg)
 
 **Pitfall #2: Email Routing only receives.** Replies still go out from your Gmail address. Cloudflare does have a newer **Email Sending** product, but on the free plan it can only send to *verified* addresses — i.e. to yourself. Sending to anyone requires the paid Workers plan.
 
@@ -133,12 +129,6 @@ It came back with the site **and its own test report**. The worker ran a local s
 - the language toggle switches every string, and survives a reload
 - zero console errors, no horizontal scroll on mobile
 
-![Homepage, desktop](images/03-homepage-desktop.jpg)
-
-![Radar filtered by agent-security](images/05-radar-agent-security.jpg)
-
-![Mobile, 375px](images/06-mobile-375.png)
-
 **Why zero-build matters here:** the site is served straight from the repo root. Every future update — including agents appending to `radar.json` — is "edit a file, push", with no build pipeline to fail.
 
 ---
@@ -158,8 +148,6 @@ The repo is public on purpose: the "Submit a tool" button opens a GitHub Issue f
 Connecting GitHub requires an OAuth grant. Tip: choose **"Only select repositories"** and tick just the site repo — Cloudflare doesn't need your whole account.
 
 The first deploy took about a minute and was immediately live at `frontierbuilder-site.pages.dev`.
-
-![Pages custom domains: apex and www active with SSL](images/07-pages-custom-domains.jpg)
 
 Then I added both `frontierbuilder.ai` and `www.frontierbuilder.ai` as custom domains. Because the domain was already on Cloudflare, the CNAME records and HTTPS certificates were created automatically.
 
@@ -256,8 +244,6 @@ Since my server is self-hosted on Cloudflare, the shutdown doesn't affect it at 
 ### Glama — Pitfall #7: don't fill in the form
 
 Glama's "Add Server → Hosted endpoint" form says it plainly: if you've published to the official MCP Registry, **skip the form** — Glama imports registry endpoints hourly, and you can claim the listing afterwards. Submitting manually would likely create a duplicate.
-
-![Glama: registry endpoints are imported hourly](images/08-glama-registry-import.png)
 
 **Lesson:** in 2026, publish once to the official registry and let directories sync from it. Treat "submit to directory X" tutorials older than a few months with suspicion.
 
@@ -356,4 +342,4 @@ Then ask your agent: *"Use frontierbuilder to check whether OpenQodex is worth a
 
 ---
 
-*Facts in this post were checked against my own deploy logs and terminal output on 2026-12-19/20. Cloudflare and MCP-directory details change quickly; if something here is out of date, tell me and I'll update it.*
+*Facts in this post were checked against my own deploy logs and terminal output on 2026-12-19. Cloudflare and MCP-directory details change quickly; if something here is out of date, tell me and I'll update it.*

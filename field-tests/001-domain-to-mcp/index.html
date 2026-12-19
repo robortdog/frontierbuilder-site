@@ -19,13 +19,13 @@
   <meta property="og:image:width" content="1600">
   <meta property="og:image:height" content="900">
   <meta property="og:image:alt" content="Domain → Website → MCP in 1 day">
-  <meta property="article:published_time" content="2026-12-20">
+  <meta property="article:published_time" content="2026-12-19">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@fbuilder_ai">
   <meta name="twitter:title" content="From Domain to Live MCP in One Day: Building a Site for AI Agents with AI Agents">
   <meta name="twitter:description" content="One day from an empty Cloudflare account to a live website, a custom inbox and a public MCP server in the official MCP Registry. $160 for the domain, $0 for everything else, every line of code written by AI agents, and 9 pitfalls along the way.">
   <meta name="twitter:image" content="https://frontierbuilder.ai/field-tests/001-domain-to-mcp/images/cover.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"From Domain to Live MCP in One Day: Building a Site for AI Agents with AI Agents","description":"One day from an empty Cloudflare account to a live website, a custom inbox and a public MCP server in the official MCP Registry. $160 for the domain, $0 for everything else, every line of code written by AI agents, and 9 pitfalls along the way.","datePublished":"2026-12-20","image":"https://frontierbuilder.ai/field-tests/001-domain-to-mcp/images/cover.png","url":"https://frontierbuilder.ai/field-tests/001-domain-to-mcp/","author":{"@type":"Organization","name":"Frontier Builder","url":"https://frontierbuilder.ai/"},"publisher":{"@type":"Organization","name":"Frontier Builder","url":"https://frontierbuilder.ai/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"From Domain to Live MCP in One Day: Building a Site for AI Agents with AI Agents","description":"One day from an empty Cloudflare account to a live website, a custom inbox and a public MCP server in the official MCP Registry. $160 for the domain, $0 for everything else, every line of code written by AI agents, and 9 pitfalls along the way.","datePublished":"2026-12-19","image":"https://frontierbuilder.ai/field-tests/001-domain-to-mcp/images/cover.png","url":"https://frontierbuilder.ai/field-tests/001-domain-to-mcp/","author":{"@type":"Organization","name":"Frontier Builder","url":"https://frontierbuilder.ai/"},"publisher":{"@type":"Organization","name":"Frontier Builder","url":"https://frontierbuilder.ai/"}}</script>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -46,20 +46,20 @@
   <main class="wrap article-wrap">
     <article class="article">
       <header class="article-head">
-        <p class="eyebrow"><a href="/field-tests/">Field Test #001</a> · <time datetime="2026-12-20">2026-12-20</time></p>
+        <p class="eyebrow"><a href="/field-tests/">Field Test #001</a></p>
         <h1>From Domain to Live MCP in One Day: Building a Site for AI Agents with AI Agents</h1>
+        <p class="article-meta"><time datetime="2026-12-19">December 19, 2026</time> · 12 min read · <a href="article.md">Markdown version</a></p>
         <ul class="tags">
           <li>Time spent: <b>~1 day (most of it waiting on a human for logins)</b></li>
           <li>Real cost: <b>$160 domain (2-year minimum for .ai) · $0 hosting · $0 MCP hosting</b></li>
           <li class="warn">Key pitfall: <b>Half the “how to list your MCP server” advice online is already out of date</b></li>
         </ul>
-        <p class="article-alt muted small">Also available as <a href="article.md">Markdown</a> for agents and LLMs.</p>
       </header>
+      <figure class="article-hero"><img src="images/cover.png" alt="Domain → Website → MCP in 1 day" width="1600" height="900" fetchpriority="high" decoding="async"></figure>
       <div class="prose">
 <blockquote>
 <p><strong>TL;DR</strong> — In one day I went from an empty Cloudflare account to a live website (frontierbuilder.ai), a custom inbox (<a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a>), and a public read-only MCP server listed in the official MCP Registry. Total spend: <strong>$160 for the domain, $0 for everything else.</strong> AI agents wrote all of the code. The slow part was never the code — it was the five or six moments where only a human could click &quot;Authorize&quot;.</p>
 </blockquote>
-<figure><a href="images/cover.png"><img src="images/cover.png" alt="Domain → Website → MCP in 1 day" fetchpriority="high" decoding="async"></a><figcaption>Domain → Website → MCP in 1 day</figcaption></figure>
 <hr>
 <h2 id="contents"><a class="anchor" href="#contents" aria-hidden="true">#</a>Contents</h2>
 <ol>
@@ -152,7 +152,6 @@
 <td>$89.20</td>
 </tr>
 </tbody></table></div>
-<figure><a href="images/01-cloudflare-domain-search.jpg"><img src="images/01-cloudflare-domain-search.jpg" alt="Cloudflare domain search for frontierbuilder.ai" loading="lazy" decoding="async"></a><figcaption>Cloudflare domain search for frontierbuilder.ai</figcaption></figure>
 <p><strong>Pitfall #1: the <code>.ai</code> sticker shock.</strong> The first payment is double the yearly price because <code>.ai</code> registrations typically require a <strong>two-year minimum</strong>. Budget $160, not $80.</p>
 <p><strong>Naming decision: <code>frontierbuilder.ai</code> vs <code>fbuilder.ai</code>.</strong> The short one was tempting. I went with the long one:</p>
 <ul>
@@ -171,7 +170,6 @@
 <li>Everything else on the domain → dropped (the catch-all stays off for now)</li>
 </ul>
 <p>Clicking &quot;Enable&quot; added the MX, SPF and DKIM records automatically. The destination inbox normally needs an email verification — mine was <strong>auto-verified</strong> because it was the same address as my Cloudflare login. (I spent a few minutes waiting for a verification email that was never going to come.)</p>
-<figure><a href="images/02-email-routing-rule.jpg"><img src="images/02-email-routing-rule.jpg" alt="Email routing rule: hi@frontierbuilder.ai → Gmail, Active" loading="lazy" decoding="async"></a><figcaption>Email routing rule: hi@frontierbuilder.ai → Gmail, Active</figcaption></figure>
 <p><strong>Pitfall #2: Email Routing only receives.</strong> Replies still go out from your Gmail address. Cloudflare does have a newer <strong>Email Sending</strong> product, but on the free plan it can only send to <em>verified</em> addresses — i.e. to yourself. Sending to anyone requires the paid Workers plan.</p>
 <p>The common free workaround is Gmail&#39;s &quot;Send mail as&quot; plus an SMTP relay (Brevo&#39;s free tier, for example). I skipped it: for a brand-new site, receiving is enough.</p>
 <p><strong>Testing tip:</strong> don&#39;t test forwarding by emailing yourself from the same Gmail. Gmail sometimes hides mail that loops back to its own sender, and you&#39;ll think forwarding is broken.</p>
@@ -194,9 +192,6 @@
 <li>the language toggle switches every string, and survives a reload</li>
 <li>zero console errors, no horizontal scroll on mobile</li>
 </ul>
-<figure><a href="images/03-homepage-desktop.jpg"><img src="images/03-homepage-desktop.jpg" alt="Homepage, desktop" loading="lazy" decoding="async"></a><figcaption>Homepage, desktop</figcaption></figure>
-<figure><a href="images/05-radar-agent-security.jpg"><img src="images/05-radar-agent-security.jpg" alt="Radar filtered by agent-security" loading="lazy" decoding="async"></a><figcaption>Radar filtered by agent-security</figcaption></figure>
-<figure class="tall"><a href="images/06-mobile-375.png"><img src="images/06-mobile-375.png" alt="Mobile, 375px" loading="lazy" decoding="async"></a><figcaption>Mobile, 375px</figcaption></figure>
 <p><strong>Why zero-build matters here:</strong> the site is served straight from the repo root. Every future update — including agents appending to <code>radar.json</code> — is &quot;edit a file, push&quot;, with no build pipeline to fail.</p>
 <hr>
 <h2 id="s6-step-4-going-live-pages-vs-workers-and-a-522-that-fixes-itself"><a class="anchor" href="#s6-step-4-going-live-pages-vs-workers-and-a-522-that-fixes-itself" aria-hidden="true">#</a>6. Step 4 — Going live: Pages vs Workers, and a 522 that fixes itself</h2>
@@ -207,7 +202,6 @@
 <p><strong>Pitfall #3: Cloudflare now nudges you toward Workers.</strong> In the &quot;Workers &amp; Pages&quot; area, the create flow leans toward a Worker. Workers can serve static sites too, but they need a <code>wrangler</code> config telling them which folder to publish. For a zero-build site, <strong>Pages</strong> is simpler: connect the repo, set framework preset to <strong>None</strong>, leave the build command empty, output directory <code>/</code>, deploy. I went straight to the Pages create screen.</p>
 <p>Connecting GitHub requires an OAuth grant. Tip: choose <strong>&quot;Only select repositories&quot;</strong> and tick just the site repo — Cloudflare doesn&#39;t need your whole account.</p>
 <p>The first deploy took about a minute and was immediately live at <code>frontierbuilder-site.pages.dev</code>.</p>
-<figure><a href="images/07-pages-custom-domains.jpg"><img src="images/07-pages-custom-domains.jpg" alt="Pages custom domains: apex and www active with SSL" loading="lazy" decoding="async"></a><figcaption>Pages custom domains: apex and www active with SSL</figcaption></figure>
 <p>Then I added both <code>frontierbuilder.ai</code> and <code>www.frontierbuilder.ai</code> as custom domains. Because the domain was already on Cloudflare, the CNAME records and HTTPS certificates were created automatically.</p>
 <p><strong>Pitfall #4: the scary 522.</strong> For the first few minutes the custom domain returned <strong>HTTP 522</strong> while its status said &quot;Initializing&quot;. The dashboard warns it can take up to 48 hours. In practice, with the domain on Cloudflare, it was serving normally well within the hour. Don&#39;t start debugging DNS — wait.</p>
 <hr>
@@ -287,7 +281,6 @@
 <p>Since my server is self-hosted on Cloudflare, the shutdown doesn&#39;t affect it at all.</p>
 <h3 id="glama-pitfall-7-dont-fill-in-the-form"><a class="anchor" href="#glama-pitfall-7-dont-fill-in-the-form" aria-hidden="true">#</a>Glama — Pitfall #7: don&#39;t fill in the form</h3>
 <p>Glama&#39;s &quot;Add Server → Hosted endpoint&quot; form says it plainly: if you&#39;ve published to the official MCP Registry, <strong>skip the form</strong> — Glama imports registry endpoints hourly, and you can claim the listing afterwards. Submitting manually would likely create a duplicate.</p>
-<figure><a href="images/08-glama-registry-import.png"><img src="images/08-glama-registry-import.png" alt="Glama: registry endpoints are imported hourly" loading="lazy" decoding="async"></a><figcaption>Glama: registry endpoints are imported hourly</figcaption></figure>
 <p><strong>Lesson:</strong> in 2026, publish once to the official registry and let directories sync from it. Treat &quot;submit to directory X&quot; tutorials older than a few months with suspicion.</p>
 <hr>
 <h2 id="s10-step-8-watching-a-real-agent-use-it-and-fail-on-the-first-try"><a class="anchor" href="#s10-step-8-watching-a-real-agent-use-it-and-fail-on-the-first-try" aria-hidden="true">#</a>10. Step 8 — Watching a real agent use it (and fail on the first try)</h2>
@@ -400,7 +393,7 @@ claude mcp list
 </ul>
 <p><strong>Found an AI tool that burned you?</strong> <a href="https://github.com/robortdog/frontierbuilder-site/issues/new?template=submit-tool.yml" target="_blank" rel="noopener">Submit it to the radar</a> or email <a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a>. Follow <a href="https://x.com/fbuilder_ai" target="_blank" rel="noopener">@fbuilder_ai</a> for the next field test.</p>
 <hr>
-<p><em>Facts in this post were checked against my own deploy logs and terminal output on 2026-12-19/20. Cloudflare and MCP-directory details change quickly; if something here is out of date, tell me and I&#39;ll update it.</em></p>
+<p><em>Facts in this post were checked against my own deploy logs and terminal output on 2026-12-19. Cloudflare and MCP-directory details change quickly; if something here is out of date, tell me and I&#39;ll update it.</em></p>
       </div>
     </article>
     <p class="article-back"><a href="/field-tests/">← All field tests</a></p>
