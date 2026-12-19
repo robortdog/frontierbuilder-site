@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "id": "001-domain-to-mcp",
+    "title": "From Domain to Live MCP in One Day: Building a Site for AI Agents with AI Agents",
+    "date": "2026-12-19",
+    "url": "https://frontierbuilder.ai/field-tests/001-domain-to-mcp/",
+    "md_url": "https://frontierbuilder.ai/field-tests/001-domain-to-mcp/article.md",
+    "summary": "One day from an empty Cloudflare account to a live website, a custom inbox and a public MCP server in the official MCP Registry. $160 for the domain, $0 for everything else, every line of code written by AI agents, and 9 pitfalls along the way.",
+    "cover": "https://frontierbuilder.ai/field-tests/001-domain-to-mcp/images/cover.png",
+    "time_spent": "~1 day (most of it waiting on a human for logins)",
+    "real_cost": "$160 domain (2-year minimum for .ai) · $0 hosting · $0 MCP hosting",
+    "key_pitfall": "Half the “how to list your MCP server” advice online is already out of date"
+  }
+]

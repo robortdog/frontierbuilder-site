@@ -14,7 +14,8 @@
   <meta property="og:title" content="Field Tests · Frontier Builder">
   <meta property="og:description" content="Hands-on AI agent field tests with real time spent, real cost and the key pitfall hit.">
   <meta property="og:url" content="https://frontierbuilder.ai/field-tests/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://frontierbuilder.ai/field-tests/001-domain-to-mcp/images/cover.png">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@fbuilder_ai">
   <link rel="stylesheet" href="/styles.css">
 </head>
@@ -40,10 +41,19 @@
         <h1>Field Tests</h1>
         <p>We run the agent so you don’t have to. Real time, real cost, real pitfalls. Machine-readable list: <a href="/field-tests/index.json">index.json</a> · <a href="/feed.xml">RSS</a></p>
       </div>
-      <div class="empty-state">
-        <p class="empty-title">First field test coming soon</p>
-        <p class="empty-desc">We are running it now. Follow along on X or RSS to get it the day it ships.</p>
-        <p class="empty-links"><a href="https://x.com/fbuilder_ai" target="_blank" rel="noopener">@fbuilder_ai</a> · <a href="/feed.xml">RSS</a> · <a href="/">Home</a></p>
+      <div class="grid">
+        <article class="card">
+          <a class="card-cover" href="/field-tests/001-domain-to-mcp/" tabindex="-1" aria-hidden="true"><img src="/field-tests/001-domain-to-mcp/images/cover.png" alt="" loading="lazy" decoding="async"></a>
+          <p class="label">Field Test #001 · <time datetime="2026-12-19">2026-12-19</time></p>
+          <h3><a href="/field-tests/001-domain-to-mcp/">From Domain to Live MCP in One Day: Building a Site for AI Agents with AI Agents</a></h3>
+          <p>One day from an empty Cloudflare account to a live website, a custom inbox and a public MCP server in the official MCP Registry. $160 for the domain, $0 for everything else, every line of code written by AI agents, and 9 pitfalls along the way.</p>
+          <ul class="tags">
+            <li>Time spent: <b>~1 day</b></li>
+            <li>Real cost: <b>$160 (domain only)</b></li>
+            <li class="warn">Key pitfall: <b>half the MCP listing advice online is out of date</b></li>
+          </ul>
+          <a class="more" href="/field-tests/001-domain-to-mcp/">Read →</a>
+        </article>
       </div>
     </section>
   </main>

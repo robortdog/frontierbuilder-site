@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From Domain to Live MCP in One Day: Building a Site for AI Agents with AI Agents · Frontier Builder</title>
+  <meta name="description" content="One day from an empty Cloudflare account to a live website, a custom inbox and a public MCP server in the official MCP Registry. $160 for the domain, $0 for everything else, every line of code written by AI agents, and 9 pitfalls along the way.">
+  <meta name="theme-color" content="#07090E">
+  <link rel="canonical" href="https://frontierbuilder.ai/field-tests/001-domain-to-mcp/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Frontier Builder field tests">
+  <link rel="alternate" type="text/markdown" href="https://frontierbuilder.ai/field-tests/001-domain-to-mcp/article.md" title="Markdown version">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Frontier Builder">
+  <meta property="og:title" content="From Domain to Live MCP in One Day: Building a Site for AI Agents with AI Agents">
+  <meta property="og:description" content="One day from an empty Cloudflare account to a live website, a custom inbox and a public MCP server in the official MCP Registry. $160 for the domain, $0 for everything else, every line of code written by AI agents, and 9 pitfalls along the way.">
+  <meta property="og:url" content="https://frontierbuilder.ai/field-tests/001-domain-to-mcp/">
+  <meta property="og:image" content="https://frontierbuilder.ai/field-tests/001-domain-to-mcp/images/cover.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Domain → Website → MCP in 1 day">
+  <meta property="article:published_time" content="2026-12-19">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@fbuilder_ai">
+  <meta name="twitter:title" content="From Domain to Live MCP in One Day: Building a Site for AI Agents with AI Agents">
+  <meta name="twitter:description" content="One day from an empty Cloudflare account to a live website, a custom inbox and a public MCP server in the official MCP Registry. $160 for the domain, $0 for everything else, every line of code written by AI agents, and 9 pitfalls along the way.">
+  <meta name="twitter:image" content="https://frontierbuilder.ai/field-tests/001-domain-to-mcp/images/cover.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"From Domain to Live MCP in One Day: Building a Site for AI Agents with AI Agents","description":"One day from an empty Cloudflare account to a live website, a custom inbox and a public MCP server in the official MCP Registry. $160 for the domain, $0 for everything else, every line of code written by AI agents, and 9 pitfalls along the way.","datePublished":"2026-12-19","image":"https://frontierbuilder.ai/field-tests/001-domain-to-mcp/images/cover.png","url":"https://frontierbuilder.ai/field-tests/001-domain-to-mcp/","author":{"@type":"Organization","name":"Frontier Builder","url":"https://frontierbuilder.ai/"},"publisher":{"@type":"Organization","name":"Frontier Builder","url":"https://frontierbuilder.ai/"}}</script>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="logo" href="/" aria-label="Frontier Builder home">
+        <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0F1420"/><path d="M9 23V9h12M9 16h9" stroke="#22D3EE" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="23.5" cy="22.5" r="2.5" fill="#22D3EE"/></svg>
+        <span>Frontier Builder</span>
+      </a>
+      <nav class="nav nav-sub" aria-label="Sections">
+        <a href="/#tools">Tools</a>
+        <a href="/field-tests/">Field Tests</a>
+        <a href="/#radar">Radar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap article-wrap">
+    <article class="article">
+      <header class="article-head">
+        <p class="eyebrow"><a href="/field-tests/">Field Test #001</a></p>
+        <h1>From Domain to Live MCP in One Day: Building a Site for AI Agents with AI Agents</h1>
+        <p class="article-meta"><time datetime="2026-12-19">December 19, 2026</time> · 12 min read · <a href="article.md">Markdown version</a></p>
+        <ul class="tags">
+          <li>Time spent: <b>~1 day (most of it waiting on a human for logins)</b></li>
+          <li>Real cost: <b>$160 domain (2-year minimum for .ai) · $0 hosting · $0 MCP hosting</b></li>
+          <li class="warn">Key pitfall: <b>Half the “how to list your MCP server” advice online is already out of date</b></li>
+        </ul>
+      </header>
+      <figure class="article-hero"><img src="images/cover.png" alt="Domain → Website → MCP in 1 day" width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+      <div class="prose">
+<blockquote>
+<p><strong>TL;DR</strong> — In one day I went from an empty Cloudflare account to a live website (frontierbuilder.ai), a custom inbox (<a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a>), and a public read-only MCP server listed in the official MCP Registry. Total spend: <strong>$160 for the domain, $0 for everything else.</strong> AI agents wrote all of the code. The slow part was never the code — it was the five or six moments where only a human could click &quot;Authorize&quot;.</p>
+</blockquote>
+<hr>
+<h2 id="contents"><a class="anchor" href="#contents" aria-hidden="true">#</a>Contents</h2>
+<ol>
+<li><a href="#s1-the-scorecard">The scorecard</a></li>
+<li><a href="#s2-the-goal-a-website-that-agents-can-actually-use">The goal: a website that agents can actually use</a></li>
+<li><a href="#s3-step-1-buying-the-domain-why-ai-costs-160-on-day-one">Step 1 — Buying the domain: why <code>.ai</code> costs $160 on day one</a></li>
+<li><a href="#s4-step-2-a-custom-inbox-in-5-minutes-that-cant-send-mail">Step 2 — A custom inbox in 5 minutes (that can&#39;t send mail)</a></li>
+<li><a href="#s5-step-3-a-zero-build-static-site-written-and-tested-by-an-agent">Step 3 — A zero-build static site, written and tested by an agent</a></li>
+<li><a href="#s6-step-4-going-live-pages-vs-workers-and-a-522-that-fixes-itself">Step 4 — Going live: Pages vs Workers, and a 522 that fixes itself</a></li>
+<li><a href="#s7-step-5-one-brand-url-the-www-redirect">Step 5 — One brand URL: the www redirect</a></li>
+<li><a href="#s8-step-6-a-read-only-mcp-server-on-cloudflare-workers">Step 6 — A read-only MCP server on Cloudflare Workers</a></li>
+<li><a href="#s9-step-7-getting-found-the-mcp-registry-smithery-and-glama-in-december-2026">Step 7 — Getting found: the MCP Registry, Smithery and Glama in December 2026</a></li>
+<li><a href="#s10-step-8-watching-a-real-agent-use-it-and-fail-on-the-first-try">Step 8 — Watching a real agent use it (and fail on the first try)</a></li>
+<li><a href="#s11-what-only-a-human-could-do">What only a human could do</a></li>
+<li><a href="#s12-all-pitfalls-in-one-table">All pitfalls in one table</a></li>
+<li><a href="#s13-try-it-yourself">Try it yourself</a></li>
+</ol>
+<hr>
+<h2 id="s1-the-scorecard"><a class="anchor" href="#s1-the-scorecard" aria-hidden="true">#</a>1. The scorecard</h2>
+<div class="table-wrap"><table>
+
+<tbody><tr>
+<td><strong>Time</strong></td>
+<td>About one working day, start to finish</td>
+</tr>
+<tr>
+<td><strong>Cash spent</strong></td>
+<td>$160 (domain). Hosting, email forwarding, MCP hosting: $0</td>
+</tr>
+<tr>
+<td><strong>AI tooling</strong></td>
+<td>Claude (Pro subscription) coordinating Claude Code workers</td>
+</tr>
+<tr>
+<td><strong>Lines of code I wrote by hand</strong></td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>Human-only steps</strong></td>
+<td>6 (payment, 3× OAuth / device-code logins, 2× judgment calls)</td>
+</tr>
+<tr>
+<td><strong>Pitfalls hit</strong></td>
+<td>9 (table in section 12)</td>
+</tr>
+<tr>
+<td><strong>Shipped</strong></td>
+<td>Website · custom inbox · public MCP server · official MCP Registry listing</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="s2-the-goal-a-website-that-agents-can-actually-use"><a class="anchor" href="#s2-the-goal-a-website-that-agents-can-actually-use" aria-hidden="true">#</a>2. The goal: a website that agents can actually use</h2>
+<p>Frontier Builder is a small site about AI agent field tests and a &quot;pain-point radar&quot; — a running list of AI tools, what they cost, and where users get burned.</p>
+<p>Most websites are built for humans and <em>tolerated</em> by crawlers. I wanted the opposite priority from day one:</p>
+<ul>
+<li><strong>Humans</strong> get a clean, bilingual (EN / 中文) site.</li>
+<li><strong>AI agents</strong> get three machine-readable doors:<ul>
+<li><code>/data/radar.json</code> — the raw data</li>
+<li><code>/llms.txt</code> — a plain-text map of the site for LLMs</li>
+<li><code>https://mcp.frontierbuilder.ai/mcp</code> — a live MCP server they can call before recommending a tool</li>
+</ul>
+</li>
+</ul>
+<p>The bet: in a year, a meaningful share of &quot;should I use tool X?&quot; questions will be answered by an agent, not a person reading a blog. I want to be the place that agent checks.</p>
+<hr>
+<h2 id="s3-step-1-buying-the-domain-why-ai-costs-160-on-day-one"><a class="anchor" href="#s3-step-1-buying-the-domain-why-ai-costs-160-on-day-one" aria-hidden="true">#</a>3. Step 1 — Buying the domain: why <code>.ai</code> costs $160 on day one</h2>
+<p>I bought through <strong>Cloudflare Registrar</strong>, which sells domains at wholesale cost with no markup and no renewal price jump.</p>
+<p>The search result for my name:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Domain</th>
+<th>First payment</th>
+<th>Renewal / year</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>frontierbuilder.ai</td>
+<td>$160.00</td>
+<td>$80.00</td>
+</tr>
+<tr>
+<td>frontierbuilder.com.ai / .net.ai / .org.ai</td>
+<td>$160.00</td>
+<td>$80.00</td>
+</tr>
+<tr>
+<td>frontierbuilder.airforce</td>
+<td>$89.20</td>
+<td>$89.20</td>
+</tr>
+</tbody></table></div>
+<p><strong>Pitfall #1: the <code>.ai</code> sticker shock.</strong> The first payment is double the yearly price because <code>.ai</code> registrations typically require a <strong>two-year minimum</strong>. Budget $160, not $80.</p>
+<p><strong>Naming decision: <code>frontierbuilder.ai</code> vs <code>fbuilder.ai</code>.</strong> The short one was tempting. I went with the long one:</p>
+<ul>
+<li>&quot;Frontier builder&quot; explains itself; &quot;f&quot; can mean anything.</li>
+<li>You can say it once on a call and people spell it right.</li>
+<li>In English, an &quot;f-&quot; abbreviation invites the wrong joke.</li>
+</ul>
+<p>Length matters less than being instantly understood — especially for something you&#39;ll put on a CV and in every bio.</p>
+<p>Two settings worth turning on at checkout: <strong>auto-renew</strong> (good <code>.ai</code> names get sniped) and <strong>WHOIS privacy</strong> (Cloudflare redacts it by default — just confirm).</p>
+<hr>
+<h2 id="s4-step-2-a-custom-inbox-in-5-minutes-that-cant-send-mail"><a class="anchor" href="#s4-step-2-a-custom-inbox-in-5-minutes-that-cant-send-mail" aria-hidden="true">#</a>4. Step 2 — A custom inbox in 5 minutes (that can&#39;t send mail)</h2>
+<p>Cloudflare <strong>Email Routing</strong> is free and gives you addresses on your domain that forward to an inbox you already use.</p>
+<p>What I set up:</p>
+<ul>
+<li><code>hi@frontierbuilder.ai</code> → my Gmail</li>
+<li>Everything else on the domain → dropped (the catch-all stays off for now)</li>
+</ul>
+<p>Clicking &quot;Enable&quot; added the MX, SPF and DKIM records automatically. The destination inbox normally needs an email verification — mine was <strong>auto-verified</strong> because it was the same address as my Cloudflare login. (I spent a few minutes waiting for a verification email that was never going to come.)</p>
+<p><strong>Pitfall #2: Email Routing only receives.</strong> Replies still go out from your Gmail address. Cloudflare does have a newer <strong>Email Sending</strong> product, but on the free plan it can only send to <em>verified</em> addresses — i.e. to yourself. Sending to anyone requires the paid Workers plan.</p>
+<p>The common free workaround is Gmail&#39;s &quot;Send mail as&quot; plus an SMTP relay (Brevo&#39;s free tier, for example). I skipped it: for a brand-new site, receiving is enough.</p>
+<p><strong>Testing tip:</strong> don&#39;t test forwarding by emailing yourself from the same Gmail. Gmail sometimes hides mail that loops back to its own sender, and you&#39;ll think forwarding is broken.</p>
+<hr>
+<h2 id="s5-step-3-a-zero-build-static-site-written-and-tested-by-an-agent"><a class="anchor" href="#s5-step-3-a-zero-build-static-site-written-and-tested-by-an-agent" aria-hidden="true">#</a>5. Step 3 — A zero-build static site, written and tested by an agent</h2>
+<p>I gave a Claude Code worker a one-page spec:</p>
+<ul>
+<li>Plain <strong>HTML + CSS + vanilla JS</strong>, no framework, <strong>no build step</strong> (nothing to break on deploy)</li>
+<li>Dark &quot;deep space&quot; theme: background <code>#07090E</code>, cards <code>#0F1420</code>, accent cyan <code>#22D3EE</code></li>
+<li>EN / 中文 toggle, remembered across visits</li>
+<li>Sections: Hero · Tools · Field Tests · Pain-Point Radar · Footer</li>
+<li>The radar is rendered client-side from <code>/data/radar.json</code>, with category chips and keyword search</li>
+<li>Plus <code>llms.txt</code>, a GitHub Issue form for submissions, and a README</li>
+</ul>
+<p>It came back with the site <strong>and its own test report</strong>. The worker ran a local server and drove headless Chrome at desktop (1280px) and phone (375px) widths, and checked:</p>
+<ul>
+<li>radar.json loads and renders</li>
+<li>category filter and keyword search narrow the list correctly; an empty search shows a &quot;no match&quot; state</li>
+<li>a forced HTTP 500 on radar.json shows a visible error instead of a blank section</li>
+<li>the language toggle switches every string, and survives a reload</li>
+<li>zero console errors, no horizontal scroll on mobile</li>
+</ul>
+<p><strong>Why zero-build matters here:</strong> the site is served straight from the repo root. Every future update — including agents appending to <code>radar.json</code> — is &quot;edit a file, push&quot;, with no build pipeline to fail.</p>
+<hr>
+<h2 id="s6-step-4-going-live-pages-vs-workers-and-a-522-that-fixes-itself"><a class="anchor" href="#s6-step-4-going-live-pages-vs-workers-and-a-522-that-fixes-itself" aria-hidden="true">#</a>6. Step 4 — Going live: Pages vs Workers, and a 522 that fixes itself</h2>
+<p>Pushing to GitHub took one command:</p>
+<pre><code class="language-bash">gh repo create frontierbuilder-site --public --source=. --remote=origin --push
+</code></pre>
+<p>The repo is public on purpose: the &quot;Submit a tool&quot; button opens a GitHub Issue form in it.</p>
+<p><strong>Pitfall #3: Cloudflare now nudges you toward Workers.</strong> In the &quot;Workers &amp; Pages&quot; area, the create flow leans toward a Worker. Workers can serve static sites too, but they need a <code>wrangler</code> config telling them which folder to publish. For a zero-build site, <strong>Pages</strong> is simpler: connect the repo, set framework preset to <strong>None</strong>, leave the build command empty, output directory <code>/</code>, deploy. I went straight to the Pages create screen.</p>
+<p>Connecting GitHub requires an OAuth grant. Tip: choose <strong>&quot;Only select repositories&quot;</strong> and tick just the site repo — Cloudflare doesn&#39;t need your whole account.</p>
+<p>The first deploy took about a minute and was immediately live at <code>frontierbuilder-site.pages.dev</code>.</p>
+<p>Then I added both <code>frontierbuilder.ai</code> and <code>www.frontierbuilder.ai</code> as custom domains. Because the domain was already on Cloudflare, the CNAME records and HTTPS certificates were created automatically.</p>
+<p><strong>Pitfall #4: the scary 522.</strong> For the first few minutes the custom domain returned <strong>HTTP 522</strong> while its status said &quot;Initializing&quot;. The dashboard warns it can take up to 48 hours. In practice, with the domain on Cloudflare, it was serving normally well within the hour. Don&#39;t start debugging DNS — wait.</p>
+<hr>
+<h2 id="s7-step-5-one-brand-url-the-www-redirect"><a class="anchor" href="#s7-step-5-one-brand-url-the-www-redirect" aria-hidden="true">#</a>7. Step 5 — One brand URL: the www redirect</h2>
+<p>With both domains attached, <code>www.frontierbuilder.ai</code> showed the same site but kept <code>www</code> in the address bar. Harmless for visitors, but it splits search signals across two &quot;duplicate&quot; sites and muddies the brand.</p>
+<p>Fix: <strong>Rules → Redirect Rules → template &quot;Redirect from WWW to root&quot;</strong>:</p>
+<ul>
+<li>Request URL <code>https://www.*</code> → target <code>https://${1}</code></li>
+<li><strong>301 Permanent Redirect</strong></li>
+<li>✅ <strong>Preserve query string</strong> (so <code>?ref=x</code> campaign tags survive)</li>
+</ul>
+<p><strong>Pitfall #5: a warning you can ignore (this time).</strong> On deploy, Cloudflare warned that the <code>www</code> DNS record &quot;may not be proxied&quot;, so the rule might not apply. The record was brand-new from the Pages setup. A quick <code>curl</code> confirmed the 301 was working anyway.</p>
+<pre><code class="language-bash">curl -sI https://www.frontierbuilder.ai/ | grep -i location
+# location: https://frontierbuilder.ai/
+</code></pre>
+<hr>
+<h2 id="s8-step-6-a-read-only-mcp-server-on-cloudflare-workers"><a class="anchor" href="#s8-step-6-a-read-only-mcp-server-on-cloudflare-workers" aria-hidden="true">#</a>8. Step 6 — A read-only MCP server on Cloudflare Workers</h2>
+<p>This is the part that makes the site <em>useful to agents</em> rather than merely readable.</p>
+<p><strong>What it does.</strong> A public, read-only, no-auth MCP server at <code>https://mcp.frontierbuilder.ai/mcp</code> exposing three tools:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Use it when…</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>search_radar(query?, category?, limit?)</code></td>
+<td>an agent wants tools matching a keyword or category</td>
+</tr>
+<tr>
+<td><code>check_tool(name)</code></td>
+<td>an agent is about to recommend a specific tool and wants known pitfalls, pricing and a verdict</td>
+</tr>
+<tr>
+<td><code>list_categories()</code></td>
+<td>an agent needs the valid category values</td>
+</tr>
+</tbody></table></div>
+<p>Every response ends with an attribution line pointing back to frontierbuilder.ai.</p>
+<p><strong>How it&#39;s built</strong> (again, by a Claude Code worker from a spec):</p>
+<ul>
+<li>TypeScript Worker, <strong>stateless Streamable HTTP</strong> transport — no Durable Objects, fits the free plan</li>
+<li>Reads the live <code>radar.json</code> with a ~5-minute edge cache, and falls back to a bundled snapshot if the site is unreachable</li>
+<li>Skips records marked <code>&quot;status&quot;: &quot;example&quot;</code></li>
+<li>Tools are annotated <code>readOnlyHint: true</code></li>
+<li>Every tool call is logged as a structured JSON line, so <strong>Workers Logs (free) shows which tools agents call and how often</strong></li>
+<li>23 tests at launch: unit tests for search and matching, plus end-to-end tests that start <code>wrangler dev</code> and call all three tools through the official MCP client</li>
+<li>Bundle: ~228 KiB gzipped</li>
+</ul>
+<p>Deploying was one command, with the custom domain declared in <code>wrangler.jsonc</code>:</p>
+<pre><code class="language-jsonc">&quot;routes&quot;: [{ &quot;pattern&quot;: &quot;mcp.frontierbuilder.ai&quot;, &quot;custom_domain&quot;: true }]
+</code></pre>
+<pre><code class="language-bash">npm run deploy
+# Deployed frontierbuilder-mcp triggers
+#   mcp.frontierbuilder.ai (custom domain)
+</code></pre>
+<p>Hosting cost: $0 on the Workers free plan at current traffic.</p>
+<hr>
+<h2 id="s9-step-7-getting-found-the-mcp-registry-smithery-and-glama-in-december-2026"><a class="anchor" href="#s9-step-7-getting-found-the-mcp-registry-smithery-and-glama-in-december-2026" aria-hidden="true">#</a>9. Step 7 — Getting found: the MCP Registry, Smithery and Glama in December 2026</h2>
+<p>An MCP server nobody can find is a hobby. This is where most of the online advice I found was <strong>already stale</strong>.</p>
+<h3 id="the-official-mcp-registry-do-this-first"><a class="anchor" href="#the-official-mcp-registry-do-this-first" aria-hidden="true">#</a>The official MCP Registry — do this first</h3>
+<p>The official registry at <code>registry.modelcontextprotocol.io</code> is the upstream many clients and directories read from.</p>
+<ol>
+<li>Push the server&#39;s code to a public GitHub repo (the registry name is tied to it: <code>io.github.&lt;user&gt;/&lt;name&gt;</code>).</li>
+<li>Add a <code>server.json</code> describing the remote endpoint.</li>
+<li>Install <code>mcp-publisher</code> from the registry&#39;s GitHub releases (I used v1.8.39).</li>
+<li><code>mcp-publisher login github</code> → a <strong>device code</strong> flow: open github.com/login/device, type the code, authorize.</li>
+<li><code>mcp-publisher publish</code></li>
+</ol>
+<pre><code>Publishing io.github.robortdog/frontierbuilder-radar@0.1.0 to https://registry.modelcontextprotocol.io...
+✓ Successfully published
+</code></pre>
+<p>It was searchable on the registry&#39;s API within seconds.</p>
+<h3 id="smithery-pitfall-6-the-guides-are-out-of-date"><a class="anchor" href="#smithery-pitfall-6-the-guides-are-out-of-date" aria-hidden="true">#</a>Smithery — Pitfall #6: the guides are out of date</h3>
+<p>Several guides (and my own agent&#39;s first draft of the launch checklist) said &quot;submit at smithery.ai/new&quot;. But <strong>Arcade.dev acquired Smithery in August 2026</strong>, and Smithery&#39;s hosted proxy, accounts, API and CLI were <strong>shut down on October 31, 2026</strong>. smithery.ai now continues as a public directory &quot;powered by Arcade&quot;. There was nothing to submit to.</p>
+<p>Since my server is self-hosted on Cloudflare, the shutdown doesn&#39;t affect it at all.</p>
+<h3 id="glama-pitfall-7-dont-fill-in-the-form"><a class="anchor" href="#glama-pitfall-7-dont-fill-in-the-form" aria-hidden="true">#</a>Glama — Pitfall #7: don&#39;t fill in the form</h3>
+<p>Glama&#39;s &quot;Add Server → Hosted endpoint&quot; form says it plainly: if you&#39;ve published to the official MCP Registry, <strong>skip the form</strong> — Glama imports registry endpoints hourly, and you can claim the listing afterwards. Submitting manually would likely create a duplicate.</p>
+<p><strong>Lesson:</strong> in 2026, publish once to the official registry and let directories sync from it. Treat &quot;submit to directory X&quot; tutorials older than a few months with suspicion.</p>
+<hr>
+<h2 id="s10-step-8-watching-a-real-agent-use-it-and-fail-on-the-first-try"><a class="anchor" href="#s10-step-8-watching-a-real-agent-use-it-and-fail-on-the-first-try" aria-hidden="true">#</a>10. Step 8 — Watching a real agent use it (and fail on the first try)</h2>
+<p>I installed the server in Claude Code:</p>
+<pre><code class="language-bash">claude mcp add --scope user --transport http frontierbuilder https://mcp.frontierbuilder.ai/mcp
+claude mcp list
+# frontierbuilder: https://mcp.frontierbuilder.ai/mcp (HTTP) - ✓ Connected
+</code></pre>
+<p>Then I asked a headless Claude Code session to list the categories, check &quot;Perfai&quot;, and search for &quot;MCP&quot;, using only my tools.</p>
+<p>It got the right answers — but <strong>Pitfall #8:</strong> on its <em>first</em> calls it sent <code>check_tool</code> and <code>search_radar</code> <strong>without arguments</strong>. <code>check_tool</code> errored, <code>search_radar</code> returned everything, and the agent retried with the right parameters.</p>
+<p>Nothing was broken. The tool descriptions just weren&#39;t explicit enough for a model skimming them. The v0.1.1 fix:</p>
+<ul>
+<li>Lead each description with <strong>when to use the tool</strong>, then <strong>an example call</strong></li>
+<li>Mark <code>name</code> as required, with examples: <code>&quot;Cursor&quot;</code>, <code>&quot;OpenQodex&quot;</code></li>
+<li>Give every optional parameter an example and a range (<code>limit</code> 1–50, default 10), and say what happens when it&#39;s omitted</li>
+<li>Replace the generic validation error with a helpful one: <em>pass <code>{&quot;name&quot;: &quot;Cursor&quot;}</code></em></li>
+</ul>
+<p>After redeploying, the same headless test made <strong>correct first calls with no retries</strong> (<code>check_tool {&quot;name&quot;:&quot;Perfai&quot;}</code>, <code>search_radar {&quot;query&quot;:&quot;MCP&quot;}</code>). Tests went from 23 to 25.</p>
+<p><strong>Lesson:</strong> write MCP tool descriptions for a model in a hurry, not for a human reading docs. The first real agent call is your best usability test.</p>
+<p>Finally I added an &quot;MCP server&quot; section to <code>llms.txt</code>, so an agent that reads the homepage map learns it can connect directly.</p>
+<h3 id="the-update-loop-tested-the-same-evening"><a class="anchor" href="#the-update-loop-tested-the-same-evening" aria-hidden="true">#</a>The update loop, tested the same evening</h3>
+<p>The real test of &quot;edit a file, push&quot; came a few hours later. While I was reading about <strong>Orca</strong> (stablyai/orca, ~195k GitHub stars, MIT), the open-source bot orchestrator I used to run every agent in this article, I found an <a href="https://i10x.ai/news/orca-180000-github-stars-ai-agent-orchestrator-bots-full-access-telemetry" target="_blank" rel="noopener">i10X report (Dec 15, 2026)</a>. It says new Orca bots default to <strong>Full access</strong>. That means they run shell commands and edit files without asking. A bot that reads Slack, Linear, GitHub issues or email is then one prompt injection away from your repos unless you switch it to <strong>Ask for approval</strong>.</p>
+<p>That is exactly the kind of pain point the radar exists for, so I added it:</p>
+<ol>
+<li>An agent prepended one entry to <code>radar.json</code> (<code>category: coding-agent</code>, <code>status: tracked</code>), checked that the source report really exists, and pushed. Pages redeployed on its own.</li>
+<li>It synced the MCP server&#39;s bundled snapshot, ran the 25 tests, and redeployed the Worker.</li>
+<li>Live check: <code>check_tool(&quot;Orca&quot;)</code> on <code>mcp.frontierbuilder.ai</code> returned the new entry.</li>
+</ol>
+<p>From &quot;this should be on the radar&quot; to an agent being able to look it up took <strong>one message from me and no manual edits</strong>. The radar went from 4 entries to 5. It&#39;s also a fitting entry: the tool that built this site has a default that you should change on day one.</p>
+<hr>
+<h2 id="s11-what-only-a-human-could-do"><a class="anchor" href="#s11-what-only-a-human-could-do" aria-hidden="true">#</a>11. What only a human could do</h2>
+<p>The agents wrote every line of code, ran every test, deployed and verified. My job shrank to this list:</p>
+<ol>
+<li><strong>Pay</strong> for the domain.</li>
+<li><strong>OAuth: GitHub → Cloudflare Pages</strong> (repo access).</li>
+<li><strong>Device code: GitHub → mcp-publisher</strong> (registry identity).</li>
+<li><strong>GitHub sign-in on Glama</strong> (for claiming the listing later).</li>
+<li><strong>Judgment: naming</strong> — <code>frontierbuilder.ai</code> over <code>fbuilder.ai</code>.</li>
+<li><strong>Judgment: scope</strong> — skip outbound email, skip directory forms, ship.</li>
+</ol>
+<p>Every one of these is a <strong>trust or money boundary</strong>. That&#39;s not a limitation to engineer around — it&#39;s exactly where a human <em>should</em> be in the loop. It also means the wall-clock time of an &quot;agent-built&quot; project is mostly <strong>time waiting on you</strong>. Stay near your keyboard and it really is one day.</p>
+<p><strong>Bonus pitfall (#9) from a sibling project:</strong> GitHub rejects pushes when &quot;Keep my email address private&quot; is on and your commits use your real email. Set the repo&#39;s <code>user.email</code> to your <code>…@users.noreply.github.com</code> address <em>before</em> the first commit.</p>
+<hr>
+<h2 id="s12-all-pitfalls-in-one-table"><a class="anchor" href="#s12-all-pitfalls-in-one-table" aria-hidden="true">#</a>12. All pitfalls in one table</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Pitfall</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><code>.ai</code> first payment is 2× the yearly price</td>
+<td>Budget for the 2-year minimum ($160)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Cloudflare Email Routing can&#39;t send; free Email Sending only reaches verified addresses</td>
+<td>Receive-only is fine at launch; add Gmail &quot;Send as&quot; + SMTP relay later</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Create flow pushes Workers</td>
+<td>Use Pages for zero-build static sites (preset None, output <code>/</code>)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>HTTP 522 right after adding a custom domain</td>
+<td>Wait for &quot;Initializing&quot; to finish; usually minutes when the domain is on Cloudflare</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Redirect rule warns DNS &quot;may not be proxied&quot;</td>
+<td>Verify with <code>curl -sI</code>; a brand-new Pages CNAME is fine</td>
+</tr>
+<tr>
+<td>6</td>
+<td>&quot;Submit to Smithery&quot; guides are stale</td>
+<td>Arcade acquired Smithery; hosting shut down Oct 31, 2026</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Manually submitting to Glama</td>
+<td>Publish to the official registry; Glama imports hourly; claim later</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Agents call MCP tools without required args</td>
+<td>Lead descriptions with when-to-use + example call; helpful error messages</td>
+</tr>
+<tr>
+<td>9</td>
+<td>GitHub rejects pushes with a private email</td>
+<td>Set <code>user.email</code> to your noreply address first</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="s13-try-it-yourself"><a class="anchor" href="#s13-try-it-yourself" aria-hidden="true">#</a>13. Try it yourself</h2>
+<p><strong>Connect the MCP server</strong> (free, read-only, no key):</p>
+<pre><code class="language-bash">claude mcp add --transport http frontierbuilder https://mcp.frontierbuilder.ai/mcp
+</code></pre>
+<p>Then ask your agent: <em>&quot;Use frontierbuilder to check whether OpenQodex is worth adopting.&quot;</em></p>
+<ul>
+<li>Registry name: <code>io.github.robortdog/frontierbuilder-radar</code></li>
+<li>Raw data: <a href="https://frontierbuilder.ai/data/radar.json">frontierbuilder.ai/data/radar.json</a></li>
+<li>For LLMs: <a href="https://frontierbuilder.ai/llms.txt">frontierbuilder.ai/llms.txt</a></li>
+<li>Source: <a href="https://github.com/robortdog/frontierbuilder-site" target="_blank" rel="noopener">github.com/robortdog/frontierbuilder-site</a> · <a href="https://github.com/robortdog/frontierbuilder-mcp" target="_blank" rel="noopener">github.com/robortdog/frontierbuilder-mcp</a></li>
+</ul>
+<p><strong>Found an AI tool that burned you?</strong> <a href="https://github.com/robortdog/frontierbuilder-site/issues/new?template=submit-tool.yml" target="_blank" rel="noopener">Submit it to the radar</a> or email <a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a>. Follow <a href="https://x.com/fbuilder_ai" target="_blank" rel="noopener">@fbuilder_ai</a> for the next field test.</p>
+<hr>
+<p><em>Facts in this post were checked against my own deploy logs and terminal output on 2026-12-19. Cloudflare and MCP-directory details change quickly; if something here is out of date, tell me and I&#39;ll update it.</em></p>
+      </div>
+    </article>
+    <p class="article-back"><a href="/field-tests/">← All field tests</a></p>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>Frontier Builder</strong>
+        <p class="muted small">Independent, hands-on, no sponsored rankings.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/">frontierbuilder.ai</a></li>
+        <li><a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a></li>
+        <li><a href="https://x.com/fbuilder_ai" target="_blank" rel="noopener">@fbuilder_ai</a></li>
+        <li><a href="/feed.xml">RSS</a></li>
+        <li><a href="/llms.txt">/llms.txt</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
