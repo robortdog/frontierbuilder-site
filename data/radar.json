@@ -1,0 +1,47 @@
+[
+  {
+    "id": "example-001",
+    "date": "2026-12-15",
+    "name": "Example Coding Agent",
+    "url": "https://example.com/coding-agent",
+    "source": "hands-on test",
+    "category": "coding-agent",
+    "pricing": "Freemium, Pro $20/mo",
+    "pain_points": [
+      "Loses project context on large repos",
+      "No visibility into token spend per task"
+    ],
+    "tool_idea": "A per-task cost and context-usage meter that wraps agent runs.",
+    "status": "example"
+  },
+  {
+    "id": "example-002",
+    "date": "2026-12-10",
+    "name": "Example Browser Agent",
+    "url": "https://example.com/browser-agent",
+    "source": "X / community thread",
+    "category": "browser-agent",
+    "pricing": "Usage-based, ~$0.05 per step",
+    "pain_points": [
+      "Blocked by bot detection on checkout pages",
+      "Hard to replay or debug a failed run"
+    ],
+    "tool_idea": "A run recorder that saves screenshots and DOM snapshots for step-by-step replay.",
+    "status": "example"
+  },
+  {
+    "id": "example-003",
+    "date": "2026-12-05",
+    "name": "Example Prompt Workbench",
+    "url": "https://example.com/prompt-workbench",
+    "source": "user submission",
+    "category": "devtools",
+    "pricing": "Free tier, Team $49/mo",
+    "pain_points": [
+      "Prompt changes are not versioned",
+      "No side-by-side diff of model outputs"
+    ],
+    "tool_idea": "A git-friendly prompt diff checker that runs both versions and highlights output changes.",
+    "status": "example"
+  }
+]

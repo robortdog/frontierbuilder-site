@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frontier Builder · 前沿实测</title>
+  <meta name="description" content="Hands-on AI Agent field tests, pain-point radar, and micro-tools you can actually use.">
+  <meta name="theme-color" content="#07090E">
+  <link rel="canonical" href="https://frontierbuilder.ai/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+  <meta property="og:title" content="Frontier Builder · 前沿实测">
+  <meta property="og:description" content="Hands-on AI Agent field tests, pain-point radar, and micro-tools you can actually use.">
+  <meta property="og:url" content="https://frontierbuilder.ai/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@fbuilder_ai">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="logo" href="/" aria-label="Frontier Builder home">
+        <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0F1420"/><path d="M9 23V9h12M9 16h9" stroke="#22D3EE" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="23.5" cy="22.5" r="2.5" fill="#22D3EE"/></svg>
+        <span>Frontier Builder</span>
+      </a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#tools" data-i18n="nav.tools">Tools</a>
+        <a href="#field-tests" data-i18n="nav.tests">Field Tests</a>
+        <a href="#radar" data-i18n="nav.radar">Radar</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <p class="eyebrow">frontierbuilder.ai</p>
+      <h1>Frontier Builder <span class="sub">前沿实测</span></h1>
+      <p class="tagline" data-i18n="hero.tagline">Hands-on AI Agent field tests, pain-point radar, and micro-tools you can actually use.</p>
+      <div class="cta">
+        <a class="btn btn-primary" id="submit-link" href="#" target="_blank" rel="noopener" data-i18n="hero.submit">Submit Tool / Pain Point</a>
+        <button class="btn btn-ghost" id="waitlist-toggle" type="button" aria-expanded="false" aria-controls="waitlist-form" data-i18n="hero.waitlist">Join Pro Waitlist</button>
+      </div>
+      <form class="waitlist" id="waitlist-form" hidden novalidate>
+        <label for="waitlist-email" class="sr-only" data-i18n="waitlist.label">Email</label>
+        <input id="waitlist-email" type="email" required autocomplete="email" placeholder="you@example.com">
+        <button class="btn btn-primary" type="submit" data-i18n="waitlist.submit">Notify me</button>
+        <p class="hint" id="waitlist-msg" data-i18n="waitlist.hint" aria-live="polite">Opens your mail app. No spam, unsubscribe anytime.</p>
+      </form>
+    </section>
+
+    <section class="section wrap" id="tools" aria-labelledby="tools-h">
+      <div class="section-head">
+        <h2 id="tools-h" data-i18n="tools.title">Tools</h2>
+        <p data-i18n="tools.desc">Micro-tools built from real pain points. Free, small, and ready to use.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <span class="badge" data-i18n="common.example">Example</span>
+          <h3 data-i18n="tools.t1.name">Prompt Diff Checker</h3>
+          <p class="label" data-i18n="common.painPoint">Pain point</p>
+          <p data-i18n="tools.t1.pain">Tiny prompt edits silently change agent output, and nobody notices until production.</p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="#" aria-disabled="true" data-i18n="common.demo">Live Demo</a>
+            <a class="btn btn-ghost btn-sm" href="#" aria-disabled="true">GitHub</a>
+          </div>
+        </article>
+        <article class="card">
+          <span class="badge" data-i18n="common.example">Example</span>
+          <h3 data-i18n="tools.t2.name">Agent Cost Meter</h3>
+          <p class="label" data-i18n="common.painPoint">Pain point</p>
+          <p data-i18n="tools.t2.pain">Multi-step agent runs burn tokens with no per-task cost visibility.</p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="#" aria-disabled="true" data-i18n="common.demo">Live Demo</a>
+            <a class="btn btn-ghost btn-sm" href="#" aria-disabled="true">GitHub</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="field-tests" aria-labelledby="tests-h">
+      <div class="section-head">
+        <h2 id="tests-h" data-i18n="tests.title">Field Tests</h2>
+        <p data-i18n="tests.desc">We run the agent so you don't have to. Real time, real cost, real pitfalls.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <span class="badge" data-i18n="common.example">Example</span>
+          <h3 data-i18n="tests.a1.title">Building a landing page with a coding agent in one evening</h3>
+          <ul class="tags">
+            <li><span data-i18n="common.time">Time spent</span>: <b data-i18n="tests.a1.time">3.5 h</b></li>
+            <li><span data-i18n="common.cost">Real cost</span>: <b>$4.20</b></li>
+            <li class="warn"><span data-i18n="common.pitfall">Key pitfall</span>: <b data-i18n="tests.a1.pit">context loss after 40+ files</b></li>
+          </ul>
+          <a class="more" href="#" aria-disabled="true" data-i18n="common.read">Read →</a>
+        </article>
+        <article class="card">
+          <span class="badge" data-i18n="common.example">Example</span>
+          <h3 data-i18n="tests.a2.title">Letting a browser agent book a restaurant: what broke</h3>
+          <ul class="tags">
+            <li><span data-i18n="common.time">Time spent</span>: <b data-i18n="tests.a2.time">1.2 h</b></li>
+            <li><span data-i18n="common.cost">Real cost</span>: <b>$0.85</b></li>
+            <li class="warn"><span data-i18n="common.pitfall">Key pitfall</span>: <b data-i18n="tests.a2.pit">bot detection on checkout</b></li>
+          </ul>
+          <a class="more" href="#" aria-disabled="true" data-i18n="common.read">Read →</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="radar" aria-labelledby="radar-h">
+      <div class="section-head">
+        <h2 id="radar-h" data-i18n="radar.title">Pain-Point Radar</h2>
+        <p data-i18n="radar.desc">AI products we track, what hurts when using them, and the tool that could fix it.</p>
+      </div>
+      <div class="radar-controls">
+        <div class="chips" id="radar-chips" role="group" aria-label="Category filter"></div>
+        <input class="search" id="radar-search" type="search" placeholder="Search…" data-i18n-placeholder="radar.search" aria-label="Search radar">
+      </div>
+      <p class="radar-status" id="radar-status" aria-live="polite"></p>
+      <ul class="radar-list" id="radar-list"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>Frontier Builder</strong> <span class="muted">前沿实测</span>
+        <p class="muted small" data-i18n="footer.note">Independent, hands-on, no sponsored rankings.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="https://frontierbuilder.ai">frontierbuilder.ai</a></li>
+        <li><a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a></li>
+        <li><a href="https://x.com/fbuilder_ai" target="_blank" rel="noopener">@fbuilder_ai</a></li>
+        <li><a href="/llms.txt">/llms.txt</a></li>
+        <li><a href="/data/radar.json">/data/radar.json</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

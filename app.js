@@ -1,0 +1,329 @@
+/* Frontier Builder · 前沿实测 — vanilla JS, no dependencies. */
+(function () {
+  'use strict';
+
+  // ---------------------------------------------------------------------------
+  // CONFIG — edit these values in one place.
+  // ---------------------------------------------------------------------------
+  var CONFIG = {
+    // Replace YOUR_GITHUB_USERNAME with your GitHub username (or org).
+    SUBMIT_URL: 'https://github.com/YOUR_GITHUB_USERNAME/frontierbuilder-site/issues/new?template=submit-tool.yml',
+    EMAIL: 'hi@frontierbuilder.ai',
+    WAITLIST_SUBJECT: 'Frontier Builder Pro Waitlist',
+    RADAR_URL: '/data/radar.json',
+    LANG_STORAGE_KEY: 'fb_lang'
+  };
+
+  // ---------------------------------------------------------------------------
+  // i18n strings. Every visible string with data-i18n has an entry here.
+  // ---------------------------------------------------------------------------
+  var I18N = {
+    en: {
+      'nav.tools': 'Tools',
+      'nav.tests': 'Field Tests',
+      'nav.radar': 'Radar',
+      'hero.tagline': 'Hands-on AI Agent field tests, pain-point radar, and micro-tools you can actually use.',
+      'hero.submit': 'Submit Tool / Pain Point',
+      'hero.waitlist': 'Join Pro Waitlist',
+      'waitlist.label': 'Email',
+      'waitlist.submit': 'Notify me',
+      'waitlist.hint': 'Opens your mail app. No spam, unsubscribe anytime.',
+      'waitlist.invalid': 'Please enter a valid email address.',
+      'waitlist.opened': 'Your mail app should open now. Just hit send.',
+      'common.example': 'Example',
+      'common.painPoint': 'Pain point',
+      'common.demo': 'Live Demo',
+      'common.time': 'Time spent',
+      'common.cost': 'Real cost',
+      'common.pitfall': 'Key pitfall',
+      'common.read': 'Read →',
+      'tools.title': 'Tools',
+      'tools.desc': 'Micro-tools built from real pain points. Free, small, and ready to use.',
+      'tools.t1.name': 'Prompt Diff Checker',
+      'tools.t1.pain': 'Tiny prompt edits silently change agent output, and nobody notices until production.',
+      'tools.t2.name': 'Agent Cost Meter',
+      'tools.t2.pain': 'Multi-step agent runs burn tokens with no per-task cost visibility.',
+      'tests.title': 'Field Tests',
+      'tests.desc': 'We run the agent so you don’t have to. Real time, real cost, real pitfalls.',
+      'tests.a1.title': 'Building a landing page with a coding agent in one evening',
+      'tests.a1.time': '3.5 h',
+      'tests.a1.pit': 'context loss after 40+ files',
+      'tests.a2.title': 'Letting a browser agent book a restaurant: what broke',
+      'tests.a2.time': '1.2 h',
+      'tests.a2.pit': 'bot detection on checkout',
+      'radar.title': 'Pain-Point Radar',
+      'radar.desc': 'AI products we track, what hurts when using them, and the tool that could fix it.',
+      'radar.search': 'Search name, pain point, idea…',
+      'radar.all': 'All',
+      'radar.loading': 'Loading radar…',
+      'radar.error': 'Could not load /data/radar.json. Please refresh, or open the file directly.',
+      'radar.empty': 'No entries match your filter.',
+      'radar.count': '{n} of {total} entries',
+      'radar.pricing': 'Pricing',
+      'radar.pains': 'Pain points',
+      'radar.idea': 'Tool idea',
+      'radar.example': 'example',
+      'footer.note': 'Independent, hands-on, no sponsored rankings.'
+    },
+    zh: {
+      'nav.tools': '工具',
+      'nav.tests': '实测',
+      'nav.radar': '雷达',
+      'hero.tagline': 'AI 前沿踩坑实测、痛点雷达与拿来即用的小工具',
+      'hero.submit': '免费投稿',
+      'hero.waitlist': '订阅更新',
+      'waitlist.label': '邮箱',
+      'waitlist.submit': '订阅',
+      'waitlist.hint': '将打开你的邮件客户端。不发垃圾邮件，随时可退订。',
+      'waitlist.invalid': '请输入有效的邮箱地址。',
+      'waitlist.opened': '邮件客户端已打开，点击发送即可。',
+      'common.example': '示例',
+      'common.painPoint': '痛点',
+      'common.demo': '在线演示',
+      'common.time': '耗时',
+      'common.cost': '实际花费',
+      'common.pitfall': '关键坑点',
+      'common.read': '阅读 →',
+      'tools.title': '工具',
+      'tools.desc': '从真实痛点出发的小工具：免费、轻量、拿来即用。',
+      'tools.t1.name': 'Prompt 差异检查器',
+      'tools.t1.pain': 'Prompt 的微小改动会悄悄改变 Agent 输出，直到上线才被发现。',
+      'tools.t2.name': 'Agent 成本计量器',
+      'tools.t2.pain': '多步 Agent 任务大量消耗 token，却看不到每个任务的成本。',
+      'tests.title': '实测',
+      'tests.desc': '我们替你跑 Agent：真实耗时、真实花费、真实踩坑。',
+      'tests.a1.title': '用编程 Agent 一晚上搭一个落地页',
+      'tests.a1.time': '3.5 小时',
+      'tests.a1.pit': '文件超过 40 个后丢失上下文',
+      'tests.a2.title': '让浏览器 Agent 帮我订餐厅：哪里崩了',
+      'tests.a2.time': '1.2 小时',
+      'tests.a2.pit': '结账环节被反爬拦截',
+      'radar.title': '痛点雷达',
+      'radar.desc': '我们追踪的 AI 产品、用起来哪里痛，以及能解决它的工具点子。',
+      'radar.search': '搜索名称、痛点、点子…',
+      'radar.all': '全部',
+      'radar.loading': '雷达加载中…',
+      'radar.error': '无法加载 /data/radar.json，请刷新页面或直接打开该文件。',
+      'radar.empty': '没有符合筛选条件的条目。',
+      'radar.count': '共 {total} 条，显示 {n} 条',
+      'radar.pricing': '定价',
+      'radar.pains': '痛点',
+      'radar.idea': '工具点子',
+      'radar.example': '示例',
+      'footer.note': '独立、亲测、无付费排名。'
+    }
+  };
+
+  var lang = 'en';
+  var radar = { items: [], state: 'loading', category: 'all', query: '' };
+
+  function t(key) {
+    var table = I18N[lang] || I18N.en;
+    return Object.prototype.hasOwnProperty.call(table, key) ? table[key] : (I18N.en[key] || key);
+  }
+
+  function readLang() {
+    try {
+      var v = window.localStorage.getItem(CONFIG.LANG_STORAGE_KEY);
+      return v === 'zh' || v === 'en' ? v : null;
+    } catch (e) { return null; }
+  }
+
+  function saveLang(v) {
+    try { window.localStorage.setItem(CONFIG.LANG_STORAGE_KEY, v); } catch (e) { /* storage blocked: ignore */ }
+  }
+
+  function applyLang(next) {
+    lang = next === 'zh' ? 'zh' : 'en';
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      el.textContent = t(el.getAttribute('data-i18n'));
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+      el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
+    });
+    document.querySelectorAll('.lang button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
+    });
+    renderRadar();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Hero: submit link + waitlist form
+  // ---------------------------------------------------------------------------
+  function initHero() {
+    document.getElementById('submit-link').setAttribute('href', CONFIG.SUBMIT_URL);
+
+    var toggle = document.getElementById('waitlist-toggle');
+    var form = document.getElementById('waitlist-form');
+    var input = document.getElementById('waitlist-email');
+    var msg = document.getElementById('waitlist-msg');
+
+    toggle.addEventListener('click', function () {
+      var open = form.hidden;
+      form.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+      if (open) input.focus();
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        input.setAttribute('aria-invalid', 'true');
+        msg.removeAttribute('data-i18n');
+        msg.textContent = t('waitlist.invalid');
+        return;
+      }
+      input.removeAttribute('aria-invalid');
+
+      // -----------------------------------------------------------------------
+      // HOOK: replace the mailto fallback below with a real backend later.
+      //
+      // Formspree:
+      //   fetch('https://formspree.io/f/YOUR_FORM_ID', {
+      //     method: 'POST',
+      //     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      //     body: JSON.stringify({ email: email, lang: lang })
+      //   }).then(function (r) { /* show success / error */ });
+      //
+      // Cloudflare Worker (e.g. functions/api/waitlist.js or a separate Worker):
+      //   fetch('/api/waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      //     body: JSON.stringify({ email: email, lang: lang }) });
+      // -----------------------------------------------------------------------
+      var subject = encodeURIComponent(CONFIG.WAITLIST_SUBJECT);
+      var body = encodeURIComponent('Please add me to the Pro waitlist: ' + email + '\nLanguage: ' + lang);
+      window.location.href = 'mailto:' + CONFIG.EMAIL + '?subject=' + subject + '&body=' + body;
+      msg.removeAttribute('data-i18n');
+      msg.textContent = t('waitlist.opened');
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // Pain-Point Radar
+  // ---------------------------------------------------------------------------
+  function el(tag, attrs, children) {
+    var node = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (k === 'text') node.textContent = attrs[k];
+      else node.setAttribute(k, attrs[k]);
+    });
+    (children || []).forEach(function (c) { if (c) node.appendChild(c); });
+    return node;
+  }
+
+  function safeUrl(u) {
+    return typeof u === 'string' && /^https?:\/\//i.test(u) ? u : null;
+  }
+
+  function asList(v) {
+    if (Array.isArray(v)) return v.map(String);
+    return v ? [String(v)] : [];
+  }
+
+  function matches(item, q) {
+    if (!q) return true;
+    var hay = [item.name, item.category, item.pricing, item.tool_idea, item.source]
+      .concat(asList(item.pain_points)).join(' ').toLowerCase();
+    return q.split(/\s+/).every(function (w) { return hay.indexOf(w) !== -1; });
+  }
+
+  function renderChips() {
+    var wrap = document.getElementById('radar-chips');
+    wrap.textContent = '';
+    if (radar.state !== 'ready') return;
+    var cats = [];
+    radar.items.forEach(function (i) { if (i.category && cats.indexOf(i.category) === -1) cats.push(i.category); });
+    cats.sort();
+    [['all', t('radar.all')]].concat(cats.map(function (c) { return [c, c]; })).forEach(function (pair) {
+      var b = el('button', { type: 'button', 'class': 'chip', 'data-cat': pair[0], 'aria-pressed': String(radar.category === pair[0]), text: pair[1] });
+      b.addEventListener('click', function () { radar.category = pair[0]; renderRadar(); });
+      wrap.appendChild(b);
+    });
+  }
+
+  function renderItem(item) {
+    var url = safeUrl(item.url);
+    var title = el('h3', null, [
+      url ? el('a', { href: url, target: '_blank', rel: 'noopener nofollow', text: item.name || '—' }) : el('span', { text: item.name || '—' })
+    ]);
+    var meta = el('div', { 'class': 'radar-meta' }, [
+      item.category ? el('span', { 'class': 'pill cat', text: item.category }) : null,
+      item.date ? el('span', { 'class': 'pill', text: item.date }) : null,
+      item.source ? el('span', { 'class': 'pill', text: item.source }) : null,
+      item.status === 'example' ? el('span', { 'class': 'pill ex', text: t('radar.example') })
+        : (item.status ? el('span', { 'class': 'pill', text: item.status }) : null)
+    ]);
+    var col1 = el('div', null, [
+      title, meta,
+      el('p', { 'class': 'price' }, [el('span', { text: t('radar.pricing') + ': ' }), el('b', { text: item.pricing || '—' })])
+    ]);
+    var col2 = el('div', null, [
+      el('p', { 'class': 'label', text: t('radar.pains') }),
+      el('ul', null, asList(item.pain_points).map(function (p) { return el('li', { text: p }); }))
+    ]);
+    var col3 = el('div', null, [
+      el('p', { 'class': 'label', text: t('radar.idea') }),
+      el('p', { 'class': 'idea', text: item.tool_idea || '—' })
+    ]);
+    return el('li', { 'class': 'radar-item' }, [col1, col2, col3]);
+  }
+
+  function renderRadar() {
+    var list = document.getElementById('radar-list');
+    var status = document.getElementById('radar-status');
+    if (!list) return;
+    renderChips();
+    list.textContent = '';
+    status.className = 'radar-status';
+
+    if (radar.state === 'loading') { status.textContent = t('radar.loading'); return; }
+    if (radar.state === 'error') { status.className = 'radar-status error'; status.setAttribute('role', 'alert'); status.textContent = t('radar.error'); return; }
+
+    var q = radar.query.trim().toLowerCase();
+    var shown = radar.items.filter(function (i) {
+      return (radar.category === 'all' || i.category === radar.category) && matches(i, q);
+    });
+    shown.forEach(function (i) { list.appendChild(renderItem(i)); });
+    status.textContent = shown.length
+      ? t('radar.count').replace('{n}', shown.length).replace('{total}', radar.items.length)
+      : t('radar.empty');
+  }
+
+  function initRadar() {
+    var search = document.getElementById('radar-search');
+    search.addEventListener('input', function () { radar.query = search.value; renderRadar(); });
+
+    fetch(CONFIG.RADAR_URL, { headers: { 'Accept': 'application/json' } })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (data) {
+        if (!Array.isArray(data)) throw new Error('radar.json must be an array');
+        radar.items = data.slice().sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+        radar.state = 'ready';
+        renderRadar();
+      })
+      .catch(function (err) {
+        radar.state = 'error';
+        renderRadar();
+        if (window.console && console.warn) console.warn('[radar] load failed:', err && err.message);
+      });
+  }
+
+  // ---------------------------------------------------------------------------
+  // Boot
+  // ---------------------------------------------------------------------------
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.getAttribute('data-lang');
+      saveLang(v);
+      applyLang(v);
+    });
+  });
+
+  initHero();
+  initRadar();
+  applyLang(readLang() || 'en');
+})();

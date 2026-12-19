@@ -1,0 +1,35 @@
+# Frontier Builder
+
+> Frontier Builder (前沿实测, https://frontierbuilder.ai) publishes hands-on AI Agent field tests, a pain-point radar of AI products, and small micro-tools built from those pain points. Content is bilingual (English / 中文). Contact: hi@frontierbuilder.ai, X: @fbuilder_ai.
+
+Frontier Builder is an independent site. Field tests report real time spent, real cost, and the key pitfall hit while using an AI agent or product. The Pain-Point Radar is a machine-readable JSON list of tracked products. Entries with `"status": "example"` are placeholders, not real findings.
+
+## Site
+
+- [Home](https://frontierbuilder.ai/): overview with Tools, Field Tests, and Pain-Point Radar sections
+- [Tools](https://frontierbuilder.ai/#tools): micro-tools, each with the pain point it solves, a live demo, and source on GitHub
+- [Field Tests](https://frontierbuilder.ai/#field-tests): hands-on agent tests tagged with time spent, real cost, and key pitfall
+- [Pain-Point Radar](https://frontierbuilder.ai/#radar): browsable, filterable view of the radar data
+
+## Data
+
+- [radar.json](https://frontierbuilder.ai/data/radar.json): JSON array of radar entries. Each entry has exactly these fields:
+  - `id` (string): stable unique identifier
+  - `date` (string, YYYY-MM-DD): date the entry was added or last reviewed
+  - `name` (string): product or tool name
+  - `url` (string): product homepage
+  - `source` (string): where the signal came from (hands-on test, user submission, community thread, ...)
+  - `category` (string): kebab-case category, e.g. `coding-agent`, `browser-agent`, `devtools`
+  - `pricing` (string): pricing summary as observed on `date`
+  - `pain_points` (array of strings): concrete problems users hit
+  - `tool_idea` (string): a micro-tool that could relieve the pain points
+  - `status` (string): `example`, `new`, `tracking`, `building`, or `shipped`
+
+## Contribute
+
+- [Submit a tool or pain point](https://github.com/YOUR_GITHUB_USERNAME/frontierbuilder-site/issues/new?template=submit-tool.yml): GitHub issue form with fields aligned to radar.json
+- [Email](mailto:hi@frontierbuilder.ai): hi@frontierbuilder.ai
+
+## Optional
+
+- [X / Twitter](https://x.com/fbuilder_ai): @fbuilder_ai updates

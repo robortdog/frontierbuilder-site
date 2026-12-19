@@ -1,0 +1,73 @@
+name: Submit Tool / Pain Point · 免费投稿
+description: Suggest an AI product for the Pain-Point Radar · 推荐一个 AI 产品进入痛点雷达
+title: "[Radar] "
+labels: ["radar-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for contributing! Fields map 1:1 to `data/radar.json`.
+        感谢投稿！以下字段与 `data/radar.json` 一一对应。
+  - type: input
+    id: name
+    attributes:
+      label: Product name · 产品名称 (name)
+      placeholder: e.g. Example Coding Agent
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Product link · 产品链接 (url)
+      placeholder: https://
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category · 分类 (category)
+      options:
+        - coding-agent
+        - browser-agent
+        - devtools
+        - research-agent
+        - workflow-automation
+        - voice-agent
+        - other
+    validations:
+      required: true
+  - type: input
+    id: pricing
+    attributes:
+      label: Pricing · 定价 (pricing)
+      placeholder: e.g. Free tier, Pro $20/mo
+    validations:
+      required: true
+  - type: textarea
+    id: pain_points
+    attributes:
+      label: Pain points · 痛点 (pain_points)
+      description: One per line. Be concrete. · 每行一条，越具体越好。
+      placeholder: |
+        - Loses context on large repos
+        - No per-task cost visibility
+    validations:
+      required: true
+  - type: textarea
+    id: tool_idea
+    attributes:
+      label: Tool idea · 工具点子 (tool_idea)
+      description: Optional. What micro-tool would fix it? · 可选：什么小工具能解决？
+  - type: input
+    id: source
+    attributes:
+      label: Source · 来源 (source)
+      description: Where did you hit this? · 在哪里遇到的？
+      placeholder: e.g. hands-on test, X thread, Reddit, my own team
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirm · 确认
+      options:
+        - label: I used this product myself or link to a public source. · 我亲自用过或附有公开来源。
+          required: true
