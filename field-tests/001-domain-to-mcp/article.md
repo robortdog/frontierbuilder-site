@@ -338,7 +338,7 @@ Then ask your agent: *"Use frontierbuilder to check whether OpenQodex is worth a
 - For LLMs: [frontierbuilder.ai/llms.txt](https://frontierbuilder.ai/llms.txt)
 - Source: [github.com/robortdog/frontierbuilder-site](https://github.com/robortdog/frontierbuilder-site) · [github.com/robortdog/frontierbuilder-mcp](https://github.com/robortdog/frontierbuilder-mcp)
 
-**Found an AI tool that burned you?** [Submit it to the radar](https://github.com/robortdog/frontierbuilder-site/issues/new?template=submit-tool.yml) or email hi@frontierbuilder.ai. Follow [@fbuilder_ai](https://x.com/fbuilder_ai) for the next field test.
+**Found an AI tool that burned you?** [Submit it to the radar](https://github.com/robortdog/frontierbuilder-site/issues/new?template=submit-tool.yml) or email hi@frontierbuilder.ai.
 
 ---
 
