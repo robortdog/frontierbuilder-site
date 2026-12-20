@@ -77,6 +77,10 @@ Article template (sections in this order):
 
 Then a short bottom line and an italic sources footer.
 
+**Quick Teardowns** are the short format, numbered separately (`teardowns/quick-NNN-<product>/`, label `Quick Teardown #NNN`): no rebuild, so keep sections 1, 2, 4 and 6 in the same order (the product, the books, what this means, how it makes money), then the bottom line and sources footer. Say which numbers were not checked against the product's own site.
+
+Revenue Teardowns are the first section on the site: first block on the homepage after the hero and first item in every nav.
+
 ## Deploy: GitHub + Cloudflare Pages
 
 1. Create the GitHub repo and push:

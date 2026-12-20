@@ -1,5 +1,33 @@
 [
   {
+    "id": "quick-001-vidai",
+    "title": "27 Months, $1.7M Revenue: An AI Video Tool Now for Sale at $1.5M",
+    "date": "2026-12-21",
+    "url": "https://frontierbuilder.ai/teardowns/quick-001-vidai/",
+    "md_url": "https://frontierbuilder.ai/teardowns/quick-001-vidai/article.md",
+    "summary": "Vid.AI turns an idea or script into a short video. TrustMRR (Stripe-verified) shows $1,725,488 all-time revenue, $53,278 MRR and 705 paying subscriptions after about 27 months; it is for sale for $1,500,000. Its listed channels are Meta ads and influencers, and the founder's 69% margin assumes the ads are paused.",
+    "cover": "https://frontierbuilder.ai/teardowns/quick-001-vidai/images/cover.png",
+    "languages": [
+      "en"
+    ],
+    "series": "Revenue Teardowns",
+    "format": "Quick Teardown",
+    "number": 1,
+    "product": "Vid.AI",
+    "product_url": "https://vid.ai",
+    "revenue_source": "https://trustmrr.com/startup/vidai-llc",
+    "founded": "2024-09",
+    "all_time_revenue_usd": 1725488,
+    "mrr_usd": 53278,
+    "last_30_days_revenue_usd": 43170,
+    "paying_subscriptions": 705,
+    "users_approx": 100000,
+    "asking_price_usd": 1500000,
+    "pricing": "$39 / $99 / $199 per month (from the TrustMRR page; not checked on vid.ai)",
+    "data_collected": "2026-12-21",
+    "replication_code": null
+  },
+  {
     "id": "001-blort-ai",
     "title": "A $7k/Month AI Tool Is Selling for $40k. I Rebuilt Its Core with Claude in 45 Minutes",
     "date": "2026-12-20",
@@ -22,6 +50,7 @@
     "mrr_usd": 6908,
     "asking_price_usd": 40000,
     "data_collected": "2026-12-20",
-    "replication_code": "https://github.com/robortdog/frontierbuilder-mcp/tree/teardown-mvp/teardown"
+    "replication_code": "https://github.com/robortdog/frontierbuilder-mcp/tree/teardown-mvp/teardown",
+    "format": "Teardown"
   }
 ]
