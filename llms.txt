@@ -6,9 +6,10 @@ Frontier Builder is an independent site. Field tests report real time spent, rea
 
 ## Site
 
-- [Home](https://frontierbuilder.ai/): overview with Tools, Field Tests, and Pain-Point Radar sections
+- [Home](https://frontierbuilder.ai/): overview with Tools, Field Tests, Guides, and Pain-Point Radar sections
 - [Tools](https://frontierbuilder.ai/#tools): micro-tools, each with the pain point it solves, a live demo, and source on GitHub
 - [Field Tests](https://frontierbuilder.ai/field-tests/): hands-on agent tests tagged with time spent, real cost, and key pitfall
+- [Guides](https://frontierbuilder.ai/guides/): essays and how-tos on building agents that act, distilled from the field tests
 - [Pain-Point Radar](https://frontierbuilder.ai/#radar): browsable, filterable view of the radar data
 
 ## Field tests
@@ -18,6 +19,10 @@ Frontier Builder is an independent site. Field tests report real time spent, rea
 - [From Domain to Live MCP in One Day: Building a Site for AI Agents with AI Agents](https://frontierbuilder.ai/field-tests/001-domain-to-mcp/) (2026-12-19): one day from an empty Cloudflare account to a live site, custom inbox and public MCP server; $160 total, 9 pitfalls. [Markdown](https://frontierbuilder.ai/field-tests/001-domain-to-mcp/article.md)
 - [Field tests index (JSON)](https://frontierbuilder.ai/field-tests/index.json): machine-readable list with id, title, date, url, md_url, summary, cover
 - [RSS feed](https://frontierbuilder.ai/feed.xml)
+
+## Guides
+
+- [Stop Guarding Agents with Prompts: Four Safety Valves for Agents That Act](https://frontierbuilder.ai/guides/agent-guardrails/) (2026-12-20): enforce agent red lines in code, not prompts: JSON tools with exit codes (0 ok, 1 error, 2 refused by a rule, 3 needs a human), allowlists, database constraints and pure functions, fail-closed checks (missing data = BLIND = KILL), and three gates (ticket, independent risk check, human typed confirmation); generic Python/SQL examples and a six-question checklist. [Markdown](https://frontierbuilder.ai/guides/agent-guardrails/article.md)
 
 ## Tools
 

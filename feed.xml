@@ -1,12 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Frontier Builder · Field Tests</title>
+    <title>Frontier Builder · Field Tests &amp; Guides</title>
     <link>https://frontierbuilder.ai/field-tests/</link>
     <atom:link href="https://frontierbuilder.ai/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>Hands-on AI agent field tests: real time spent, real cost, real pitfalls.</description>
+    <description>Hands-on AI agent field tests (real time spent, real cost, real pitfalls) and guides for building agents that act.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 20 Dec 2026 10:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Stop Guarding Agents with Prompts: Four Safety Valves for Agents That Act</title>
+      <link>https://frontierbuilder.ai/guides/agent-guardrails/</link>
+      <guid isPermaLink="true">https://frontierbuilder.ai/guides/agent-guardrails/</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Guide</category>
+      <description>If your agent can post, email, edit code, write to a database or spend money, a line in the prompt won't stop its mistakes. Four safety valves enforced in code: tool exit codes, red lines in code and the database, fail-closed checks (BLIND = KILL), and three gates before dangerous actions. Plus a six-question checklist.</description>
+      <enclosure url="https://frontierbuilder.ai/guides/agent-guardrails/images/cover.png" length="227586" type="image/png"/>
+    </item>
     <item>
       <title>I Audited 1,000 Public MCP Servers: What Your Agent Actually Loads</title>
       <link>https://frontierbuilder.ai/field-tests/003-mcp-audit/</link>
