@@ -13,6 +13,7 @@ data/radar.json     Pain-Point Radar data
 llms.txt            machine-readable site summary for LLMs
 favicon.svg
 _headers            Cloudflare Pages response headers
+_redirects          Cloudflare Pages redirects (moved URLs)
 .github/ISSUE_TEMPLATE/submit-tool.yml   "Submit Tool / Pain Point" issue form
 ```
 
@@ -60,6 +61,21 @@ Append an object to the array in `data/radar.json`. Use exactly these fields:
 - Validate before pushing: `python -m json.tool data/radar.json > /dev/null`.
 
 Submissions from the GitHub issue form (`submit-tool.yml`) use the same field names, so you can copy them over directly.
+
+## Add a revenue teardown
+
+Revenue Teardowns live in `teardowns/NNN-<product>/` (`index.html`, `article.md`, `images/cover.png` at 1600×900), are listed in `teardowns/index.html`, `teardowns/index.json`, the homepage `#teardowns` block, `feed.xml` (category `Revenue Teardown`), `sitemap.xml` and `llms.txt`.
+
+Article template (sections in this order):
+
+1. The product: what it is, problem, features, pricing, who uses it
+2. The books: verified revenue (cite the source and the date collected), what the numbers say; mark your own arithmetic as an estimate
+3. The rebuild: what was replicated with an agent, time, cost, where it got stuck, what was not replicated
+4. What this means if you build AI products
+5. Try it yourself: link the replication code
+6. **How it makes money** (fixed closing section, always last): **Pricing**, **Funnel**, **Traffic source**, **What you could copy**
+
+Then a short bottom line and an italic sources footer.
 
 ## Deploy: GitHub + Cloudflare Pages
 

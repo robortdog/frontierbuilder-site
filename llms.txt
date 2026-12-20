@@ -6,20 +6,25 @@ Frontier Builder is an independent site. Field tests report real time spent, rea
 
 ## Site
 
-- [Home](https://frontierbuilder.ai/): overview with Tools, Field Tests, Guides, and Pain-Point Radar sections
+- [Home](https://frontierbuilder.ai/): overview with Tools, Field Tests, Revenue Teardowns, Guides, and Pain-Point Radar sections
 - [Tools](https://frontierbuilder.ai/#tools): micro-tools, each with the pain point it solves, a live demo, and source on GitHub
 - [Field Tests](https://frontierbuilder.ai/field-tests/): hands-on agent tests tagged with time spent, real cost, and key pitfall
+- [Revenue Teardowns](https://frontierbuilder.ai/teardowns/): We audit the real revenue of indie AI products, replicate the core, and show how they make money.
 - [Guides](https://frontierbuilder.ai/guides/): essays and how-tos on building agents that act, distilled from the field tests
 - [Pain-Point Radar](https://frontierbuilder.ai/#radar): browsable, filterable view of the radar data
 
 ## Field tests
 
-- [A $7k/Month AI Tool Is Selling for $40k. I Rebuilt Its Core with Claude in 45 Minutes](https://frontierbuilder.ai/field-tests/004-blort-teardown/) (2026-12-20, data collected 2026-12-20): teardown of Blort AI, a short-video script tool: TrustMRR (Stripe-verified) shows $309,972 all-time revenue, $6,908 MRR, 175 active subscriptions, listed for sale at $40,000 (0.5x revenue); 0 ads in the Meta Ad Library; Claude Code rebuilt the core loop (local Whisper transcript, ffmpeg keyframes, hook/beats/pacing teardown) as a local MCP server in ~45 minutes for $0 (~450 lines of Python); URL import, viral library, tracking and hosted canvas were not rebuilt. Code: https://github.com/robortdog/frontierbuilder-mcp/tree/teardown-mvp/teardown [Markdown](https://frontierbuilder.ai/field-tests/004-blort-teardown/article.md)
 - [I Audited 1,000 Public MCP Servers: What Your Agent Actually Loads](https://frontierbuilder.ai/field-tests/003-mcp-audit/) (2026-12-20, scanned 2026-12-19): random sample of 1,000 remote MCP servers from the official MCP Registry; 58.9% open, 32.0% auth; median tool list 1,517 tokens (p90 7,427); one server returned 17,116 tools (~2.44M tokens); 76.2% use annotations; 57% of tools never say when to use them; 0 high-severity poisoning hits. [Markdown](https://frontierbuilder.ai/field-tests/003-mcp-audit/article.md)
 - [Catching a Coding Agent That Loosened Its Own Tests: A Local Harness & Independent Verifier Field Test](https://frontierbuilder.ai/field-tests/002-agent-harness-verifier/) (2026-12-19, pilot run 2026-12-16, EN / 中文): a 15-question known-answer eval caught a broken B2B definition while pytest stayed green (14 passed, 2 skipped; 15/15 → 9/15); git history showed 4 process rule breaks the receipts missed. [Markdown (EN)](https://frontierbuilder.ai/field-tests/002-agent-harness-verifier/article.md) · [Markdown (中文)](https://frontierbuilder.ai/field-tests/002-agent-harness-verifier/article.zh.md)
 - [From Domain to Live MCP in One Day: Building a Site for AI Agents with AI Agents](https://frontierbuilder.ai/field-tests/001-domain-to-mcp/) (2026-12-19): one day from an empty Cloudflare account to a live site, custom inbox and public MCP server; $160 total, 9 pitfalls. [Markdown](https://frontierbuilder.ai/field-tests/001-domain-to-mcp/article.md)
 - [Field tests index (JSON)](https://frontierbuilder.ai/field-tests/index.json): machine-readable list with id, title, date, url, md_url, summary, cover
 - [RSS feed](https://frontierbuilder.ai/feed.xml)
+
+## Revenue teardowns
+
+- [A $7k/Month AI Tool Is Selling for $40k. I Rebuilt Its Core with Claude in 45 Minutes](https://frontierbuilder.ai/teardowns/001-blort-ai/) (Teardown #001, 2026-12-20, data collected 2026-12-20): Blort AI, a short-video script tool: TrustMRR (Stripe-verified) shows $309,972 all-time revenue, $6,908 MRR, 175 active subscriptions, listed for sale at $40,000 (0.5x revenue); 0 ads in the Meta Ad Library; Claude Code rebuilt the core loop (local Whisper transcript, ffmpeg keyframes, hook/beats/pacing teardown) as a local MCP server in ~45 minutes for $0 (~450 lines of Python); URL import, viral library, tracking and hosted canvas were not rebuilt. Ends with how it makes money: annual credit plans $299/$399/$4,380, $1 7-day trial, ~10,000 signups to 151 paying (~1.5%, estimate), traffic from organic Instagram, affiliates, influencers, content and email. Code: https://github.com/robortdog/frontierbuilder-mcp/tree/teardown-mvp/teardown [Markdown](https://frontierbuilder.ai/teardowns/001-blort-ai/article.md)
+- [Teardowns index (JSON)](https://frontierbuilder.ai/teardowns/index.json): machine-readable list with revenue figures, sources and replication code
 
 ## Guides
 

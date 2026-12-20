@@ -2,7 +2,8 @@
 title: "A $7k/Month AI Tool Is Selling for $40k. I Rebuilt Its Core with Claude in 45 Minutes"
 slug: blort-ai-teardown
 date: 2026-12-20
-type: field-test
+type: teardown
+series: "Revenue Teardowns #001"
 time_spent: "~45 minutes of agent build time (Claude Code), plus an evening of research"
 real_cost: "$0 (local CPU, no API keys, no cloud services)"
 key_pitfall: "The AI wrote code for an old library API: the mcp Python SDK 2.x renamed FastMCP, and most tutorials and training data still use 1.x."
@@ -27,6 +28,7 @@ status: published
 3. The rebuild: Claude Code, 45 minutes
 4. What this means if you build AI products
 5. Try it yourself
+6. How it makes money
 
 ---
 
@@ -249,6 +251,52 @@ Then ask Claude something like: *"Run teardown on ~/videos/my-reel.mp4. Explain 
 
 ---
 
+## 6. How it makes money
+
+*Every Revenue Teardown ends with the same four parts: pricing, funnel, traffic source, and what you could copy.*
+
+### Pricing
+
+| Plan | Annual price | Per month | Credits | What the upgrade buys |
+|---|---|---|---|---|
+| Creator | $299 | about $25 | 8,000/month | Core features |
+| Creator Pro ("most popular") | $399 | about $33 | 16,000/month | MCP and priority support |
+| Business | $4,380 | about $365 | 24,000/month | 5 team seats |
+
+Prices are the annual plans shown on getblort.com. Usage is metered in credits, so the heaviest users can't run up unlimited AI costs on a flat fee. The average subscription pays **about $40 a month** (TrustMRR), and the founder says prices **have never been raised**.
+
+### Funnel
+
+Every plan starts with **a 7-day trial for $1**, so a card is on file from day one.
+
+| Stage | Number | Source |
+|---|---|---|
+| Users / past signups | about 10,000 ("10,000+ past signups") | TrustMRR listing, founder's note |
+| Active subscriptions | 175 | TrustMRR (Stripe) |
+| Paying subscribers | 151 | founder's note |
+| MRR | $6,908 | TrustMRR (Stripe) |
+
+From roughly 10,000 signups to 151 paying subscribers is **about 1.5%** (my estimate; the 10,000 is a round number). The gap between 175 active and 151 paying is most likely people still in the $1 trial (also a guess). The founder is pitching the 10,000+ past signups as a win-back list for the next owner.
+
+### Traffic source
+
+- **Self-reported channels:** organic Instagram, affiliates, influencers, content marketing, email.
+- **Paid social:** 0 ads in the Meta Ad Library for "getblort" or "Blort AI".
+- **Search:** Ahrefs domain rating 27/100 (TrustMRR listing), so SEO is modest.
+- **Not checked:** Google ads, website traffic sources.
+
+The customers are creators, and creators are also the channel: affiliates and influencers come from the same audience the product sells to.
+
+### What you could copy
+
+- **A $1 trial instead of a free plan.** It costs the user almost nothing but filters out people who would never pay, and the card is already on file.
+- **Annual plans metered in credits.** Cash up front, and a ceiling on model costs per user.
+- **Make MCP the upgrade.** The tier marked "most popular" is the one that adds MCP, sold to people who already work inside Claude or ChatGPT.
+- **Distribution through your own customers.** Affiliates and influencers drawn from the audience you sell to, instead of paid ads.
+- **What not to copy:** growth that depends on the founder's own energy. Content, affiliates and influencers all need constant work; they got Blort to $309,972, and the founder says burnout is why it is for sale.
+
+---
+
 ## The bottom line
 
 A product making $7k a month. Its core rebuilt in 45 minutes. The whole company on sale for $40k.
@@ -259,4 +307,4 @@ Would you pay $40k for Blort? And if you owned it, how would you get it growing 
 
 ---
 
-*Data collected 2026-12-20. Revenue, subscriptions, listing price and the founder's note are from Blort AI's [TrustMRR listing](https://trustmrr.com/startup/blort-ai) (Stripe-verified); features and pricing are from [getblort.com](https://getblort.com); the ad check used the [Meta Ad Library](https://www.facebook.com/ads/library/) (all regions, all ads). The peak-revenue estimate and the trial explanation for the 175 vs 151 gap are my own inferences. Rebuild timings and error rates are from the [replication log](https://github.com/robortdog/frontierbuilder-mcp/blob/teardown-mvp/teardown/REPLICATION_LOG.md).*
+*Data collected 2026-12-20. Revenue, subscriptions, listing price and the founder's note are from Blort AI's [TrustMRR listing](https://trustmrr.com/startup/blort-ai) (Stripe-verified); features and pricing are from [getblort.com](https://getblort.com); the ad check used the [Meta Ad Library](https://www.facebook.com/ads/library/) (all regions, all ads). The peak-revenue estimate and the trial explanation for the 175 vs 151 gap are my own inferences. Conversion rates are my own arithmetic. Rebuild timings and error rates are from the [replication log](https://github.com/robortdog/frontierbuilder-mcp/blob/teardown-mvp/teardown/REPLICATION_LOG.md).*

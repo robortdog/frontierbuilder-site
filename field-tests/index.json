@@ -1,20 +1,5 @@
 [
   {
-    "id": "004-blort-teardown",
-    "title": "A $7k/Month AI Tool Is Selling for $40k. I Rebuilt Its Core with Claude in 45 Minutes",
-    "date": "2026-12-20",
-    "url": "https://frontierbuilder.ai/field-tests/004-blort-teardown/",
-    "md_url": "https://frontierbuilder.ai/field-tests/004-blort-teardown/article.md",
-    "summary": "Blort AI shows $309,972 all-time revenue and $6,908 MRR on TrustMRR (Stripe-verified) and is for sale for $40,000 (0.5x revenue), with 0 Meta ads. Claude Code rebuilt its core video-teardown loop as a local MCP server in about 45 minutes for $0. The AI layer was easy; the data and product layer was not rebuilt.",
-    "cover": "https://frontierbuilder.ai/field-tests/004-blort-teardown/images/cover.png",
-    "time_spent": "~45 minutes of agent build time (Claude Code), plus an evening of research",
-    "real_cost": "$0 (local CPU, no API keys, no cloud services)",
-    "key_pitfall": "The AI wrote code for an old library API: the mcp Python SDK 2.x renamed FastMCP, and most tutorials and training data still use 1.x.",
-    "languages": [
-      "en"
-    ]
-  },
-  {
     "id": "003-mcp-audit",
     "title": "I Audited 1,000 Public MCP Servers: What Your Agent Actually Loads",
     "date": "2026-12-20",
