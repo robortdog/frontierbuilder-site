@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://frontierbuilder.ai/</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://frontierbuilder.ai/field-tests/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://frontierbuilder.ai/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://frontierbuilder.ai/field-tests/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://frontierbuilder.ai/field-tests/003-mcp-audit/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://frontierbuilder.ai/field-tests/002-agent-harness-verifier/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://frontierbuilder.ai/field-tests/001-domain-to-mcp/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://frontierbuilder.ai/tools/agent-harness-starter/</loc><lastmod>2026-12-19</lastmod></url>

@@ -6,7 +6,15 @@
     <atom:link href="https://frontierbuilder.ai/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Hands-on AI agent field tests: real time spent, real cost, real pitfalls.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 19 Dec 2026 10:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 10:00:00 GMT</lastBuildDate>
+    <item>
+      <title>I Audited 1,000 Public MCP Servers: What Your Agent Actually Loads</title>
+      <link>https://frontierbuilder.ai/field-tests/003-mcp-audit/</link>
+      <guid isPermaLink="true">https://frontierbuilder.ai/field-tests/003-mcp-audit/</guid>
+      <pubDate>Sun, 20 Dec 2026 10:00:00 GMT</pubDate>
+      <description>A random sample of 1,000 remote MCP servers from the official MCP Registry: 58.9% return their tool list without a login, the median tool list costs 1,517 tokens (p90 7,427), one catalog server returns 17,116 tools (~2.44M tokens), 76.2% use tool annotations, but 57% of tools never say when to use them.</description>
+      <enclosure url="https://frontierbuilder.ai/field-tests/003-mcp-audit/images/cover.png" length="231501" type="image/png"/>
+    </item>
     <item>
       <title>Catching a Coding Agent That Loosened Its Own Tests: A Local Harness &amp; Independent Verifier Field Test</title>
       <link>https://frontierbuilder.ai/field-tests/002-agent-harness-verifier/</link>

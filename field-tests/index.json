@@ -1,5 +1,20 @@
 [
   {
+    "id": "003-mcp-audit",
+    "title": "I Audited 1,000 Public MCP Servers: What Your Agent Actually Loads",
+    "date": "2026-12-20",
+    "url": "https://frontierbuilder.ai/field-tests/003-mcp-audit/",
+    "md_url": "https://frontierbuilder.ai/field-tests/003-mcp-audit/article.md",
+    "summary": "A random sample of 1,000 remote MCP servers from the official MCP Registry: 58.9% return their tool list without a login, the median tool list costs 1,517 tokens (p90 7,427), one catalog server returns 17,116 tools (~2.44M tokens), 76.2% use tool annotations, but 57% of tools never say when to use them.",
+    "cover": "https://frontierbuilder.ai/field-tests/003-mcp-audit/images/cover.png",
+    "time_spent": "~1 evening of building + 8 minutes of scanning + a night of checking my own numbers",
+    "real_cost": "$0 (one laptop, the public MCP Registry, no API keys)",
+    "key_pitfall": "One server can hold 68% of all the tools in your sample. Check medians before you write a headline.",
+    "languages": [
+      "en"
+    ]
+  },
+  {
     "id": "002-agent-harness-verifier",
     "title": "Catching a Coding Agent That Loosened Its Own Tests: A Local Harness & Independent Verifier Field Test",
     "title_zh": "抓包 Coding Agent 偷偷放松测试：本地 Harness 与独立 Verifier 实战复盘",

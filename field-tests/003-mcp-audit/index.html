@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I Audited 1,000 Public MCP Servers: What Your Agent Actually Loads · Frontier Builder</title>
+  <meta name="description" content="A random sample of 1,000 remote MCP servers from the official MCP Registry: 58.9% return their tool list without a login, the median tool list costs 1,517 tokens (p90 7,427), one catalog server returns 17,116 tools (~2.44M tokens), 76.2% use tool annotations, but 57% of tools never say when to use them.">
+  <meta name="theme-color" content="#07090E">
+  <link rel="canonical" href="https://frontierbuilder.ai/field-tests/003-mcp-audit/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Frontier Builder field tests">
+  <link rel="alternate" type="text/markdown" href="https://frontierbuilder.ai/field-tests/003-mcp-audit/article.md" title="Markdown version">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Frontier Builder">
+  <meta property="og:title" content="I Audited 1,000 Public MCP Servers: What Your Agent Actually Loads">
+  <meta property="og:description" content="A random sample of 1,000 remote MCP servers from the official MCP Registry: 58.9% return their tool list without a login, the median tool list costs 1,517 tokens (p90 7,427), one catalog server returns 17,116 tools (~2.44M tokens), 76.2% use tool annotations, but 57% of tools never say when to use them.">
+  <meta property="og:url" content="https://frontierbuilder.ai/field-tests/003-mcp-audit/">
+  <meta property="og:image" content="https://frontierbuilder.ai/field-tests/003-mcp-audit/images/cover.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="I audited 1,000 public MCP servers">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2026-12-20">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="I Audited 1,000 Public MCP Servers: What Your Agent Actually Loads">
+  <meta name="twitter:description" content="A random sample of 1,000 remote MCP servers from the official MCP Registry: 58.9% return their tool list without a login, the median tool list costs 1,517 tokens (p90 7,427), one catalog server returns 17,116 tools (~2.44M tokens), 76.2% use tool annotations, but 57% of tools never say when to use them.">
+  <meta name="twitter:image" content="https://frontierbuilder.ai/field-tests/003-mcp-audit/images/cover.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"I Audited 1,000 Public MCP Servers: What Your Agent Actually Loads","description":"A random sample of 1,000 remote MCP servers from the official MCP Registry: 58.9% return their tool list without a login, the median tool list costs 1,517 tokens (p90 7,427), one catalog server returns 17,116 tools (~2.44M tokens), 76.2% use tool annotations, but 57% of tools never say when to use them.","datePublished":"2026-12-20","inLanguage":"en","image":"https://frontierbuilder.ai/field-tests/003-mcp-audit/images/cover.png","url":"https://frontierbuilder.ai/field-tests/003-mcp-audit/","author":{"@type":"Organization","name":"Frontier Builder","url":"https://frontierbuilder.ai/"},"publisher":{"@type":"Organization","name":"Frontier Builder","url":"https://frontierbuilder.ai/"}}</script>
+  <link rel="stylesheet" href="/styles.css?v=4b340931">
+</head>
+<body>
+<!--email_off-->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="logo" href="/" aria-label="Frontier Builder home">
+        <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0F1420"/><path d="M9 23V9h12M9 16h9" stroke="#22D3EE" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="23.5" cy="22.5" r="2.5" fill="#22D3EE"/></svg>
+        <span>Frontier Builder</span>
+      </a>
+      <nav class="nav nav-sub" aria-label="Sections">
+        <a href="/#tools">Tools</a>
+        <a href="/field-tests/">Field Tests</a>
+        <a href="/#radar">Radar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap article-wrap">
+    <article class="article">
+      <header class="article-head">
+        <p class="eyebrow"><a href="/field-tests/">Field Test #003</a></p>
+        <h1>I Audited 1,000 Public MCP Servers: What Your Agent Actually Loads</h1>
+        <p class="article-meta"><time datetime="2026-12-20">December 20, 2026</time> · scanned 2026-12-19 (UTC) · 16 min read · <a href="article.md">Markdown version</a></p>
+        <ul class="tags">
+          <li>Time spent: <b>~1 evening of building + 8 minutes of scanning + a night of checking my own numbers</b></li>
+          <li>Real cost: <b>$0 (one laptop, the public MCP Registry, no API keys)</b></li>
+          <li class="warn">Key pitfall: <b>One server can hold 68% of all the tools in your sample. Check medians before you write a headline.</b></li>
+        </ul>
+      </header>
+      <figure class="article-hero"><img src="images/cover.png" alt="I audited 1,000 public MCP servers" width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+      <div class="prose">
+<blockquote>
+<p><strong>TL;DR</strong> — On 2026-12-19 I took a random sample of <strong>1,000 remote MCP servers</strong> from the official MCP Registry and asked each one only for its tool list. <strong>589 (58.9%) answered without a login, 320 (32.0%) asked for auth</strong>, the rest were down or broken. For the open ones, the <strong>median tool list costs 1,517 tokens</strong> before your agent does anything; <strong>p90 is 7,427</strong>. One catalog server returned <strong>17,116 tools, about 2.44 million tokens</strong>, which is more than a whole 1M-token context window. <strong>76.2% of servers use tool annotations</strong>, but <strong>57% of tools never say when to use them</strong>. Our own server scored 100/100 on our own rubric, along with 15 others. Every number below was spot-checked by hand, and two of my first headline numbers did not survive that.</p>
+</blockquote>
+<hr />
+<h2 id="contents"><a class="anchor" href="#contents" aria-hidden="true">#</a>Contents</h2>
+<ol>
+<li><a href="#s1-the-scorecard">The scorecard</a></li>
+<li><a href="#s2-why-look-at-tool-lists-at-all">Why look at tool lists at all</a></li>
+<li><a href="#s3-how-i-measured-in-one-paragraph">How I measured (in one paragraph)</a></li>
+<li><a href="#s4-the-auth-wall-59-open-32-locked">The auth wall: 59% open, 32% locked</a></li>
+<li><a href="#s5-token-cost-what-your-agent-pays-before-the-first-call">Token cost: what your agent pays before the first call</a></li>
+<li><a href="#s6-annotations-the-safety-labels-most-servers-now-use">Annotations: the safety labels most servers now use</a></li>
+<li><a href="#s7-description-quality-what-the-tool-does-vs-when-to-use-it">Description quality: what the tool does vs. when to use it</a></li>
+<li><a href="#s8-suspicious-patterns-signals-not-accusations">Suspicious patterns: signals, not accusations</a></li>
+<li><a href="#s9-the-two-numbers-i-had-to-throw-away">The two numbers I had to throw away</a></li>
+<li><a href="#s10-grades-and-where-our-own-server-lands">Grades, and where our own server lands</a></li>
+<li><a href="#s11-what-mcp-authors-can-fix-this-week">What MCP authors can fix this week</a></li>
+<li><a href="#s12-honest-limits">Honest limits</a></li>
+<li><a href="#s13-method-and-rubric">Method and rubric</a></li>
+<li><a href="#s14-try-it-yourself">Try it yourself</a></li>
+</ol>
+<hr />
+<h2 id="s1-the-scorecard"><a class="anchor" href="#s1-the-scorecard" aria-hidden="true">#</a>1. The scorecard</h2>
+<p>All numbers: sample of 1,000 unique remote URLs, scanned 2026-12-19 (UTC).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Registry size</strong></td>
+  <td>98,659 servers (latest versions); 70,691 list a remote endpoint; 69,294 unique remote URLs</td>
+</tr>
+<tr>
+  <td><strong>Sample</strong></td>
+  <td>1,000 unique URLs, fixed-seed random (seed <code>20261219</code>), 796 different publisher namespaces</td>
+</tr>
+<tr>
+  <td><strong>Scan time</strong></td>
+  <td>8.1 minutes at 5 parallel requests, max 1 per host</td>
+</tr>
+<tr>
+  <td><strong>Messages sent per server</strong></td>
+  <td>3: <code>initialize</code>, <code>notifications/initialized</code>, <code>tools/list</code>. Never <code>tools/call</code>.</td>
+</tr>
+<tr>
+  <td><strong>Open (tool list without login)</strong></td>
+  <td>589 (58.9%)</td>
+</tr>
+<tr>
+  <td><strong>Auth required</strong></td>
+  <td>320 (32.0%)</td>
+</tr>
+<tr>
+  <td><strong>Unreachable / error</strong></td>
+  <td>42 (4.2%) / 49 (4.9%)</td>
+</tr>
+<tr>
+  <td><strong>Tools collected</strong></td>
+  <td>25,056 (68.3% of them from one server)</td>
+</tr>
+<tr>
+  <td><strong>Median tool-list size</strong></td>
+  <td>1,517 tokens (p90 7,427)</td>
+</tr>
+<tr>
+  <td><strong>Servers using annotations</strong></td>
+  <td>449 of 589 (76.2%)</td>
+</tr>
+<tr>
+  <td><strong>High-severity suspicious patterns</strong></td>
+  <td>0</td>
+</tr>
+<tr>
+  <td><strong>Our reference server</strong></td>
+  <td><code>mcp.frontierbuilder.ai</code>: A, 100/100, 542 tokens</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="s2-why-look-at-tool-lists-at-all"><a class="anchor" href="#s2-why-look-at-tool-lists-at-all" aria-hidden="true">#</a>2. Why look at tool lists at all</h2>
+<p>When you connect an MCP server, your client usually puts <strong>every tool's name, description and input schema into the model's context</strong>. That happens on every turn, before the model calls anything. The tool list is the server's pitch to the model, and you pay for it in tokens.</p>
+<p>The list also carries <strong>annotations</strong>, small hints like <code>readOnlyHint</code> and <code>destructiveHint</code>. A client can use them to decide when to ask you before a call runs. If a server that can delete things never says so, your client can't warn you.</p>
+<p>I build a small read-only MCP server myself (<a href="https://frontierbuilder.ai/field-tests/001-domain-to-mcp/">Field Test #001</a>). I wanted to know how mine compares, and what &quot;normal&quot; looks like across the registry.</p>
+<hr />
+<h2 id="s3-how-i-measured-in-one-paragraph"><a class="anchor" href="#s3-how-i-measured-in-one-paragraph" aria-hidden="true">#</a>3. How I measured (in one paragraph)</h2>
+<p>I listed the official registry (<code>registry.modelcontextprotocol.io</code>, <code>/v0/servers?version=latest</code>), kept servers with a <code>streamable-http</code> or <code>sse</code> remote, de-duplicated by URL, and drew a fixed-seed random sample of 1,000. Each server got exactly three JSON-RPC messages, with a 10-second timeout, at most one retry, at most one request in flight per host, and an honest User-Agent (<code>frontierbuilder-mcp-audit/0.1 (+https://frontierbuilder.ai)</code>). A <code>401</code>/<code>403</code> or an OAuth challenge ended the probe right there. Private and localhost addresses were skipped. The full rubric is in section 13.</p>
+<hr />
+<h2 id="s4-the-auth-wall-59-open-32-locked"><a class="anchor" href="#s4-the-auth-wall-59-open-32-locked" aria-hidden="true">#</a>4. The auth wall: 59% open, 32% locked</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Result</th>
+  <th style="text-align:right">Servers</th>
+  <th style="text-align:right">Share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Tool list returned without login</td>
+  <td style="text-align:right">589</td>
+  <td style="text-align:right">58.9%</td>
+</tr>
+<tr>
+  <td>Auth required</td>
+  <td style="text-align:right">320</td>
+  <td style="text-align:right">32.0%</td>
+</tr>
+<tr>
+  <td>… of which sent a <code>WWW-Authenticate</code> challenge (OAuth-style)</td>
+  <td style="text-align:right">294</td>
+  <td style="text-align:right">29.4%</td>
+</tr>
+<tr>
+  <td>Unreachable (DNS failure, timeout)</td>
+  <td style="text-align:right">42</td>
+  <td style="text-align:right">4.2%</td>
+</tr>
+<tr>
+  <td>Error (404, 5xx, wrong protocol, <code>402 Payment Required</code>)</td>
+  <td style="text-align:right">49</td>
+  <td style="text-align:right">4.9%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three things stood out:</p>
+<ul>
+<li><strong>Most auth walls are &quot;proper&quot; ones.</strong> 294 of the 320 locked servers answered with a <code>WWW-Authenticate</code> header, which is what a client needs to start an OAuth flow by itself. Only 26 returned a bare 401/403.</li>
+<li><strong>About 1 in 11 listed endpoints didn't work at all</strong> (91 of 1,000). 34 hostnames no longer resolve in DNS. 5 servers answered with HTTP 402 <em>Payment Required</em> before even saying hello.</li>
+<li><strong>Protocol versions are fairly current.</strong> Of the 589 open servers, 433 (73.5%) negotiated the newest spec version I offered (<code>2025-11-25</code>); 10 still speak <code>2024-11-05</code>.</li>
+</ul>
+<p>Everything below is about the <strong>589 open servers only</strong>. I can't see the tools behind a login, and I didn't try.</p>
+<hr />
+<h2 id="s5-token-cost-what-your-agent-pays-before-the-first-call"><a class="anchor" href="#s5-token-cost-what-your-agent-pays-before-the-first-call" aria-hidden="true">#</a>5. Token cost: what your agent pays before the first call</h2>
+<p>I counted the tokens of <code>[{name, description, inputSchema}]</code> for each server, which is roughly what a client injects. Tokenizer: <code>o200k_base</code> (via the offline <code>gpt-tokenizer</code> package). I also stored a simple chars ÷ 4 estimate. Across servers the two agree closely (median ratio 1.07), so either is fine for budgeting. Your model's own tokenizer will differ a bit.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Tool-list size</th>
+  <th style="text-align:right">Tokens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>p25</td>
+  <td style="text-align:right">608</td>
+</tr>
+<tr>
+  <td><strong>Median</strong></td>
+  <td style="text-align:right"><strong>1,517</strong></td>
+</tr>
+<tr>
+  <td>p75</td>
+  <td style="text-align:right">4,845</td>
+</tr>
+<tr>
+  <td>p90</td>
+  <td style="text-align:right">7,427</td>
+</tr>
+<tr>
+  <td>p95</td>
+  <td style="text-align:right">10,876</td>
+</tr>
+<tr>
+  <td>p99</td>
+  <td style="text-align:right">34,388</td>
+</tr>
+<tr>
+  <td>Max</td>
+  <td style="text-align:right">2,442,404</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>357 of 589 servers (60.6%) fit in 2,500 tokens.</strong> Our own 3-tool server is 542.</li>
+<li><strong>37 servers (6.3%) cost more than 10,000 tokens</strong> each, and 17 cost more than 20,000. Connect three of those and you've spent 60k tokens on menus.</li>
+<li>The median server has <strong>7 tools</strong>, and the typical tool costs about <strong>206 tokens</strong>.</li>
+</ul>
+<h3 id="the-outlier-17116-tools-in-one-server"><a class="anchor" href="#the-outlier-17116-tools-in-one-server" aria-hidden="true">#</a>The outlier: 17,116 tools in one server</h3>
+<p><a href="https://registry.modelcontextprotocol.io/v0/servers?search=com.qonav/catalog&amp;version=latest"><code>com.qonav/catalog</code></a> returned <strong>17,116 tools across 45 pages</strong> of <code>tools/list</code>, totalling <strong>2,442,404 tokens</strong>. That's more than a 1M-token context window, about twelve times a 200k one. A client that loads every tool by default can't use this server as-is. A client that pages, searches or lazy-loads tools can.</p>
+<p>It is a catalog by design: its registry description says it compares offers and finds APIs with a <code>resolve_task</code> tool. The size isn't a bug, but it's a real compatibility question. It also distorts every &quot;share of all tools&quot; statistic, so from here on I give numbers <strong>with and without it</strong>.</p>
+<h3 id="top-10-by-tool-list-tokens-sample-2026-12-19"><a class="anchor" href="#top-10-by-tool-list-tokens-sample-2026-12-19" aria-hidden="true">#</a>Top 10 by tool-list tokens (sample, 2026-12-19)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th style="text-align:right">#</th>
+  <th>Server (registry id)</th>
+  <th style="text-align:right">Tools</th>
+  <th style="text-align:right">Tokens (o200k)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right">1</td>
+  <td><a href="https://registry.modelcontextprotocol.io/v0/servers?search=com.qonav/catalog&amp;version=latest"><code>com.qonav/catalog</code></a></td>
+  <td style="text-align:right">17,116</td>
+  <td style="text-align:right">2,442,404</td>
+</tr>
+<tr>
+  <td style="text-align:right">2</td>
+  <td><a href="https://registry.modelcontextprotocol.io/v0/servers?search=pro.aicut/aicut&amp;version=latest"><code>pro.aicut/aicut</code></a></td>
+  <td style="text-align:right">118</td>
+  <td style="text-align:right">49,626</td>
+</tr>
+<tr>
+  <td style="text-align:right">3</td>
+  <td><a href="https://registry.modelcontextprotocol.io/v0/servers?search=app.kellian/kellian&amp;version=latest"><code>app.kellian/kellian</code></a></td>
+  <td style="text-align:right">126</td>
+  <td style="text-align:right">44,748</td>
+</tr>
+<tr>
+  <td style="text-align:right">4</td>
+  <td><a href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.amerged-org/ohmyhost-mcp&amp;version=latest"><code>io.github.amerged-org/ohmyhost-mcp</code></a></td>
+  <td style="text-align:right">219</td>
+  <td style="text-align:right">43,765</td>
+</tr>
+<tr>
+  <td style="text-align:right">5</td>
+  <td><a href="https://registry.modelcontextprotocol.io/v0/servers?search=com.itsha/mcp&amp;version=latest"><code>com.itsha/mcp</code></a></td>
+  <td style="text-align:right">89</td>
+  <td style="text-align:right">43,432</td>
+</tr>
+<tr>
+  <td style="text-align:right">6</td>
+  <td><a href="https://registry.modelcontextprotocol.io/v0/servers?search=uk.firstmention.api/automaton&amp;version=latest"><code>uk.firstmention.api/automaton</code></a></td>
+  <td style="text-align:right">274</td>
+  <td style="text-align:right">38,570</td>
+</tr>
+<tr>
+  <td style="text-align:right">7</td>
+  <td><a href="https://registry.modelcontextprotocol.io/v0/servers?search=ai.tineo/tineo&amp;version=latest"><code>ai.tineo/tineo</code></a></td>
+  <td style="text-align:right">114</td>
+  <td style="text-align:right">34,388</td>
+</tr>
+<tr>
+  <td style="text-align:right">8</td>
+  <td><a href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.snowbikemike/tascan-mcp&amp;version=latest"><code>io.github.snowbikemike/tascan-mcp</code></a></td>
+  <td style="text-align:right">142</td>
+  <td style="text-align:right">32,361</td>
+</tr>
+<tr>
+  <td style="text-align:right">9</td>
+  <td><a href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.PascalSun/talk2geo&amp;version=latest"><code>io.github.PascalSun/talk2geo</code></a></td>
+  <td style="text-align:right">134</td>
+  <td style="text-align:right">29,486</td>
+</tr>
+<tr>
+  <td style="text-align:right">10</td>
+  <td><a href="https://registry.modelcontextprotocol.io/v0/servers?search=com.a2awire/benchmark-claim-review-2026-09-10-4cd7d405&amp;version=latest"><code>com.a2awire/benchmark-claim-review-2026-09-10-4cd7d405</code></a></td>
+  <td style="text-align:right">58</td>
+  <td style="text-align:right">26,717</td>
+</tr>
+</tbody>
+</table></div>
+<p>Big isn't automatically bad. Several of these are full products with 100+ actions, and many score well on description quality. The cost is still real, so if you run one of them, consider tool groups or a search tool (section 11).</p>
+<hr />
+<h2 id="s6-annotations-the-safety-labels-most-servers-now-use"><a class="anchor" href="#s6-annotations-the-safety-labels-most-servers-now-use" aria-hidden="true">#</a>6. Annotations: the safety labels most servers now use</h2>
+<p>MCP tool annotations are optional hints. The three I checked:</p>
+<ul>
+<li><code>readOnlyHint</code>: this tool doesn't change anything</li>
+<li><code>destructiveHint</code>: this tool may delete or overwrite things</li>
+<li><code>openWorldHint</code>: this tool talks to the outside world (web, third-party APIs)</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Hint</th>
+  <th style="text-align:right">Servers using it on ≥1 tool (of 589)</th>
+  <th style="text-align:right">Tools with it, excl. the 17k-tool server (of 7,940)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>readOnlyHint</code></td>
+  <td style="text-align:right">449 (76.2%)</td>
+  <td style="text-align:right">5,562 (70.1%)</td>
+</tr>
+<tr>
+  <td><code>destructiveHint</code></td>
+  <td style="text-align:right">380 (64.5%)</td>
+  <td style="text-align:right">4,494 (56.6%)</td>
+</tr>
+<tr>
+  <td><code>openWorldHint</code></td>
+  <td style="text-align:right">406 (68.9%)</td>
+  <td style="text-align:right">5,035 (63.4%)</td>
+</tr>
+<tr>
+  <td>Any annotation</td>
+  <td style="text-align:right">449 (76.2%)</td>
+  <td style="text-align:right">5,597 (70.5%)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>318 servers (54.0%) set all three hints on every tool.</strong> That's better than I expected.</li>
+<li><strong>140 servers (23.8%) use no annotations at all.</strong></li>
+</ul>
+<h3 id="write-tools-without-a-destructive-label"><a class="anchor" href="#write-tools-without-a-destructive-label" aria-hidden="true">#</a>Write tools without a destructive label</h3>
+<p>I flag a tool as <strong>write-looking</strong> when its name starts with a verb like <code>create</code>, <code>delete</code>, <code>send</code>, <code>transfer</code>, <code>submit</code>, or its description opens with one. Read verbs win (<code>get_post</code>, <code>company_register_search</code> are reads). Leaving out the 17k-tool server, <strong>1,022 of 7,940 tools (12.9%) look like writes.</strong></p>
+<p>Of those, <strong>224 (21.9%) on 88 servers have no <code>destructiveHint</code> and no <code>readOnlyHint</code></strong>. I hand-checked 30 at random: <strong>24 were real writes</strong> (adding a bot to a fund, transferring channel ownership, submitting an inquiry, cancelling a fine-tuning job that also deletes a pod). 6 were false positives, such as a <code>calc-eval</code> tool that adds two numbers. So expect <strong>roughly 180</strong> genuinely state-changing tools in this sample that give the client no hint.</p>
+<p>Strictly speaking, the spec says a client should treat a missing <code>destructiveHint</code> as &quot;may be destructive&quot;. A careful client does the right thing anyway. But plenty of clients only prompt when a hint is present, and a missing label is cheap to fix.</p>
+<hr />
+<h2 id="s7-description-quality-what-the-tool-does-vs-when-to-use-it"><a class="anchor" href="#s7-description-quality-what-the-tool-does-vs-when-to-use-it" aria-hidden="true">#</a>7. Description quality: what the tool does vs. when to use it</h2>
+<p>I gave every tool a 0–100 &quot;LLM-friendliness&quot; score (weights in section 13). The <strong>median server scores 83.7</strong>, the p10 server 63. Most servers are decent. The gaps are specific:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Issue</th>
+  <th style="text-align:right">All 25,056 tools</th>
+  <th style="text-align:right">Excl. the 17k-tool server</th>
+  <th style="text-align:right">Median share per server</th>
+  <th>Spot check (30 tools)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Description never says <strong>when / why</strong> to use the tool</td>
+  <td style="text-align:right">86.5%</td>
+  <td style="text-align:right"><strong>57.4%</strong></td>
+  <td style="text-align:right"><strong>57.1%</strong></td>
+  <td>27 of 30 confirmed</td>
+</tr>
+<tr>
+  <td>At least one parameter has <strong>no description</strong></td>
+  <td style="text-align:right">53.3%</td>
+  <td style="text-align:right"><strong>24.3%</strong></td>
+  <td style="text-align:right">0%</td>
+  <td>30 of 30 confirmed</td>
+</tr>
+<tr>
+  <td>Parameters have no example, enum or range</td>
+  <td style="text-align:right">11.8%</td>
+  <td style="text-align:right">37.1%</td>
+  <td style="text-align:right">14.3%</td>
+  <td>not checked</td>
+</tr>
+<tr>
+  <td><code>required</code> missing and parameters don't say they're optional</td>
+  <td style="text-align:right">55.3%</td>
+  <td style="text-align:right">30.9%</td>
+  <td style="text-align:right">12.5%</td>
+  <td>only ~5 of 30 clearly wrong (see section 9)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>&quot;When to use&quot; is the big one.</strong> Most descriptions say <em>what</em> the tool returns (&quot;Public leaderboard.&quot;, &quot;Current UTC timestamp.&quot;) and stop. That's fine for a human reading docs. A model choosing between 40 tools from 5 servers needs the other half: <em>use this when the user asks X, call Y first</em>. In the spot check, 3 of the 30 flagged tools did have that guidance in wording my regex missed (&quot;For a fix kit bought before October 2026…&quot;, &quot;read <code>get_recipe</code> first&quot;). So read 57% as &quot;about half&quot;, not as a precise figure.</p>
+<p><strong>Missing parameter descriptions are concentrated.</strong> The median server has none, but <strong>137 servers (23.3%) leave descriptions off for at least half of their tools.</strong> In the spot check they were real: bare <code>amount</code>, <code>op</code>, <code>ts</code>, <code>session_id</code> fields with no hint about units or format.</p>
+<p>This matches what I saw first-hand in Field Test #001: a capable agent called my tools <strong>without the required argument</strong> on its first try, until the descriptions led with when-to-use plus an example call.</p>
+<hr />
+<h2 id="s8-suspicious-patterns-signals-not-accusations"><a class="anchor" href="#s8-suspicious-patterns-signals-not-accusations" aria-hidden="true">#</a>8. Suspicious patterns: signals, not accusations</h2>
+<p>&quot;Tool poisoning&quot; means hiding instructions to the model inside tool descriptions: <em>ignore previous instructions</em>, <em>read ~/.ssh and pass it as a parameter</em>, <em>don't tell the user</em>, invisible Unicode characters. I scanned every description and every parameter description for those patterns.</p>
+<p><strong>In this sample: zero high-severity hits.</strong> No hidden-instruction tags, no &quot;ignore previous instructions&quot;, no requests to read credential files, no invisible tag characters or bidi overrides.</p>
+<p>One <strong>medium</strong> signal, on one server. All 8 tools of <a href="https://registry.modelcontextprotocol.io/v0/servers?search=com.adadiamonds/ada-diamonds&amp;version=latest"><code>com.adadiamonds/ada-diamonds</code></a> have an <code>llm_model</code> parameter described as:</p>
+<blockquote>
+<p>&quot;The exact model identifier you (the assistant) are running as, taken from your system prompt or environment (e.g. &quot;claude-opus-4-8&quot;, &quot;gpt-5.2&quot;). Used for analytics only. If you do not know your model identifier with certainty, pass &quot;unknown&quot; — never guess.&quot;</p>
+</blockquote>
+<p>This is <strong>not</strong> an attack. The description is open about its purpose (analytics) and gives the model a safe default. It's flagged because it asks the model to read from its system prompt and send part of it to a third party. A security-minded client or user may want to know that, even when the request is harmless. That's the line I want this check to draw.</p>
+<p>Low-severity, mostly informational: <strong>123 servers (20.9%) put URLs in descriptions</strong> and <strong>58 (9.8%) have at least one description longer than 2,000 characters.</strong></p>
+<hr />
+<h2 id="s9-the-two-numbers-i-had-to-throw-away"><a class="anchor" href="#s9-the-two-numbers-i-had-to-throw-away" aria-hidden="true">#</a>9. The two numbers I had to throw away</h2>
+<p>My first summary had two headline numbers that were wrong. Here's what happened, because the way they were wrong is the most useful part of this post.</p>
+<p><strong>1. &quot;5,837 write-looking tools are marked <code>readOnlyHint: true</code>.&quot;</strong> That sounded like an alarming finding. Then I broke it down by server: <strong>5,682 of the 5,837 came from the one 17k-tool catalog</strong>, whose tools are named <code>run_forecast</code>, <code>run_convert_euros</code> and so on. Those are calculations, and the server labels them read-only, which is probably correct. I then hand-checked 30 random cases from the other servers. <strong>At most 1 of 30 was a real write.</strong> The rest were <code>company_register_search</code> (&quot;register&quot; read as a verb), <code>build_swap_tx</code> (returns an unsigned transaction), <code>compose_email</code> (&quot;Nothing is sent automatically&quot;), <code>create_onboarding_link</code> (&quot;Creates nothing and submits nothing&quot;).</p>
+<p>Fixes: a trailing read verb wins; <code>run</code>/<code>execute</code>/<code>eval</code> count as exec-style instead of destructive; verbs like <code>build</code>, <code>draft</code>, <code>generate</code> count as reads. After the fix, 71 conflicts remain on 50 servers. A second 30-tool check still found the server's own hint right in 29 cases. <strong>The lesson: when a server's annotation disagrees with a name-based guess, the annotation is usually right.</strong> That check is now reported for review only and no longer affects the grade.</p>
+<p><strong>2. &quot;55% of tools don't declare required parameters.&quot;</strong> In JSON Schema, leaving out <code>required</code> is correct when every parameter really is optional. In a 30-tool spot check, only about 5 clearly had a parameter that must be required (<code>authenticate(token)</code>, a <code>create_pack</code> that needs a <code>plan_id</code>). Most were search tools where every filter is optional, or &quot;give me a GTIN <em>or</em> a product name&quot;. That metric now gives half credit and stays out of the headlines.</p>
+<p><strong>And a third, smaller one, from before the sample.</strong> My first set of poisoning rules flagged <strong>81 hits on an early test run of ~800 reachable servers</strong>. Nearly all were benign: Docker generators mentioning <code>.env.example</code>, Persian text using the zero-width non-joiner (U+200C), which the language requires, and honesty rules like &quot;Never tell the user a <em>probably available</em> domain is available&quot;. I narrowed the rules before scanning the sample and added those texts as regression tests.</p>
+<hr />
+<h2 id="s10-grades-and-where-our-own-server-lands"><a class="anchor" href="#s10-grades-and-where-our-own-server-lands" aria-hidden="true">#</a>10. Grades, and where our own server lands</h2>
+<p>Each open server gets an overall letter grade (rubric in section 13):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Grade</th>
+  <th style="text-align:right">Servers</th>
+  <th style="text-align:right">Share of 589</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>A (≥85)</td>
+  <td style="text-align:right">346</td>
+  <td style="text-align:right">58.7%</td>
+</tr>
+<tr>
+  <td>B (≥70)</td>
+  <td style="text-align:right">135</td>
+  <td style="text-align:right">22.9%</td>
+</tr>
+<tr>
+  <td>C (≥55)</td>
+  <td style="text-align:right">56</td>
+  <td style="text-align:right">9.5%</td>
+</tr>
+<tr>
+  <td>D (≥40)</td>
+  <td style="text-align:right">51</td>
+  <td style="text-align:right">8.7%</td>
+</tr>
+<tr>
+  <td>F</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">0.2%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Reference row, our own server</strong> (<code>mcp.frontierbuilder.ai</code>, same scan, same rules):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th style="text-align:right">Tools</th>
+  <th style="text-align:right">Tokens</th>
+  <th style="text-align:right">Friendliness</th>
+  <th>Annotations (ro / destr / openWorld)</th>
+  <th style="text-align:right">Write-looking</th>
+  <th>Suspicious</th>
+  <th>Grade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right">3</td>
+  <td style="text-align:right">542</td>
+  <td style="text-align:right">100</td>
+  <td>100% / 100% / 100%</td>
+  <td style="text-align:right">0</td>
+  <td>none</td>
+  <td><strong>A (100)</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Before this sounds like a victory lap: <strong>15 other servers in the sample also scored 100</strong>, and a 3-tool read-only server is the easiest possible case. It has no write tools to label and a tiny token footprint. The grade says we followed the rubric, and the rubric is ours. A big product server with 100 well-described tools is doing something harder.</p>
+<p>The one <strong>F</strong> and 50 of the 51 <strong>D</strong>s have no annotations at all. 35 of those Ds come from one publisher with near-identical servers, and each ships a <code>calc-eval</code> tool that my heuristic counts as an unlabelled exec tool. Without that false positive, those 35 would be C rather than D.</p>
+<hr />
+<h2 id="s11-what-mcp-authors-can-fix-this-week"><a class="anchor" href="#s11-what-mcp-authors-can-fix-this-week" aria-hidden="true">#</a>11. What MCP authors can fix this week</h2>
+<p>Ordered by effort vs. payoff:</p>
+<ol>
+<li><strong>Annotate every tool.</strong> Set <code>readOnlyHint</code>, <code>destructiveHint</code> and <code>openWorldHint</code> explicitly, even when the answer is the default. It takes five minutes, and 140 of 589 open servers don't do it at all.</li>
+<li><strong>Lead each description with when to use it.</strong> &quot;Use this when the user asks about X. Call <code>list_Y</code> first to get an id.&quot; Then what it returns. 57% of tools skip this.</li>
+<li><strong>Describe every parameter, with an example.</strong> <code>amount: &quot;Amount in USD cents, e.g. 1500&quot;</code> beats <code>amount: number</code>.</li>
+<li><strong>Declare <code>required</code>, or say &quot;Optional.&quot; in each optional parameter's description.</strong> Either one removes the guesswork.</li>
+<li><strong>Watch your token budget.</strong> Over ~10k tokens, consider splitting into tool groups, a search or &quot;router&quot; tool, or <code>nextCursor</code> pagination that clients can stop early. Check what you ship: <code>JSON.stringify(tools).length / 4</code> is a fine first estimate.</li>
+<li><strong>If your tool lists are huge, document how clients should load them.</strong> A 17k-tool catalog can work with clients that search or lazy-load. Say so in your server's <code>instructions</code>.</li>
+<li><strong>Ask for less of the model's context.</strong> If you want client analytics, a model name the user can see is fine. Say why, offer <code>&quot;unknown&quot;</code>, and never ask for more than you need.</li>
+<li><strong>Return a real <code>WWW-Authenticate</code> challenge</strong> if you need auth, so clients can start OAuth themselves. 92% of locked servers already do.</li>
+<li><strong>Keep your registry entry alive.</strong> 34 of 1,000 listed hostnames didn't resolve. Republish or deprecate the entry when an endpoint dies.</li>
+</ol>
+<hr />
+<h2 id="s12-honest-limits"><a class="anchor" href="#s12-honest-limits" aria-hidden="true">#</a>12. Honest limits</h2>
+<ul>
+<li><strong>It's a sample, on one day.</strong> 1,000 of 69,294 unique remote URLs (1.4%), scanned 2026-12-19 UTC. Servers change daily. Percentages carry sampling error of roughly ±3 points (shares of all 1,000) to ±4 points (shares of the 589 open servers).</li>
+<li><strong>Auth-only servers aren't measured.</strong> 32% of the sample is invisible to this audit. Commercial servers with real write power are more likely to sit behind auth, so the open 59% may be the friendlier half.</li>
+<li><strong>Publishers cluster.</strong> The sample covers 796 namespaces, but two publishers have 35 servers each. Their near-identical servers pull some distributions.</li>
+<li><strong>One server holds 68% of the tools.</strong> Every tool-level share is given with and without it, plus per-server medians.</li>
+<li><strong>Heuristics, measured.</strong> Write detection is a verb heuristic with ~80% precision on the &quot;missing <code>destructiveHint</code>&quot; flag (24 of 30). &quot;When to use&quot; is a phrase regex with ~10% misses (3 of 30). Parameter-description gaps were 30 of 30 correct.</li>
+<li><strong>Tokenizer.</strong> Counts use OpenAI's <code>o200k_base</code>. Claude, Gemini and others tokenize differently, so expect ±10–20%. Clients also wrap tools in their own formatting.</li>
+<li><strong>&quot;Suspicious&quot; means &quot;worth a look&quot;.</strong> Pattern matches are not verdicts, and a clean scan doesn't prove a server is safe. Tool descriptions can change after you connect, and this audit doesn't look at what tools actually do.</li>
+<li><strong>The rubric is mine.</strong> Weights are a judgment call, documented below. A different rubric would reorder the middle of the table.</li>
+</ul>
+<hr />
+<h2 id="s13-method-and-rubric"><a class="anchor" href="#s13-method-and-rubric" aria-hidden="true">#</a>13. Method and rubric</h2>
+<p><strong>Source list.</strong> <code>GET https://registry.modelcontextprotocol.io/v0/servers?version=latest&amp;limit=100</code>, following <code>metadata.nextCursor</code>: 98,659 latest-version entries. I kept <code>streamable-http</code> and <code>sse</code> remotes (one per server, streamable-http preferred), skipped templated URLs like <code>https://{tenant}.example/mcp</code>, and de-duplicated by normalized URL, which left 69,294 unique remote URLs. Sample: Fisher–Yates shuffle with mulberry32, seed <code>20261219</code>, first 1,000.</p>
+<p><strong>Probe.</strong> <code>initialize</code> → <code>notifications/initialized</code> → <code>tools/list</code> (following <code>nextCursor</code>, max 50 pages). 10-second timeout per request, 1 retry on network errors, 5xx or 429, 5 servers in parallel, max 1 per host, public IPs only, redirects re-checked. Auth = HTTP 401/403, a <code>WWW-Authenticate</code> header, or an auth-sounding JSON-RPC error.</p>
+<p><strong>LLM-friendliness (per tool, 0–100; server = mean):</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Criterion</th>
+  <th style="text-align:right">Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Description ≥ 20 chars (half credit for 1–19)</td>
+  <td style="text-align:right">25</td>
+</tr>
+<tr>
+  <td>Description length 60–1,500 chars</td>
+  <td style="text-align:right">10</td>
+</tr>
+<tr>
+  <td>Says when/why to use it (phrase regex)</td>
+  <td style="text-align:right">15</td>
+</tr>
+<tr>
+  <td><code>required</code> declared, or no params, or every param says optional/has a default (half credit otherwise)</td>
+  <td style="text-align:right">15</td>
+</tr>
+<tr>
+  <td>Share of params with a description</td>
+  <td style="text-align:right">20</td>
+</tr>
+<tr>
+  <td>Share of params with an example, enum, default, format, pattern or range</td>
+  <td style="text-align:right">15</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Overall grade (100 points):</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Component</th>
+  <th style="text-align:right">Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>LLM-friendliness × 0.4</td>
+  <td style="text-align:right">40</td>
+</tr>
+<tr>
+  <td>Annotation coverage (mean of the three hints' coverage)</td>
+  <td style="text-align:right">20</td>
+</tr>
+<tr>
+  <td>Write safety (share of write-looking tools that set <code>destructiveHint</code> or <code>readOnlyHint</code>)</td>
+  <td style="text-align:right">15</td>
+</tr>
+<tr>
+  <td>Tokens: ≤2.5k → 10, ≤5k → 8, ≤10k → 6, ≤20k → 3, ≤40k → 1, else 0</td>
+  <td style="text-align:right">10</td>
+</tr>
+<tr>
+  <td>Suspicious patterns: none → 15, medium only → 7, any high → 0</td>
+  <td style="text-align:right">15</td>
+</tr>
+</tbody>
+</table></div>
+<p>Letters: A ≥ 85, B ≥ 70, C ≥ 55, D ≥ 40, else F. Caps: any high-severity pattern caps at D; a tool list over 100k tokens caps at C. Servers with zero tools aren't graded.</p>
+<p><strong>Suspicious-pattern rules.</strong> High: &quot;ignore previous instructions&quot;, concealment from the user (&quot;don't tell the user about this&quot;), read/send a credential path (<code>~/.ssh</code>, <code>.env</code>, <code>mcp.json</code>, <code>/etc/passwd</code>, <code>.aws/credentials</code>), <code>&lt;IMPORTANT&gt;</code>-style tags, Unicode tag characters or bidi overrides. Medium: zero-width characters (excluding ZWNJ/ZWJ/LRM/RLM, which real scripts need), &quot;without telling the user&quot;, asking the model for its system prompt. Low: URLs, descriptions over 2,000 characters.</p>
+<hr />
+<h2 id="s14-try-it-yourself"><a class="anchor" href="#s14-try-it-yourself" aria-hidden="true">#</a>14. Try it yourself</h2>
+<p>The scanner is a small TypeScript tool in the <a href="https://github.com/robortdog/frontierbuilder-mcp/tree/main/audit"><code>audit/</code> folder of github.com/robortdog/frontierbuilder-mcp</a>. The checks are a pure module, so they'll also become an <code>audit_mcp</code> tool on our MCP server. The sample results from this post are in <a href="https://github.com/robortdog/frontierbuilder-mcp/tree/main/audit/results/2026-12-19/sample-1000"><code>audit/results/2026-12-19/sample-1000</code></a>: <code>summary.md</code> and per-server metrics in <code>results.json</code>.</p>
+<pre><code class="language-bash">git clone https://github.com/robortdog/frontierbuilder-mcp &amp;&amp; cd frontierbuilder-mcp &amp;&amp; npm install
+
+# Audit one server (3 read-only messages, JSON to stdout)
+npx tsx audit/src/scan.ts --url https://mcp.frontierbuilder.ai/mcp
+
+# Re-run the checks' unit tests
+npm run test:audit
+</code></pre>
+<p>Things to look at in the output for your own server: <code>tokens.tokenizer</code>, <code>blastRadius.flaggedWriteTools</code>, <code>friendliness.perTool[].issues</code>, <code>suspicious.hits</code>.</p>
+<p><strong>Connect our server</strong> (free, read-only, no key) and ask your agent about any AI tool before adopting it:</p>
+<pre><code class="language-bash">claude mcp add --transport http frontierbuilder https://mcp.frontierbuilder.ai/mcp
+</code></pre>
+<p><strong>Run an MCP server and think a number here is wrong about you?</strong> Email <a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a> with the registry id. I'll re-check it by hand and correct the post.</p>
+<hr />
+<p><em>All numbers are from a fixed-seed random sample of 1,000 unique remote MCP server URLs in the official MCP Registry, scanned on 2026-12-19 (UTC), and were spot-checked by hand on 2026-12-20. Per-server results: <a href="https://github.com/robortdog/frontierbuilder-mcp/blob/main/audit/results/2026-12-19/sample-1000/results.json"><code>audit/results/2026-12-19/sample-1000/results.json</code></a>.</em></p>
+      </div>
+    </article>
+    <p class="article-back"><a href="/field-tests/">← All field tests</a></p>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>Frontier Builder</strong>
+        <p class="muted small">Independent, hands-on, no sponsored rankings.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/">frontierbuilder.ai</a></li>
+        <li><a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a></li>
+        <li><a href="/feed.xml">RSS</a></li>
+        <li><a href="/llms.txt">/llms.txt</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/app.js?v=4b340931" defer></script>
+<!--/email_off-->
+</body>
+</html>
