@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A $7k/Month AI Tool Is Selling for $40k. I Rebuilt Its Core with Claude in 45 Minutes · Frontier Builder</title>
+  <meta name="description" content="Blort AI shows $309,972 all-time revenue and $6,908 MRR on TrustMRR (Stripe-verified) and is for sale for $40,000 (0.5x revenue), with 0 Meta ads. Claude Code rebuilt its core video-teardown loop as a local MCP server in about 45 minutes for $0. The AI layer was easy; the data and product layer was not rebuilt.">
+  <meta name="theme-color" content="#07090E">
+  <link rel="canonical" href="https://frontierbuilder.ai/field-tests/004-blort-teardown/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Frontier Builder field tests">
+  <link rel="alternate" type="text/markdown" href="https://frontierbuilder.ai/field-tests/004-blort-teardown/article.md" title="Markdown version">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Frontier Builder">
+  <meta property="og:title" content="A $7k/Month AI Tool Is Selling for $40k. I Rebuilt Its Core with Claude in 45 Minutes">
+  <meta property="og:description" content="Blort AI shows $309,972 all-time revenue and $6,908 MRR on TrustMRR (Stripe-verified) and is for sale for $40,000 (0.5x revenue), with 0 Meta ads. Claude Code rebuilt its core video-teardown loop as a local MCP server in about 45 minutes for $0. The AI layer was easy; the data and product layer was not rebuilt.">
+  <meta property="og:url" content="https://frontierbuilder.ai/field-tests/004-blort-teardown/">
+  <meta property="og:image" content="https://frontierbuilder.ai/field-tests/004-blort-teardown/images/cover.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="A $7k/month AI tool selling for $40k; I rebuilt its core with Claude in 45 minutes">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2026-12-20">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@fbuilder_ai">
+  <meta name="twitter:creator" content="@fbuilder_ai">
+  <meta name="twitter:title" content="A $7k/Month AI Tool Is Selling for $40k. I Rebuilt Its Core with Claude in 45 Minutes">
+  <meta name="twitter:description" content="Blort AI shows $309,972 all-time revenue and $6,908 MRR on TrustMRR (Stripe-verified) and is for sale for $40,000 (0.5x revenue), with 0 Meta ads. Claude Code rebuilt its core video-teardown loop as a local MCP server in about 45 minutes for $0. The AI layer was easy; the data and product layer was not rebuilt.">
+  <meta name="twitter:image" content="https://frontierbuilder.ai/field-tests/004-blort-teardown/images/cover.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"A $7k/Month AI Tool Is Selling for $40k. I Rebuilt Its Core with Claude in 45 Minutes","description":"Blort AI shows $309,972 all-time revenue and $6,908 MRR on TrustMRR (Stripe-verified) and is for sale for $40,000 (0.5x revenue), with 0 Meta ads. Claude Code rebuilt its core video-teardown loop as a local MCP server in about 45 minutes for $0. The AI layer was easy; the data and product layer was not rebuilt.","datePublished":"2026-12-20","inLanguage":"en","image":"https://frontierbuilder.ai/field-tests/004-blort-teardown/images/cover.png","url":"https://frontierbuilder.ai/field-tests/004-blort-teardown/","author":{"@type":"Organization","name":"Frontier Builder","url":"https://frontierbuilder.ai/"},"publisher":{"@type":"Organization","name":"Frontier Builder","url":"https://frontierbuilder.ai/"}}</script>
+  <link rel="stylesheet" href="/styles.css?v=d60dddf2">
+</head>
+<body>
+<!--email_off-->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="logo" href="/" aria-label="Frontier Builder home">
+        <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0F1420"/><path d="M9 23V9h12M9 16h9" stroke="#22D3EE" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="23.5" cy="22.5" r="2.5" fill="#22D3EE"/></svg>
+        <span>Frontier Builder</span>
+      </a>
+      <nav class="nav nav-sub" aria-label="Sections">
+        <a href="/#tools">Tools</a>
+        <a href="/field-tests/">Field Tests</a>
+        <a href="/guides/">Guides</a>
+        <a href="/#radar">Radar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap article-wrap">
+    <article class="article">
+      <header class="article-head">
+        <p class="eyebrow"><a href="/field-tests/">Field Test #004</a></p>
+        <h1>A $7k/Month AI Tool Is Selling for $40k. I Rebuilt Its Core with Claude in 45 Minutes</h1>
+        <p class="article-meta"><time datetime="2026-12-20">December 20, 2026</time> · data collected 2026-12-20 · 11 min read · <a href="article.md">Markdown version</a></p>
+        <ul class="tags">
+          <li>Time spent: <b>~45 minutes of agent build time (Claude Code), plus an evening of research</b></li>
+          <li>Real cost: <b>$0 (local CPU, no API keys, no cloud services)</b></li>
+          <li class="warn">Key pitfall: <b>The AI wrote code for an old library API: the mcp Python SDK 2.x renamed FastMCP, and most tutorials and training data still use 1.x.</b></li>
+        </ul>
+      </header>
+      <figure class="article-hero"><img src="images/cover.png" alt="A $7k/month AI tool selling for $40k; I rebuilt its core with Claude in 45 minutes" width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+      <div class="prose">
+<blockquote>
+<p><strong>TL;DR</strong> — Blort AI turns short-form videos into something an LLM can read, then writes new scripts in your voice. On TrustMRR, where revenue is verified through Stripe, it shows <strong>$309,972 in all-time revenue, $6,908 MRR and 175 active subscriptions</strong>, and it is <strong>for sale for $40,000 (0.5× revenue)</strong>. My own math says revenue has likely passed its peak, and the <strong>Meta Ad Library shows 0 ads</strong> for it, so its users came from content and affiliates, not paid ads. Then I had Claude Code rebuild the core loop (transcript, keyframes, structure breakdown) as a local MCP server: <strong>about 45 minutes, $0, ~450 lines of Python</strong>. The AI layer took 45 minutes. The data and product layer, which is where Blort's value is, wasn't rebuilt at all.</p>
+</blockquote>
+<p><em>Data collected 2026-12-20. Revenue figures are from <a href="https://trustmrr.com/startup/blort-ai">TrustMRR</a> (verified through the Stripe API). Anything marked "my estimate" is my own arithmetic.</em></p>
+<hr />
+<h2 id="contents"><a class="anchor" href="#contents" aria-hidden="true">#</a>Contents</h2>
+<ol>
+<li><a href="#s1-the-product-what-blort-ai-is">The product: what Blort AI is</a></li>
+<li><a href="#s2-the-books-what-the-numbers-say">The books: what the numbers say</a></li>
+<li><a href="#s3-the-rebuild-claude-code-45-minutes">The rebuild: Claude Code, 45 minutes</a></li>
+<li><a href="#s4-what-this-means-if-you-build-ai-products">What this means if you build AI products</a></li>
+<li><a href="#s5-try-it-yourself">Try it yourself</a></li>
+</ol>
+<hr />
+<h2 id="s1-the-product-what-blort-ai-is"><a class="anchor" href="#s1-the-product-what-blort-ai-is" aria-hidden="true">#</a>1. The product: what Blort AI is</h2>
+<p>Anyone who makes short videos knows this routine: you see a video blow up, you pause it, scrub back, write down what it said in the first three seconds, and work out how to do your own version.</p>
+<p>Someone turned that routine into a product, made $310k with it in under two years, and is now selling it for $40k.</p>
+<h3 id="in-one-line"><a class="anchor" href="#in-one-line" aria-hidden="true">#</a>In one line</h3>
+<p>Blort's tagline is "Your content brain, trained on what works."</p>
+<p>In plain terms: <strong>drop in your videos and your competitors' videos, and AI works out why they took off, then writes new scripts that sound like you.</strong></p>
+<h3 id="the-problem-it-solves"><a class="anchor" href="#the-problem-it-solves" aria-hidden="true">#</a>The problem it solves</h3>
+<p>LLMs are good at writing scripts, but they <strong>can't watch a video</strong>. Paste an Instagram Reel link into ChatGPT and it can't open it, let alone tell you what happens in the first three seconds.</p>
+<p>So creators used to do it by hand: copy the video's words out line by line and paste them into the AI. Blort automates that step. <strong>It downloads the video, transcribes it, analyses the visuals, and feeds all of it to the AI as context.</strong></p>
+<h3 id="features"><a class="anchor" href="#features" aria-hidden="true">#</a>Features</h3>
+<p>From Blort's website (<a href="https://getblort.com">getblort.com</a>) and its TrustMRR listing:</p>
+<ul>
+<li><strong>Infinite canvas</strong>: pin videos like sticky notes, group them by hook type or video format, add notes next to them.</li>
+<li><strong>One-click outliers</strong>: enter an account and it pulls that account's 10 highest-performing "outlier" videos onto the canvas.</li>
+<li><strong>Multiple models</strong>: switch between Claude, GPT and Gemini on the same canvas without losing context.</li>
+<li><strong>Brand guidelines</strong>: upload your tone and style docs so the scripts sound like you.</li>
+<li><strong>Chrome extension</strong>: save a good video to your canvas in one click while scrolling Instagram.</li>
+<li><strong>MCP + API</strong>: paste a Reels link inside Claude or ChatGPT and get the transcript, hook and stats.</li>
+<li><strong>Team collaboration</strong>: several people editing one canvas in real time, in 6 languages.</li>
+</ul>
+<p>A case study on the site says one creator <strong>cut editing time per video from an hour to 5–15 minutes</strong>.</p>
+<h3 id="pricing"><a class="anchor" href="#pricing" aria-hidden="true">#</a>Pricing</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Plan</th>
+<th>Price</th>
+<th>Credits</th>
+<th>Main difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Creator</td>
+<td>$299/year (about $25/month)</td>
+<td>8,000/month</td>
+<td>Core features</td>
+</tr>
+<tr>
+<td>Creator Pro (marked "most popular")</td>
+<td>$399/year (about $33/month)</td>
+<td>16,000/month</td>
+<td>Adds MCP and priority support</td>
+</tr>
+<tr>
+<td>Business</td>
+<td>$4,380/year (about $365/month)</td>
+<td>24,000/month</td>
+<td>5 team seats</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every plan has a <strong>7-day trial for $1</strong>.</p>
+<h3 id="who-uses-it"><a class="anchor" href="#who-uses-it" aria-hidden="true">#</a>Who uses it</h3>
+<p>The self-reported audience on TrustMRR: <strong>content creators and personal brands with 3k to 500k followers</strong>. B2C, about 10,000 users in total, and the average subscription pays about $40 a month.</p>
+<p>The team is 2–5 people, <strong>bootstrapped</strong>, launched in January 2025. The stack is about as standard as it gets: Next.js + PostgreSQL + Redis, deployed on Vercel / AWS / Google Cloud, with models from OpenAI and Anthropic.</p>
+<hr />
+<h2 id="s2-the-books-what-the-numbers-say"><a class="anchor" href="#s2-the-books-what-the-numbers-say" aria-hidden="true">#</a>2. The books: what the numbers say</h2>
+<h3 id="the-headline-numbers"><a class="anchor" href="#the-headline-numbers" aria-hidden="true">#</a>The headline numbers</h3>
+<p>TrustMRR is a marketplace for buying and selling small internet businesses. What sets it apart: <strong>revenue is pulled straight from the Stripe API</strong>, not from screenshots.</p>
+<p>Blort's page shows:</p>
+<ul>
+<li>All-time revenue: <strong>$309,972</strong></li>
+<li>Current monthly recurring revenue (MRR): <strong>$6,908</strong></li>
+<li>Active subscriptions: <strong>175</strong></li>
+<li>Last 30 days: about $7,000 (the page shows $7,045 in its title and $6,868 elsewhere), <strong>up 27%</strong> on the previous 30 days</li>
+</ul>
+<p>On those numbers alone, this is the classic indie-hacker success story: two people, no funding, $7k a month.</p>
+<h3 id="finding-1-its-a-fire-sale"><a class="anchor" href="#finding-1-its-a-fire-sale" aria-hidden="true">#</a>Finding 1: it's a fire sale</h3>
+<p>The same page says <strong>the business is for sale, asking $40,000, or 0.5× revenue</strong>. 754 people have viewed the listing and 6 buyers are interested.</p>
+<p>The founder's note, paraphrased:</p>
+<blockquote>
+<p>I'm selling because I'm burned out, not because the product isn't working. 151 paying subscribers, about 5 hours a week of maintenance, 10,000+ past signups you can win back, and prices have never been raised. Priced at 0.5× for a quick sale.</p>
+</blockquote>
+<p>At the current MRR, annual revenue is about $83k. At a $40k asking price, <strong>less than six months of revenue buys the whole company</strong>. Small SaaS businesses usually trade at a few times annual profit, so this is clearly a discount sale.</p>
+<h3 id="finding-2-revenue-has-probably-peaked-my-estimate"><a class="anchor" href="#finding-2-revenue-has-probably-peaked-my-estimate" aria-hidden="true">#</a>Finding 2: revenue has probably peaked (my estimate)</h3>
+<ul>
+<li>January 2025 to now is about 23 months. $310k over that span → <strong>about $13,500 a month on average</strong>.</li>
+<li>Today's MRR is $6,900 → <strong>roughly half that average</strong>.</li>
+</ul>
+<p>So it has had much better months than this one. The recent "+27%" looks more like a bounce off a low than steady growth.</p>
+<p>(This is my estimate from two public numbers. The TrustMRR page doesn't show the full revenue history.)</p>
+<h3 id="finding-3-it-isnt-running-meta-ads"><a class="anchor" href="#finding-3-it-isnt-running-meta-ads" aria-hidden="true">#</a>Finding 3: it isn't running Meta ads</h3>
+<p>When people see "thousands of dollars a month", the first question is usually: did they just buy the growth with ads?</p>
+<p>I checked the <strong><a href="https://www.facebook.com/ads/library/">Meta Ad Library</a></strong>, where every Facebook and Instagram ad is public (all regions, all ad types):</p>
+<ul>
+<li>Exact search for "getblort": <strong>0 results</strong></li>
+<li>Exact search for "Blort AI": <strong>0 results</strong></li>
+</ul>
+<p>That matches the acquisition channels Blort reports: <strong>organic Instagram, affiliates, influencers, content marketing and email</strong>.</p>
+<p>In other words, its users were <strong>earned with content and revenue share, not bought</strong>. (I haven't checked Google ads or website traffic sources; this only covers Meta.)</p>
+<h3 id="one-number-that-doesnt-match"><a class="anchor" href="#one-number-that-doesnt-match" aria-hidden="true">#</a>One number that doesn't match</h3>
+<p>The page says 175 active subscriptions. The founder's note says 151 paying subscribers. That's a gap of 24. The most likely explanation is that those 24 are still in the $1 trial and haven't converted yet. (That's a guess.)</p>
+<h3 id="putting-it-together"><a class="anchor" href="#putting-it-together" aria-hidden="true">#</a>Putting it together</h3>
+<p>Put those findings side by side and the story changes.</p>
+<p><strong>This isn't a "passive $7k a month" story. It's a "building it worked, keeping it growing wore me out" story.</strong> Two people took it to $310k on content and affiliates, then growth slowed, the founder burned out, and they're exiting at half a year's revenue.</p>
+<hr />
+<h2 id="s3-the-rebuild-claude-code-45-minutes"><a class="anchor" href="#s3-the-rebuild-claude-code-45-minutes" aria-hidden="true">#</a>3. The rebuild: Claude Code, 45 minutes</h2>
+<h3 id="what-i-rebuilt"><a class="anchor" href="#what-i-rebuilt" aria-hidden="true">#</a>What I rebuilt</h3>
+<p>Under all the features, Blort's core loop is four steps:</p>
+<ol>
+<li>Get the video</li>
+<li>Turn it into text, with timestamps</li>
+<li>Look at the visuals (grab keyframes, read the text on screen)</li>
+<li>Hand all of that to an AI to break down the structure and write a new script</li>
+</ol>
+<h3 id="the-three-tools-it-built"><a class="anchor" href="#the-three-tools-it-built" aria-hidden="true">#</a>The three tools it built</h3>
+<p>It's a local MCP server with three tools:</p>
+<ul>
+<li><strong><code>transcribe_video</code></strong>: a timestamped transcript, made locally with the open-source Whisper model.</li>
+<li><strong><code>keyframes</code></strong>: screenshots taken with ffmpeg at fixed intervals and at every scene cut.</li>
+<li><strong><code>teardown</code></strong>: a full breakdown report of the whole video in one call: hook, beats, on-screen text, call to action, pacing.</li>
+</ul>
+<h3 id="the-test-tearing-down-our-own-video"><a class="anchor" href="#the-test-tearing-down-our-own-video" aria-hidden="true">#</a>The test: tearing down our own video</h3>
+<p>To stay clear of anyone else's copyright, I used our own video: the 84-second clip we made for <a href="/field-tests/003-mcp-audit/">Field Test #003, the MCP audit</a>. The narration is in Mandarin.</p>
+<p>It correctly pulled out:</p>
+<ul>
+<li><strong>The hook</strong>: 一个 MCP 还没干活，就先吃掉 244 万 token。("Before an MCP server does any work, it eats 2.44 million tokens.")</li>
+<li>7 scene cuts, each landing exactly on a sentence boundary in the narration</li>
+<li>The big on-screen text and the subtitles</li>
+</ul>
+<p>It also <strong>caught a bug we had missed ourselves</strong>. The last frame of the video says 我拿脚本帮你测 🔍 ("I'll test it for you with a script 🔍"), but the font had no glyph for the magnifying-glass emoji, so it rendered as an empty box. The OCR read it as 测口: the box came back as 口, a Chinese character that is literally a square.</p>
+<h3 id="time-and-cost"><a class="anchor" href="#time-and-cost" aria-hidden="true">#</a>Time and cost</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Core build time</td>
+<td><strong>about 45 minutes</strong></td>
+</tr>
+<tr>
+<td>Cost</td>
+<td><strong>$0</strong> (no API key, no cloud services, everything on a local CPU)</td>
+</tr>
+<tr>
+<td>Code</td>
+<td>about 450 lines of Python</td>
+</tr>
+<tr>
+<td>Tearing down the 84-second video</td>
+<td>about 2.3 minutes (about 1 minute with on-screen text reading turned off)</td>
+</tr>
+<tr>
+<td>Speech recognition error rate</td>
+<td>about 4.9% with the small model, about 3.6% with the large one (character error rate; Whisper <code>small</code> vs <code>large-v3-turbo</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="where-it-got-stuck-traps-the-ai-walked-into"><a class="anchor" href="#where-it-got-stuck-traps-the-ai-walked-into" aria-hidden="true">#</a>Where it got stuck: traps the AI walked into</h3>
+<p>45 minutes sounds smooth, but it hit several traps along the way. If you build with AI coding agents, these are worth knowing:</p>
+<ol>
+<li><strong>The AI remembers old versions of libraries.</strong> The MCP Python SDK renamed things in 2.x, and nearly every tutorial, and most of the model's training data, still shows the old API. The first version the AI wrote crashed on import. It only got it right after <strong>reading the source code of the installed package</strong>.</li>
+<li><strong>Dependencies fight each other.</strong> An audio-decoding library that the speech-recognition library depends on had just shipped a new version that removed a parameter, so the first run crashed. The fix was to skip that library and decode the audio with ffmpeg directly.</li>
+<li><strong>"Standard" settings may not fit your footage.</strong> The scene-cut threshold everyone online uses is 0.3. Our video changes slides with soft transitions, so at 0.3 it found zero cuts. At 0.1 it found the right ones.</li>
+</ol>
+<h3 id="what-i-didnt-rebuild-this-is-the-point"><a class="anchor" href="#what-i-didnt-rebuild-this-is-the-point" aria-hidden="true">#</a>What I didn't rebuild (this is the point)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Blort feature</th>
+<th>Rebuilt?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Video to text</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Visual analysis</td>
+<td>✅ (done differently: Claude looks at the frames)</td>
+</tr>
+<tr>
+<td>Hook / structure / pacing breakdown</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>AI writes new scripts</td>
+<td>✅ (Claude does this part)</td>
+</tr>
+<tr>
+<td>Paste a TikTok / Reels / YouTube link to import it</td>
+<td>❌ deliberately not built (platform terms don't allow bulk scraping)</td>
+</tr>
+<tr>
+<td>Library of viral videos</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>Account tracking / social search / ads research</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>Team collaboration, Chrome extension, hosted canvas</td>
+<td>❌</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What 45 minutes can rebuild is the AI layer. What it can't rebuild is the data and product layer</strong>: how you legally and reliably get other people's videos, how you keep a library of viral videos fresh, and how you get 10,000 creators to pay $40 a month.</p>
+<p>And that's exactly the part of Blort that is worth money, and the part that wears people out.</p>
+<hr />
+<h2 id="s4-what-this-means-if-you-build-ai-products"><a class="anchor" href="#s4-what-this-means-if-you-build-ai-products" aria-hidden="true">#</a>4. What this means if you build AI products</h2>
+<p><strong>1. An "AI feature" is no longer a moat.</strong>
+An AI agent rebuilt Blort's core capability in 45 minutes for $0. If your product is a thin wrapper around a model, someone can rebuild yours in 45 minutes too.</p>
+<p><strong>2. The real moat is data, distribution and persistence.</strong>
+Blort got to $310k in under two years on content, affiliates and looking after 10,000 users, not on technology. It ran no Meta ads, which shows that route works. It also shows how draining it is: draining enough that the founder is selling at half a year's revenue.</p>
+<p><strong>3. Building something similar? Work out where your data comes from first.</strong>
+For a video analysis tool, the hard part isn't the analysis. It's getting the videos legally. Before you build, ask: what is my data source, and could a platform shut it off tomorrow?</p>
+<p><strong>4. For creators: you can have a "mini Blort" for free.</strong>
+If you only need to analyse your own videos or videos you're licensed to use, the open-source MCP server below is already enough.</p>
+<hr />
+<h2 id="s5-try-it-yourself"><a class="anchor" href="#s5-try-it-yourself" aria-hidden="true">#</a>5. Try it yourself</h2>
+<p>The code and the full replication log are in the <a href="https://github.com/robortdog/frontierbuilder-mcp/tree/teardown-mvp/teardown"><code>teardown/</code> folder of github.com/robortdog/frontierbuilder-mcp (branch <code>teardown-mvp</code>)</a>:</p>
+<ul>
+<li><a href="https://github.com/robortdog/frontierbuilder-mcp/blob/teardown-mvp/teardown/README.md"><code>README.md</code></a>: install, tools, and how to connect it to Claude Code</li>
+<li><a href="https://github.com/robortdog/frontierbuilder-mcp/blob/teardown-mvp/teardown/REPLICATION_LOG.md"><code>REPLICATION_LOG.md</code></a>: time per step, packages and versions, the ASR benchmark, and everything that broke</li>
+<li><a href="https://github.com/robortdog/frontierbuilder-mcp/tree/teardown-mvp/teardown/examples/video-003"><code>examples/video-003/</code></a>: the actual output for our 84-second video, plus the analysis Claude wrote from it</li>
+</ul>
+<p>You need Python 3.10+ and ffmpeg on your PATH:</p>
+<pre><code class="language-bash">git clone -b teardown-mvp https://github.com/robortdog/frontierbuilder-mcp
+cd frontierbuilder-mcp/teardown
+python -m venv .venv
+.venv/bin/pip install -e .     # Windows: .venv/Scripts/pip install -e .
+
+# Connect it to Claude Code (use the absolute path to the venv's python)
+claude mcp add teardown -- &quot;$PWD/.venv/bin/python&quot; -m teardown_mcp.server
+</code></pre>
+<p>Then ask Claude something like: <em>"Run teardown on ~/videos/my-reel.mp4. Explain why the hook works and write three new 60-second scripts with the same beat structure."</em></p>
+<p><strong>Use it only on videos you own or are licensed to use.</strong> The server reads local files only and has no downloader for TikTok, Instagram, YouTube or any other platform.</p>
+<hr />
+<h2 id="the-bottom-line"><a class="anchor" href="#the-bottom-line" aria-hidden="true">#</a>The bottom line</h2>
+<p>A product making $7k a month. Its core rebuilt in 45 minutes. The whole company on sale for $40k.</p>
+<p>Put those three numbers together and you get a fair picture of small AI products in 2026: <strong>building them keeps getting easier, keeping them alive keeps getting harder.</strong></p>
+<p>Would you pay $40k for Blort? And if you owned it, how would you get it growing again? Tell me on <a href="https://x.com/fbuilder_ai">X @fbuilder_ai</a> or at <a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a>.</p>
+<hr />
+<p><em>Data collected 2026-12-20. Revenue, subscriptions, listing price and the founder's note are from Blort AI's <a href="https://trustmrr.com/startup/blort-ai">TrustMRR listing</a> (Stripe-verified); features and pricing are from <a href="https://getblort.com">getblort.com</a>; the ad check used the <a href="https://www.facebook.com/ads/library/">Meta Ad Library</a> (all regions, all ads). The peak-revenue estimate and the trial explanation for the 175 vs 151 gap are my own inferences. Rebuild timings and error rates are from the <a href="https://github.com/robortdog/frontierbuilder-mcp/blob/teardown-mvp/teardown/REPLICATION_LOG.md">replication log</a>.</em></p>
+      </div>
+    </article>
+    <p class="article-back"><a href="/field-tests/">← All field tests</a></p>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>Frontier Builder</strong>
+        <p class="muted small">Independent, hands-on, no sponsored rankings.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/">frontierbuilder.ai</a></li>
+        <li><a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a></li>
+        <li><a href="/feed.xml">RSS</a></li>
+        <li><a href="/llms.txt">/llms.txt</a></li>
+        <li><a href="https://x.com/fbuilder_ai" target="_blank" rel="noopener">X @fbuilder_ai</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/app.js?v=d60dddf2" defer></script>
+<!--/email_off-->
+</body>
+</html>
