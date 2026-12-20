@@ -1,6 +1,6 @@
 # Frontier Builder
 
-> Frontier Builder (https://frontierbuilder.ai) publishes hands-on AI Agent field tests, a pain-point radar of AI products, and small micro-tools built from those pain points. Content is bilingual (English / 中文). Contact: hi@frontierbuilder.ai.
+> Frontier Builder (https://frontierbuilder.ai) publishes hands-on AI Agent field tests, a pain-point radar of AI products, and small micro-tools built from those pain points. Content is bilingual (English / 中文). Contact: hi@frontierbuilder.ai, X: [@fbuilder_ai](https://x.com/fbuilder_ai).
 
 Frontier Builder is an independent site. Field tests report real time spent, real cost, and the key pitfall hit while using an AI agent or product. The Pain-Point Radar is a machine-readable JSON list of tracked products. Entries with `"status": "example"` are placeholders, not real findings.
 
