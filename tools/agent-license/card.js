@@ -7,13 +7,6 @@
   'use strict';
 
   var W = 1200, H = 675;
-  var C = {
-    bg: '#07090E', card: '#0F1420', card2: '#141B2B', line: '#1E2638',
-    text: '#E8EDF5', muted: '#8D97AB', accent: '#22D3EE', warn: '#FBBF24'
-  };
-  var SANS = '"Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif';
-  var MONO = 'ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace';
-
   function compact(n) {
     if (n == null) return '—';
     var a = Math.abs(n);
@@ -36,16 +29,6 @@
     var next = (h + 1) % 24;
     var f = function (x) { return (x < 10 ? '0' : '') + x + ':00'; };
     return f(h) + '–' + f(next);
-  }
-
-  function rr(ctx, x, y, w, h, r) {
-    ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.arcTo(x + w, y, x + w, y + h, r);
-    ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r);
-    ctx.arcTo(x, y, x + w, y, r);
-    ctx.closePath();
   }
 
   function fit(ctx, text, maxW) {
@@ -77,182 +60,165 @@
     return out.length ? out.join(' + ') : '—';
   }
 
-  function drawClock(ctx, cx, cy, r, hours, peak) {
-    var max = Math.max.apply(null, hours.concat([1]));
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.strokeStyle = C.line; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke();
-    ctx.beginPath(); ctx.arc(0, 0, r * 0.34, 0, Math.PI * 2); ctx.stroke();
-    for (var h = 0; h < 24; h++) {
-      var a0 = (h / 24) * Math.PI * 2 - Math.PI / 2 + 0.02;
-      var a1 = ((h + 1) / 24) * Math.PI * 2 - Math.PI / 2 - 0.02;
-      var inner = r * 0.36;
-      var outer = inner + (r * 0.98 - inner) * (hours[h] / max);
-      if (!hours[h]) outer = inner + 3;
-      ctx.beginPath();
-      ctx.arc(0, 0, outer, a0, a1);
-      ctx.arc(0, 0, inner, a1, a0, true);
-      ctx.closePath();
-      ctx.fillStyle = peak && h === peak.hour ? C.accent : hours[h] ? 'rgba(34, 211, 238, .38)' : '#1A2233';
-      ctx.fill();
+  var ink = '#101e40', blue = '#1645ce', paper = '#fff6df', orange = '#ff602c';
+  var heavy = 'Impact, "Arial Black", sans-serif', mono = 'Consolas, monospace';
+
+  // Screen-printed racing helmet, in local portrait coordinates.
+  function portrait(c) {
+    c.save();
+    c.translate(30, 128);
+    c.beginPath(); c.rect(0, 0, 400, 471); c.clip();
+    function paint(color, path, edge) {
+      var shape = new Path2D(path);
+      c.fillStyle = color; c.fill(shape);
+      if (edge) { c.strokeStyle = ink; c.lineWidth = edge; c.stroke(shape); }
     }
-    ctx.fillStyle = C.muted; ctx.font = '600 13px ' + MONO; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    var lbl = [[0, '00'], [6, '06'], [12, '12'], [18, '18']];
-    lbl.forEach(function (l) {
-      var a = (l[0] / 24) * Math.PI * 2 - Math.PI / 2;
-      ctx.fillText(l[1], Math.cos(a) * (r + 16), Math.sin(a) * (r + 16));
-    });
-    ctx.restore();
+    function disc(x, y, r, color) {
+      c.beginPath(); c.arc(x, y, r, 0, 2 * Math.PI); c.fillStyle = color; c.fill();
+    }
+    c.lineJoin = 'round';
+    c.fillStyle = orange; c.fillRect(0, 0, 400, 471);
+    for (var y = 0; y < 300; y += 6) {
+      for (var x = y % 12; x < 400; x += 8) disc(x, y, 2 - y / 160, '#d43820');
+    }
+    disc(206, 196, 175, '#ffcc63');
+    for (var i = 0; i < 20; i++) {
+      c.fillStyle = orange; c.fillRect(0, 92 + i * 13, 400, 1 + i / 2);
+    }
+    paint(blue, 'M0 247L49 189 95 222 305 232 370 155 400 186V471H0Z');
+    paint(ink, 'M0 282L68 223 115 290 327 260 400 207V471H0Z');
+    paint(paper, 'M368 153L385 173 370 167 354 181Z M45 43L49 61 67 65 49 69 45 87 41 69 23 65 41 61Z M354 27L357 39 369 42 357 45 354 57 351 45 339 42 351 39Z');
+    // Suit and collar
+    paint(blue, 'M-10 471Q4 372 104 351L126 316 265 305 287 354Q371 376 406 471Z', 10);
+    paint(paper, 'M6 432Q31 380 107 366L129 389Q69 398 51 471H20L42 421Z M294 372Q353 389 383 456L339 428Z');
+    paint(ink, 'M95 361L121 309 270 317 308 381 237 462Z');
+    paint(orange, 'M104 365L221 438 195 443 77 375Z M296 391L310 401 266 458Z');
+    // Shell, enamel stripes, visor and terminal reflection
+    paint(paper, 'M93 321Q39 260 58 156C77 42 233 4 306 99Q343 142 332 224L346 277 300 350 220 374Z', 10);
+    paint(blue, 'M96 315Q48 256 64 165Q73 110 134 81Q69 155 127 249L213 364Z');
+    paint(orange, 'M135 160Q143 93 218 63L253 72Q188 96 175 155Z M188 150Q201 106 265 77L277 83Q227 111 217 148Z');
+    paint(ink, 'M116 189Q122 135 305 126Q342 129 349 203L327 260 206 288 139 249Z', 7);
+    paint(blue, 'M151 185Q188 146 309 138L326 159Q239 148 151 201Z M178 238L225 261 319 242 331 218 318 258 216 279Z');
+    paint('#83f5ff', 'M213 197L224 186 244 203 223 230 212 223 227 205Z M258 215L290 211 289 223 257 227Z');
+    paint(paper, 'M158 266L222 296 330 259 351 284 319 343 232 372 155 325Z', 8);
+    paint(blue, 'M170 284L222 312 241 360 175 324Z');
+    paint(ink, 'M259 308L333 284 311 326 266 341Z');
+    for (i = 0; i < 3; i++) paint(orange, 'M' + (269 + i * 17) + ' ' + (314 - i * 5) + 'l9 -3 -4 18 -8 3Z');
+    disc(120, 231, 54, ink); disc(120, 231, 45, paper);
+    disc(120, 231, 35, blue); disc(120, 231, 22, ink);
+    paint(orange, 'M125 205L102 235H117L114 256 139 224H124Z');
+    c.restore();
   }
 
-  /**
-   * @param canvas HTMLCanvasElement (resized to 1200x675)
-   * @param s summary from AgentLicenseParser.summarize
-   * @param opts {sample?: boolean, issued?: string (YYYY-MM-DD)}
-   */
   function draw(canvas, s, opts) {
     opts = opts || {};
     canvas.width = W; canvas.height = H;
-    var ctx = canvas.getContext('2d');
-    var yearLabel = s.year == null ? 'ALL-TIME' : String(s.year);
-
-    // background
-    ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
-    var g = ctx.createRadialGradient(980, -60, 20, 980, -60, 760);
-    g.addColorStop(0, 'rgba(34, 211, 238, .16)'); g.addColorStop(1, 'rgba(34, 211, 238, 0)');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-
-    // card body
-    var X = 40, Y = 36, CW = W - 80, CH = H - 72;
-    rr(ctx, X, Y, CW, CH, 26);
-    ctx.fillStyle = C.card; ctx.fill();
-    ctx.lineWidth = 2; ctx.strokeStyle = '#26324A'; ctx.stroke();
-
-    // header band
-    ctx.save();
-    rr(ctx, X, Y, CW, CH, 26); ctx.clip();
-    var hg = ctx.createLinearGradient(X, 0, X + CW, 0);
-    hg.addColorStop(0, '#0E2A33'); hg.addColorStop(1, '#101828');
-    ctx.fillStyle = hg; ctx.fillRect(X, Y, CW, 92);
-    ctx.fillStyle = C.accent; ctx.fillRect(X, Y + 92, CW, 3);
-    // faint guilloche lines
-    ctx.strokeStyle = 'rgba(34, 211, 238, .06)'; ctx.lineWidth = 1;
-    for (var k = 0; k < 14; k++) {
-      ctx.beginPath();
-      for (var xx = X; xx <= X + CW; xx += 8) {
-        var yy = Y + 150 + k * 34 + Math.sin(xx / 70 + k) * 10;
-        if (xx === X) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
-      }
-      ctx.stroke();
+    var c = canvas.getContext('2d');
+    c.font = '78px ' + heavy;
+    var condensed = c.measureText('2026').width < 170;
+    var year = s.year == null ? 'ALL-TIME' : String(s.year);
+    var serial = hash([s.sessions, s.messages.total, s.tokens.total, s.activeDays].join('|'));
+    var lic = 'FB-' + year.replace('ALL-TIME', 'ALL') + '-' + ('000000' + serial % 1000000).slice(-6);
+    function rect(x, y, w, h, color) {
+      c.fillStyle = color; c.fillRect(x, y, w, h);
     }
-    ctx.restore();
+    function label(str, x, y, size, width, color, font) {
+      c.font = (font === heavy && condensed ? '400 ' : 'bold ') + size + 'px ' + (font || 'Arial, sans-serif');
+      c.fillStyle = color || ink;
+      c.fillText(String(str), x, y, width);
+    }
+    rect(0, 0, W, H, paper);
+    // Guilloche across the stock
+    c.strokeStyle = 'rgba(22,69,206,.10)';
+    for (var i = 0; i < 90; i++) {
+      c.beginPath();
+      for (var x = 430; x <= W; x += 3) {
+        c.lineTo(x, 120 + i * 6 + 24 * Math.sin(x / 56 + i / 7) * Math.sin(x / 95));
+      }
+      c.stroke();
+    }
+    rect(0, 0, W, 108, blue);
+    label(year, 29, 83, 78, 179, '#ffce65', heavy);
+    label('AGENT DRIVER’S LICENSE', 229, 83, 78, 813, paper, heavy);
+    for (i = 0; i < 25; i++) {
+      if (!(i % 2)) rect(1080 + i % 5 * 18, 9 + Math.floor(i / 5) * 18, 18, 18, paper);
+    }
+    portrait(c);
+    rect(30, 531, 400, 68, ink);
+    label('PEAK HOUR', 44, 573, 22, 128, '#ffce65');
+    label(s.peakHour ? hourLabel(s.peakHour.hour) : '—', 186, 578, 36, 232, paper);
 
-    ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
-    ctx.fillStyle = C.accent; ctx.font = '700 16px ' + MONO;
-    ctx.fillText('AGENT MOTOR VEHICLES · CLASS ' + sourcesLabel(s).toUpperCase(), X + 34, Y + 36);
-    ctx.fillStyle = C.text; ctx.font = '800 38px ' + SANS;
-    ctx.fillText(yearLabel + ' AGENT DRIVER’S LICENSE', X + 34, Y + 76);
-
-    var lic = 'FB-' + yearLabel.replace('ALL-TIME', 'ALL') + '-' +
-      ('000000' + (hash([s.sessions, s.messages.total, s.tokens.total, s.activeDays].join('|')) % 1000000)).slice(-6);
-    ctx.textAlign = 'right'; ctx.fillStyle = C.muted; ctx.font = '600 14px ' + MONO;
-    ctx.fillText('LICENSE NO.', X + CW - 34, Y + 36);
-    ctx.fillStyle = C.text; ctx.font = '700 24px ' + MONO;
-    ctx.fillText(lic, X + CW - 34, Y + 70);
-    ctx.textAlign = 'left';
-
-    // "photo": 24h activity clock
-    var PX = X + 34, PY = Y + 122, PW = 300, PH = 360;
-    rr(ctx, PX, PY, PW, PH, 18); ctx.fillStyle = C.card2; ctx.fill();
-    ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.stroke();
-    drawClock(ctx, PX + PW / 2, PY + 158, 112, s.hours || new Array(24).fill(0), s.peakHour);
-    ctx.textAlign = 'center';
-    ctx.fillStyle = C.muted; ctx.font = '600 13px ' + MONO;
-    ctx.fillText('PEAK HOUR', PX + PW / 2, PY + 316);
-    ctx.fillStyle = C.text; ctx.font = '700 24px ' + SANS;
-    ctx.fillText(s.peakHour ? hourLabel(s.peakHour.hour) : '—', PX + PW / 2, PY + 345);
-    ctx.textAlign = 'left';
-
-    // fields
-    var FX = PX + PW + 40, FY = PY + 4;
-    var colW = (X + CW - 34 - FX) / 3;
-    var tokenVal = s.tokens.total ? (s.tokens.reported ? '' : '~') + compact(s.tokens.total) : '—';
-    var fields = [
-      ['SESSIONS', compact(s.sessions)],
-      ['ACTIVE DAYS', compact(s.activeDays)],
+    var left = 462;
+    label(sourcesLabel(s).toUpperCase(), left, 153, 25, 410, blue, mono);
+    label(lic, 946, 153, 24, 224, ink, mono);
+    function rule(y) { rect(left, y, 708, 2, ink); }
+    rule(168);
+    var t = s.tokens;
+    var metrics = [
+      ['SESSIONS', compact(s.sessions)], ['ACTIVE DAYS', compact(s.activeDays)],
       ['MESSAGES', compact(s.messages.total)],
-      ['TOKENS' + (s.tokens.estimated ? (s.tokens.reported ? ' (PART EST.)' : ' (ESTIMATED)') : ''), tokenVal],
+      ['TOKENS' + (t.estimated ? (t.reported ? ' (PART EST.)' : ' (ESTIMATED)') : ''),
+        t.total ? (t.reported ? '' : '~') + compact(t.total) : '—'],
       ['LONGEST SESSION', duration(s.longestSession && s.longestSession.ms)],
       ['FAVORITE MODEL', prettyModel(s.favoriteModel && s.favoriteModel.name)]
     ];
-    fields.forEach(function (f, i) {
-      var cx = FX + (i % 3) * colW, cy = FY + Math.floor(i / 3) * 104;
-      ctx.fillStyle = C.muted; ctx.font = '600 13px ' + MONO;
-      ctx.fillText(fit(ctx, f[0], colW - 16), cx, cy + 16);
-      ctx.fillStyle = C.text;
-      ctx.font = (i === 5 ? '700 26px ' : '800 40px ') + SANS;
-      ctx.fillText(fit(ctx, f[1], colW - 16), cx, cy + (i === 5 ? 56 : 62));
+    metrics.forEach(function (field, j) {
+      var x = [left, 686, 922][j % 3], y = j < 3 ? 202 : 336;
+      var width = [210, 220, 248][j % 3];
+      label(field[0], x, y, 22, width, blue);
+      if (j === 5) {
+        c.font = 'bold 32px Arial, sans-serif';
+        label(fit(c, field[1], 320), x, y + 60, 32, width);
+      } else {
+        label(field[1], x, y + 76, j < 3 ? 82 : 70, width, ink, heavy);
+      }
     });
-
-    // tools (+ optional phrase)
-    var TY = FY + 222;
-    ctx.strokeStyle = C.line; ctx.beginPath(); ctx.moveTo(FX, TY - 14); ctx.lineTo(X + CW - 34, TY - 14); ctx.stroke();
-    ctx.fillStyle = C.muted; ctx.font = '600 13px ' + MONO;
-    ctx.fillText('ENDORSEMENTS · MOST-USED TOOLS', FX, TY + 12);
-    var tx = FX, ty = TY + 30;
-    ctx.font = '600 17px ' + MONO;
-    (s.topTools || []).slice(0, 4).forEach(function (t) {
-      var label = fit(ctx, t.name, 220) + '  ' + compact(t.count);
-      var w = ctx.measureText(label).width + 26;
-      if (tx + w > X + CW - 34) return;
-      rr(ctx, tx, ty, w, 36, 10); ctx.fillStyle = '#0B0F18'; ctx.fill();
-      ctx.strokeStyle = '#2A3550'; ctx.stroke();
-      ctx.fillStyle = C.text; ctx.fillText(label, tx + 13, ty + 24);
-      tx += w + 10;
+    rule(296); rule(430);
+    var phrase = s.phrases && s.phrases[0];
+    var tools = (s.topTools || []).slice(0, 4);
+    label('MOST-USED TOOLS', left, 465, 22, 300, blue);
+    if (!tools.length) label('—', left, 507, 30, 80);
+    tools.forEach(function (tool, j) {
+      var cols = phrase ? tools.length : Math.min(2, tools.length);
+      var w = 708 / cols;
+      var x = left + j % cols * w, y = 504 + Math.floor(j / cols) * 46;
+      var count = compact(tool.count);
+      c.font = 'bold 26px ' + mono;
+      var countWidth = Math.min(w * 0.42, c.measureText(count).width);
+      c.font = 'bold 29px Arial, sans-serif';
+      var available = w - countWidth - 23;
+      var name = tool.name;
+      // Keep the action visible when several tools share a long MCP prefix.
+      if (c.measureText(name).width > available && name.indexOf('mcp__') === 0) {
+        name = '…' + name.split('__').pop();
+      }
+      name = fit(c, name, available);
+      var offset = c.measureText(name).width + 9;
+      label(name, x, y, 29, w - countWidth - 23);
+      label(count, x + offset, y, 26, countWidth, blue, mono);
     });
-    if (!(s.topTools || []).length) { ctx.fillStyle = C.muted; ctx.fillText('—', tx, ty + 24); }
-
-    if (s.phrases && s.phrases.length) {
-      var ph = s.phrases[0];
-      ctx.fillStyle = C.muted; ctx.font = '600 13px ' + MONO;
-      ctx.fillText('MOST REPEATED PROMPT', FX, TY + 100);
-      ctx.fillStyle = C.warn; ctx.font = '700 22px ' + SANS;
-      ctx.fillText(fit(ctx, '“' + ph.text + '”  ×' + ph.count, X + CW - 34 - FX), FX, TY + 130);
+    if (phrase) {
+      rule(520);
+      label('MOST REPEATED PROMPT', left, 550, 21, 380, blue);
+      c.font = 'bold 34px Arial, sans-serif';
+      label('“' + fit(c, phrase.text, 547) + '”', left, 589, 34, 585);
+      label('×' + compact(phrase.count), 1060, 589, 32, 108, blue);
     }
-
-    // footer: barcode, issued, watermark
-    var BY = Y + CH - 56;
+    rect(0, 617, W, 58, ink);
     var hv = hash(lic + s.lines);
-    ctx.fillStyle = '#3A4766';
-    for (var b = 0, bx = PX; bx < PX + 300; b++) {
+    for (var b = 0, bx = 30; bx < 206; b++) {
       var bw = 1 + ((hv >>> (b % 29)) & 3);
-      if (b % 2 === 0) ctx.fillRect(bx, BY, bw, 30);
+      if (b % 2 === 0) rect(bx, 630, bw, 31, paper);
       bx += bw + 1;
     }
-    ctx.fillStyle = C.muted; ctx.font = '600 13px ' + MONO;
-    var range = s.firstDay ? s.firstDay + ' → ' + s.lastDay : 'no activity found';
-    ctx.fillText('ISSUED ' + (opts.issued || new Date().toISOString().slice(0, 10)) + '  ·  DATA ' + range, FX, BY + 20);
-
-    ctx.textAlign = 'right';
-    ctx.fillStyle = 'rgba(232, 237, 245, .55)'; ctx.font = '600 15px ' + SANS;
-    ctx.fillText('frontierbuilder.ai', X + CW - 34, BY + 20);
-    ctx.textAlign = 'left';
-
+    label('ISSUED ' + (opts.issued || new Date().toISOString().slice(0, 10)), 230, 653, 18, 194, paper, mono);
+    label(s.firstDay ? s.firstDay + ' → ' + s.lastDay : 'NO ACTIVITY', left, 653, 18, 306, paper, mono);
     if (opts.sample) {
-      ctx.save();
-      ctx.translate(W - 230, H - 168);
-      ctx.rotate(-0.12);
-      ctx.strokeStyle = C.warn; ctx.lineWidth = 3;
-      rr(ctx, -150, -34, 300, 68, 10); ctx.stroke();
-      ctx.fillStyle = C.warn; ctx.font = '800 26px ' + SANS; ctx.textAlign = 'center';
-      ctx.fillText('SAMPLE DATA', 0, -2);
-      ctx.font = '600 13px ' + MONO;
-      ctx.fillText('synthetic fixtures, not a real user', 0, 22);
-      ctx.restore();
+      rect(793, 628, 179, 36, '#ffce65');
+      label('SAMPLE DATA', 806, 653, 21, 153, ink);
     }
+    label('frontierbuilder.ai', 1031, 652, 17, 139, paper);
     return canvas;
   }
-
   root.AgentLicenseCard = { draw: draw, compact: compact, duration: duration, hourLabel: hourLabel, prettyModel: prettyModel, WIDTH: W, HEIGHT: H };
 })(typeof self !== 'undefined' ? self : this);
