@@ -1,5 +1,20 @@
 [
   {
+    "id": "004-ten-mcp-servers",
+    "title": "What Happens When an Agent Loads 10 MCP Servers at Once",
+    "date": "2026-12-25",
+    "url": "https://frontierbuilder.ai/field-tests/004-ten-mcp-servers/",
+    "md_url": "https://frontierbuilder.ai/field-tests/004-ten-mcp-servers/article.md",
+    "summary": "The 589 open MCP servers from Field Test #003, stacked 10 at a time: the median 10-server stack costs 31,094 tokens of tool definitions (15.5% of a 200k window, p90 64,123), 32% of random stacks share a tool name, 57.5% of tools in the median stack never say when to use them, and a names-only catalog cuts the median to 527 tokens.",
+    "cover": "https://frontierbuilder.ai/field-tests/004-ten-mcp-servers/images/cover.png",
+    "time_spent": "~1 session of offline analysis on the saved #003 scan; the 1,000-draw simulation runs in about 2 seconds",
+    "real_cost": "$0 (no new network requests, no API calls, no model calls)",
+    "key_pitfall": "Clone servers from one publisher inflate collision rates from 32% to 49%. Draw from different publishers, or your headline measures the registry's spam, not real stacks.",
+    "languages": [
+      "en"
+    ]
+  },
+  {
     "id": "003-mcp-audit",
     "title": "I Audited 1,000 Public MCP Servers: What Your Agent Actually Loads",
     "date": "2026-12-20",

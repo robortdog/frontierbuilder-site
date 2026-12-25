@@ -25,7 +25,7 @@
   <meta name="twitter:title" content="Field Tests · Frontier Builder">
   <meta name="twitter:description" content="Hands-on AI agent field tests with real time spent, real cost and the key pitfall hit.">
   <meta name="twitter:image" content="https://frontierbuilder.ai/og-image.png">
-  <link rel="stylesheet" href="/styles.css?v=c0ba1b3a">
+  <link rel="stylesheet" href="/styles.css?v=3258cbaa">
 </head>
 <body>
 <!--email_off-->
@@ -53,6 +53,18 @@
         <p>We run the agent so you don’t have to. Real time, real cost, real pitfalls. Machine-readable list: <a href="/field-tests/index.json">index.json</a> · <a href="/feed.xml">RSS</a></p>
       </div>
       <div class="grid">
+        <article class="card">
+          <a class="card-cover" href="/field-tests/004-ten-mcp-servers/" tabindex="-1" aria-hidden="true"><img src="/field-tests/004-ten-mcp-servers/images/cover.png" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
+          <p class="label">Field Test #004 · <time datetime="2026-12-25">2026-12-25</time></p>
+          <h3><a href="/field-tests/004-ten-mcp-servers/">What Happens When an Agent Loads 10 MCP Servers at Once</a></h3>
+          <p>The 589 open MCP servers from Field Test #003, stacked 10 at a time: the median 10-server stack costs 31,094 tokens of tool definitions (15.5% of a 200k window, p90 64,123), 32% of random stacks share a tool name, 57.5% of tools in the median stack never say when to use them, and a names-only catalog cuts the median to 527 tokens.</p>
+          <ul class="tags">
+            <li>Time spent: <b>~1 session, offline</b></li>
+            <li>Real cost: <b>$0 (no new requests)</b></li>
+            <li class="warn">Key pitfall: <b>Clone servers inflate collisions 32% → 49%</b></li>
+          </ul>
+          <a class="more" href="/field-tests/004-ten-mcp-servers/">Read →</a>
+        </article>
         <article class="card">
           <a class="card-cover" href="/field-tests/003-mcp-audit/" tabindex="-1" aria-hidden="true"><img src="/field-tests/003-mcp-audit/images/cover.png" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
           <p class="label">Field Test #003 · <time datetime="2026-12-20">2026-12-20</time></p>
