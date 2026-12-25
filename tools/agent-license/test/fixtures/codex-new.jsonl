@@ -1,0 +1,16 @@
+{"timestamp":"2026-04-01T10:00:00.000Z","type":"session_meta","payload":{"id":"cx1","timestamp":"2026-04-01T10:00:00.000Z","cwd":"/repo","cli_version":"0.0.0"}}
+{"timestamp":"2026-04-01T10:00:00.100Z","type":"turn_context","payload":{"turn_id":"t1","cwd":"/repo","model":"gpt-x"}}
+{"timestamp":"2026-04-01T10:00:01.000Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"<environment_context>synthetic</environment_context>"}]}}
+{"timestamp":"2026-04-01T10:00:02.000Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"# AGENTS.md instructions for /repo\nsynthetic"}]}}
+{"timestamp":"2026-04-01T10:00:05.000Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"add a dark mode toggle"}]}}
+{"timestamp":"2026-04-01T10:00:05.100Z","type":"event_msg","payload":{"type":"user_message","message":"add a dark mode toggle"}}
+{"timestamp":"2026-04-01T10:00:06.000Z","type":"response_item","payload":{"type":"reasoning","summary":[],"encrypted_content":"x"}}
+{"timestamp":"2026-04-01T10:00:10.000Z","type":"response_item","payload":{"type":"function_call","name":"shell","arguments":"{\"cmd\":\"ls\"}","call_id":"c1"}}
+{"timestamp":"2026-04-01T10:00:11.000Z","type":"response_item","payload":{"type":"function_call_output","call_id":"c1","output":"a.txt"}}
+{"timestamp":"2026-04-01T10:00:20.000Z","type":"response_item","payload":{"type":"custom_tool_call","name":"apply_patch","input":"*** Begin Patch","call_id":"c2"}}
+{"timestamp":"2026-04-01T10:00:21.000Z","type":"token_usage_record","payload":{"response_id":"r1","model":"gpt-x","usage":{"input_tokens":1000,"cached_input_tokens":800,"cache_write_input_tokens":0,"output_tokens":50,"reasoning_output_tokens":10,"total_tokens":1050}}}
+{"timestamp":"2026-04-01T10:00:21.500Z","type":"token_usage_record","payload":{"response_id":"r1","model":"gpt-x","usage":{"input_tokens":1000,"cached_input_tokens":800,"cache_write_input_tokens":0,"output_tokens":50,"reasoning_output_tokens":10,"total_tokens":1050}}}
+{"timestamp":"2026-04-01T10:00:22.000Z","type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"input_tokens":1000,"cached_input_tokens":800,"output_tokens":50,"total_tokens":1050}}}}
+{"timestamp":"2026-04-01T10:00:30.000Z","type":"response_item","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"Done."}]}}
+{"timestamp":"2026-04-01T10:00:31.000Z","type":"token_usage_record","payload":{"response_id":"r2","model":"gpt-x","usage":{"input_tokens":1200,"cached_input_tokens":1000,"cache_write_input_tokens":0,"output_tokens":30,"reasoning_output_tokens":0,"total_tokens":1230}}}
+{"timestamp":"2026-04-01T10:00:40.000Z","type":"response_item","payload":{"type":"web_search_call","status":"completed","action":{"type":"search"}}}

@@ -1,0 +1,16 @@
+{"timestamp":"2026-05-22T10:27:24.174Z","type":"session_meta","payload":{"id":"sample-3"}}
+{"timestamp":"2026-05-22T10:27:24.174Z","type":"turn_context","payload":{"model":"gpt-5-codex"}}
+{"timestamp":"2026-05-22T10:29:12.654Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"commit this"}]}}
+{"timestamp":"2026-05-22T10:29:17.654Z","type":"response_item","payload":{"type":"function_call","name":"shell","arguments":"{}","call_id":"c109"}}
+{"timestamp":"2026-05-22T10:29:22.654Z","type":"response_item","payload":{"type":"function_call","name":"shell","arguments":"{}","call_id":"c110"}}
+{"timestamp":"2026-05-22T10:29:30.654Z","type":"response_item","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"Done."}]}}
+{"timestamp":"2026-05-22T10:29:30.654Z","type":"token_usage_record","payload":{"response_id":"r111","model":"gpt-5-codex","usage":{"input_tokens":16597,"cached_input_tokens":13277,"output_tokens":1942}}}
+{"timestamp":"2026-05-22T10:31:40.063Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"commit this"}]}}
+{"timestamp":"2026-05-22T10:31:45.063Z","type":"response_item","payload":{"type":"function_call","name":"shell","arguments":"{}","call_id":"c112"}}
+{"timestamp":"2026-05-22T10:31:50.063Z","type":"response_item","payload":{"type":"function_call","name":"shell","arguments":"{}","call_id":"c113"}}
+{"timestamp":"2026-05-22T10:31:58.063Z","type":"response_item","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"Done."}]}}
+{"timestamp":"2026-05-22T10:31:58.063Z","type":"token_usage_record","payload":{"response_id":"r114","model":"gpt-5-codex","usage":{"input_tokens":46475,"cached_input_tokens":37180,"output_tokens":537}}}
+{"timestamp":"2026-05-22T10:32:44.074Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"try again"}]}}
+{"timestamp":"2026-05-22T10:32:49.074Z","type":"response_item","payload":{"type":"function_call","name":"shell","arguments":"{}","call_id":"c115"}}
+{"timestamp":"2026-05-22T10:32:57.074Z","type":"response_item","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"Done."}]}}
+{"timestamp":"2026-05-22T10:32:57.074Z","type":"token_usage_record","payload":{"response_id":"r116","model":"gpt-5-codex","usage":{"input_tokens":29417,"cached_input_tokens":23533,"output_tokens":1604}}}

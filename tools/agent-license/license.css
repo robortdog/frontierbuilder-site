@@ -1,0 +1,29 @@
+/* 2026 Agent Driver's License: page-specific styles (on top of /styles.css) */
+.al-privacy { margin: 18px 0 0; padding: 12px 16px; border: 1px solid rgba(34, 211, 238, .35); border-radius: 12px; background: rgba(34, 211, 238, .06); color: #C7CFDC; font-size: 15px; }
+.al-privacy b { color: var(--text); }
+.al-panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; margin-top: 18px; }
+.al-h { font-size: 17px; margin-bottom: 14px; }
+.al-h3 { font-size: 15px; margin: 22px 0 10px; color: var(--muted); font-weight: 600; }
+.al-drop { display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center; padding: 34px 18px; border: 2px dashed #2A3550; border-radius: 12px; background: #0B0F18; cursor: pointer; transition: border-color .15s, background .15s; }
+.al-drop:hover, .al-drop.is-over { border-color: var(--accent); background: rgba(34, 211, 238, .05); }
+.al-drop-title { font-weight: 700; font-size: 17px; color: var(--text); }
+.al-drop .muted { font-size: 14px; }
+.al-drop code, .al-help code, .al-notes code { font: 13px var(--mono); }
+.al-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.al-row label.btn { cursor: pointer; }
+.al-help { margin-top: 14px; font-size: 14px; color: #C7CFDC; }
+.al-help summary { cursor: pointer; color: var(--accent); }
+.al-help ul { margin: 10px 0 0; padding-left: 20px; }
+.al-help li + li { margin-top: 6px; }
+kbd { font: 12px var(--mono); padding: 1px 6px; border: 1px solid #2A3550; border-radius: 5px; background: #0B0F18; }
+.al-check { display: flex; gap: 10px; align-items: baseline; font-size: 15px; color: #C7CFDC; cursor: pointer; }
+.al-check + .al-check { margin-top: 8px; }
+.al-check input { accent-color: var(--accent); }
+.al-progress { margin-top: 18px; }
+.al-progress progress { width: 100%; height: 10px; accent-color: var(--accent); }
+#al-canvas { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 675; border-radius: 12px; border: 1px solid var(--line); background: #07090E; }
+.al-stats { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 0; font-size: 14px; }
+.al-stats dt { color: var(--muted); }
+.al-stats dd { margin: 0; color: var(--text); overflow-wrap: anywhere; }
+.al-notes { margin-top: 40px; font-size: 16px; }
+.al-error { color: var(--warn); }
