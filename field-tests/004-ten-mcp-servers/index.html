@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Happens When an Agent Loads 10 MCP Servers at Once · Frontier Builder</title>
+  <meta name="description" content="The 589 open MCP servers from Field Test #003, stacked 10 at a time: the median 10-server stack costs 31,094 tokens of tool definitions (15.5% of a 200k window, p90 64,123), 32% of random stacks share a tool name, 57.5% of tools in the median stack never say when to use them, and a names-only catalog cuts the median to 527 tokens.">
+  <meta name="theme-color" content="#07090E">
+  <link rel="canonical" href="https://frontierbuilder.ai/field-tests/004-ten-mcp-servers/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Frontier Builder field tests">
+  <link rel="alternate" type="text/markdown" href="https://frontierbuilder.ai/field-tests/004-ten-mcp-servers/article.md" title="Markdown version">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Frontier Builder">
+  <meta property="og:title" content="What Happens When an Agent Loads 10 MCP Servers at Once">
+  <meta property="og:description" content="The 589 open MCP servers from Field Test #003, stacked 10 at a time: the median 10-server stack costs 31,094 tokens of tool definitions (15.5% of a 200k window, p90 64,123), 32% of random stacks share a tool name, 57.5% of tools in the median stack never say when to use them, and a names-only catalog cuts the median to 527 tokens.">
+  <meta property="og:url" content="https://frontierbuilder.ai/field-tests/004-ten-mcp-servers/">
+  <meta property="og:image" content="https://frontierbuilder.ai/field-tests/004-ten-mcp-servers/images/cover.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Load 10 MCP servers. Pay before you ask.">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2026-12-25">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@fbuilder_ai">
+  <meta name="twitter:creator" content="@fbuilder_ai">
+  <meta name="twitter:title" content="What Happens When an Agent Loads 10 MCP Servers at Once">
+  <meta name="twitter:description" content="The 589 open MCP servers from Field Test #003, stacked 10 at a time: the median 10-server stack costs 31,094 tokens of tool definitions (15.5% of a 200k window, p90 64,123), 32% of random stacks share a tool name, 57.5% of tools in the median stack never say when to use them, and a names-only catalog cuts the median to 527 tokens.">
+  <meta name="twitter:image" content="https://frontierbuilder.ai/field-tests/004-ten-mcp-servers/images/cover.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What Happens When an Agent Loads 10 MCP Servers at Once","description":"The 589 open MCP servers from Field Test #003, stacked 10 at a time: the median 10-server stack costs 31,094 tokens of tool definitions (15.5% of a 200k window, p90 64,123), 32% of random stacks share a tool name, 57.5% of tools in the median stack never say when to use them, and a names-only catalog cuts the median to 527 tokens.","datePublished":"2026-12-25","inLanguage":"en","image":"https://frontierbuilder.ai/field-tests/004-ten-mcp-servers/images/cover.png","url":"https://frontierbuilder.ai/field-tests/004-ten-mcp-servers/","author":{"@type":"Organization","name":"Frontier Builder","url":"https://frontierbuilder.ai/"},"publisher":{"@type":"Organization","name":"Frontier Builder","url":"https://frontierbuilder.ai/"}}</script>
+  <link rel="stylesheet" href="/styles.css?v=3258cbaa">
+</head>
+<body>
+<!--email_off-->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="logo" href="/" aria-label="Frontier Builder home">
+        <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0F1420"/><path d="M9 23V9h12M9 16h9" stroke="#22D3EE" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="23.5" cy="22.5" r="2.5" fill="#22D3EE"/></svg>
+        <span>Frontier Builder</span>
+      </a>
+      <nav class="nav nav-sub" aria-label="Sections">
+        <a href="/teardowns/">Teardowns</a>
+        <a href="/#tools">Tools</a>
+        <a href="/field-tests/">Field Tests</a>
+        <a href="/guides/">Guides</a>
+        <a href="/#radar">Radar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap article-wrap">
+    <article class="article">
+      <header class="article-head">
+        <p class="eyebrow"><a href="/field-tests/">Field Test #004</a></p>
+        <h1>What Happens When an Agent Loads 10 MCP Servers at Once</h1>
+        <p class="article-meta"><time datetime="2026-12-25">December 25, 2026</time> · data scanned 2026-12-19 (UTC) · 11 min read · <a href="article.md">Markdown version</a></p>
+        <ul class="tags">
+          <li>Time spent: <b>~1 session of offline analysis on the saved #003 scan; the 1,000-draw simulation runs in about 2 seconds</b></li>
+          <li>Real cost: <b>$0 (no new network requests, no API calls, no model calls)</b></li>
+          <li class="warn">Key pitfall: <b>Clone servers from one publisher inflate collision rates from 32% to 49%. Draw from different publishers, or your headline measures the registry's spam, not real stacks.</b></li>
+        </ul>
+      </header>
+      <figure class="article-hero"><img src="images/cover.png" alt="Load 10 MCP servers. Pay before you ask." width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+      <div class="prose">
+<blockquote>
+<p><strong>TL;DR</strong> — <a href="https://frontierbuilder.ai/field-tests/003-mcp-audit/">Field Test #003</a> measured MCP servers one at a time. Agents don't load them one at a time. I took the <strong>589 open servers</strong> from that scan and built 10-server stacks: four realistic ones, two worst cases, and <strong>1,000 random draws</strong> (10 different publishers each). The <strong>median 10-server stack costs 31,094 tokens</strong> of tool definitions before the user types anything. That's <strong>15.5% of a 200k window</strong> (3.1% of 1M). <strong>p90 is 64,123 tokens (32% of 200k)</strong>. <strong>1% of draws go past 1M tokens</strong>, all because one 17,116-tool catalog got drawn. <strong>32% of stacks have at least one tool name that two servers share</strong> (exact or near-duplicate, like two <code>search</code> tools). In the median stack, <strong>57.5% of tools never say when to use them</strong>. If a client lists tool <strong>names only</strong> and loads definitions on demand, the median stack drops from 31,094 to <strong>527 tokens</strong>. I did not run a model-selection experiment, so there are no wrong-tool-pick rates in this post.</p>
+</blockquote>
+<hr />
+<h2 id="contents"><a class="anchor" href="#contents" aria-hidden="true">#</a>Contents</h2>
+<ol>
+<li><a href="#s1-the-scorecard">The scorecard</a></li>
+<li><a href="#s2-why-stacks-not-servers">Why stacks, not servers</a></li>
+<li><a href="#s3-how-i-built-the-stacks">How I built the stacks</a></li>
+<li><a href="#s4-context-cost-what-10-servers-take-from-your-window">Context cost: what 10 servers take from your window</a></li>
+<li><a href="#s5-collisions-two-tools-called-search">Collisions: two tools called <code>search</code></a></li>
+<li><a href="#s6-selection-risk-tools-that-dont-say-when-to-use-them">Selection risk: tools that don't say when to use them</a></li>
+<li><a href="#s7-what-agent-builders-and-mcp-authors-can-do-with-numbers">What agent builders and MCP authors can do, with numbers</a></li>
+<li><a href="#s8-honest-limits">Honest limits</a></li>
+<li><a href="#s9-method">Method</a></li>
+<li><a href="#s10-try-it-yourself">Try it yourself</a></li>
+</ol>
+<hr />
+<h2 id="s1-the-scorecard"><a class="anchor" href="#s1-the-scorecard" aria-hidden="true">#</a>1. The scorecard</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Data</strong></td>
+  <td>Field Test #003 scan, 2026-12-19 (UTC): 589 servers that returned ≥1 tool without auth (our own reference server excluded). No re-scan.</td>
+</tr>
+<tr>
+  <td><strong>Random stacks</strong></td>
+  <td>1,000 draws of 10 servers, each from a different publisher, seed <code>20261226</code></td>
+</tr>
+<tr>
+  <td><strong>Median stack</strong></td>
+  <td>116 tools, <strong>31,094 tokens</strong> (15.5% of 200k · 3.1% of 1M)</td>
+</tr>
+<tr>
+  <td><strong>p90 stack</strong></td>
+  <td>229 tools, <strong>64,123 tokens</strong> (32.1% of 200k · 6.4% of 1M)</td>
+</tr>
+<tr>
+  <td><strong>Stacks over 20k / 50k / 100k tokens</strong></td>
+  <td>83.9% / 20.7% / 1.7%</td>
+</tr>
+<tr>
+  <td><strong>Stacks over 1M tokens</strong></td>
+  <td>1.0% (each one contains the 17,116-tool catalog)</td>
+</tr>
+<tr>
+  <td><strong>Heaviest server's share of its stack</strong></td>
+  <td>median 36.1%, p90 60.0%</td>
+</tr>
+<tr>
+  <td><strong>Stacks with ≥1 shared tool name (exact or near)</strong></td>
+  <td><strong>32.0%</strong> (exact only: 22.4%)</td>
+</tr>
+<tr>
+  <td><strong>Most common clash</strong></td>
+  <td><code>search</code>: 24 servers from 24 publishers expose a tool named exactly <code>search</code></td>
+</tr>
+<tr>
+  <td><strong>Tools with no &quot;when to use&quot; (median stack)</strong></td>
+  <td><strong>57.5%</strong> (p90 71.4%)</td>
+</tr>
+<tr>
+  <td><strong>Names-only catalog, median stack</strong></td>
+  <td>527 tokens (1.7% of the full definitions)</td>
+</tr>
+<tr>
+  <td><strong>Wrong-tool experiment</strong></td>
+  <td><strong>Not run</strong> (see section 6)</td>
+</tr>
+</tbody>
+</table></div>
+<figure><img src="images/field-test-004-token-distribution.png" alt="Token cost of 1,000 random 10-server stacks" width="1600" height="900" loading="lazy" decoding="async"><figcaption>Token cost of 1,000 random 10-server stacks</figcaption></figure>
+<hr />
+<h2 id="s2-why-stacks-not-servers"><a class="anchor" href="#s2-why-stacks-not-servers" aria-hidden="true">#</a>2. Why stacks, not servers</h2>
+<p>In #003 the median open server cost 1,517 tokens. That sounds harmless. But people don't connect one server. They connect GitHub, a browser, a database, docs search, a memory server, and so on, and the client sends <strong>every tool definition from every server</strong> with each request, unless it does something smarter.</p>
+<p>So the questions here are about the stack, not the single server:</p>
+<ul>
+<li>How much context do the 10 servers take together?</li>
+<li>Do tool names collide?</li>
+<li>How many of the tools help the model choose between them?</li>
+</ul>
+<hr />
+<h2 id="s3-how-i-built-the-stacks"><a class="anchor" href="#s3-how-i-built-the-stacks" aria-hidden="true">#</a>3. How I built the stacks</h2>
+<p>Every server below answered <code>tools/list</code> without a login in the 2026-12-19 scan. All counts come from the saved <code>results.json</code>. I sent no new requests.</p>
+<p><strong>Hand-built stacks.</strong> I picked servers by their name and tool list to match a plausible job. I used no grades or token counts when picking, so I wasn't selecting for good or bad numbers.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Stack</th>
+  <th>Servers (registry id)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Developer / ops</strong></td>
+  <td><code>strale-io/web-reader</code>, <code>maddegen/synapse-web</code>, <code>gitshine</code> (GitHub stats), <code>0xmariowu/agentlint</code>, <code>aft.page</code> (deploy), <code>cyanheads/cisa-cybersecurity</code>, <code>Anon2052/doc-convert</code>, <code>BlueStarSystem/aura-ui</code>, <code>usefulapi/instatus</code>, <code>x1ds/tempm</code> (temp inbox)</td>
+</tr>
+<tr>
+  <td><strong>Productivity / assistant</strong></td>
+  <td><code>theluckystrike/meeting-notes</code>, <code>theluckystrike/sheet-compare</code>, <code>wzltmp/mcp-automations</code>, <code>usefulapi/livewebinar</code>, <code>agentread</code> (web reading), <code>cyanheads/open-meteo</code> (weather), <code>breckenwander/travel-connector</code>, <code>SynapseLayer/synapse-layer</code> (memory), <code>Qaida-io/qaida</code> (addresses), <code>theluckystrike/invoice-reader</code></td>
+</tr>
+<tr>
+  <td><strong>Data / research</strong></td>
+  <td><code>cyanheads/eurostat</code>, <code>cyanheads/open-meteo</code>, <code>cyanheads/gbif-biodiversity</code>, <code>cyanheads/art-institute-chicago</code>, <code>datakoot/sec-edgar-filings</code>, <code>tradinglookup/data</code>, <code>datagokr</code>, <code>carteamare</code> (Romanian company data), <code>postcodecontext</code> (UK), <code>sigaihealth/ocean</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Random 10.</strong> The first draw with seed <code>20261225</code>: 10 servers from 10 different publishers, mulberry32 PRNG, partial Fisher–Yates over the pool sorted by registry id.</p>
+<p><strong>Worst case.</strong> The heaviest server from each of the 10 heaviest publishers. I also built a second version without the 2.44M-token catalog, because that one server swamps everything.</p>
+<p><strong>1,000 random draws.</strong> Same rule as &quot;Random 10&quot; with seed <code>20261226</code>. <strong>I required 10 different publishers per draw.</strong> The registry has clone families: one publisher has dozens of near-identical 31-tool servers. If I allow clones, 31.4% of draws contain two servers from the same publisher, and the collision rate jumps from 32% to 49%. A real user rarely installs two copies of the same template, so I report the clone-allowed numbers only as a sensitivity check.</p>
+<p><strong>A caveat up front.</strong> The well-known servers people actually run, such as GitHub's official server, filesystem and Playwright, are either local (stdio) or behind auth. None of them is in the open remote sample. So my &quot;developer stack&quot; is the developer stack you could build from <em>open remote</em> servers on 2026-12-19, not the one most developers have installed.</p>
+<hr />
+<h2 id="s4-context-cost-what-10-servers-take-from-your-window"><a class="anchor" href="#s4-context-cost-what-10-servers-take-from-your-window" aria-hidden="true">#</a>4. Context cost: what 10 servers take from your window</h2>
+<p>Tokens are counted exactly as in #003: OpenAI's <code>o200k_base</code> over the JSON of <code>[{name, description, inputSchema}]</code>, summed across the 10 servers.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Stack</th>
+  <th style="text-align:right">Tools</th>
+  <th style="text-align:right">Tokens</th>
+  <th style="text-align:right">% of 200k</th>
+  <th style="text-align:right">% of 1M</th>
+  <th style="text-align:right">Heaviest server's share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Developer / ops</td>
+  <td style="text-align:right">73</td>
+  <td style="text-align:right">18,594</td>
+  <td style="text-align:right">9.3%</td>
+  <td style="text-align:right">1.9%</td>
+  <td style="text-align:right">30.2%</td>
+</tr>
+<tr>
+  <td>Random 10</td>
+  <td style="text-align:right">75</td>
+  <td style="text-align:right">30,322</td>
+  <td style="text-align:right">15.2%</td>
+  <td style="text-align:right">3.0%</td>
+  <td style="text-align:right">24.5%</td>
+</tr>
+<tr>
+  <td>Productivity / assistant</td>
+  <td style="text-align:right">70</td>
+  <td style="text-align:right">35,850</td>
+  <td style="text-align:right">17.9%</td>
+  <td style="text-align:right">3.6%</td>
+  <td style="text-align:right"><strong>52.7%</strong> (weather server, 18,895)</td>
+</tr>
+<tr>
+  <td>Data / research</td>
+  <td style="text-align:right">104</td>
+  <td style="text-align:right">63,943</td>
+  <td style="text-align:right">32.0%</td>
+  <td style="text-align:right">6.4%</td>
+  <td style="text-align:right">35.8%</td>
+</tr>
+<tr>
+  <td>Worst case without the catalog</td>
+  <td style="text-align:right">1,298</td>
+  <td style="text-align:right">367,788</td>
+  <td style="text-align:right"><strong>184%</strong></td>
+  <td style="text-align:right">36.8%</td>
+  <td style="text-align:right">13.5%</td>
+</tr>
+<tr>
+  <td>Worst case</td>
+  <td style="text-align:right">18,390</td>
+  <td style="text-align:right">2,785,497</td>
+  <td style="text-align:right">1,393%</td>
+  <td style="text-align:right"><strong>279%</strong></td>
+  <td style="text-align:right">87.7%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>1,000 random stacks (10 different publishers each):</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th style="text-align:right">p10</th>
+  <th style="text-align:right">median</th>
+  <th style="text-align:right">p90</th>
+  <th style="text-align:right">p99</th>
+  <th style="text-align:right">max</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Tokens</td>
+  <td style="text-align:right">17,822</td>
+  <td style="text-align:right"><strong>31,094</strong></td>
+  <td style="text-align:right"><strong>64,123</strong></td>
+  <td style="text-align:right">2,455,497</td>
+  <td style="text-align:right">2,507,879</td>
+</tr>
+<tr>
+  <td>Tokens, catalog server excluded from the pool</td>
+  <td style="text-align:right">17,619</td>
+  <td style="text-align:right">30,649</td>
+  <td style="text-align:right">62,580</td>
+  <td style="text-align:right">92,621</td>
+  <td style="text-align:right">118,390</td>
+</tr>
+<tr>
+  <td>Tools</td>
+  <td style="text-align:right">71</td>
+  <td style="text-align:right">116</td>
+  <td style="text-align:right">229</td>
+  <td style="text-align:right">17,193</td>
+  <td style="text-align:right">17,477</td>
+</tr>
+</tbody>
+</table></div>
+<p>What this means in practice:</p>
+<ul>
+<li><strong>A typical 10-server stack takes about a sixth of a 200k window</strong> before the conversation starts. On a 1M window it's about 3%, which is small, but you pay it again on every uncached request.</li>
+<li><strong>One heavy server usually decides the bill.</strong> In the median draw, the single heaviest server is 36% of the stack's tokens. In the productivity stack, one weather server with 11 tools costs more than the other nine combined.</li>
+<li><strong>The tail is real.</strong> 20.7% of draws cost over 50k tokens. 1.0% go past a full 1M window, all because they drew the 17,116-tool catalog. With that server removed, no draw passes 120k.</li>
+</ul>
+<hr />
+<h2 id="s5-collisions-two-tools-called-search"><a class="anchor" href="#s5-collisions-two-tools-called-search" aria-hidden="true">#</a>5. Collisions: two tools called <code>search</code></h2>
+<p>I checked two kinds of overlap inside each stack:</p>
+<ul>
+<li><strong>Exact:</strong> the same name string on two servers.</li>
+<li><strong>Near-duplicate:</strong> the same name after lowercasing, treating <code>-</code>, <code>.</code> and camelCase as <code>_</code>, and stripping a server-wide namespace prefix. So <code>search-docs</code>, <code>search_docs</code> and <code>acme_search_docs</code> all count as one name. Common verbs like <code>get_</code> are never treated as a namespace.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th style="text-align:right">Exact</th>
+  <th style="text-align:right">Exact or near</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Random stacks with ≥1 collision</strong> (10 different publishers)</td>
+  <td style="text-align:right"><strong>22.4%</strong></td>
+  <td style="text-align:right"><strong>32.0%</strong></td>
+</tr>
+<tr>
+  <td>Same, catalog server excluded from the pool</td>
+  <td style="text-align:right">20.8%</td>
+  <td style="text-align:right">28.9%</td>
+</tr>
+<tr>
+  <td>Same, clones from one publisher allowed</td>
+  <td style="text-align:right">39.1%</td>
+  <td style="text-align:right">48.8%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Per stack:</strong> median 0 colliding names, p90 2, max 10.</li>
+<li><strong>The usual suspects:</strong> <code>search</code> (63 of 1,000 draws), <code>fetch</code> (21), <code>get_product</code> (20), <code>list_categories</code> (18), <code>search_products</code> (15), <code>get_quote</code> (14). In the whole pool, a tool named exactly <code>search</code> appears on <strong>24 servers from 24 different publishers</strong>, and <code>fetch</code> on 13.</li>
+<li><strong>The named stacks:</strong> the developer, productivity and random stacks had <strong>zero</strong> collisions. The data stack had two exact clashes, <code>search</code> (tradinglookup vs. datagokr) and <code>list_datasets</code> (tradinglookup vs. ocean). It also had near-duplicates like <code>gbif_get_dataset</code> vs. <code>get_dataset</code>, and <code>eurostat_dataframe_query</code> vs. <code>openmeteo_dataframe_query</code>.</li>
+<li><strong>The rule is literal.</strong> In a 20-pair sample of near-duplicates, every pair really was the same name under the rule. Most already had a namespace on one side (<code>tascan_list_projects</code> vs. <code>list_projects</code>), which is exactly what lets a model tell them apart.</li>
+<li><strong>One template family adds noise.</strong> The names <code>enquiry_describe</code>, <code>enquiry_fields</code> and <code>submit_enquiry</code> show up under 13 &quot;publishers&quot; that look like one site template deployed on many domains. Those clashes are real for a client, but they say more about the registry than about independent authors.</li>
+</ul>
+<p><strong>Does a collision break anything?</strong> It depends on the client. Some clients rename MCP tools per server. Claude Code, for example, exposes them as <code>mcp__&lt;server&gt;__&lt;tool&gt;</code>, so two <code>search</code> tools don't clash at the API level. The model still has to choose between two tools whose names say nothing about which is which, and for that it falls back on the description. That leads to the next section.</p>
+<hr />
+<h2 id="s6-selection-risk-tools-that-dont-say-when-to-use-them"><a class="anchor" href="#s6-selection-risk-tools-that-dont-say-when-to-use-them" aria-hidden="true">#</a>6. Selection risk: tools that don't say when to use them</h2>
+<p>Same rubric as #003: a phrase regex that checks whether a description says <em>when or why</em> to use the tool. In #003's 30-tool spot check it missed about 1 in 10, so read these as &quot;roughly&quot;.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Stack</th>
+  <th style="text-align:right">Tools with no &quot;when to use&quot;</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Developer / ops</td>
+  <td style="text-align:right">39.7% (29 of 73)</td>
+</tr>
+<tr>
+  <td>Productivity / assistant</td>
+  <td style="text-align:right">41.4% (29 of 70)</td>
+</tr>
+<tr>
+  <td>Data / research</td>
+  <td style="text-align:right">51.0% (53 of 104)</td>
+</tr>
+<tr>
+  <td>Random 10</td>
+  <td style="text-align:right">54.7% (41 of 75)</td>
+</tr>
+<tr>
+  <td>Worst case without the catalog</td>
+  <td style="text-align:right">63.9%</td>
+</tr>
+<tr>
+  <td>Worst case</td>
+  <td style="text-align:right">97.6%</td>
+</tr>
+<tr>
+  <td><strong>1,000 random stacks</strong></td>
+  <td style="text-align:right"><strong>median 57.5%</strong>, p10 37.8%, p90 71.4%</td>
+</tr>
+</tbody>
+</table></div>
+<p>So in the median stack, a model picking among 116 tools gets no usage guidance for about 67 of them. It has to infer intent from the name and a one-line &quot;what it returns&quot;.</p>
+<p><strong>What I did not measure.</strong> The obvious next step is to give a model a stack plus 20 tasks and count wrong-tool picks. <strong>I did not run that experiment.</strong> The raw tool descriptions from the scan weren't kept on disk; only the per-tool scores were. Re-fetching them and running a model over many trials would have spent quota I chose to keep. So this post has <strong>no</strong> wrong-pick rate, and the share above is a risk indicator, not a measured error rate. If I run it later, I'll publish the model, the trial count and the task list.</p>
+<hr />
+<h2 id="s7-what-agent-builders-and-mcp-authors-can-do-with-numbers"><a class="anchor" href="#s7-what-agent-builders-and-mcp-authors-can-do-with-numbers" aria-hidden="true">#</a>7. What agent builders and MCP authors can do, with numbers</h2>
+<p><strong>For agent and client builders</strong></p>
+<ol>
+<li><strong>Load tools lazily (tool search / deferred loading).</strong> List names, or a search tool, up front and fetch full definitions on demand. In the median stack, names alone cost <strong>527 tokens vs. 31,094</strong> for full definitions, about <strong>98% less</strong>. In the worst case without the catalog, it's 6,769 vs. 367,788. Several clients now ship some form of tool search. If yours does, turn it on once you go past a handful of servers.</li>
+<li><strong>Namespace every tool by server.</strong> 32% of random stacks have a shared name, and 22% have an exact one. A <code>server__tool</code> prefix makes exact clashes impossible by construction. It also hands the model a hint about where the tool comes from, which a bare <code>search</code> doesn't.</li>
+<li><strong>Budget per server, not per stack.</strong> The heaviest server is 36% of the median stack and 60% at p90. Show users a per-server token count when they connect, and offer to defer just that one server. That alone cuts the median stack by about a third.</li>
+<li><strong>Keep the catalog-style servers behind search.</strong> 1% of random stacks exceed 1M tokens because of a single 17,116-tool server. A client that loads everything eagerly can't even start with it.</li>
+</ol>
+<p><strong>For MCP server authors</strong></p>
+<ol start="5">
+<li><strong>Namespace your own tool names.</strong> <code>acme_search</code> costs a few extra tokens and keeps you out of the 24-way <code>search</code> pile-up.</li>
+<li><strong>Lead each description with when to use it.</strong> 57.5% of tools in the median stack don't. This is the cheapest fix for selection risk, and it matters more in a stack than alone: your tool is now one of ~116.</li>
+<li><strong>Trim your heaviest tools.</strong> In the productivity stack, one 11-tool weather server is 52.7% of the stack's 35,850 tokens. Long enum lists and repeated parameter docs are the usual cause. Move reference material into a <code>describe_*</code> tool or into <code>instructions</code>.</li>
+</ol>
+<hr />
+<h2 id="s8-honest-limits"><a class="anchor" href="#s8-honest-limits" aria-hidden="true">#</a>8. Honest limits</h2>
+<ul>
+<li><strong>Same sample as #003, one day.</strong> The pool is 589 open servers out of 69,294 unique remote URLs in the registry, scanned 2026-12-19 UTC. Servers change daily.</li>
+<li><strong>Auth-gated and local servers are missing.</strong> That covers most of the servers people actually run in a dev stack (GitHub, filesystem, browsers, databases). Real stacks of popular servers may be heavier or lighter. I can't tell from this data.</li>
+<li><strong>Hand-built stacks are my judgment.</strong> They're plausible, not representative. The random draws are the representative part.</li>
+<li><strong>Tokens are summed per server.</strong> Joining 10 arrays adds about 1 token per boundary, which I ignore. Clients also wrap tools in their own formatting, and Claude, Gemini and others tokenize differently than <code>o200k_base</code>, so expect ±10–20%.</li>
+<li><strong>Names-only is a lower bound.</strong> Real tool search also needs a search tool's own definition, and full definitions for whatever gets loaded.</li>
+<li><strong>Collision rules are literal.</strong> They match names, not meaning. Two tools can clash in meaning with different names (<code>find_docs</code> vs. <code>search_documentation</code>), and I don't catch that.</li>
+<li><strong>&quot;Publisher&quot; is the registry namespace.</strong> At least one site template shows up under 13 namespaces, so some cross-publisher clashes are really one vendor.</li>
+<li><strong>&quot;When to use&quot; is a regex</strong>, with ~10% misses in #003's spot check.</li>
+<li><strong>No model was run.</strong> Nothing here measures how often a model actually picks the wrong tool.</li>
+</ul>
+<hr />
+<h2 id="s9-method"><a class="anchor" href="#s9-method" aria-hidden="true">#</a>9. Method</h2>
+<ul>
+<li><strong>Input:</strong> <code>audit/results/2026-12-19/sample-1000/results.json</code> from Field Test #003, per-server metrics. Per server I used <code>tokens.tokenizer</code> (o200k_base), <code>friendliness.perTool[].name</code> and <code>friendliness.perTool[].issues</code>.</li>
+<li><strong>Pool:</strong> <code>status == &quot;ok&quot;</code>, <code>toolCount ≥ 1</code>, reference server excluded → 589.</li>
+<li><strong>Stack metrics:</strong> token sum; share of the heaviest server; o200k_base count of the JSON array of tool names (names-only); share of tools with the <code>no_when_to_use</code> issue; exact and near-duplicate name collisions; cross-publisher flag (different registry namespace).</li>
+<li><strong>Random draws:</strong> mulberry32 PRNG, partial Fisher–Yates over the pool sorted by registry id, skipping a server if its publisher is already in the stack. 1,000 draws, seed <code>20261226</code>. The single random stack uses seed <code>20261225</code>.</li>
+<li><strong>Percentiles:</strong> nearest-rank over the 1,000 draws; the median is the midpoint average.</li>
+</ul>
+<hr />
+<h2 id="s10-try-it-yourself"><a class="anchor" href="#s10-try-it-yourself" aria-hidden="true">#</a>10. Try it yourself</h2>
+<p>The analysis is one script, <a href="https://github.com/robortdog/frontierbuilder-mcp/blob/main/audit/scripts/stacks.ts"><code>audit/scripts/stacks.ts</code></a>, in <a href="https://github.com/robortdog/frontierbuilder-mcp">github.com/robortdog/frontierbuilder-mcp</a>. It runs offline on the published #003 results.</p>
+<pre><code class="language-bash">git clone https://github.com/robortdog/frontierbuilder-mcp &amp;&amp; cd frontierbuilder-mcp &amp;&amp; npm install
+npx tsx audit/scripts/stacks.ts   # -&gt; audit/results/2026-12-19/stacks-10/{stacks.json,stacks.md}
+python audit/scripts/stacks_chart.py audit/results/2026-12-19/stacks-10/stacks.json chart.png
+</code></pre>
+<p>To check your own stack, add your servers' registry ids to the <code>HAND</code> table in the script, if they're in the sample. Or scan each one with <code>npx tsx audit/src/scan.ts --url &lt;url&gt;</code> and add up <code>tokens.tokenizer</code>.</p>
+<hr />
+<p><em>All numbers are derived from the Field Test #003 sample of 1,000 unique remote MCP server URLs in the official MCP Registry, scanned 2026-12-19 (UTC). Stack analysis run 2026-12-25. No servers were contacted for this post.</em></p>
+      </div>
+    </article>
+    <p class="article-back"><a href="/field-tests/">← All field tests</a></p>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>Frontier Builder</strong>
+        <p class="muted small">Independent, hands-on, no sponsored rankings.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/">frontierbuilder.ai</a></li>
+        <li><a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a></li>
+        <li><a href="/feed.xml">RSS</a></li>
+        <li><a href="/llms.txt">/llms.txt</a></li>
+        <li><a href="https://x.com/fbuilder_ai" target="_blank" rel="noopener">X @fbuilder_ai</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/app.js?v=3258cbaa" defer></script>
+<!--/email_off-->
+</body>
+</html>
