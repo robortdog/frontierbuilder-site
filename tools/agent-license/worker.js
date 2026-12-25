@@ -4,7 +4,7 @@
  * locally and posts back progress and the summary. No network.
  */
 /* global importScripts, AgentLicenseParser */
-importScripts('parser.js');
+importScripts('parser.js?v=2');
 
 var stats = null;
 

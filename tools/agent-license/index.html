@@ -114,7 +114,7 @@
         <li><b>Tokens:</b> read from the usage fields in the logs (input + output + cache read + cache write; for Codex, cached input is counted once). If a reply has no usage field, its tokens are estimated as characters ÷ 4 and the card says “estimated”.</li>
         <li><b>Peak hour:</b> the hour of day, in your local time, in which you sent the most prompts.</li>
         <li><b>Longest session:</b> active time, not wall-clock time. Gaps of more than 30 minutes between messages are left out, so a session you resumed next week does not count as a week.</li>
-        <li><b>Most-used tools</b> and <b>favorite model</b> are counted per tool call and per assistant reply.</li>
+        <li><b>Most-used tools</b> and <b>favorite model</b> are counted per tool call and per assistant reply. Claude Code's Bash tool and Codex's shell tools are counted together as <b>Shell</b>.</li>
         <li><b>Repeated prompts</b> (off by default) are short prompts of up to 8 words that you sent at least twice.</li>
       </ul>
       <p>The log formats are not documented and change between versions; this page was checked against the formats written by Claude Code and Codex in December 2026. If a number looks wrong, <a href="https://github.com/robortdog/frontierbuilder-site/issues">open an issue</a> with a description of the line format (never paste real log content).</p>
@@ -137,9 +137,9 @@
     </div>
   </footer>
   <script src="/app.js?v=c0ba1b3a" defer></script>
-  <script src="parser.js?v=1" defer></script>
+  <script src="parser.js?v=2" defer></script>
   <script src="card.js?v=2" defer></script>
-  <script src="license-app.js?v=1" defer></script>
+  <script src="license-app.js?v=2" defer></script>
 <!--/email_off-->
 </body>
 </html>

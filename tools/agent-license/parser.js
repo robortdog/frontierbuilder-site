@@ -133,7 +133,17 @@
 
   function putTool(stats, key, t, name) {
     if (!name || stats.tools.has(key)) return;
-    stats.tools.set(key, { t: t, name: String(name) });
+    stats.tools.set(key, { t: t, name: String(name), source: key.split(':')[0] });
+  }
+
+  // Claude Code's Bash tool and Codex's shell tools do the same job, so the
+  // most-used tools list counts them together as "Shell".
+  var CODEX_SHELL_TOOLS = { shell: 1, shell_command: 1, local_shell: 1, exec_command: 1 };
+
+  function toolLabel(x) {
+    if (x.source === 'claude' && x.name === 'Bash') return 'Shell';
+    if (x.source === 'codex' && CODEX_SHELL_TOOLS[x.name]) return 'Shell';
+    return x.name;
   }
 
   function keepShortPrompt(stats, t, text) {
@@ -488,7 +498,8 @@
     var toolCounts = new Map();
     stats.tools.forEach(function (x) {
       if (!inRange(x.t)) return;
-      toolCounts.set(x.name, (toolCounts.get(x.name) || 0) + 1);
+      var label = toolLabel(x);
+      toolCounts.set(label, (toolCounts.get(label) || 0) + 1);
     });
 
     var phrases = null;

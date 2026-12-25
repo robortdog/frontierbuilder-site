@@ -36,7 +36,7 @@
 
   function getWorker() {
     if (worker !== null) return worker;
-    try { worker = new Worker('worker.js?v=1'); } catch (e) { worker = false; }
+    try { worker = new Worker('worker.js?v=2'); } catch (e) { worker = false; }
     if (worker) {
       worker.onmessage = function (e) {
         var m = e.data;

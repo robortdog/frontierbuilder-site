@@ -52,7 +52,7 @@ test('Claude Code: peak hour, longest session, tools, model', () => {
   // s1 gaps 10+50+1140+30+40 s; the 70-minute gap is left out
   assert.deepEqual(s.longestSession, { ms: 1270000, source: 'claude' });
   assert.deepEqual(s.topTools, [
-    { name: 'Bash', count: 2 }, { name: 'Grep', count: 1 }, { name: 'Read', count: 1 }
+    { name: 'Shell', count: 2 }, { name: 'Grep', count: 1 }, { name: 'Read', count: 1 }
   ]);
   assert.deepEqual(s.favoriteModel, { name: 'claude-opus-x', count: 4 });
   assert.equal(s.phrases, null, 'phrases are off unless asked for');
@@ -84,7 +84,7 @@ test('Codex (current format): token_usage_record deduped by response_id, injecte
     { input: 400, cacheRead: 1800, output: 80, estimated: 0 }
   );
   assert.equal(s.tokens.total, 2280);
-  assert.deepEqual(s.topTools.map((x) => x.name), ['apply_patch', 'shell', 'web_search']);
+  assert.deepEqual(s.topTools.map((x) => x.name), ['Shell', 'apply_patch', 'web_search']);
   assert.deepEqual(s.favoriteModel, { name: 'gpt-x', count: 1 });
   assert.deepEqual(s.longestSession, { ms: 25000, source: 'codex' });
 });
@@ -146,4 +146,24 @@ test('empty input gives an empty, well-formed summary', () => {
   assert.equal(s.longestSession, null);
   assert.equal(s.favoriteModel, null);
   assert.deepEqual(s.topTools, []);
+});
+
+test('most-used tools: Claude Code Bash and Codex shell tools count together as Shell', () => {
+  const st = P.createStats({ utc: true });
+  P.parseText(st, fx('claude-main.jsonl'), 'a');        // Bash x2, Read x1
+  P.parseText(st, fx('codex-new.jsonl'), 'b');          // shell x1, apply_patch, web_search
+  P.parseText(st, fx('codex-nousage.jsonl'), 'c');      // shell x1
+  P.parseText(st, [
+    '{"timestamp":"2026-04-04T08:00:00.000Z","type":"session_meta","payload":{"id":"cx4"}}',
+    '{"timestamp":"2026-04-04T08:00:01.000Z","type":"response_item","payload":{"type":"function_call","name":"shell_command","arguments":"{}","call_id":"k1"}}',
+    '{"timestamp":"2026-04-04T08:00:02.000Z","type":"response_item","payload":{"type":"local_shell_call","call_id":"k2"}}',
+    // a Claude-style name inside a Codex log is not merged
+    '{"timestamp":"2026-04-04T08:00:03.000Z","type":"response_item","payload":{"type":"function_call","name":"Bash","arguments":"{}","call_id":"k3"}}'
+  ].join('\n'), 'd');
+  const s = P.summarize(st, { year: 2026 });
+  const byName = Object.fromEntries(s.topTools.map((x) => [x.name, x.count]));
+  assert.equal(s.topTools[0].name, 'Shell');
+  assert.equal(byName.Shell, 2 + 1 + 1 + 2); // Bash x2 + shell x2 + shell_command + local_shell
+  assert.equal(byName.Bash, 1, 'only Claude Code Bash is relabeled');
+  assert.equal(byName.shell, undefined);
 });
