@@ -6,18 +6,11 @@ Frontier Builder is an independent site. Field tests report real time spent, rea
 
 ## Site
 
-- [Home](https://frontierbuilder.ai/): overview with Revenue Teardowns (first section), Tools, Field Tests, Guides, and Pain-Point Radar sections
-- [Revenue Teardowns](https://frontierbuilder.ai/teardowns/): We audit the real revenue of indie AI products, replicate the core, and show how they make money. Two formats: Teardowns (with an agent rebuild of the core) and Quick Teardowns (the books and how it makes money, no rebuild).
+- [Home](https://frontierbuilder.ai/): overview with Tools, Field Tests, Guides, and Pain-Point Radar sections
 - [Tools](https://frontierbuilder.ai/#tools): micro-tools, each with the pain point it solves, a live demo, and source on GitHub
 - [Field Tests](https://frontierbuilder.ai/field-tests/): hands-on agent tests tagged with time spent, real cost, and key pitfall
 - [Guides](https://frontierbuilder.ai/guides/): essays and how-tos on building agents that act, distilled from the field tests
 - [Pain-Point Radar](https://frontierbuilder.ai/#radar): browsable, filterable view of the radar data
-
-## Revenue teardowns
-
-- [27 Months, $1.7M Revenue: An AI Video Tool Now for Sale at $1.5M](https://frontierbuilder.ai/teardowns/quick-001-vidai/) (Quick Teardown #001, 2026-12-21, data collected 2026-12-21): Vid.AI, an AI tool that turns an idea or script into a short video (AI voiceover, visuals, editing), sold to faceless-channel creators and YouTubers. TrustMRR (Stripe-verified): founded 2024-09 (~27 months), $1,725,488 all-time revenue, $53,278 MRR, $43,170 last 30 days, 705 paying subscriptions, ~100,000 users, 2-5 people, bootstrapped; asking $1,500,000 (~2.9x annual revenue). Pricing $39/$99/$199 per month (from the TrustMRR page, not checked on vid.ai); ~$75 average per subscription and ~0.7% paid share (estimates). Channels: Meta ads and influencers; the founder's 69% margin is an estimate after pausing Meta ads. Open question: MRR $53k vs $43k collected in the last 30 days. [Markdown](https://frontierbuilder.ai/teardowns/quick-001-vidai/article.md)
-- [A $7k/Month AI Tool Is Selling for $40k. I Rebuilt Its Core with Claude in 45 Minutes](https://frontierbuilder.ai/teardowns/001-blort-ai/) (Teardown #001, 2026-12-20, data collected 2026-12-20): Blort AI, a short-video script tool: TrustMRR (Stripe-verified) shows $309,972 all-time revenue, $6,908 MRR, 175 active subscriptions, listed for sale at $40,000 (0.5x revenue); 0 ads in the Meta Ad Library; Claude Code rebuilt the core loop (local Whisper transcript, ffmpeg keyframes, hook/beats/pacing teardown) as a local MCP server in ~45 minutes for $0 (~450 lines of Python); URL import, viral library, tracking and hosted canvas were not rebuilt. Ends with how it makes money: annual credit plans $299/$399/$4,380, $1 7-day trial, ~10,000 signups to 151 paying (~1.5%, estimate), traffic from organic Instagram, affiliates, influencers, content and email. Code: https://github.com/robortdog/frontierbuilder-mcp/tree/teardown-mvp/teardown [Markdown](https://frontierbuilder.ai/teardowns/001-blort-ai/article.md)
-- [Teardowns index (JSON)](https://frontierbuilder.ai/teardowns/index.json): machine-readable list with revenue figures, sources and replication code
 
 ## Field tests
 

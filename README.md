@@ -62,25 +62,6 @@ Append an object to the array in `data/radar.json`. Use exactly these fields:
 
 Submissions from the GitHub issue form (`submit-tool.yml`) use the same field names, so you can copy them over directly.
 
-## Add a revenue teardown
-
-Revenue Teardowns live in `teardowns/NNN-<product>/` (`index.html`, `article.md`, `images/cover.png` at 1600×900), are listed in `teardowns/index.html`, `teardowns/index.json`, the homepage `#teardowns` block, `feed.xml` (category `Revenue Teardown`), `sitemap.xml` and `llms.txt`.
-
-Article template (sections in this order):
-
-1. The product: what it is, problem, features, pricing, who uses it
-2. The books: verified revenue (cite the source and the date collected), what the numbers say; mark your own arithmetic as an estimate
-3. The rebuild: what was replicated with an agent, time, cost, where it got stuck, what was not replicated
-4. What this means if you build AI products
-5. Try it yourself: link the replication code
-6. **How it makes money** (fixed closing section, always last): **Pricing**, **Funnel**, **Traffic source**, **What you could copy**
-
-Then a short bottom line and an italic sources footer.
-
-**Quick Teardowns** are the short format, numbered separately (`teardowns/quick-NNN-<product>/`, label `Quick Teardown #NNN`): no rebuild, so keep sections 1, 2, 4 and 6 in the same order (the product, the books, what this means, how it makes money), then the bottom line and sources footer. Say which numbers were not checked against the product's own site.
-
-Revenue Teardowns are the first section on the site: first block on the homepage after the hero and first item in every nav.
-
 ## Tool: 2026 Agent Driver's License
 
 `tools/agent-license/` turns local Claude Code / Codex session logs into a PNG card, entirely client-side.
