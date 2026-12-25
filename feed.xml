@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Frontier Builder · Field Tests, Teardowns &amp; Guides</title>
+    <title>Frontier Builder · Field Tests, Tools &amp; Guides</title>
     <link>https://frontierbuilder.ai/field-tests/</link>
     <atom:link href="https://frontierbuilder.ai/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>Hands-on AI agent field tests (real time spent, real cost, real pitfalls), revenue teardowns of indie AI products, and guides for building agents that act.</description>
+    <description>Hands-on AI agent field tests (real time spent, real cost, real pitfalls), micro-tools, and guides for building agents that act.</description>
     <language>en</language>
     <lastBuildDate>Fri, 25 Dec 2026 12:00:00 GMT</lastBuildDate>
     <item>
@@ -14,24 +14,6 @@
       <pubDate>Fri, 25 Dec 2026 12:00:00 GMT</pubDate>
       <description>The 589 open MCP servers from Field Test #003, stacked 10 at a time: the median 10-server stack costs 31,094 tokens of tool definitions (15.5% of a 200k window, p90 64,123), 32% of random stacks share a tool name, 57.5% of tools in the median stack never say when to use them, and a names-only catalog cuts the median to 527 tokens.</description>
       <enclosure url="https://frontierbuilder.ai/field-tests/004-ten-mcp-servers/images/cover.png" length="243051" type="image/png"/>
-    </item>
-    <item>
-      <title>27 Months, $1.7M Revenue: An AI Video Tool Now for Sale at $1.5M</title>
-      <link>https://frontierbuilder.ai/teardowns/quick-001-vidai/</link>
-      <guid isPermaLink="true">https://frontierbuilder.ai/teardowns/quick-001-vidai/</guid>
-      <category>Revenue Teardown</category>
-      <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Vid.AI turns an idea or script into a short video. TrustMRR (Stripe-verified) shows $1,725,488 all-time revenue, $53,278 MRR and 705 paying subscriptions after about 27 months; it is for sale for $1,500,000. Its listed channels are Meta ads and influencers, and the founder's 69% margin assumes the ads are paused.</description>
-      <enclosure url="https://frontierbuilder.ai/teardowns/quick-001-vidai/images/cover.png" length="230874" type="image/png"/>
-    </item>
-    <item>
-      <title>A $7k/Month AI Tool Is Selling for $40k. I Rebuilt Its Core with Claude in 45 Minutes</title>
-      <link>https://frontierbuilder.ai/teardowns/001-blort-ai/</link>
-      <guid isPermaLink="true">https://frontierbuilder.ai/teardowns/001-blort-ai/</guid>
-      <category>Revenue Teardown</category>
-      <pubDate>Sun, 20 Dec 2026 15:00:00 GMT</pubDate>
-      <description>Blort AI shows $309,972 all-time revenue and $6,908 MRR on TrustMRR (Stripe-verified) and is for sale for $40,000 (0.5x revenue), with 0 Meta ads. Claude Code rebuilt its core video-teardown loop as a local MCP server in about 45 minutes for $0. The AI layer was easy; the data and product layer was not rebuilt.</description>
-      <enclosure url="https://frontierbuilder.ai/teardowns/001-blort-ai/images/cover.png" length="227187" type="image/png"/>
     </item>
     <item>
       <title>Stop Guarding Agents with Prompts: Four Safety Valves for Agents That Act</title>

@@ -1,3 +1,6 @@
-/field-tests/004-blort-teardown /teardowns/001-blort-ai/ 301
-/field-tests/004-blort-teardown/ /teardowns/001-blort-ai/ 301
-/field-tests/004-blort-teardown/* /teardowns/001-blort-ai/:splat 301
+/field-tests/004-blort-teardown /field-tests/ 301
+/field-tests/004-blort-teardown/ /field-tests/ 301
+/field-tests/004-blort-teardown/* /field-tests/ 301
+/teardowns /field-tests/ 301
+/teardowns/ /field-tests/ 301
+/teardowns/* /field-tests/ 301

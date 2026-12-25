@@ -26,10 +26,6 @@
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=300
 
-/teardowns/index.json
-  Access-Control-Allow-Origin: *
-  Cache-Control: public, max-age=300
-
 /feed.xml
   Content-Type: application/rss+xml; charset=utf-8
   Cache-Control: public, max-age=3600
