@@ -1,0 +1,2 @@
+{"type":"user","uuid":"u10","sessionId":"s1","isSidechain":true,"agentId":"ag1","timestamp":"2026-03-02T09:04:00.000Z","message":{"role":"user","content":"Search the repo"}}
+{"type":"assistant","uuid":"a8","sessionId":"s1","isSidechain":true,"agentId":"ag1","timestamp":"2026-03-02T09:05:00.000Z","message":{"id":"msg_8","role":"assistant","model":"claude-haiku-x","content":[{"type":"tool_use","id":"tu4","name":"Grep","input":{"pattern":"x"}}],"usage":{"input_tokens":5,"output_tokens":5,"cache_read_input_tokens":0,"cache_creation_input_tokens":0}}}

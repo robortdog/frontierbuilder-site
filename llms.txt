@@ -33,6 +33,7 @@ Frontier Builder is an independent site. Field tests report real time spent, rea
 
 ## Tools
 
+- [2026 Agent Driver's License](https://frontierbuilder.ai/tools/agent-license/): turns local Claude Code (~/.claude/projects) and Codex (~/.codex/sessions) session logs into a 1200x675 PNG stats card (sessions, active days, messages, tokens from usage fields or labeled estimates, peak hour, longest session, top tools, favorite model). Runs entirely in the browser; nothing is uploaded. Parser source: [parser.js](https://frontierbuilder.ai/tools/agent-license/parser.js)
 - [Agent Harness & Verifier Starter](https://frontierbuilder.ai/tools/agent-harness-starter/): copy-ready GOAL.md, a 14-rule agent rules file (use as AGENTS.md / CLAUDE.md / GROK.md) and a receipt format, from the Field Test #002 pilot. Raw files: [GOAL.en.md](https://frontierbuilder.ai/tools/agent-harness-starter/GOAL.en.md) · [GROK.en.md](https://frontierbuilder.ai/tools/agent-harness-starter/GROK.en.md) · [receipt.en.md](https://frontierbuilder.ai/tools/agent-harness-starter/receipt.en.md) · originals in Chinese: [GOAL.md](https://frontierbuilder.ai/tools/agent-harness-starter/GOAL.md) · [GROK.md](https://frontierbuilder.ai/tools/agent-harness-starter/GROK.md) · [receipt.md](https://frontierbuilder.ai/tools/agent-harness-starter/receipt.md)
 
 ## Data

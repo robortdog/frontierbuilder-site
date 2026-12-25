@@ -1,0 +1,37 @@
+{"timestamp":"2026-04-16T16:42:55.055Z","type":"session_meta","payload":{"id":"sample-11"}}
+{"timestamp":"2026-04-16T16:42:55.055Z","type":"turn_context","payload":{"model":"gpt-5-codex"}}
+{"timestamp":"2026-04-16T16:44:59.055Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"add a test for this"}]}}
+{"timestamp":"2026-04-16T16:45:04.055Z","type":"response_item","payload":{"type":"function_call","name":"shell","arguments":"{}","call_id":"c272"}}
+{"timestamp":"2026-04-16T16:45:09.055Z","type":"response_item","payload":{"type":"function_call","name":"apply_patch","arguments":"{}","call_id":"c273"}}
+{"timestamp":"2026-04-16T16:45:14.055Z","type":"response_item","payload":{"type":"function_call","name":"shell","arguments":"{}","call_id":"c274"}}
+{"timestamp":"2026-04-16T16:45:22.055Z","type":"response_item","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"Done."}]}}
+{"timestamp":"2026-04-16T16:45:22.055Z","type":"token_usage_record","payload":{"response_id":"r275","model":"gpt-5-codex","usage":{"input_tokens":38027,"cached_input_tokens":30421,"output_tokens":2042}}}
+{"timestamp":"2026-04-16T16:46:00.068Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"add a test for this"}]}}
+{"timestamp":"2026-04-16T16:46:05.068Z","type":"response_item","payload":{"type":"function_call","name":"shell","arguments":"{}","call_id":"c276"}}
+{"timestamp":"2026-04-16T16:46:13.068Z","type":"response_item","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"Done."}]}}
+{"timestamp":"2026-04-16T16:46:13.068Z","type":"token_usage_record","payload":{"response_id":"r277","model":"gpt-5-codex","usage":{"input_tokens":20787,"cached_input_tokens":16629,"output_tokens":2017}}}
+{"timestamp":"2026-04-16T16:50:00.365Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"continue"}]}}
+{"timestamp":"2026-04-16T16:50:05.365Z","type":"response_item","payload":{"type":"function_call","name":"apply_patch","arguments":"{}","call_id":"c278"}}
+{"timestamp":"2026-04-16T16:50:13.365Z","type":"response_item","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"Done."}]}}
+{"timestamp":"2026-04-16T16:50:13.365Z","type":"token_usage_record","payload":{"response_id":"r279","model":"gpt-5-codex","usage":{"input_tokens":28462,"cached_input_tokens":22769,"output_tokens":972}}}
+{"timestamp":"2026-04-16T16:53:24.245Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"continue"}]}}
+{"timestamp":"2026-04-16T16:53:29.245Z","type":"response_item","payload":{"type":"function_call","name":"shell","arguments":"{}","call_id":"c280"}}
+{"timestamp":"2026-04-16T16:53:34.245Z","type":"response_item","payload":{"type":"function_call","name":"apply_patch","arguments":"{}","call_id":"c281"}}
+{"timestamp":"2026-04-16T16:53:39.245Z","type":"response_item","payload":{"type":"function_call","name":"shell","arguments":"{}","call_id":"c282"}}
+{"timestamp":"2026-04-16T16:53:47.245Z","type":"response_item","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"Done."}]}}
+{"timestamp":"2026-04-16T16:53:47.245Z","type":"token_usage_record","payload":{"response_id":"r283","model":"gpt-5-codex","usage":{"input_tokens":45535,"cached_input_tokens":36428,"output_tokens":1822}}}
+{"timestamp":"2026-04-16T16:54:35.500Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"yes"}]}}
+{"timestamp":"2026-04-16T16:54:40.500Z","type":"response_item","payload":{"type":"function_call","name":"shell","arguments":"{}","call_id":"c284"}}
+{"timestamp":"2026-04-16T16:54:45.500Z","type":"response_item","payload":{"type":"function_call","name":"shell","arguments":"{}","call_id":"c285"}}
+{"timestamp":"2026-04-16T16:54:50.500Z","type":"response_item","payload":{"type":"function_call","name":"shell","arguments":"{}","call_id":"c286"}}
+{"timestamp":"2026-04-16T16:54:58.500Z","type":"response_item","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"Done."}]}}
+{"timestamp":"2026-04-16T16:54:58.500Z","type":"token_usage_record","payload":{"response_id":"r287","model":"gpt-5-codex","usage":{"input_tokens":12450,"cached_input_tokens":9960,"output_tokens":1020}}}
+{"timestamp":"2026-04-16T16:58:00.142Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"fix the lint errors"}]}}
+{"timestamp":"2026-04-16T16:58:05.142Z","type":"response_item","payload":{"type":"function_call","name":"shell","arguments":"{}","call_id":"c288"}}
+{"timestamp":"2026-04-16T16:58:13.142Z","type":"response_item","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"Done."}]}}
+{"timestamp":"2026-04-16T16:58:13.142Z","type":"token_usage_record","payload":{"response_id":"r289","model":"gpt-5-codex","usage":{"input_tokens":36913,"cached_input_tokens":29530,"output_tokens":1494}}}
+{"timestamp":"2026-04-16T17:01:22.243Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"run the tests"}]}}
+{"timestamp":"2026-04-16T17:01:27.243Z","type":"response_item","payload":{"type":"function_call","name":"apply_patch","arguments":"{}","call_id":"c290"}}
+{"timestamp":"2026-04-16T17:01:32.243Z","type":"response_item","payload":{"type":"function_call","name":"shell","arguments":"{}","call_id":"c291"}}
+{"timestamp":"2026-04-16T17:01:40.243Z","type":"response_item","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"Done."}]}}
+{"timestamp":"2026-04-16T17:01:40.243Z","type":"token_usage_record","payload":{"response_id":"r292","model":"gpt-5-codex","usage":{"input_tokens":47990,"cached_input_tokens":38392,"output_tokens":2156}}}

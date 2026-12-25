@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>2026 Agent Driver's License · Frontier Builder</title>
+  <meta name="description" content="Turn your local Claude Code and Codex session logs into a shareable 2026 Agent Driver's License card: sessions, active days, tokens, peak hour, longest session, top tools, favorite model. Runs entirely in your browser. Nothing is uploaded.">
+  <meta name="theme-color" content="#07090E">
+  <link rel="canonical" href="https://frontierbuilder.ai/tools/agent-license/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Frontier Builder field tests">
+  <meta property="og:site_name" content="Frontier Builder">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="2026 Agent Driver's License">
+  <meta property="og:description" content="Your year with coding agents on one card, made from your own Claude Code and Codex logs. Runs entirely in your browser. Nothing is uploaded.">
+  <meta property="og:url" content="https://frontierbuilder.ai/tools/agent-license/">
+  <meta property="og:image" content="https://frontierbuilder.ai/tools/agent-license/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="A sample 2026 Agent Driver's License card made from synthetic data">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@fbuilder_ai">
+  <meta name="twitter:creator" content="@fbuilder_ai">
+  <meta name="twitter:title" content="2026 Agent Driver's License">
+  <meta name="twitter:description" content="Your year with coding agents on one card, made from your own Claude Code and Codex logs. Runs entirely in your browser. Nothing is uploaded.">
+  <meta name="twitter:image" content="https://frontierbuilder.ai/tools/agent-license/og.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"2026 Agent Driver's License","description":"Turns local Claude Code and Codex session logs into a shareable stats card. Runs entirely in the browser; nothing is uploaded.","url":"https://frontierbuilder.ai/tools/agent-license/","applicationCategory":"DeveloperApplication","operatingSystem":"Any (Chrome, Safari)","isAccessibleForFree":true,"license":"https://opensource.org/licenses/MIT","codeRepository":"https://github.com/robortdog/frontierbuilder-site/tree/main/tools/agent-license","author":{"@type":"Organization","name":"Frontier Builder","url":"https://frontierbuilder.ai/"}}</script>
+  <link rel="stylesheet" href="/styles.css?v=c0ba1b3a">
+  <link rel="stylesheet" href="license.css?v=1">
+</head>
+<body data-title-en="2026 Agent Driver's License · Frontier Builder" data-title-zh="2026 Agent Driver's License · Frontier Builder">
+<!--email_off-->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="logo" href="/" aria-label="Frontier Builder home">
+        <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0F1420"/><path d="M9 23V9h12M9 16h9" stroke="#22D3EE" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="23.5" cy="22.5" r="2.5" fill="#22D3EE"/></svg>
+        <span>Frontier Builder</span>
+      </a>
+      <nav class="nav nav-sub" aria-label="Sections">
+        <a href="/teardowns/" data-i18n="nav.teardowns">Teardowns</a>
+        <a href="/#tools" data-i18n="nav.tools">Tools</a>
+        <a href="/field-tests/" data-i18n="nav.tests">Field Tests</a>
+        <a href="/guides/" data-i18n="nav.guides">Guides</a>
+        <a href="/#radar" data-i18n="nav.radar">Radar</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap article-wrap tool-wrap" lang="en">
+    <header class="article-head">
+      <p class="eyebrow"><a href="/#tools">Tool #002</a> · free · MIT · English only</p>
+      <h1>2026 Agent Driver's License</h1>
+      <p class="article-meta">Your year with coding agents on one card. Pick your Claude Code or Codex log folder; the page reads the logs and draws a card you can download as a PNG (1200×675, the size X shows in full).</p>
+      <p class="al-privacy"><b>Runs entirely in your browser. Nothing is uploaded.</b> The logs are read by JavaScript on this page and never leave your computer. The page's Content-Security-Policy blocks requests to any other site. <a href="https://github.com/robortdog/frontierbuilder-site/blob/main/tools/agent-license/parser.js">Read the parser source</a> (<a href="parser.js">raw</a>).</p>
+    </header>
+
+    <section class="al-panel" aria-labelledby="al-pick-h">
+      <h2 id="al-pick-h" class="al-h">1. Pick your logs</h2>
+      <label class="al-drop" id="al-drop" for="al-folder">
+        <span class="al-drop-title">Drop a folder here, or click to pick one</span>
+        <span class="muted">Claude Code: <code>~/.claude/projects</code> · Codex: <code>~/.codex/sessions</code></span>
+        <span class="muted">You can drop both folders at once. Only <code>.jsonl</code> files are read.</span>
+      </label>
+      <input type="file" id="al-folder" class="sr-only" webkitdirectory directory multiple>
+      <div class="al-row">
+        <label class="btn btn-ghost btn-sm" for="al-files">Or pick .jsonl files</label>
+        <input type="file" id="al-files" class="sr-only" accept=".jsonl,application/x-ndjson,application/json" multiple>
+        <button type="button" class="btn btn-ghost btn-sm" id="al-sample">Try with sample data</button>
+      </div>
+      <details class="al-help">
+        <summary>Can't see the folder?</summary>
+        <ul>
+          <li><b>macOS:</b> the folders start with a dot, so the picker hides them. Press <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>.</kbd> in the picker to show hidden folders, or press <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>G</kbd> and type <code>~/.claude/projects</code>.</li>
+          <li><b>Windows:</b> paste <code>%USERPROFILE%\.claude\projects</code> or <code>%USERPROFILE%\.codex\sessions</code> into the picker's address bar.</li>
+          <li><b>Linux:</b> press <kbd>Ctrl</kbd> <kbd>H</kbd> in the picker to show hidden folders.</li>
+          <li>Chrome asks whether to “upload” the files. That is Chrome's standard wording for giving a page access to a folder; this page only reads them locally. You can check in DevTools → Network that nothing is sent.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="al-panel" aria-labelledby="al-opt-h">
+      <h2 id="al-opt-h" class="al-h">2. Options</h2>
+      <label class="al-check"><input type="checkbox" id="al-year" checked> Only count activity in 2026 (your local time)</label>
+      <label class="al-check"><input type="checkbox" id="al-phrases"> Show my most repeated short prompts <span class="muted">(off by default: prompts can be private)</span></label>
+    </section>
+
+    <div class="al-progress" id="al-progress" hidden>
+      <progress id="al-bar" max="1" value="0"></progress>
+      <p class="muted small" id="al-status" aria-live="polite"></p>
+    </div>
+
+    <section class="al-panel" id="al-result" aria-labelledby="al-res-h" hidden>
+      <h2 id="al-res-h" class="al-h">3. Your card</h2>
+      <canvas id="al-canvas" width="1200" height="675" aria-label="Agent Driver's License card"></canvas>
+      <p class="muted small">Check the card before you share it: tool names can include the names of your MCP servers.</p>
+      <div class="al-row">
+        <button type="button" class="btn btn-primary btn-sm" id="al-download">Download PNG</button>
+      </div>
+      <h3 class="al-h3">The numbers behind it</h3>
+      <dl class="al-stats" id="al-stats"></dl>
+    </section>
+
+    <div class="prose al-notes">
+      <h2>How the numbers are counted</h2>
+      <ul>
+        <li><b>Sessions:</b> Claude Code session ids (sub-agent files fold into their parent session) plus Codex session ids.</li>
+        <li><b>Messages:</b> prompts you typed plus assistant replies. Tool results, hook output, system reminders, compaction summaries, sub-agent chatter and injected context (AGENTS.md, environment) are not counted. Claude Code writes one reply over several log lines; it counts once.</li>
+        <li><b>Tokens:</b> read from the usage fields in the logs (input + output + cache read + cache write; for Codex, cached input is counted once). If a reply has no usage field, its tokens are estimated as characters ÷ 4 and the card says “estimated”.</li>
+        <li><b>Peak hour:</b> the hour of day, in your local time, in which you sent the most prompts.</li>
+        <li><b>Longest session:</b> active time, not wall-clock time. Gaps of more than 30 minutes between messages are left out, so a session you resumed next week does not count as a week.</li>
+        <li><b>Most-used tools</b> and <b>favorite model</b> are counted per tool call and per assistant reply.</li>
+        <li><b>Repeated prompts</b> (off by default) are short prompts of up to 8 words that you sent at least twice.</li>
+      </ul>
+      <p>The log formats are not documented and change between versions; this page was checked against the formats written by Claude Code and Codex in December 2026. If a number looks wrong, <a href="https://github.com/robortdog/frontierbuilder-site/issues">open an issue</a> with a description of the line format (never paste real log content).</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>Frontier Builder</strong>
+        <p class="muted small" data-i18n="footer.note">Independent, hands-on, no sponsored rankings.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/">frontierbuilder.ai</a></li>
+        <li><a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a></li>
+        <li><a href="/feed.xml">RSS</a></li>
+        <li><a href="/llms.txt">/llms.txt</a></li>
+        <li><a href="https://x.com/fbuilder_ai" target="_blank" rel="noopener">X @fbuilder_ai</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/app.js?v=c0ba1b3a" defer></script>
+  <script src="parser.js?v=1" defer></script>
+  <script src="card.js?v=1" defer></script>
+  <script src="license-app.js?v=1" defer></script>
+<!--/email_off-->
+</body>
+</html>

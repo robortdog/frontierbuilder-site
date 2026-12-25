@@ -81,6 +81,17 @@ Then a short bottom line and an italic sources footer.
 
 Revenue Teardowns are the first section on the site: first block on the homepage after the hero and first item in every nav.
 
+## Tool: 2026 Agent Driver's License
+
+`tools/agent-license/` turns local Claude Code / Codex session logs into a PNG card, entirely client-side.
+
+- `parser.js`: the log parser (no dependencies; works in the browser, a Web Worker and Node). Keep it readable: people audit it.
+- `worker.js` runs the parser off the main thread; `card.js` draws the 1200×675 card; `license-app.js` is the page logic.
+- `_headers` gives `/tools/agent-license/*` a strict Content-Security-Policy (`connect-src 'self'`), so the page cannot send data to another host. Note this also blocks any third-party script Cloudflare might inject on that path.
+- Tests: `node --test tools/agent-license/test/parser.test.js`. Fixtures in `test/fixtures/` are hand-written synthetic lines. Never commit real logs.
+- Sample data for the "Try with sample data" button: `node tools/agent-license/test/make-sample.js` (seeded, synthetic).
+- Sample PNG / `og.png`: serve the repo, open `/tools/agent-license/test/render-sample.html?utc=1&phrases=1&issued=YYYY-MM-DD` and screenshot at 1200×675, e.g. `chrome --headless=new --window-size=1200,675 --force-device-scale-factor=1 --virtual-time-budget=8000 --screenshot=og.png <url>`.
+
 ## Deploy: GitHub + Cloudflare Pages
 
 1. Create the GitHub repo and push:
