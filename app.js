@@ -116,6 +116,11 @@
       'radar.pricing': 'Pricing',
       'radar.pains': 'Pain points',
       'radar.workaround': 'Workaround',
+      'radar.watchTitle': 'Watchlist - new, unverified',
+      'radar.watchDesc': 'New AI tools we are watching. No user reports yet: the text below is what each tool says it does, not a finding. Entries move up to the radar when a real pitfall with a source appears.',
+      'radar.watchPill': 'New - no user reports yet',
+      'radar.watchCount': ' + {w} on the watchlist',
+      'radar.claim': 'Claims to solve',
       'radar.source': 'Source',
       'radar.evidence': 'evidence',
       'radar.example': 'example',
@@ -208,6 +213,11 @@
       'radar.pricing': '定价',
       'radar.pains': '痛点',
       'radar.workaround': '绕行办法',
+      'radar.watchTitle': '观察名单：新工具，未验证',
+      'radar.watchDesc': '我们在观察的新 AI 工具，还没有用户踩坑报告。下面写的是工具自己说能解决什么，不是我们的结论。出现有来源的真实坑后会移到上面的雷达。',
+      'radar.watchPill': '新工具：暂无用户报告',
+      'radar.watchCount': '；观察名单 {w} 条',
+      'radar.claim': '自称能解决',
       'radar.source': '来源',
       'radar.evidence': '证据',
       'radar.example': '示例',
@@ -331,7 +341,7 @@
 
   function matches(item, q) {
     if (!q) return true;
-    var hay = [item.name, item.category, item.pricing, item.workaround, item.source, item.evidence]
+    var hay = [item.name, item.category, item.pricing, item.workaround, item.source, item.evidence, item.claim]
       .concat(asList(item.pain_points)).join(' ').toLowerCase();
     return q.split(/\s+/).every(function (w) { return hay.indexOf(w) !== -1; });
   }
@@ -350,7 +360,38 @@
     });
   }
 
+  function isWatch(item) { return item && item.tier === 'watch'; }
+
+  function sourceLine(item) {
+    if (!item.source) return null;
+    return el('p', { 'class': 'price' }, [el('span', { text: t('radar.source') + ': ' }),
+      safeUrl(item.source_url) ? el('a', { href: safeUrl(item.source_url), target: '_blank', rel: 'noopener nofollow', text: item.source }) : el('span', { text: item.source })]);
+  }
+
+  function renderWatchItem(item) {
+    var url = safeUrl(item.url);
+    var title = el('h3', null, [
+      url ? el('a', { href: url, target: '_blank', rel: 'noopener nofollow', text: item.name || '\u2014' }) : el('span', { text: item.name || '\u2014' })
+    ]);
+    var meta = el('div', { 'class': 'radar-meta' }, [
+      el('span', { 'class': 'pill watch', text: t('radar.watchPill') }),
+      item.category ? el('span', { 'class': 'pill cat', text: item.category }) : null,
+      item.date ? el('span', { 'class': 'pill', text: item.date }) : null
+    ]);
+    var col1 = el('div', null, [
+      title, meta,
+      el('p', { 'class': 'price' }, [el('span', { text: t('radar.pricing') + ': ' }), el('b', { text: item.pricing || '\u2014' })])
+    ]);
+    var col2 = el('div', null, [
+      el('p', { 'class': 'label', text: t('radar.claim') }),
+      el('p', { 'class': 'claim', text: item.claim || '\u2014' }),
+      sourceLine(item)
+    ]);
+    return el('li', { 'class': 'radar-item watch' }, [col1, col2]);
+  }
+
   function renderItem(item) {
+    if (isWatch(item)) return renderWatchItem(item);
     var url = safeUrl(item.url);
     var title = el('h3', null, [
       url ? el('a', { href: url, target: '_blank', rel: 'noopener nofollow', text: item.name || '—' }) : el('span', { text: item.name || '—' })
@@ -369,8 +410,7 @@
     var col2 = el('div', null, [
       el('p', { 'class': 'label', text: t('radar.pains') }),
       el('ul', null, asList(item.pain_points).map(function (p) { return el('li', { text: p }); })),
-      item.source ? el('p', { 'class': 'price' }, [el('span', { text: t('radar.source') + ': ' }),
-        safeUrl(item.source_url) ? el('a', { href: safeUrl(item.source_url), target: '_blank', rel: 'noopener nofollow', text: item.source }) : el('span', { text: item.source })]) : null
+      sourceLine(item)
     ]);
     var col3 = el('div', null, [
       el('p', { 'class': 'label', text: t('radar.workaround') }),
@@ -382,9 +422,13 @@
   function renderRadar() {
     var list = document.getElementById('radar-list');
     var status = document.getElementById('radar-status');
+    var watchWrap = document.getElementById('radar-watch');
+    var watchList = document.getElementById('radar-watch-list');
     if (!list) return;
     renderChips();
     list.textContent = '';
+    if (watchList) watchList.textContent = '';
+    if (watchWrap) watchWrap.hidden = true;
     status.className = 'radar-status';
 
     if (radar.state === 'loading') { status.textContent = t('radar.loading'); return; }
@@ -394,9 +438,16 @@
     var shown = radar.items.filter(function (i) {
       return (radar.category === 'all' || i.category === radar.category) && matches(i, q);
     });
-    shown.forEach(function (i) { list.appendChild(renderItem(i)); });
+    var watch = shown.filter(isWatch);
+    shown.filter(function (i) { return !isWatch(i); }).forEach(function (i) { list.appendChild(renderItem(i)); });
+    if (watchWrap && watchList && watch.length) {
+      watch.forEach(function (i) { watchList.appendChild(renderItem(i)); });
+      watchWrap.hidden = false;
+    }
+    var confirmedTotal = radar.items.filter(function (i) { return !isWatch(i); }).length;
     status.textContent = shown.length
-      ? t('radar.count').replace('{n}', shown.length).replace('{total}', radar.items.length)
+      ? t('radar.count').replace('{n}', shown.length - watch.length).replace('{total}', confirmedTotal) +
+        (watch.length ? t('radar.watchCount').replace('{w}', watch.length) : '')
       : t('radar.empty');
   }
 

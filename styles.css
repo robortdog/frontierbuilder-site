@@ -110,6 +110,13 @@ a[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
 .pill.ex { color: var(--warn); border-color: rgba(251, 191, 36, .4); border-style: dashed; }
 .radar-item .label { font: 11px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 6px; }
 .radar-item ul { margin: 0; padding-left: 18px; color: #C7CFDC; font-size: 14px; }
+.radar-watch { margin-top: 36px; padding-top: 20px; border-top: 1px dashed var(--line); }
+.radar-watch-h { font-size: 16px; color: var(--muted); margin: 0 0 4px; }
+.radar-watch-desc { color: var(--muted); font-size: 13px; margin: 0 0 14px; max-width: 760px; }
+.radar-item.watch { background: transparent; border-style: dashed; padding: 14px 18px; grid-template-columns: 1fr 2.6fr; opacity: .9; }
+.radar-item.watch h3 { font-size: 15px; }
+.radar-item .claim { margin: 0; font-size: 14px; color: #C7CFDC; }
+.pill.watch { color: #FBBF24; border-color: rgba(251, 191, 36, .4); }
 .radar-item .idea { margin: 0; font-size: 14px; color: var(--text); border-left: 2px solid var(--accent); padding-left: 12px; }
 .price { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
 
