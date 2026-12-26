@@ -1,5 +1,20 @@
 [
   {
+    "id": "008-mcp-credentials",
+    "title": "How Do MCP Servers Ask for Your Keys? 1,001 Remote Servers, 106,893 Registry Entries",
+    "date": "2026-12-26",
+    "url": "https://frontierbuilder.ai/field-tests/008-mcp-credentials/",
+    "md_url": "https://frontierbuilder.ai/field-tests/008-mcp-credentials/article.md",
+    "summary": "How 1,001 remote MCP servers and 106,893 registry entries ask for credentials: half of remote servers need one, and OAuth (29.4%) is now the most common way. 87% of registry entries that ask for a secret never state its scope; payment-related entries want a full-access key 25.1% of the time, three times the rest. Only 11 of 1,001 servers document a spending cap.",
+    "cover": "https://frontierbuilder.ai/field-tests/008-mcp-credentials/images/cover.png",
+    "time_spent": "1 working session: rules + 4 resumable fetchers + offline classifier (about 35 minutes of network time: registry 10 min, auth probe 3 min, READMEs 20 min)",
+    "real_cost": "No model calls. Network only: 1,069 registry pages, 411 no-credential MCP probes (+ /.well-known GETs), ~2,000 raw.githubusercontent.com requests.",
+    "key_pitfall": "Almost nobody says what a key can do. 87% of registry entries that ask for a secret never state its scope, and payment-related servers ask for a full-access secret three times as often as the rest (25.1% vs 8.6%).",
+    "languages": [
+      "en"
+    ]
+  },
+  {
     "id": "007-mcp-tool-selection",
     "title": "Does Claude Code Pick the Wrong MCP Tool as the List Grows? 165 Runs, 3 to 100 Tools",
     "date": "2026-12-26",

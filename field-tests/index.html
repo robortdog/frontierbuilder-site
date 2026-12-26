@@ -25,7 +25,7 @@
   <meta name="twitter:title" content="Field Tests · Frontier Builder">
   <meta name="twitter:description" content="Hands-on AI agent field tests with real time spent, real cost and the key pitfall hit.">
   <meta name="twitter:image" content="https://frontierbuilder.ai/og-image.png">
-  <link rel="stylesheet" href="/styles.css?v=7c3e91b4">
+  <link rel="stylesheet" href="/styles.css?v=8d4f02c5">
 </head>
 <body>
 <!--email_off-->
@@ -53,6 +53,18 @@
         <p>We run the agent so you don’t have to. Real time, real cost, real pitfalls. Machine-readable list: <a href="/field-tests/index.json">index.json</a> · <a href="/feed.xml">RSS</a></p>
       </div>
       <div class="grid">
+        <article class="card">
+          <a class="card-cover" href="/field-tests/008-mcp-credentials/" tabindex="-1" aria-hidden="true"><img src="/field-tests/008-mcp-credentials/images/cover.png" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
+          <p class="label">Field Test #008 · <time datetime="2026-12-26">2026-12-26</time></p>
+          <h3><a href="/field-tests/008-mcp-credentials/">How Do MCP Servers Ask for Your Keys? 1,001 Remote Servers, 106,893 Registry Entries</a></h3>
+          <p>How 1,001 remote MCP servers and 106,893 registry entries ask for credentials: half of remote servers need one, and OAuth (29.4%) is now the most common way. 87% of registry entries that ask for a secret never state its scope; payment-related entries want a full-access key 25.1% of the time, three times the rest. Only 11 of 1,001 servers document a spending cap.</p>
+          <ul class="tags">
+            <li>Time spent: <b>1 session (~35 min of network time: registry, auth probe, READMEs)</b></li>
+            <li>Real cost: <b>$0 (no model calls; ~3,500 public HTTP requests)</b></li>
+            <li class="warn">Key pitfall: <b>87% of keys never say what they can do; payment servers ask for full access 3x as often</b></li>
+          </ul>
+          <a class="more" href="/field-tests/008-mcp-credentials/">Read →</a>
+        </article>
         <article class="card">
           <a class="card-cover" href="/field-tests/007-mcp-tool-selection/" tabindex="-1" aria-hidden="true"><img src="/field-tests/007-mcp-tool-selection/images/cover.png" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
           <p class="label">Field Test #007 · <time datetime="2026-12-26">2026-12-26</time></p>
