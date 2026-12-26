@@ -1,5 +1,237 @@
 [
   {
+    "id": "2026-12-27-stripe-mcp-secret-key-cutoff",
+    "date": "2026-12-27",
+    "tier": "confirmed",
+    "name": "Stripe MCP",
+    "url": "https://docs.stripe.com/mcp",
+    "source": "Stripe MCP docs (public preview)",
+    "source_url": "https://docs.stripe.com/mcp",
+    "evidence": "docs",
+    "category": "mcp",
+    "pricing": "Not stated",
+    "pain_points": [
+      "Starting January 11, 2027, Stripe MCP no longer accepts full-access secret keys or non-agent restricted API keys; requests with them get a 401 with an OAuth discovery challenge",
+      "OAuth refresh tokens expire after 14 days and refreshing does not extend the session, so a client must reconnect and authorize again"
+    ],
+    "workaround": "Before January 11, 2027, give autonomous clients an agent API key with only the permissions they need (test in a sandbox, then expire the old key); keep OAuth for interactive clients.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-27-claude-code-5-6-default-switch",
+    "date": "2026-12-27",
+    "tier": "confirmed",
+    "name": "Claude Code (Bedrock / Vertex)",
+    "url": "https://code.claude.com/docs/en/overview",
+    "source": "Claude Code CHANGELOG, version 2.1.354",
+    "source_url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
+    "evidence": "changelog",
+    "category": "coding-agent",
+    "pricing": "Included in Claude Pro/Max plans; API and cloud usage billed per token",
+    "pain_points": [
+      "2.1.354 changed Opus and Sonnet to 5.6 on Google Cloud's Agent Platform and most Bedrock regions; with no quota for 5.6, requests fail or hang",
+      "Effort starts at medium on Opus 5.6 and Sonnet 5.6, and an effort level or auto-compact window saved for Opus 5.5 or Sonnet 5.5 does not carry over"
+    ],
+    "workaround": "Set ANTHROPIC_DEFAULT_OPUS_MODEL and ANTHROPIC_DEFAULT_SONNET_MODEL to models you have quota for, and set effort again with /effort and /autocompact.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-27-claude-in-chrome-amazon-blocked",
+    "date": "2026-12-27",
+    "tier": "confirmed",
+    "name": "Claude in Chrome",
+    "url": "https://claude.com/chrome",
+    "source": "GitHub issue anthropics/claude-code#114233 (425 reactions, 283 comments)",
+    "source_url": "https://github.com/anthropics/claude-code/issues/114233",
+    "evidence": "issue",
+    "category": "browser-agent",
+    "pricing": "Not stated",
+    "pain_points": [
+      "Since 2026-12-05, every amazon.com address tested (amazon.com, advertising.amazon.com, kdpreports.amazon.com) is refused with \"This site is not allowed due to safety restrictions\"; the same session worked on 2026-12-04",
+      "The extension settings show no blocked-sites list, so the user has nothing to change"
+    ],
+    "workaround": "Do Amazon Ads and KDP tasks by hand or through Amazon's own APIs until the block is reviewed; follow the issue for a response.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-27-claude-code-vscode-tool-result-bloat",
+    "date": "2026-12-27",
+    "tier": "confirmed",
+    "name": "Claude Code (VS Code extension)",
+    "url": "https://code.claude.com/docs/en/vs-code",
+    "source": "GitHub issue anthropics/claude-code#116934 (68 reactions, has repro)",
+    "source_url": "https://github.com/anthropics/claude-code/issues/116934",
+    "evidence": "issue",
+    "category": "coding-agent",
+    "pricing": "Included in Claude Pro/Max plans; API usage billed per token",
+    "pain_points": [
+      "After updating the VS Code extension from 2.1.339 to 2.1.346, the average Bash tool result in 6 sessions grew from 1,093-2,281 to 4,921-5,931 characters",
+      "Context grew about 2.4x faster per call for the same work; rolling back to 2.1.339 restored normal behaviour"
+    ],
+    "workaround": "Pin the extension to 2.1.339 until a fix ships, and compare per-call context in your session transcripts after each update.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-27-codex-weekly-usage-accounting",
+    "date": "2026-12-27",
+    "tier": "confirmed",
+    "name": "OpenAI Codex",
+    "url": "https://developers.openai.com/codex",
+    "source": "GitHub issue openai/codex#68137 (152 reactions, 32 comments)",
+    "source_url": "https://github.com/openai/codex/issues/68137",
+    "evidence": "issue",
+    "category": "coding-agent",
+    "pricing": "Included in ChatGPT plans; usage limits per plan",
+    "pain_points": [
+      "After the Chat/Work merge (first noticed December 15), 12% of the weekly allowance covered 109,087,899 local tokens versus 223,200,960 in the previous window, 51.1% fewer",
+      "The weekly reset date changed several days early, so the allowance is hard to plan"
+    ],
+    "workaround": "Track your own token counts per window from local session logs instead of relying only on the percentage meter.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-27-codex-auto-approval-review-default",
+    "date": "2026-12-27",
+    "tier": "confirmed",
+    "name": "OpenAI Codex CLI",
+    "url": "https://developers.openai.com/codex",
+    "source": "Codex release rust-v0.180.0 notes (2026-12-23)",
+    "source_url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+    "evidence": "changelog",
+    "category": "agent-security",
+    "pricing": "Included in ChatGPT plans; usage limits per plan",
+    "pain_points": [
+      "Since 0.180.0, eligible workspace-write sessions default to automatic approval review, unless you made an explicit reviewer choice or a managed policy applies"
+    ],
+    "workaround": "Set the approval reviewer explicitly in your config or on the codex exec command line if you want to approve actions yourself.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-27-cursor-multiplayer-agents-behavior-change",
+    "date": "2026-12-27",
+    "tier": "confirmed",
+    "name": "Cursor Cloud Agents",
+    "url": "https://cursor.com",
+    "source": "Cursor changelog, Multiplayer Agents (2026-12-07)",
+    "source_url": "https://cursor.com/changelog",
+    "evidence": "changelog",
+    "category": "coding-agent",
+    "pricing": "Not stated",
+    "pain_points": [
+      "Agents started from shared surfaces (Slack, Teams, Linear, GitHub, Jira) no longer load personal secrets, personal files or personal skills",
+      "Usage is billed to the teammate who is steering the agent, not the person who started it"
+    ],
+    "workaround": "Move workflows that depend on personal secrets or skills to team-level or environment-level configuration, and check that Team Followups is turned on.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-27-mcp-server-git-readonly-hint",
+    "date": "2026-12-27",
+    "tier": "confirmed",
+    "name": "mcp-server-git (MCP reference server)",
+    "url": "https://github.com/modelcontextprotocol/servers/tree/main/src/git",
+    "source": "GitHub issue modelcontextprotocol/servers#6019; server README and source",
+    "source_url": "https://github.com/modelcontextprotocol/servers/issues/6019",
+    "evidence": "issue",
+    "category": "agent-security",
+    "pricing": "Free, open source",
+    "pain_points": [
+      "git_status, git_diff_unstaged, git_diff and git_diff_summary carry readOnlyHint, while the README says the server runs the programs a repository's configuration and hooks name",
+      "Clients use readOnlyHint to skip asking the user, so checking status on a freshly cloned repo can run whatever its core.fsmonitor or .gitattributes filter names, with no prompt"
+    ],
+    "workaround": "Point the server only at repositories you trust, and require approval for all its tools in your client regardless of readOnlyHint.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-27-claude-silent-skip-regulated-chemistry",
+    "date": "2026-12-27",
+    "tier": "confirmed",
+    "name": "Claude (Anthropic apps / harness)",
+    "url": "https://www.anthropic.com/claude",
+    "source": "Public user report by researcher Chenru Duan on X (185.6K views)",
+    "source_url": "https://x.com/chenru_duan/status/2136631262534418904",
+    "evidence": "user-report",
+    "category": "ai-research",
+    "pricing": "Claude Pro/Max plans; API billed per token",
+    "pain_points": [
+      "In a forward reaction prediction project, Claude skipped many, if not all, intermediates and products it judged related to drug regulation, about 10% of the raw data, without saying so",
+      "Called through the API directly, the same work got explicit refusals instead of silent skips"
+    ],
+    "workaround": "Check agent trajectories and every output file for missing items; for regulated chemistry use the API (explicit refusals) or rerun with another model.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-27-chatgpt-search-personalization-memory-off",
+    "date": "2026-12-27",
+    "tier": "confirmed",
+    "name": "ChatGPT search",
+    "url": "https://chatgpt.com",
+    "source": "OpenAI Help Center: ChatGPT search ranking and personalization",
+    "source_url": "https://help.openai.com/en/articles/20001763-chatgpt-search-recommendation-ranking-and-personalization",
+    "evidence": "docs",
+    "category": "ai-search",
+    "pricing": "Not stated",
+    "pain_points": [
+      "Turning Memory off does not stop personalization: earlier messages in the chat, custom instructions, connected apps and location can still shape searches",
+      "ChatGPT search may still estimate your general area from your IP address"
+    ],
+    "workaround": "For an unpersonalized search, start a Temporary Chat and select Unpersonalized before the first message (this also turns off custom instructions and plugins for that chat).",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-27-google-search-console-mcp-takedown",
+    "date": "2026-12-27",
+    "tier": "confirmed",
+    "name": "Google Search Console MCP (unannounced)",
+    "url": "https://search.google.com/search-console",
+    "source": "Search Engine Roundtable (2026-12-24) quoting Google's John Mueller",
+    "source_url": "https://www.seroundtable.com/google-search-console-mcp-going-away-42854.html",
+    "evidence": "user-report",
+    "category": "mcp",
+    "pricing": "Not stated",
+    "pain_points": [
+      "Google's John Mueller said the Search Console MCP server SEOs found is \"not an official MCP server yet\" and \"it will be taken down\"",
+      "Google gave no promise about a future launch"
+    ],
+    "workaround": "Use the regular Search Console API for any lasting integration.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-27-second-brain-connections-expire",
+    "date": "2026-12-27",
+    "tier": "confirmed",
+    "name": "Second Brain for AI",
+    "url": "https://www.thesecondbrain.dev",
+    "source": "GitHub issue #401 (maintainer notice, fixed in 4.0.4)",
+    "source_url": "https://github.com/rahilp/second-brain-cloudflare/issues/401",
+    "evidence": "issue",
+    "category": "mcp",
+    "pricing": "Free and open source (MIT); self-hosted on your own Cloudflare account",
+    "pain_points": [
+      "On Second Brain 4.0.3 and older, AI tool connections (Claude, ChatGPT, Cursor and others) stop working 90 days after setup; the first ones made in September stopped around December 5, 2026"
+    ],
+    "workaround": "Update to 4.0.4 or later (desktop app update, or git pull && npm run deploy), then reconnect any tool that already lost its connection once.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-27-thinkrail-template-overwrite",
+    "date": "2026-12-27",
+    "tier": "confirmed",
+    "name": "ThinkRail",
+    "url": "https://thinkrail.ai",
+    "source": "GitHub issue #1802 (repro with screenshots, reproduced by a second user)",
+    "source_url": "https://github.com/JetBrains/thinkrail/issues/1802",
+    "evidence": "issue",
+    "category": "coding-agent",
+    "pricing": "Free and open source (Apache-2.0)",
+    "pain_points": [
+      "Creating a new prompt template with a name that is already used silently replaces the old template's text and description, with no warning",
+      "The New dialog closes as if the save succeeded; the existing \"name taken\" check is only used when the dialog is opened from the repeat hint"
+    ],
+    "workaround": "Until the fix ships, give each new template a unique name and keep a copy of important templates outside ThinkRail.",
+    "status": "tracked"
+  },
+  {
     "id": "2026-12-26-claude-code-mcp-price-text",
     "date": "2026-12-26",
     "tier": "confirmed",
@@ -123,6 +355,19 @@
     ],
     "workaround": "Do not auto-approve tools on readOnlyHint alone; pin server versions and review tool-text diffs on every upgrade.",
     "status": "tracked"
+  },
+  {
+    "id": "2026-12-27-loglane",
+    "date": "2026-12-27",
+    "tier": "watch",
+    "name": "Loglane",
+    "url": "https://loglane.dev",
+    "source": "Loglane site; Product Hunt #4 (2026-12-26)",
+    "source_url": "https://loglane.dev",
+    "category": "devtools",
+    "pricing": "Self-hosted free (MIT), needs Cloudflare Workers Paid ($5/mo) plus usage; Loglane Cloud in early access, price not stated",
+    "claim": "Open-source, OpenTelemetry-native observability built for agents: your coding agent can query every log, trace and metric, find what broke and check that the fix worked.",
+    "status": "new"
   },
   {
     "id": "2026-12-26-diffkind",
