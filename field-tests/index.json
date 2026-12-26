@@ -1,5 +1,21 @@
 [
   {
+    "id": "quick-bun-claude-code",
+    "type": "quick-test",
+    "title": "Did Bun 1.5's AOT Compiler Really Cut Claude Code's Memory and CPU by 40%? (Windows)",
+    "date": "2026-12-26",
+    "url": "https://frontierbuilder.ai/field-tests/quick-bun-claude-code/",
+    "md_url": "https://frontierbuilder.ai/field-tests/quick-bun-claude-code/article.md",
+    "summary": "Bun 1.5 says its AOT compiler cut Claude Code's memory and CPU by 40%. On Windows, Claude Code 2.1.337 (JIT) vs 2.1.339 (AOT): peak RSS -39% to -41%, CPU -37% to -47%, --help startup -36%, binary -22%. The claim holds for short sessions; long sessions were not tested, and the builds are adjacent releases, not a pure A/B.",
+    "cover": "https://frontierbuilder.ai/field-tests/quick-bun-claude-code/images/cover.png",
+    "time_spent": "1 short session of benchmark runs: 3 builds x (--version x15, --help x15, 30 s idle x7, tiny prompt x5)",
+    "real_cost": "10 short Sonnet calls, API-equivalent $0.08. Everything else ran locally.",
+    "key_pitfall": "The ~40% holds for short sessions on Windows, but 2.1.337 (JIT) and 2.1.339 (AOT) are adjacent releases, not one codebase compiled two ways, and long sessions were not tested.",
+    "languages": [
+      "en"
+    ]
+  },
+  {
     "id": "008-mcp-credentials",
     "title": "How Do MCP Servers Ask for Your Keys? 1,001 Remote Servers, 106,893 Registry Entries",
     "date": "2026-12-26",

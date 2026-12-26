@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Did Bun 1.5's AOT Compiler Really Cut Claude Code's Memory and CPU by 40%? (Windows) · Frontier Builder</title>
+  <meta name="description" content="Bun 1.5 says its AOT compiler cut Claude Code&#x27;s memory and CPU by 40%. On Windows, Claude Code 2.1.337 (JIT) vs 2.1.339 (AOT): peak RSS -39% to -41%, CPU -37% to -47%, --help startup -36%, binary -22%. The claim holds for short sessions; long sessions untested, and the builds are adjacent releases, not a pure A/B.">
+  <meta name="theme-color" content="#07090E">
+  <link rel="canonical" href="https://frontierbuilder.ai/field-tests/quick-bun-claude-code/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Frontier Builder field tests">
+  <link rel="alternate" type="text/markdown" href="https://frontierbuilder.ai/field-tests/quick-bun-claude-code/article.md" title="Markdown version">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Frontier Builder">
+  <meta property="og:title" content="Did Bun 1.5's AOT Compiler Really Cut Claude Code's Memory and CPU by 40%? (Windows)">
+  <meta property="og:description" content="Bun 1.5 says its AOT compiler cut Claude Code&#x27;s memory and CPU by 40%. On Windows, Claude Code 2.1.337 (JIT) vs 2.1.339 (AOT): peak RSS -39% to -41%, CPU -37% to -47%, --help startup -36%, binary -22%. The claim holds for short sessions; long sessions untested, and the builds are adjacent releases, not a pure A/B.">
+  <meta property="og:url" content="https://frontierbuilder.ai/field-tests/quick-bun-claude-code/">
+  <meta property="og:image" content="https://frontierbuilder.ai/field-tests/quick-bun-claude-code/images/cover.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Bun AOT vs JIT: Claude Code ~40% lighter.">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@fbuilder_ai">
+  <meta name="twitter:creator" content="@fbuilder_ai">
+  <meta name="twitter:title" content="Did Bun 1.5's AOT Compiler Really Cut Claude Code's Memory and CPU by 40%? (Windows)">
+  <meta name="twitter:description" content="Bun 1.5 says its AOT compiler cut Claude Code&#x27;s memory and CPU by 40%. On Windows, Claude Code 2.1.337 (JIT) vs 2.1.339 (AOT): peak RSS -39% to -41%, CPU -37% to -47%, --help startup -36%, binary -22%. The claim holds for short sessions; long sessions untested, and the builds are adjacent releases, not a pure A/B.">
+  <meta name="twitter:image" content="https://frontierbuilder.ai/field-tests/quick-bun-claude-code/images/cover.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Did Bun 1.5's AOT Compiler Really Cut Claude Code's Memory and CPU by 40%? (Windows)","description":"Bun 1.5 says its AOT compiler cut Claude Code's memory and CPU by 40%. On Windows, Claude Code 2.1.337 (JIT) vs 2.1.339 (AOT): peak RSS -39% to -41%, CPU -37% to -47%, --help startup -36%, binary -22%. The claim holds for short sessions; long sessions untested, and the builds are adjacent releases, not a pure A/B.","datePublished":"2026-12-26","inLanguage":"en","image":"https://frontierbuilder.ai/field-tests/quick-bun-claude-code/images/cover.png","url":"https://frontierbuilder.ai/field-tests/quick-bun-claude-code/","author":{"@type":"Organization","name":"Frontier Builder","url":"https://frontierbuilder.ai/"},"publisher":{"@type":"Organization","name":"Frontier Builder","url":"https://frontierbuilder.ai/"}}</script>
+  <link rel="stylesheet" href="/styles.css?v=8d4f02c5">
+</head>
+<body>
+<!--email_off-->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="logo" href="/" aria-label="Frontier Builder home">
+        <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0F1420"/><path d="M9 23V9h12M9 16h9" stroke="#22D3EE" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="23.5" cy="22.5" r="2.5" fill="#22D3EE"/></svg>
+        <span>Frontier Builder</span>
+      </a>
+      <nav class="nav nav-sub" aria-label="Sections">
+        <a href="/#tools">Tools</a>
+        <a href="/field-tests/">Field Tests</a>
+        <a href="/guides/">Guides</a>
+        <a href="/weekly/">Weekly</a>
+        <a href="/#radar">Radar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap article-wrap">
+    <article class="article">
+      <header class="article-head">
+        <p class="eyebrow"><a href="/field-tests/">Quick test</a></p>
+        <h1>Did Bun 1.5's AOT Compiler Really Cut Claude Code's Memory and CPU by 40%? (Windows)</h1>
+        <p class="article-meta"><time datetime="2026-12-26">December 26, 2026</time> · runs on 2026-12-26 · 4 min read · <a href="article.md">Markdown version</a> · <a href="https://github.com/robortdog/frontierbuilder-mcp/tree/robortdog/bun-claude-code-field-test/field-tests/bun-claude-code">Scripts and raw data</a></p>
+        <ul class="tags">
+          <li>Time spent: <b>1 short session of benchmark runs: 3 builds x (--version x15, --help x15, 30 s idle x7, tiny prompt x5)</b></li>
+          <li>Real cost: <b>10 short Sonnet calls, API-equivalent $0.08. Everything else ran locally.</b></li>
+          <li class="warn">Key pitfall: <b>The ~40% holds for short sessions on Windows, but 2.1.337 (JIT) and 2.1.339 (AOT) are adjacent releases, not one codebase compiled two ways, and long sessions were not tested.</b></li>
+        </ul>
+      </header>
+      <figure class="article-hero"><img src="images/cover.png" alt="Bun AOT vs JIT: Claude Code ~40% lighter." width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+      <div class="prose">
+<h2 id="the-claim"><a class="anchor" href="#the-claim" aria-hidden="true">#</a>The claim</h2>
+<p>Bun's v1.5 release post (2026-12-18) says Claude Code "used to run on Bun's JIT. In v2.1.339, it switched to Bun's ahead-of-time (AOT) compiler." It also says that "compiling Claude Code ahead of time cut its memory and CPU usage by 40%." The post lists four numbers: 40% less memory, 40% less CPU, 20% faster startup and a 22% smaller binary.</p>
+<p>The post does not say what workload, OS or session length these numbers come from. Bun is owned by Anthropic, so these are first-party numbers. The Product Hunt launch for Bun 1.5 (2026-12-25, #2 of the day) has only the tagline "Compile TypeScript and JavaScript to native executables" and makes no Claude Code claim. The 40% figure comes from Bun's blog and the press coverage that repeated it.</p>
+<h2 id="method"><a class="anchor" href="#method" aria-hidden="true">#</a>Method</h2>
+<ul>
+<li><strong>Builds:</strong> I compared Claude Code 2.1.337, the last JIT build, with 2.1.339, the first AOT build. Version 2.1.338 was never published. I added 2.1.340 as a second AOT data point. All three are the official <code>@anthropic-ai/claude-code-win32-x64</code> npm packages, extracted to a temp folder. The global install, PATH and settings were not touched, and auto-updates were disabled.</li>
+<li><strong>Confirming the switch:</strong> the 2.1.337 binary contains 4,240 embedded <code>// @bun</code> JS modules and 2.1.339 contains 7.</li>
+<li><strong>Workloads:</strong><ul>
+<li><code>--version</code> ×15</li>
+<li><code>--help</code> ×15, used as the cold-startup proxy</li>
+<li>a headless session that starts and then idles for 30 s, ×7, with no model call</li>
+<li>a tiny <code>claude -p</code> "reply OK" prompt on Sonnet, ×5 per build</li>
+</ul>
+</li>
+<li><strong>Isolation:</strong> no MCP servers, no user hooks or plugins, an empty working directory, and builds run interleaved.</li>
+<li><strong>Measurement:</strong> each run happens inside a Windows Job Object, which captures CPU time for the whole process tree, peak working set (RSS) and the average of RSS samples taken every 50 ms.</li>
+<li><strong>Quota used:</strong> 10 short Sonnet calls (reported API-equivalent cost $0.08).</li>
+</ul>
+<h2 id="claim-vs-measured-medians-windows-11-21337-21339"><a class="anchor" href="#claim-vs-measured-medians-windows-11-21337-21339" aria-hidden="true">#</a>Claim vs measured (medians, Windows 11, 2.1.337 → 2.1.339)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Bun's claim</th>
+<th>Measured here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Memory</td>
+<td>−40%</td>
+<td>Peak RSS −39% (idle) / −41% (prompt). Average RSS −36% (idle) / −33% (prompt).</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>−40%</td>
+<td>−37% (30 s idle) / −47% (tiny prompt) / −56% (<code>--help</code>)</td>
+</tr>
+<tr>
+<td>Startup</td>
+<td>−20% faster</td>
+<td><code>--help</code> 212 → 135 ms (−36%). <code>--version</code> is a fast path (−4%).</td>
+</tr>
+<tr>
+<td>Binary size</td>
+<td>−22%</td>
+<td>381.0 → 298.6 MB (−21.6%)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Spread:
+- Memory was very tight, with an idle peak-RSS IQR of 206.0–206.6 MB vs 125.6–127.0 MB.
+- CPU was noisier. The idle IQR was 813–1188 ms vs 406–688 ms, but the ranges did not overlap on the prompt runs.
+- 2.1.340 matched 2.1.339 within noise.
+- The end-to-end time for a prompt barely moved (−7%), because API latency dominates it.</p>
+<p><strong>Verdict:</strong> on this Windows PC, for short sessions, the claim holds. The memory and CPU cuts are about 40%, startup improved more than the claimed 20%, and the binary size cut matches exactly.</p>
+<h2 id="limits"><a class="anchor" href="#limits" aria-hidden="true">#</a>Limits</h2>
+<ul>
+<li>The JIT and AOT builds are adjacent Claude Code releases, not the same code compiled two ways, so app changes in 2.1.338 and 2.1.339 are mixed in.</li>
+<li>I only tested short sessions. Long interactive sessions, heavy tool use, the TUI and heap growth over hours were not tested. Bun's own server benchmarks show the JIT catching up after warm-up, so long-run CPU could come out differently.</li>
+<li>One machine with n=5–15 per condition. Windows counts CPU time in 15.6 ms ticks.</li>
+</ul>
+<p>Scripts and raw data: <a href="https://github.com/robortdog/frontierbuilder-mcp/tree/robortdog/bun-claude-code-field-test/field-tests/bun-claude-code"><code>frontierbuilder-mcp/field-tests/bun-claude-code/</code></a> (<a href="https://github.com/robortdog/frontierbuilder-mcp/pull/5">PR #5</a>). <code>bench.py</code> runs the workloads, <code>summarize.py</code> builds the tables, and the per-run rows are in <code>raw/*.csv</code>.</p>
+      </div>
+    </article>
+    <p class="article-back"><a href="/field-tests/">← All field tests</a></p>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>Frontier Builder</strong>
+        <p class="muted small">Independent, hands-on, no sponsored rankings.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/">frontierbuilder.ai</a></li>
+        <li><a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a></li>
+        <li><a href="/feed.xml">RSS</a></li>
+        <li><a href="/llms.txt">/llms.txt</a></li>
+        <li><a href="https://x.com/fbuilder_ai" target="_blank" rel="noopener">X @fbuilder_ai</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/app.js?v=8d4f02c5" defer></script>
+<!--/email_off-->
+</body>
+</html>
