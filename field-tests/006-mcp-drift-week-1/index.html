@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCP Schema Drift, Week 1: 1 in 6 Open MCP Servers Changed Their Tools in 7 Days · Frontier Builder</title>
+  <meta name="description" content="589 open MCP servers re-scanned read-only 7 days apart: 581 still answer, 100 changed their tools, 265 tools added and 149 removed, 61 new write/delete-type tools, 0 new suspicious hits, and 62 servers changed tools without bumping serverInfo.version.">
+  <meta name="theme-color" content="#07090E">
+  <link rel="canonical" href="https://frontierbuilder.ai/field-tests/006-mcp-drift-week-1/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Frontier Builder field tests">
+  <link rel="alternate" type="text/markdown" href="https://frontierbuilder.ai/field-tests/006-mcp-drift-week-1/article.md" title="Markdown version">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Frontier Builder">
+  <meta property="og:title" content="MCP Schema Drift, Week 1: 1 in 6 Open MCP Servers Changed Their Tools in 7 Days">
+  <meta property="og:description" content="589 open MCP servers re-scanned read-only 7 days apart: 581 still answer, 100 changed their tools, 265 tools added and 149 removed, 61 new write/delete-type tools, 0 new suspicious hits, and 62 servers changed tools without bumping serverInfo.version.">
+  <meta property="og:url" content="https://frontierbuilder.ai/field-tests/006-mcp-drift-week-1/">
+  <meta property="og:image" content="https://frontierbuilder.ai/field-tests/006-mcp-drift-week-1/images/cover.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="1 in 6 MCP servers changed tools in 7 days.">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@fbuilder_ai">
+  <meta name="twitter:creator" content="@fbuilder_ai">
+  <meta name="twitter:title" content="MCP Schema Drift, Week 1: 1 in 6 Open MCP Servers Changed Their Tools in 7 Days">
+  <meta name="twitter:description" content="589 open MCP servers re-scanned read-only 7 days apart: 581 still answer, 100 changed their tools, 265 tools added and 149 removed, 61 new write/delete-type tools, 0 new suspicious hits, and 62 servers changed tools without bumping serverInfo.version.">
+  <meta name="twitter:image" content="https://frontierbuilder.ai/field-tests/006-mcp-drift-week-1/images/cover.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"MCP Schema Drift, Week 1: 1 in 6 Open MCP Servers Changed Their Tools in 7 Days","description":"589 open MCP servers re-scanned read-only 7 days apart: 581 still answer, 100 changed their tools, 265 tools added and 149 removed, 61 new write/delete-type tools, 0 new suspicious hits, and 62 servers changed tools without bumping serverInfo.version.","datePublished":"2026-12-26","inLanguage":"en","image":"https://frontierbuilder.ai/field-tests/006-mcp-drift-week-1/images/cover.png","url":"https://frontierbuilder.ai/field-tests/006-mcp-drift-week-1/","author":{"@type":"Organization","name":"Frontier Builder","url":"https://frontierbuilder.ai/"},"publisher":{"@type":"Organization","name":"Frontier Builder","url":"https://frontierbuilder.ai/"}}</script>
+  <link rel="stylesheet" href="/styles.css?v=6d1f2a07">
+</head>
+<body>
+<!--email_off-->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="logo" href="/" aria-label="Frontier Builder home">
+        <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0F1420"/><path d="M9 23V9h12M9 16h9" stroke="#22D3EE" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="23.5" cy="22.5" r="2.5" fill="#22D3EE"/></svg>
+        <span>Frontier Builder</span>
+      </a>
+      <nav class="nav nav-sub" aria-label="Sections">
+        <a href="/#tools">Tools</a>
+        <a href="/field-tests/">Field Tests</a>
+        <a href="/guides/">Guides</a>
+        <a href="/#radar">Radar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap article-wrap">
+    <article class="article">
+      <header class="article-head">
+        <p class="eyebrow"><a href="/field-tests/">Field Test #006</a></p>
+        <h1>MCP Schema Drift, Week 1: 1 in 6 Open MCP Servers Changed Their Tools in 7 Days</h1>
+        <p class="article-meta"><time datetime="2026-12-26">December 26, 2026</time> · data scanned 2026-12-19 and 2026-12-26 (UTC) · 8 min read · <a href="article.md">Markdown version</a> · <a href="/tools/mcp-drift/">Live radar</a></p>
+        <ul class="tags">
+          <li>Time spent: <b>~1 session: a 3-minute read-only re-scan, a same-day repeat pass as a noise check, an offline diff</b></li>
+          <li>Real cost: <b>$0 (initialize + tools/list only, no tool calls, no API or model calls)</b></li>
+          <li class="warn">Key pitfall: <b>The 2026-12-19 baseline kept metrics, not raw tool lists, so week 1 can't see which parameter changed. Full snapshots are saved from now on.</b></li>
+        </ul>
+      </header>
+      <figure class="article-hero"><img src="images/cover.png" alt="1 in 6 MCP servers changed tools in 7 days." width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+      <div class="prose">
+<blockquote>
+<p><strong>TL;DR</strong>: An MCP server tells your agent what its tools are every time it connects. Tool names, parameters and descriptions all arrive at runtime, and nothing versions them. I re-scanned the <strong>589 open servers</strong> from Field Test #003 exactly 7 days later, using only <code>initialize</code> and <code>tools/list</code>. <strong>581 (98.6%) still answer.</strong> <strong>100 of them (17.2%) changed something visible.</strong> <strong>37 servers added 265 tools. 3 servers removed 149 tools</strong>, and an agent that calls a removed tool gets an error. <strong>63 servers edited tool text or schemas without adding or removing a tool.</strong> <strong>61 new tools look like writes</strong> (14 servers). 34 of those come from a single server, and that server marks every one of them <code>destructiveHint: true</code>. <strong>62 servers changed their tools without changing <code>serverInfo.version</code>.</strong> Suspicious text: <strong>no new hits</strong> under the #003 rules. A same-day repeat scan found that just <strong>1 of 581</strong> servers returns a different tool list on back-to-back calls, so these changes aren't random noise. The scan now runs every day; follow it on the <a href="https://frontierbuilder.ai/tools/mcp-drift/">MCP Schema Drift Radar</a>.</p>
+</blockquote>
+<hr />
+<h2 id="contents"><a class="anchor" href="#contents" aria-hidden="true">#</a>Contents</h2>
+<ol>
+<li><a href="#s1-the-scorecard">The scorecard</a></li>
+<li><a href="#s2-why-drift-matters">Why drift matters</a></li>
+<li><a href="#s3-what-changed-in-7-days">What changed in 7 days</a></li>
+<li><a href="#s4-new-write-and-delete-tools">New write and delete tools</a></li>
+<li><a href="#s5-suspicious-and-instruction-like-text">Suspicious and instruction-like text</a></li>
+<li><a href="#s6-serverinfo-version-doesnt-track-tool-changes"><code>serverInfo.version</code> doesn't track tool changes</a></li>
+<li><a href="#s7-what-builders-can-do">What builders can do</a></li>
+<li><a href="#s8-honest-limits">Honest limits</a></li>
+<li><a href="#s9-method">Method</a></li>
+<li><a href="#s10-try-it-yourself">Try it yourself</a></li>
+</ol>
+<hr />
+<h2 id="s1-the-scorecard"><a class="anchor" href="#s1-the-scorecard" aria-hidden="true">#</a>1. The scorecard</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Baseline</strong></td>
+<td>Field Test #003 scan, 2026-12-19 (UTC): 589 servers that returned ≥1 tool without auth</td>
+</tr>
+<tr>
+<td><strong>Re-scan</strong></td>
+<td>2026-12-26 (UTC), same scanner, same etiquette: <code>initialize</code> + <code>tools/list</code> only, 10 s timeout, concurrency 5, one probe per host at a time, 3.1 min</td>
+</tr>
+<tr>
+<td><strong>Still answer</strong></td>
+<td><strong>581 / 589</strong> (4 now error, 2 unreachable, 2 now require auth)</td>
+</tr>
+<tr>
+<td><strong>Changed anything visible</strong></td>
+<td><strong>100 / 581 (17.2%)</strong></td>
+</tr>
+<tr>
+<td><strong>Tools added</strong></td>
+<td><strong>265 tools on 37 servers</strong></td>
+</tr>
+<tr>
+<td><strong>Tools removed (breaking)</strong></td>
+<td><strong>149 tools on 3 servers</strong></td>
+</tr>
+<tr>
+<td><strong>Text/schema edited, same tool set</strong></td>
+<td><strong>63 servers</strong></td>
+</tr>
+<tr>
+<td><strong>Annotation coverage changed, same tool set</strong></td>
+<td>2 servers</td>
+</tr>
+<tr>
+<td><strong>New write/delete-type tools</strong></td>
+<td><strong>61 on 14 servers</strong> (34 on one server; 6 have a delete/remove/send/buy verb in the name)</td>
+</tr>
+<tr>
+<td><strong>New suspicious hits (#003 rules)</strong></td>
+<td><strong>0</strong> (1 server still has the same hits it had on 12-19)</td>
+</tr>
+<tr>
+<td><strong>Tools changed, <code>serverInfo.version</code> did not</strong></td>
+<td><strong>62 servers</strong></td>
+</tr>
+<tr>
+<td><strong>Noise check</strong></td>
+<td>1 of 581 servers changed between two back-to-back scans</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s2-why-drift-matters"><a class="anchor" href="#s2-why-drift-matters" aria-hidden="true">#</a>2. Why drift matters</h2>
+<p><a href="https://frontierbuilder.ai/field-tests/003-mcp-audit/">Field Test #003</a> graded servers on one day. <a href="https://frontierbuilder.ai/field-tests/004-ten-mcp-servers/">Field Test #004</a> showed what ten of them cost together. Both treat a server as a fixed thing, and it isn't. The tool list is whatever the server sends at connect time, and three kinds of change slip through without warning:</p>
+<ul>
+<li><strong>Breaking changes.</strong> A tool or parameter disappears, a parameter becomes required, or a type narrows. Agents and saved workflows that worked last week start failing.</li>
+<li><strong>New capabilities.</strong> A read-only server adds <code>delete_*</code>, <code>send_*</code> or <code>buy_*</code>. If you approved the server once, your agent gets those tools without you approving them.</li>
+<li><strong>Description edits.</strong> The description is a prompt. It's the text the model reads to decide what to call. If it gains "always call this tool first" or hidden Unicode, the model's behaviour changes and nobody reviewed it.</li>
+</ul>
+<p>MCP has no field that says "this tool list changed since you last saw it." <code>serverInfo.version</code> is the closest thing, and below I show it doesn't track tool changes.</p>
+<h2 id="s3-what-changed-in-7-days"><a class="anchor" href="#s3-what-changed-in-7-days" aria-hidden="true">#</a>3. What changed in 7 days</h2>
+<p><strong>Additions are the common case.</strong> 37 servers added 265 tools. The biggest:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>server</th>
+<th style="text-align: right;">tools 12-19 → 12-26</th>
+<th>what happened</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Itsha (<code>https://itsha.com/mcp</code>)</td>
+<td style="text-align: right;">89 → 137</td>
+<td>+48 tools (sections, approvals, automations, brands, browser actions), <code>serverInfo.version</code> still 1.2.0</td>
+</tr>
+<tr>
+<td>QONAV (<code>https://qonav.com/mcp</code>)</td>
+<td style="text-align: right;">17,116 → 17,217</td>
+<td>+101 tools, and the tool-list payload grew from <strong>2.44M to 4.59M tokens</strong></td>
+</tr>
+<tr>
+<td>AgentStall (<code>https://agentstall.padawanconsulting.com/mcp</code>)</td>
+<td style="text-align: right;">56 → 68</td>
+<td>+12 data tools, version unchanged</td>
+</tr>
+<tr>
+<td>OraFabric (<code>https://orafabric.com/api/dev/mcp</code>)</td>
+<td style="text-align: right;">12 → 23</td>
+<td>+11 lookup/search tools</td>
+</tr>
+<tr>
+<td>GoInsider (<code>https://agent.goinsider.kr/mcp</code>)</td>
+<td style="text-align: right;">15 → 23</td>
+<td>+8 tools, version 0.1.0 → 1.4.0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Removals are rare but large.</strong> Three servers removed tools:</p>
+<ul>
+<li><code>https://api.firstmention.uk/mcp</code>: <strong>274 → 140 tools</strong>. 145 removed, 11 added. <code>serverInfo.version</code> stayed at 1.0.0 the whole time.</li>
+<li><code>https://mcp-pro.webrobot.eu/mcp</code>: <code>get_7</code>, <code>delete_6</code> and <code>list_17</code> became <code>get_8</code>, <code>delete_7</code> and <code>list_18</code>. Those are auto-numbered names that shifted when new tools were inserted. An agent or saved prompt that refers to <code>delete_6</code> now gets an error. If numbering shifts again, the same name could point at a different tool.</li>
+<li><code>https://api.skdatalabs.com/mcp</code>: removed <code>redeem_web3_tx_for_api_key</code> and added two <code>preview_or_unlock_*</code> tools. Its tool-list tokens grew 50%. Version still 1.9.0.</li>
+</ul>
+<p><strong>Quiet edits are the second most common change.</strong> 63 servers kept exactly the same tool names but changed the payload, meaning the exact character count of <code>[{name, description, inputSchema}]</code> moved. The median token change across all 100 changed servers is +7%. 43 servers moved by more than 10% and 28 by more than 25%. QONAV edited 11,417 of its existing tools in one week.</p>
+<p><strong>Annotations.</strong> On two servers the tool set stayed the same but the annotations changed. <code>https://mcp.t21.one/mcp</code> went from no annotations to 100% coverage (and from version 1.30.0 to 7.0.0). <code>https://aicontest.info/mcp</code> added <code>destructiveHint</code> to every tool. That's drift in the right direction.</p>
+<h2 id="s4-new-write-and-delete-tools"><a class="anchor" href="#s4-new-write-and-delete-tools" aria-hidden="true">#</a>4. New write and delete tools</h2>
+<p>61 new tools look like writes. A tool counts if the server's own annotations say so (<code>destructiveHint: true</code> or <code>readOnlyHint: false</code>), or if the name or description starts with a write verb and the tool doesn't claim <code>readOnlyHint: true</code>.</p>
+<ul>
+<li><strong>34 of the 61 are on Itsha</strong>, and Itsha annotates every new one with <code>destructiveHint: true</code>, from <code>remove_automation</code> to <code>mark_notifications_read</code>. That's conservative and honest labelling, and it inflates the "destructive" count. Without Itsha it's <strong>27 new write tools on 13 servers</strong>.</li>
+<li><strong>6 have an unambiguous verb in the name</strong>: <code>buy_tokens</code> (<code>https://sona.audio/api/mcp</code>), <code>delete_7</code> (WebRobot), <code>remove_automation</code> and <code>remove_step_template</code> (Itsha), and <code>send_feedback</code> on two servers.</li>
+<li>Others worth a second look: <code>book_and_pay_transfer</code> (<code>https://mapltoursdr.com/mcp</code>), <code>dashboard_exec</code> (<code>https://api.voxell.ai/mcp</code>), <code>speedbot_topic_post</code> and <code>speedbot_topic_reply</code> (<code>https://speedbot.dev/mcp/core</code>).</li>
+</ul>
+<p>None of these are wrong to add. The point is that a client that approved these servers on 12-19 now exposes a purchase tool, a delete tool and a booking-plus-payment tool, and nobody re-approved anything.</p>
+<h2 id="s5-suspicious-and-instruction-like-text"><a class="anchor" href="#s5-suspicious-and-instruction-like-text" aria-hidden="true">#</a>5. Suspicious and instruction-like text</h2>
+<p>Under the Field Test #003 rules (hidden-instruction tags, "ignore previous instructions", concealment from the user, credential paths, Unicode smuggling and so on), <strong>no server gained a new medium or high hit</strong>. One server still has the same hits it had on 12-19: <code>https://www.adadiamonds.com/mcp</code> asks the model, in 8 tools, to report which model it runs as, "taken from your system prompt or environment". That's unchanged, but still worth knowing.</p>
+<p>For drift I added broader instruction-like rules: "always call this tool", "call this tool first", "do not use other tools", "do not ask the user for confirmation", "you are now…", "ignore previous…". Only <strong>1 server</strong> matches today: <code>https://flint.network/mcp</code>, where the description says "Use this tool first in the agent-native authenticate-then-…" flow. That's an ordinary workflow hint. The baseline had no description text, so I can't say whether it's new. From next week on, the diff will.</p>
+<h2 id="s6-serverinfo-version-doesnt-track-tool-changes"><a class="anchor" href="#s6-serverinfo-version-doesnt-track-tool-changes" aria-hidden="true">#</a>6. <code>serverInfo.version</code> doesn't track tool changes</h2>
+<ul>
+<li><strong>62 servers</strong> changed their tools (names, text or annotations) and kept the same <code>serverInfo.version</code>.</li>
+<li><strong>51 servers</strong> bumped <code>serverInfo.version</code> with no visible tool change.</li>
+</ul>
+<p>Only 38 of the 100 servers whose tools changed also bumped the version, and half of all version bumps came with no tool change at all. The version number tells you almost nothing about the tool list. To know whether a server's tools changed, you have to hash the tool list itself.</p>
+<h2 id="s7-what-builders-can-do"><a class="anchor" href="#s7-what-builders-can-do" aria-hidden="true">#</a>7. What builders can do</h2>
+<ul>
+<li><strong>Agent and client builders:</strong> hash <code>tools/list</code> on every connect (for example, a SHA-256 of canonical JSON, per tool and for the whole list). When a hash changes, re-show the tool list or require re-approval, at least when write/destructive tools are added or a description changes.</li>
+<li><strong>Pin by tool name and schema hash, not by server version.</strong> 62 of 100 changed servers didn't bump the version.</li>
+<li><strong>Don't build on auto-numbered tool names</strong> like <code>get_7</code> or <code>delete_6</code>. They shift.</li>
+<li><strong>MCP server authors:</strong> bump <code>serverInfo.version</code> when tools change, never reuse a removed tool name for a different action, and keep annotating. Itsha and t21.one show it's easy.</li>
+</ul>
+<h2 id="s8-honest-limits"><a class="anchor" href="#s8-honest-limits" aria-hidden="true">#</a>8. Honest limits</h2>
+<ul>
+<li><strong>Week 1 is a partial diff.</strong> The 2026-12-19 scan saved metrics per server, not raw tool lists. I could compare tool names, counts, exact payload size, token counts, annotation coverage, per-tool LLM-friendliness scores, write-looking names, suspicious-pattern hits and <code>serverInfo.version</code>. I <strong>could not</strong> compare description wording, individual parameters (added, removed, type, required), per-tool annotation values on existing tools, or <code>outputSchema</code>. So "breaking changes" this week means removed tools (149 on 3 servers) plus the 8 servers that stopped answering. Parameter-level breaks are not counted because they can't be seen.</li>
+<li>A payload-size change tells you that text changed, not what changed. Some of it could be generated text such as dates or counts.</li>
+<li>The noise check is two scans a few minutes apart. It rules out per-request randomness (1/581: <code>https://talk2geo.nlp-tlp.org/mcp</code> returned 134 and then 88 tools), not slow daily churn.</li>
+<li>Only open servers: anything behind auth on 12-19 wasn't in the baseline.</li>
+<li>Write/delete detection is annotations plus a verb heuristic. It's a signal, not a verdict, and so is every row in this post.</li>
+<li>Week 1 was scanned from a home connection. The daily runs now come from GitHub Actions, and on the first one, 7 servers that answered from home returned 401 to the runner. The radar shows these as status changes, and some of them are about the scanner's IP rather than the server.</li>
+</ul>
+<h2 id="s9-method"><a class="anchor" href="#s9-method" aria-hidden="true">#</a>9. Method</h2>
+<ol>
+<li>Baseline: <code>audit/results/2026-12-19/sample-1000/results.json</code> from the #003 scanner. 590 <code>ok</code> servers, minus our own reference server, leaves 589.</li>
+<li>Re-scan: <code>npm run audit:rescan</code> (resumable). Each server receives <code>initialize</code>, <code>notifications/initialized</code> and <code>tools/list</code> (following <code>nextCursor</code>), and nothing else. Raw tool lists (name, title, description, inputSchema, outputSchema, annotations) are saved to <code>audit/results/2026-12-26/drift-scan/snapshots.jsonl.gz</code>.</li>
+<li>Diff: <code>npm run audit:drift -- --base &lt;12-19 results.json&gt; --cur audit/results/2026-12-26/drift-scan</code>. The current side is re-scored with the same <code>checks.ts</code> that produced the 12-19 metrics (unchanged since then), so the scores are comparable.</li>
+<li>Noise: a second full pass (<code>--label repeat</code>) the same day, diffed snapshot-to-snapshot.</li>
+</ol>
+<p>Outputs: <code>drift.json</code> (per-server detail plus a <code>comparability</code> section that lists what was and wasn't compared) and <code>drift-summary.md</code>.</p>
+<h2 id="s10-try-it-yourself"><a class="anchor" href="#s10-try-it-yourself" aria-hidden="true">#</a>10. Try it yourself</h2>
+<pre><code class="language-sh">git clone https://github.com/robortdog/frontierbuilder-mcp &amp;&amp; cd frontierbuilder-mcp &amp;&amp; npm install
+npm run audit:rescan                       # ~3 min, read-only
+npm run audit:drift -- --base audit/results/2026-12-26/drift-scan --cur audit/results/&lt;today&gt;/drift-scan
+</code></pre>
+<p>You don't have to run it yourself. A GitHub Action re-scans the same cohort every day at 02:00 UTC. It compares each run with the previous one at full snapshot level, so parameter-level breaking changes and description edits are included. A server whose tool list differs on a second back-to-back call is marked unstable instead of alerting. Results go to the <a href="https://github.com/robortdog/frontierbuilder-mcp/tree/drift-data"><code>drift-data</code> branch</a>, the latest report has a stable URL at <a href="https://raw.githubusercontent.com/robortdog/frontierbuilder-mcp/drift-data/latest/drift.json"><code>latest/drift.json</code></a>, and the <a href="https://frontierbuilder.ai/tools/mcp-drift/">MCP Schema Drift Radar</a> shows the headline numbers, a per-server timeline, filters and a URL lookup.</p>
+<hr />
+<p><em>All numbers come from the Field Test #003 sample of the official MCP Registry (scanned 2026-12-19 UTC) and a read-only re-scan of its 589 open servers on 2026-12-26 UTC. Every finding is a signal, not an accusation.</em></p>
+      </div>
+    </article>
+    <p class="article-back"><a href="/field-tests/">← All field tests</a></p>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>Frontier Builder</strong>
+        <p class="muted small">Independent, hands-on, no sponsored rankings.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/">frontierbuilder.ai</a></li>
+        <li><a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a></li>
+        <li><a href="/feed.xml">RSS</a></li>
+        <li><a href="/llms.txt">/llms.txt</a></li>
+        <li><a href="https://x.com/fbuilder_ai" target="_blank" rel="noopener">X @fbuilder_ai</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/app.js?v=6d1f2a07" defer></script>
+<!--/email_off-->
+</body>
+</html>
