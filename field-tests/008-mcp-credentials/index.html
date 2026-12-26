@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Do MCP Servers Ask for Your Keys? 1,001 Remote Servers, 106,893 Registry Entries · Frontier Builder</title>
+  <meta name="description" content="How 1,001 remote MCP servers and 106,893 registry entries ask for credentials: half of remote servers need one and OAuth (29.4%) is now the most common way. 87% of registry entries that ask for a secret never state its scope, payment-related entries want a full-access key 25.1% of the time (3x the rest), and only 11 of 1,001 servers document a spending cap.">
+  <meta name="theme-color" content="#07090E">
+  <link rel="canonical" href="https://frontierbuilder.ai/field-tests/008-mcp-credentials/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Frontier Builder field tests">
+  <link rel="alternate" type="text/markdown" href="https://frontierbuilder.ai/field-tests/008-mcp-credentials/article.md" title="Markdown version">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Frontier Builder">
+  <meta property="og:title" content="How Do MCP Servers Ask for Your Keys? 1,001 Remote Servers, 106,893 Registry Entries">
+  <meta property="og:description" content="How 1,001 remote MCP servers and 106,893 registry entries ask for credentials: half of remote servers need one and OAuth (29.4%) is now the most common way. 87% of registry entries that ask for a secret never state its scope, payment-related entries want a full-access key 25.1% of the time (3x the rest), and only 11 of 1,001 servers document a spending cap.">
+  <meta property="og:url" content="https://frontierbuilder.ai/field-tests/008-mcp-credentials/">
+  <meta property="og:image" content="https://frontierbuilder.ai/field-tests/008-mcp-credentials/images/cover.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="87% of MCP keys never say what they can do.">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@fbuilder_ai">
+  <meta name="twitter:creator" content="@fbuilder_ai">
+  <meta name="twitter:title" content="How Do MCP Servers Ask for Your Keys? 1,001 Remote Servers, 106,893 Registry Entries">
+  <meta name="twitter:description" content="How 1,001 remote MCP servers and 106,893 registry entries ask for credentials: half of remote servers need one and OAuth (29.4%) is now the most common way. 87% of registry entries that ask for a secret never state its scope, payment-related entries want a full-access key 25.1% of the time (3x the rest), and only 11 of 1,001 servers document a spending cap.">
+  <meta name="twitter:image" content="https://frontierbuilder.ai/field-tests/008-mcp-credentials/images/cover.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How Do MCP Servers Ask for Your Keys? 1,001 Remote Servers, 106,893 Registry Entries","description":"How 1,001 remote MCP servers and 106,893 registry entries ask for credentials: half of remote servers need one and OAuth (29.4%) is now the most common way. 87% of registry entries that ask for a secret never state its scope, payment-related entries want a full-access key 25.1% of the time (3x the rest), and only 11 of 1,001 servers document a spending cap.","datePublished":"2026-12-26","inLanguage":"en","image":"https://frontierbuilder.ai/field-tests/008-mcp-credentials/images/cover.png","url":"https://frontierbuilder.ai/field-tests/008-mcp-credentials/","author":{"@type":"Organization","name":"Frontier Builder","url":"https://frontierbuilder.ai/"},"publisher":{"@type":"Organization","name":"Frontier Builder","url":"https://frontierbuilder.ai/"}}</script>
+  <link rel="stylesheet" href="/styles.css?v=8d4f02c5">
+</head>
+<body>
+<!--email_off-->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="logo" href="/" aria-label="Frontier Builder home">
+        <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0F1420"/><path d="M9 23V9h12M9 16h9" stroke="#22D3EE" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="23.5" cy="22.5" r="2.5" fill="#22D3EE"/></svg>
+        <span>Frontier Builder</span>
+      </a>
+      <nav class="nav nav-sub" aria-label="Sections">
+        <a href="/#tools">Tools</a>
+        <a href="/field-tests/">Field Tests</a>
+        <a href="/guides/">Guides</a>
+        <a href="/weekly/">Weekly</a>
+        <a href="/#radar">Radar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap article-wrap">
+    <article class="article">
+      <header class="article-head">
+        <p class="eyebrow"><a href="/field-tests/">Field Test #008</a></p>
+        <h1>How Do MCP Servers Ask for Your Keys? 1,001 Remote Servers, 106,893 Registry Entries</h1>
+        <p class="article-meta"><time datetime="2026-12-26">December 26, 2026</time> · probe and registry snapshot on 2026-12-26 · 15 min read · <a href="article.md">Markdown version</a> · <a href="https://github.com/robortdog/frontierbuilder-mcp/tree/robortdog/field-test-008-mcp-credentials/field-tests/008-mcp-credentials">Scripts and data</a></p>
+        <ul class="tags">
+          <li>Time spent: <b>1 working session: rules + 4 resumable fetchers + offline classifier (about 35 minutes of network time: registry 10 min, auth probe 3 min, READMEs 20 min)</b></li>
+          <li>Real cost: <b>No model calls. Network only: 1,069 registry pages, 411 no-credential MCP probes (+ /.well-known GETs), ~2,000 raw.githubusercontent.com requests.</b></li>
+          <li class="warn">Key pitfall: <b>Almost nobody says what a key can do. 87% of registry entries that ask for a secret never state its scope, and payment-related servers ask for a full-access secret three times as often as the rest (25.1% vs 8.6%).</b></li>
+        </ul>
+      </header>
+      <figure class="article-hero"><img src="images/cover.png" alt="87% of MCP keys never say what they can do." width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+      <div class="prose">
+<blockquote>
+<p><strong>TL;DR</strong> — Starting <strong>11 January 2027</strong>, Stripe's MCP server "will no longer accept full-access secret keys or
+non-agent restricted API keys" (docs.stripe.com/mcp). Users have to switch to OAuth or an "agent API key". I checked how the rest of the
+public MCP ecosystem asks for credentials, using the registry and the 1,000-server sample from Field Test #003.</p>
+<ul>
+<li><strong>Half of remote servers want a credential, and OAuth is now the most common way.</strong> Of 1,001 remote servers,
+  <strong>503 (50.2%)</strong> need one: OAuth <strong>294 (29.4%)</strong>, a static secret declared in the registry <strong>157 (15.7%)</strong>, a
+  credential the <em>model</em> passes as a tool argument <strong>44 (4.4%)</strong>, undeclared <strong>8</strong>. <strong>436 (43.6%)</strong> need nothing to
+  connect. <strong>62 (6.2%)</strong> were unclassifiable.</li>
+<li><strong>Almost no key says what it can do.</strong> Of <strong>25,648</strong> registry entries that ask for a secret, <strong>87.0%</strong> never state
+  its scope. <strong>8.6%</strong> ask for a full-access secret (secret key, password, personal access token, private key).
+  Only <strong>4.3%</strong> ask for a scoped, restricted, read-only or agent key. The 1,001-server sample (91.1% unstated, 4.5%
+  scoped) and the 500 package servers (80.4%, 4.6%) look the same.</li>
+<li><strong>The more money a server touches, the more power its key carries.</strong> Among registry entries about payments,
+  billing, wallets or crypto that ask for a secret, <strong>25.1%</strong> want a full-access one, three times the overall
+  rate. <strong>599 entries ask for a raw crypto wallet private key, mnemonic or seed</strong>, 593 of them as an env var.</li>
+<li><strong>Docs put keys in plain config JSON.</strong> That's 67.3% of package-server READMEs and 45.2% of remote-server READMEs. An OS keychain or secrets manager comes up in
+  <strong>5.5%</strong> and <strong>1.7%</strong>.</li>
+<li><strong>Agent-specific limits are rare.</strong> A real spending, per-call or per-key cap is documented by <strong>11 of 1,001</strong>
+  remote servers (1.1%) and <strong>14 of 500</strong> package servers (2.8%). Of the 21 sample servers whose tools move or
+  request money, <strong>3</strong> document one.</li>
+<li><strong>No leaked live keys</strong> turned up in 860 READMEs or in the registry metadata.</li>
+</ul>
+</blockquote>
+<hr>
+<h2 id="contents"><a class="anchor" href="#contents" aria-hidden="true">#</a>Contents</h2>
+<ol>
+<li><a href="#s1-the-scorecard">The scorecard</a></li>
+<li><a href="#s2-stripe-before-and-after">Stripe before and after</a></li>
+<li><a href="#s3-how-servers-ask-oauth-static-keys-tool-arguments">How servers ask: OAuth, static keys, tool arguments</a></li>
+<li><a href="#s4-what-kind-of-key-full-scoped-or-an-api-key">What kind of key: full, scoped, or "an API key"</a></li>
+<li><a href="#s5-servers-that-can-move-money-or-change-data">Servers that can move money or change data</a></li>
+<li><a href="#s6-where-the-docs-tell-you-to-put-the-secret">Where the docs tell you to put the secret</a></li>
+<li><a href="#s7-scoped-keys-and-spending-limits-who-already-does-it">Scoped keys and spending limits: who already does it</a></li>
+<li><a href="#s8-nine-named-examples-public-registry-entries-tool-descriptions-and-readmes">Nine named examples</a></li>
+<li><a href="#s9-what-this-means-for-mcp-authors-and-agent-builders">What this means for MCP authors and agent builders</a></li>
+<li><a href="#s10-honest-limits">Honest limits</a></li>
+<li><a href="#s11-method">Method</a></li>
+<li><a href="#s12-reproduce-it">Reproduce it</a></li>
+</ol>
+<hr>
+<h2 id="s1-the-scorecard"><a class="anchor" href="#s1-the-scorecard" aria-hidden="true">#</a>1. The scorecard</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Populations</strong></td>
+<td>S: 1,001 remote servers (2026-12-19 sample). P: 500 random package servers that declare a secret (of 12,817). R: 106,893 latest registry entries (2026-12-26).</td>
+</tr>
+<tr>
+<td><strong>S needs a credential</strong></td>
+<td><strong>503 (50.2%)</strong>: OAuth 294 · static secret 157 · tool argument 44 · undeclared 8</td>
+</tr>
+<tr>
+<td><strong>S needs nothing to connect</strong></td>
+<td>436 (43.6%)</td>
+</tr>
+<tr>
+<td><strong>S unclassifiable</strong></td>
+<td><strong>62 (6.2%)</strong>: 25 unreachable both times, 18 HTTP 404, 3 HTTP 402, 16 other errors</td>
+</tr>
+<tr>
+<td><strong>R entries that declare a secret</strong></td>
+<td><strong>25,648 (24.0%)</strong></td>
+</tr>
+<tr>
+<td><strong>Key scope not stated (R / S / P)</strong></td>
+<td><strong>87.0% / 91.1% / 80.4%</strong></td>
+</tr>
+<tr>
+<td><strong>Full-access secret (R / S / P)</strong></td>
+<td>8.6% / 4.5% / 15.0%</td>
+</tr>
+<tr>
+<td><strong>Scoped, restricted or agent key (R / S / P)</strong></td>
+<td><strong>4.3% / 4.5% / 4.6%</strong></td>
+</tr>
+<tr>
+<td><strong>Full-access share, payment-related R entries</strong></td>
+<td><strong>25.1%</strong> (540 of 2,150)</td>
+</tr>
+<tr>
+<td><strong>Wallet private key / mnemonic / seed requested</strong></td>
+<td><strong>599</strong> registry entries</td>
+</tr>
+<tr>
+<td><strong>Docs: plain config JSON (P / S)</strong></td>
+<td>67.3% / 45.2% of READMEs</td>
+</tr>
+<tr>
+<td><strong>Docs: keychain or secrets manager (P / S)</strong></td>
+<td>5.5% / 1.7%</td>
+</tr>
+<tr>
+<td><strong>Documented spend / per-call cap (S / P)</strong></td>
+<td>11 (1.1%) / 14 (2.8%)</td>
+</tr>
+<tr>
+<td><strong>Leaked live secrets</strong></td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>Model calls</strong></td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s2-stripe-before-and-after"><a class="anchor" href="#s2-stripe-before-and-after" aria-hidden="true">#</a>2. Stripe before and after</h2>
+<p><strong>After</strong> (docs.stripe.com/mcp, read 2026-12-26):</p>
+<ul>
+<li>"Starting 11 January 2027, Stripe MCP will no longer accept full-access secret keys or non-agent restricted API
+  keys." Unsupported keys "receive a <code>401</code> response with an OAuth discovery challenge."</li>
+<li>Two ways in. "Use OAuth for interactive MCP clients." "For autonomous clients that can't use OAuth, create an agent
+  API key with only the permissions the client needs."</li>
+<li>On docs.stripe.com/keys, agent-tagged keys "are automatically subject to approval rules, which require a designated
+  reviewer to approve sensitive actions," with defaults covering "payouts and refunds".</li>
+<li>The Claude Code example reads the key from an env var (<code>"Authorization": "Bearer ${AGENT_API_KEY}"</code>), and the docs
+  say not to pass it on the command line.</li>
+<li>I found <strong>no per-call or spending limit</strong> for agent keys on either page. The controls are permissions and approvals.</li>
+</ul>
+<p><strong>What the server answers today.</strong> My no-credential probe of <code>https://mcp.stripe.com</code> got <code>401</code> with
+<code>WWW-Authenticate: Bearer resource_metadata=".../.well-known/oauth-protected-resource"</code>. The metadata points to
+<code>https://access.stripe.com/mcp</code>, which offers dynamic client registration and one scope, <code>mcp</code>. The fine-grained
+permissions are picked on Stripe's consent screen, not in OAuth scopes. Stripe's registry entry (<code>com.stripe/mcp</code>)
+declares no header at all.</p>
+<p><strong>Before</strong> (npm <code>@stripe/mcp</code> README, latest 0.3.4):</p>
+<ul>
+<li><code>npx -y @stripe/mcp --api-key=YOUR_STRIPE_SECRET_KEY</code>: "replace <code>YOUR_STRIPE_SECRET_KEY</code> with your actual
+  Stripe secret key. Alternatively, you could set the STRIPE_SECRET_KEY in your environment variables."</li>
+<li>The Claude Desktop example puts the key in the <code>args</code> array of <code>claude_desktop_config.json</code>.</li>
+<li>The README did say "Tool permissions are controlled by your Restricted API Key (RAK)".</li>
+<li>The package is now marked "no longer maintained and will receive no further updates, including security fixes."
+  It still had <strong>21,835 npm downloads</strong> in the week of 2026-12-19 to 2026-12-25.</li>
+</ul>
+<p>So the "before" was the pattern the rest of this report finds everywhere: one long-lived secret, pasted into a config
+file. The "after" is OAuth for people and a tagged, permission-limited, approval-gated key for unattended agents.</p>
+<h2 id="s3-how-servers-ask-oauth-static-keys-tool-arguments"><a class="anchor" href="#s3-how-servers-ask-oauth-static-keys-tool-arguments" aria-hidden="true">#</a>3. How servers ask: OAuth, static keys, tool arguments</h2>
+<p>The 1,001 sample servers, classified by the first matching rule (rules written before the first run):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>mechanism</th>
+<th>servers</th>
+<th>%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OAuth (MCP discovery: <code>resource_metadata</code>, protected-resource or auth-server metadata)</td>
+<td>294</td>
+<td><strong>29.4%</strong></td>
+</tr>
+<tr>
+<td>Static secret declared in the registry (header, URL variable, env var, argument)</td>
+<td>157</td>
+<td>15.7%</td>
+</tr>
+<tr>
+<td>Credential passed as a <strong>tool argument</strong> (the model sees and sends it)</td>
+<td>44</td>
+<td>4.4%</td>
+</tr>
+<tr>
+<td>Auth required, nothing declared, no OAuth discovery</td>
+<td>8</td>
+<td>0.8%</td>
+</tr>
+<tr>
+<td>No credential needed to connect and list tools</td>
+<td>436</td>
+<td>43.6%</td>
+</tr>
+<tr>
+<td>Unclassifiable</td>
+<td>62</td>
+<td>6.2%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>OAuth here is mostly the full MCP flow.</strong> 276 of the 294 (93.9%) offer dynamic client registration, so a client
+  can sign in without any manual setup.</li>
+<li><strong>Many OAuth servers keep a static key as a fallback.</strong> 85 of 294 (28.9%) also declare a static API-key header in the registry. Stripe is
+  removing exactly that fallback.</li>
+<li><strong>OAuth scopes are usually coarse.</strong> 111 OAuth servers advertise a single non-OIDC scope (often <code>mcp</code>), 65 advertise
+  none, 24 only OIDC scopes (<code>openid</code>, <code>profile</code>…). 94 (32.0%) advertise two or more.</li>
+<li><strong>Tool-argument credentials are the odd case.</strong> The pre-written rule matched 77 servers, but many were ERC-20
+  <code>token</code> addresses, pagination tokens or Wi-Fi passwords. A hand review of all 120 matching parameters left 44 that
+  really take a credential as an argument. 23 of those 44 come from one publisher (<code>api.mcp.ai/*</code>, an
+  <code>authenticate(token)</code> tool).</li>
+</ul>
+<p>Across the whole registry, <strong>24.0%</strong> of entries (25,648 of 106,893) declare a credential input: 13,747 as a remote
+header, 12,798 as a package env var, 198 as a URL variable, 41 as a CLI argument. 95 put a secret placeholder in the
+URL itself. 778 of 32,141 credential-named inputs (2.4%) aren't flagged <code>isSecret</code>, so a client may show them in plain
+text.</p>
+<h2 id="s4-what-kind-of-key-full-scoped-or-an-api-key"><a class="anchor" href="#s4-what-kind-of-key-full-scoped-or-an-api-key" aria-hidden="true">#</a>4. What kind of key: full, scoped, or "an API key"</h2>
+<p>For every declared secret, the classifier reads its name, description and placeholder plus the server description.
+A server counts as "scoped" if its text says restricted, scoped, read-only, least-privilege, fine-grained, <code>rk_</code> or
+agent key. It counts as "full-access" if the text names an account-level secret: <code>sk_live</code>/<code>sk_test</code>, "secret key",
+service role, admin or master key, password, personal access token, private key, mnemonic. Anything else is
+"scope not stated".</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>S (157)</th>
+<th>P (500)</th>
+<th>R (25,648)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>scope not stated</td>
+<td>143 (91.1%)</td>
+<td>402 (80.4%)</td>
+<td>22,326 (87.0%)</td>
+</tr>
+<tr>
+<td>full-access</td>
+<td>7 (4.5%)</td>
+<td>75 (15.0%)</td>
+<td>2,209 (8.6%)</td>
+</tr>
+<tr>
+<td>scoped / restricted / agent key</td>
+<td>7 (4.5%)</td>
+<td>23 (4.6%)</td>
+<td>1,113 (4.3%)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>"Scope not stated" is the norm.</strong> A typical entry says "Your X API key" or "Bearer followed by your API key".
+  Some of these are harmless rate-limit keys. Others unlock a whole account. The registry entry doesn't tell you
+  which.</li>
+<li><strong>Package servers ask for full-access secrets more often</strong> (15.0% vs 4.5% for remote servers). They run on your
+  machine and call the upstream API with your own credential: database passwords, GitHub PATs, service-role keys,
+  wallet keys.</li>
+<li><strong>Hand spot check (15 random per class, registry-wide):</strong> full-access 12/15 right. The 3 misses are vendors whose
+  own keys copy Stripe's <code>sk_live_</code> prefix, which doesn't mean full access for their product. Scoped: 15/15.</li>
+</ul>
+<h2 id="s5-servers-that-can-move-money-or-change-data"><a class="anchor" href="#s5-servers-that-can-move-money-or-change-data" aria-hidden="true">#</a>5. Servers that can move money or change data</h2>
+<p><strong>What the sample servers' tools show.</strong> 590 of the 1,001 servers list their tools without credentials. On those,
+the money rule flagged 43 servers. I reviewed all 43 by hand:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>servers</th>
+<th>how you connect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>moves money directly</strong> (pays, settles, transfers, changes payouts, enables off-session charges)</td>
+<td><strong>10</strong></td>
+<td>5 no credential to connect · 2 tool-argument credential · 2 scoped key · 1 unscoped key</td>
+</tr>
+<tr>
+<td><strong>prepares a payment</strong> (checkout link, invoice, unsigned transaction a human pays or signs)</td>
+<td>11</td>
+<td>9 no credential · 2 unscoped key</td>
+</tr>
+<tr>
+<td>false positive (calculators, read-only checks, "trademark", "transfer a channel")</td>
+<td>22</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Across all write rules (money, messaging, database write, repo write, delete), <strong>107</strong> of the 590 servers (18.1%)
+have at least one such tool. <strong>69 of them need no credential to connect.</strong></p>
+<p>"No credential to connect" doesn't mean an anonymous caller can spend money. In these servers the authority comes
+at call time. It might be a signed wallet transaction, an x402 payment, a Stripe shared payment token in the
+arguments, or a click on an approval link. The credential has moved from the config file into the conversation.</p>
+<p><strong>What the whole registry says (description rule only).</strong> 9,405 entries (8.8%) describe payments, billing, wallets
+or crypto. 2,150 of them declare a secret, and <strong>540 (25.1%) of those ask for a full-access one</strong>, against 8.6% for
+all entries. Scoped keys stay at 4.7%. Most of the gap is crypto: <strong>599</strong> entries ask for a wallet private key,
+mnemonic or seed. In the 500-package sample, 19 of the 43 payment-related servers (44%) want a full-access secret,
+mostly <code>*_PRIVATE_KEY</code>.</p>
+<h2 id="s6-where-the-docs-tell-you-to-put-the-secret"><a class="anchor" href="#s6-where-the-docs-tell-you-to-put-the-secret" aria-hidden="true">#</a>6. Where the docs tell you to put the secret</h2>
+<p>I fetched the GitHub README of every server that had one, then labelled where it tells you to put the key. A README
+can get several labels.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>placement</th>
+<th>S: 241 READMEs of credentialed servers</th>
+<th>P: 434 READMEs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>plain config JSON (<code>"env": {…}</code> or <code>"headers": {…}</code> holding the key)</td>
+<td>109 (45.2%)</td>
+<td><strong>292 (67.3%)</strong></td>
+</tr>
+<tr>
+<td>OAuth / browser sign-in</td>
+<td>107 (44.4%)</td>
+<td>101 (23.3%)</td>
+</tr>
+<tr>
+<td><code>.env</code> file or <code>export KEY=</code></td>
+<td>29 (12.0%)</td>
+<td>97 (22.4%)</td>
+</tr>
+<tr>
+<td>CLI flag (<code>--api-key</code>, <code>--header "Authorization: …"</code>)</td>
+<td>35 (14.5%)</td>
+<td>36 (8.3%)</td>
+</tr>
+<tr>
+<td>config references an env var (<code>${VAR}</code>, <code>bearer_token_env_var</code>)</td>
+<td>15 (6.2%)</td>
+<td>22 (5.1%)</td>
+</tr>
+<tr>
+<td>key in a URL query string</td>
+<td>7 (2.9%)</td>
+<td>7 (1.6%)</td>
+</tr>
+<tr>
+<td>OS keychain, credential manager or secrets manager</td>
+<td><strong>4 (1.7%)</strong></td>
+<td><strong>24 (5.5%)</strong></td>
+</tr>
+<tr>
+<td>no placement rule matched</td>
+<td>43 (17.8%)</td>
+<td>52 (12.0%)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The default is to paste the literal key into a JSON file. That file usually sits in your home directory, often in a
+dotfiles repo, and any local process can read it. Referencing an env var, as Stripe's new docs do, is still rare
+(5–6%). Keychain storage is rarer still.</p>
+<p>Coverage: only 241 of the 503 credentialed sample servers (47.9%) have a findable GitHub README. The rest list no
+repository in the registry, or the repository has no README. For package servers the figure is 434 of 500 (86.8%).</p>
+<h2 id="s7-scoped-keys-and-spending-limits-who-already-does-it"><a class="anchor" href="#s7-scoped-keys-and-spending-limits-who-already-does-it" aria-hidden="true">#</a>7. Scoped keys and spending limits: who already does it</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>S (1,001)</th>
+<th>P (500)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>docs or registry mention scoped, restricted, read-only or agent keys</td>
+<td>26 (2.6%)</td>
+<td>32 (6.4%)</td>
+</tr>
+<tr>
+<td>a real limit on what an agent, key or call can spend (hand-reviewed)</td>
+<td><strong>11 (1.1%)</strong></td>
+<td><strong>14 (2.8%)</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The spend-limit rule matched 28 and 29 servers. Hand review removed rate limits, input-size caps, enterprise upsell
+lines ("Need governance, budget limits…"), and one README that says the opposite: "There's no built-in spending
+limit; the wallet's balance IS the limit." Of the 21 sample servers whose tools move or request money, <strong>3</strong> (Writ,
+ohmyhost, TaScan) document a limit.</p>
+<h2 id="s8-nine-named-examples-public-registry-entries-tool-descriptions-and-readmes"><a class="anchor" href="#s8-nine-named-examples-public-registry-entries-tool-descriptions-and-readmes" aria-hidden="true">#</a>8. Nine named examples (public registry entries, tool descriptions and READMEs)</h2>
+<ol>
+<li><strong>Stripe (<code>com.stripe/mcp</code>).</strong> Before: <code>--api-key=YOUR_STRIPE_SECRET_KEY</code> in the config's <code>args</code>. After: OAuth
+   or an agent API key with only the permissions it needs, approvals for payouts and refunds, and from 11 January
+   2027 a <code>401</code> for anything else. Today it advertises one OAuth scope, <code>mcp</code>.</li>
+<li><strong>Writ (<code>app.usewrit/writ-cloud</code>).</strong> <code>writ_payment</code> "Pays on a site with one of the user's cards; card numbers
+   never reach this conversation." The request carries <code>max_amount</code>, and the user approves at an <code>open_url</code>. This is
+   the closest thing in the sample to a per-call cap.</li>
+<li><strong>Vermarco (<code>com.vermarco/marketplace</code>).</strong> <code>bulk_purchase</code> "can charge a wallet or saved card for up to 100
+   eligible standard listings ($500 maximum)." A seller can link an existing <code>vm_live_</code> key through a <strong>tool
+   argument</strong>.</li>
+<li><strong>MAPL Tours (<code>com.mapltoursdr/booking</code>).</strong> <code>book_and_pay_transfer</code> pays "with a Stripe shared payment token
+   (spt_...) the traveller approved". The description warns that it "CHARGES the traveller". The payment credential is a
+   single-purpose token passed in the call. The server needs no key to connect.</li>
+<li><strong>GreenlandAI (<code>ai.greenlandai/greenlandai</code>).</strong> <code>wallet_transfer</code>, "(wallet:transfer scope). An agent wallet may
+   send only to a registered destination; limits are live config". So it has scope, an allow-list and limits on the
+   tool itself.</li>
+<li><strong>MobileValidate (<code>com.mobilevalidate/mcp</code>).</strong> Its README offers "an agent key (<code>mv_agent_…</code>, scoped, daily spend
+   cap) or a test key (<code>mv_test_…</code>, free, never billed)". This is the same idea as Stripe's agent key, from a small
+   vendor.</li>
+<li><strong>codespar <code>mcp-stripe</code> (<code>io.github.codespar/mcp-stripe</code>).</strong> <code>STRIPE_SECRET_KEY</code>: "Stripe secret key
+   (sk_test_... for test mode, sk_live_... for live mode)". This is the full-access pattern Stripe is retiring, in a
+   third-party wrapper.</li>
+<li><strong>Alter (<code>io.github.AlterAIDev/stripe-mcp</code>)</strong> takes "Alter agent API key (the only secret the server holds;
+   never a Stripe key)". <strong><code>io.github.robinafaruqia/stripe-mcp</code></strong> "refuses to start with <code>sk_live_</code> / <code>rk_live_</code>".
+   Two third-party Stripe servers already refuse live Stripe keys.</li>
+<li><strong>Pipeworx SEO backlinks (<code>gateway.pipeworx.io/seo-backlinks</code>).</strong> The tool parameter <code>_apiKey</code> takes "Your own
+   DataForSEO key = base64("login:password")". The model handles your account login as a tool argument.</li>
+</ol>
+<h2 id="s9-what-this-means-for-mcp-authors-and-agent-builders"><a class="anchor" href="#s9-what-this-means-for-mcp-authors-and-agent-builders" aria-hidden="true">#</a>9. What this means for MCP authors and agent builders</h2>
+<ul>
+<li><strong>Say what the key can do.</strong> One line in the registry <code>description</code> ("read-only key is enough", "needs write
+  access to invoices") would move a server out of the 87% that don't say. It costs nothing.</li>
+<li><strong>If your tools move money, copy the Stripe shape.</strong> OAuth for people. For unattended agents, a separate key that
+  shows up as an agent key, has only the permissions it needs, and goes through approvals. Add what Stripe doesn't
+  have yet: a per-call or daily cap. Writ's <code>max_amount</code> and MobileValidate's daily cap show it can be done.</li>
+<li><strong>Don't take credentials as tool arguments unless you have to.</strong> The model sees them, logs keep them, and prompt
+  injection can redirect them. 44 sample servers do this today, 23 of them from one publisher.</li>
+<li><strong>Point docs at env vars or a keychain, not a literal string.</strong> <code>"Authorization": "Bearer ${AGENT_API_KEY}"</code> is a
+  one-line change from the pattern in 67% of package READMEs.</li>
+<li><strong>For agent builders:</strong> if a payment server asks for a full-access key or a wallet private key, treat it as you
+  would handing a stranger your card. A quarter of payment-related registry entries that ask for a secret want
+  exactly that.</li>
+</ul>
+<h2 id="s10-honest-limits"><a class="anchor" href="#s10-honest-limits" aria-hidden="true">#</a>10. Honest limits</h2>
+<ul>
+<li><strong>Regex classification, not reading.</strong> The rules were written down before the first run, and four were too loose.
+  Those are the tool-argument rule, the money-tool rule, the scoped-key/limit rules and "vault" in the keychain rule.
+  I added stricter versions and hand-reviewed every hit of the noisy ones. Both counts are in <code>results.md</code>, and every
+  hand label is in <code>manual-labels.json</code>. "Scope not stated" means the <em>text</em> doesn't say. Some of those keys are
+  scoped in the vendor's dashboard.</li>
+<li><strong>Tools are only visible for servers that don't require auth.</strong> OAuth and key-gated servers return 401 before
+  <code>tools/list</code>, so section 5's tool-based numbers cover 590 servers and say nothing about them. The registry-wide
+  numbers in section 5 come from descriptions and are broad. "Crypto" and "wallet" count as payment-related even for
+  read-only analytics.</li>
+<li><strong>"No credential to connect" ≠ "anyone can act".</strong> I never called a tool. Many of those servers ask for a payment
+  signature, token or approval at call time.</li>
+<li><strong>README coverage is uneven.</strong> Only 47.9% of credentialed remote servers have a findable GitHub README. Docs on
+  vendor websites weren't read.</li>
+<li><strong>The registry is noisy.</strong> 106,893 entries include many near-duplicate, generated listings. A few publishers
+  account for a large share (for example, 23 of the 44 tool-argument servers are one publisher). R percentages
+  describe the registry, not usage. Weighted by installs, the picture may differ.</li>
+<li><strong>Snapshot dates differ.</strong> The sample is from 2026-12-19, the probe and the registry from 2026-12-26. 79 sample
+  servers changed version in between, and 8 are no longer listed.</li>
+<li><strong>Leak scan is pattern-based.</strong> It found 0 live-looking secrets in 860 READMEs and the registry metadata. It
+  didn't scan source code, commit history or issues.</li>
+</ul>
+<h2 id="s11-method"><a class="anchor" href="#s11-method" aria-hidden="true">#</a>11. Method</h2>
+<ul>
+<li><strong>Rules first.</strong> <code>RULES.md</code> was written before the first classification run. Post-hoc changes are listed at its end.</li>
+<li><strong>Registry.</strong> <code>GET /v0/servers?version=latest&amp;limit=100</code>, 1,069 pages, latest non-deleted entry per name (106,893).</li>
+<li><strong>Auth probe.</strong> For the 411 sample servers that weren't <code>ok</code> on 2026-12-19, one <code>initialize</code> POST (SSE GET for
+  <code>sse</code>) <strong>without credentials</strong>. Then GETs of <code>/.well-known/oauth-protected-resource</code> (path-aware and root),
+  <code>/.well-known/oauth-authorization-server</code> and <code>openid-configuration</code>. Never <code>tools/call</code>. 10 s timeout,
+  concurrency 5, one request at a time per host, private hosts refused, User-Agent
+  <code>frontierbuilder-mcp-audit/0.1 (+https://frontierbuilder.ai)</code>.</li>
+<li><strong>Tools.</strong> Full tool lists from the 2026-12-26 drift re-scan (581 servers), tool names from 2026-12-19 for 9 more.
+  Write/delete signals come from <code>audit/src/drift.ts</code> <code>writeSignal()</code>.</li>
+<li><strong>READMEs.</strong> <code>raw.githubusercontent.com/{owner}/{repo}/HEAD/{subfolder}/README.md</code> for 1,499 targets (S, P and 6
+  named Stripe examples). 860 were found. Raw text stays in the gitignored cache.</li>
+<li><strong>Package sample.</strong> Fixed seed <code>20261226</code>, 500 of the 12,817 latest package entries that declare a secret input.</li>
+<li><strong>Stripe.</strong> docs.stripe.com/mcp and /keys read on 2026-12-26. npm registry metadata for <code>@stripe/mcp</code>, npm
+  downloads API for the weekly count.</li>
+</ul>
+<h2 id="s12-reproduce-it"><a class="anchor" href="#s12-reproduce-it" aria-hidden="true">#</a>12. Reproduce it</h2>
+<p>Rules, fetchers, classifier and data: <a href="https://github.com/robortdog/frontierbuilder-mcp/tree/robortdog/field-test-008-mcp-credentials/field-tests/008-mcp-credentials"><code>frontierbuilder-mcp/field-tests/008-mcp-credentials/</code></a> (<a href="https://github.com/robortdog/frontierbuilder-mcp/pull/6">PR #6</a>).</p>
+<pre><code class="language-sh">node field-tests/008-mcp-credentials/fetch-registry.mjs     # resumable, ~10 min
+node field-tests/008-mcp-credentials/auth-probe.mjs         # resumable, ~3 min
+node field-tests/008-mcp-credentials/build-targets.mjs
+node field-tests/008-mcp-credentials/fetch-readmes.mjs      # resumable, ~20 min
+npx tsx field-tests/008-mcp-credentials/classify.mjs        # offline -&gt; data/summary.json, results.md tables
+node field-tests/008-mcp-credentials/extra-stats.mjs        # offline -&gt; wallet keys, Stripe shapes
+</code></pre>
+<p>Every count above is in <code>data/summary.json</code> and <code>data/extra-stats.json</code>. Per-server rows are in
+<code>data/classified-sample.csv</code> and <code>data/classified-packages.csv</code>. The probe results are in <code>data/auth-probe.jsonl</code>.</p>
+      </div>
+    </article>
+    <p class="article-back"><a href="/field-tests/">← All field tests</a></p>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>Frontier Builder</strong>
+        <p class="muted small">Independent, hands-on, no sponsored rankings.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/">frontierbuilder.ai</a></li>
+        <li><a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a></li>
+        <li><a href="/feed.xml">RSS</a></li>
+        <li><a href="/llms.txt">/llms.txt</a></li>
+        <li><a href="https://x.com/fbuilder_ai" target="_blank" rel="noopener">X @fbuilder_ai</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/app.js?v=8d4f02c5" defer></script>
+<!--/email_off-->
+</body>
+</html>
