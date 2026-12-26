@@ -18,10 +18,10 @@
     "id": "2026-12-26-langchain-raven-1",
     "date": "2026-12-26",
     "name": "LangChain raven-1",
-    "url": "https://www.producthunt.com/posts/langchain-raven-1",
-    "source": "Product Hunt #5 (2026-12-25, 109 points)",
+    "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories",
+    "source": "LangChain blog (2026-12-16) & Product Hunt #5 (2026-12-25)",
     "category": "agent-eval",
-    "pricing": "Not disclosed (available via LangSmith, OpenRouter, Vercel AI Gateway)",
+    "pricing": "$0.00075 per request + $0.0025 per 1M input tokens (per LangChain); free in LangSmith until 2027-01-01",
     "pain_points": [
       "Finding the root cause of a multi-step agent failure across huge message and tool-call logs is slow",
       "Small teams rarely stress-test agents against persistent user pushback before launch, though models often cave under repeated pressure"
@@ -43,6 +43,171 @@
     ],
     "tool_idea": "MCP Schema Drift Radar (now live at /tools/mcp-drift/): snapshot public MCP tools/list daily and flag breaking argument changes and new write/delete tools.",
     "status": "shipped"
+  },
+  {
+    "id": "2026-12-25-railway-express",
+    "date": "2026-12-25",
+    "name": "Railway Express",
+    "url": "https://railway.com/changelog/2026-12-18-railway-express",
+    "source": "Railway changelog (2026-12-18) & Product Hunt #8 (2026-12-24)",
+    "category": "agent-infra",
+    "pricing": "Not stated in launch post; Railway plans apply",
+    "pain_points": [
+      "Agent preview environments start with empty databases for now (data volume forking is still coming), so data-dependent bugs do not reproduce",
+      "Many parallel ephemeral agent stacks are easy to forget, and idle environments keep costing money"
+    ],
+    "tool_idea": "A TTL and spend-cap watchdog that tears down each agent preview environment when it idles or hits a budget, and posts a cost receipt.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-24-lelu",
+    "date": "2026-12-24",
+    "name": "Lelu",
+    "url": "https://github.com/Lelu-ai/lelu",
+    "source": "GitHub & Product Hunt #11 (2026-12-23)",
+    "category": "agent-security",
+    "pricing": "Open-source (MIT), free to self-host",
+    "pain_points": [
+      "Coding agents can run destructive commands (recursive deletes, force-pushes, reading .env or SSH keys) unless each tool call is checked first",
+      "Per-call approval prompts cause approval fatigue: people start clicking Allow without reading"
+    ],
+    "tool_idea": "A snapshot-first gate: auto-snapshot and allow reversible local writes, hold only irreversible actions for one batched approval.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-23-flowhow",
+    "date": "2026-12-23",
+    "name": "Flowhow",
+    "url": "https://flowhow.com",
+    "source": "Product Hunt #14 (2026-12-22)",
+    "category": "agent-infra",
+    "pricing": "Not disclosed",
+    "pain_points": [
+      "Agents lack reliable context on how a team actually works because SOPs are scattered or never written",
+      "Turning tribal process knowledge into a versioned source agents can read is manual work few small teams do"
+    ],
+    "tool_idea": "A reverse SOP recorder that turns successful agent session logs and git diffs into versioned SOP files served over a read-only MCP.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-22-elyx",
+    "date": "2026-12-22",
+    "name": "Elyx",
+    "url": "https://publish.obsidian.md/elyx/Elyx+Docs",
+    "source": "Elyx docs & Product Hunt #9 (2026-12-21)",
+    "category": "coding-agent",
+    "pricing": "Free editor and CLI; Pro features paid",
+    "pain_points": [
+      "Coding agents ship working UI code that still looks generic unless constrained by an explicit design system",
+      "A proprietary .elyx design format adds a migration step, and it is unclear how agent and human edits to the same screen merge"
+    ],
+    "tool_idea": "A design-lock file plus linter that blocks off-palette colours and fonts in agent-written UI, with side-by-side variant previews.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-22-koji",
+    "date": "2026-12-22",
+    "name": "Koji",
+    "url": "https://www.koji.so",
+    "source": "Product Hunt #3 (2026-12-21)",
+    "category": "ai-research",
+    "pricing": "Not disclosed",
+    "pain_points": [
+      "Solo builders cannot recruit enough users for live interviews before they start building",
+      "Interview notes are hard to hand to a coding agent as structured, quotable requirements"
+    ],
+    "tool_idea": "A 90-second async 3-question interview link whose quotes are exposed to coding agents through a read-only MCP.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-22-seo-mcp-by-screpy",
+    "date": "2026-12-22",
+    "name": "SEO MCP by Screpy",
+    "url": "https://screpy.com/seo-mcp",
+    "source": "Product Hunt #15 (2026-12-21)",
+    "category": "devtools",
+    "pricing": "Not disclosed",
+    "pain_points": [
+      "SEO tooling checks what search engines see, not whether an AI agent can read your pricing, docs and endpoints",
+      "No quick check tells a site owner whether an external agent can understand and use their product in a few steps"
+    ],
+    "tool_idea": "An agent-readiness scanner: checks llms.txt, crawler rules and pricing visibility, then runs a 3-step blind agent comprehension test.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-21-hue",
+    "date": "2026-12-21",
+    "name": "Hue",
+    "url": "https://www.ycombinator.com/companies/hue",
+    "source": "YC company page & Product Hunt #12 (2026-12-20)",
+    "category": "agent-eval",
+    "pricing": "Not disclosed",
+    "pain_points": [
+      "Testing agents against live Gmail, Slack, Salesforce or Notion is non-deterministic and risks touching real accounts",
+      "How faithfully simulated apps match the real APIs is not independently measured"
+    ],
+    "tool_idea": "Trace-to-mock MCP: record one failing real MCP session and replay it as a deterministic local mock server for regression tests across models.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-21-zizkadb",
+    "date": "2026-12-21",
+    "name": "ZizkaDB",
+    "url": "https://zizka.ai",
+    "source": "Product Hunt #1 (2026-12-20)",
+    "category": "agent-security",
+    "pricing": "Open-source; commercial pricing not disclosed",
+    "pain_points": [
+      "Agent decisions usually leave no tamper-evident, replayable audit trail",
+      "Release and packaging agents can silently drop files from a build with nothing to catch it"
+    ],
+    "tool_idea": "A release diff gate: compare build artifacts with the previous tag, block large silent deletions and emit a SHA-256 receipt.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-20-wring-2",
+    "date": "2026-12-20",
+    "name": "Wring 2.0",
+    "url": "https://apps.apple.com/app/id6767224580",
+    "source": "Mac App Store & Product Hunt #13 (2026-12-19)",
+    "category": "agent-security",
+    "pricing": "$4.99 one-time (Mac App Store, macOS 26+)",
+    "pain_points": [
+      "Developers paste logs, .env files and cURL commands with live API keys into AI chats",
+      "Manual redaction (paste in, redact, copy out) gets skipped under deadline pressure"
+    ],
+    "tool_idea": "An automatic local secret-scrubbing hook for Claude Code / Codex that swaps detected keys for placeholders before the prompt leaves the machine.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-20-once-ui-3",
+    "date": "2026-12-20",
+    "name": "Once UI 3.x",
+    "url": "https://once-ui.com",
+    "source": "Product Hunt #11 (2026-12-19)",
+    "category": "coding-agent",
+    "pricing": "Open-source React design system",
+    "pain_points": [
+      "Coding agents invent component props, hard-code hex colours and add stray inline styles",
+      "Teams on an existing Tailwind or shadcn codebase cannot switch component libraries just to get agent guardrails"
+    ],
+    "tool_idea": "A CLI that reads an existing repo's tokens and generates a short UI rules file plus a pre-commit check that rejects agent style drift.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-20-agentrail",
+    "date": "2026-12-20",
+    "name": "Agentrail",
+    "url": "https://www.agentrail.co",
+    "source": "Product Hunt #4 (2026-12-19)",
+    "category": "agent-analytics",
+    "pricing": "Core Apache-2.0 (self-host); hosted cloud with free tier",
+    "pain_points": [
+      "Standard web analytics miss or misattribute AI agent traffic, so builders cannot see where agents drop off",
+      "A full analytics + sandbox + gateway suite is heavier than what a small site needs"
+    ],
+    "tool_idea": "A lightweight Cloudflare Worker that logs AI crawler hits, llms.txt reads and MCP tool calls into a minimal agent attribution ledger.",
+    "status": "tracked"
   },
   {
     "id": "2026-12-19-orca",

@@ -1,42 +1,49 @@
-# Proposed prompt for the daily radar update (Orca automation)
-<!-- Note: the repo root is the public site root, so this file is publicly readable. Keep Drive ids and other private details out of it. -->
+# Daily radar update prompt (Orca automation)
+<!-- The repo root is the public site root, so this file is publicly readable. Keep Drive ids and other private details out of it. -->
 
-Not active. This is a proposed replacement for step b) of the Frontier 技术 bot automation
-8014c942 「每日读 Grok 资讯（技术线）」, or a separate automation at about 06:30 SGT.
-The owner must approve it before it is switched on.
+Owner-approved flow (2026-12-26): one morning PR per run, the owner approves and merges.
+Suggested schedule: daily, about 06:30 SGT (after the Grok file lands around 06:05).
+The Drive folder id for 「鬼点子summary vault」 is in the Frontier 技术 bot's automation 8014c942; paste it
+where the prompt says `<FOLDER_ID>`.
 
-Why: the current prompt says "radar.json 条目只列出来，不改网站、不提交", so the entries Grok writes
-every day are reported in chat and then dropped. Nothing has been added since 2026-12-19.
+## Prompt
 
-Prompt:
+> Radar update. Resumable: safe to run late, twice, or after missed days. Never merge, never push to `main`.
+>
+> 1. Repo `frontierbuilder-site`: `git fetch origin`. If an open PR from a branch named `radar/*` exists,
+>    check out that branch and rebase it on `origin/main`; otherwise create `radar/<today YYYY-MM-DD>` from
+>    `origin/main`. Only ever have ONE open radar PR.
+> 2. Read `data/radar.json` (on that branch). Let D = the newest `date`; collect all `id`s.
+> 3. Google Drive connector: list folder 「鬼点子summary vault」 (`parentId = '<FOLDER_ID>'`,
+>    orderBy modifiedTime desc). Take every file titled `YYYY-MM-DD 每日鬼点子.md` with a date after D
+>    (oldest first, at most 7). If none, report "no new 鬼点子 file after D" and stop without a PR.
+> 4. From each file read the JSON block under `## radar.json 条目`. For each entry whose `id` is not already
+>    present, clean it:
+>    - Scope: keep only AI tools / AI-agent developer tools with a real pitfall for builders. Drop consumer
+>      products, toys, non-AI utilities, and anything about revenue, income or money-making.
+>    - Verify the link: Product Hunt pages return 403 to scripts, so do not ship a PH URL on its own. Find the
+>      product's own site, docs, GitHub repo, app store page or vendor blog, confirm it loads (HTTP 200) and is
+>      the same product (name and what it does match). Use that as `url`. If no non-PH source confirms it,
+>      or two different products share the name and you cannot tell which, drop the entry.
+>    - `category`: kebab-case, reuse an existing one when it fits (coding-agent, devtools, agent-security,
+>      agent-eval, agent-infra, agent-analytics, ai-research). Add a new one only if none fits.
+>    - `source`: short, e.g. `Product Hunt #N (YYYY-MM-DD)` or `<vendor> docs & Product Hunt #N (YYYY-MM-DD)`.
+>    - `pricing`: only what a source states, else `Not disclosed`. Do not copy unverified numbers or vendor
+>      benchmark claims into pain points.
+>    - English only, plain ASCII punctuation, `status: "tracked"`, exactly the fields in README.md.
+> 5. Merge the kept entries into `data/radar.json` sorted newest first. Run
+>    `node scripts/validate-radar.mjs`; fix until it passes.
+> 6. Commit `Radar: add N entries (YYYY-MM-DD..YYYY-MM-DD)`, push the branch, and open the PR (or update the
+>    existing one) against `main`. PR body: a table of added entries (date, name, category, url) and a list
+>    of dropped entries with the reason. Wait for the `Radar check` status; if it fails, fix and push.
+>    Do NOT merge.
+> 7. Report in this chat, in Chinese, 3-5 lines: the PR link, how many added (names), how many dropped and
+>    why, the check status, and "等你确认后合并". Merging to `main` publishes the site and the MCP; only
+>    the owner approves that.
 
-> Radar update (resumable; safe to run late or twice).
-> 1. In the frontierbuilder-site repo, `git fetch origin` and start a branch `radar/<today>` from `origin/main`.
->    If an open PR titled `Radar: ...` already exists, update that branch instead of opening another.
-> 2. Read `data/radar.json` and note the newest `date` (call it D) and all ids.
-> 3. With the Google Drive connector, list folder 「鬼点子summary vault」 (folder id: see automation 8014c942)
->    (parentId, orderBy modifiedTime desc). For every `YYYY-MM-DD 每日鬼点子.md` dated after D (catch up
->    missed days, at most 7), read its `## radar.json 条目` JSON block.
-> 4. For each entry whose id is not already present: map `category` to an existing kebab-case category
->    (coding-agent, devtools, agent-security, agent-eval, ...) or a new kebab-case one; keep `status`
->    `tracked`; prefer the product's own site for `url` when it loads, otherwise keep the Product Hunt link;
->    shorten `source` to `Product Hunt #N (YYYY-MM-DD, P points)`. Skip any entry whose product page you
->    cannot confirm exists, and say so. Never invent pricing.
-> 5. Prepend the new entries (newest first), run `node scripts/validate-radar.mjs`, commit
->    `Radar: add N entries (dates)`, push the branch and open a PR. Do not merge.
-> 6. Report in chat, in Chinese, 2-3 lines: how many added, which skipped and why, the PR link.
+## Notes
 
-Once the owner has watched a few PRs and trusts them, step 5 can become "merge when Radar check passes"
-(owner's decision, it publishes to the live site).
-
-## If the PC being off is a problem
-
-Orca automations run on this PC. The prompt above catches up on every missed day the next time it
-runs, so a skipped morning only delays entries. For a run that does not need the PC at all:
-
-- Claude Code cloud scheduled task (`/schedule`): same prompt, runs in the cloud. Needs the owner to
-  connect GitHub for cloud sessions and keep the Google Drive connector signed in.
-- GitHub Action on a cron: needs a Google service account the owner creates, shares the Drive folder
-  with (read-only), and stores as a repo secret (e.g. `GDRIVE_SA_JSON`). Fully unattended, but the
-  normalisation and URL check in step 4 would need an LLM call (another secret, e.g. an API key) or
-  stricter output from the Grok bot (kebab-case categories, real product URLs).
+- Catch-up is driven by D, so a day the PC was off is picked up by the next run. After the owner merges, D
+  moves forward and the next run starts from there.
+- The MCP at mcp.frontierbuilder.ai reads the live `data/radar.json` (5-minute cache), so it updates on its
+  own after a merge. No MCP deploy is needed.
