@@ -1,5 +1,40 @@
 [
   {
+    "id": "2026-12-27-second-brain-connections-expire",
+    "date": "2026-12-27",
+    "tier": "confirmed",
+    "name": "Second Brain for AI",
+    "url": "https://www.thesecondbrain.dev",
+    "source": "GitHub issue #401 (maintainer notice, fixed in 4.0.4)",
+    "source_url": "https://github.com/rahilp/second-brain-cloudflare/issues/401",
+    "evidence": "issue",
+    "category": "mcp",
+    "pricing": "Free and open source (MIT); self-hosted on your own Cloudflare account",
+    "pain_points": [
+      "On Second Brain 4.0.3 and older, AI tool connections (Claude, ChatGPT, Cursor and others) stop working 90 days after setup; the first ones made in September stopped around December 5, 2026"
+    ],
+    "workaround": "Update to 4.0.4 or later (desktop app update, or git pull && npm run deploy), then reconnect any tool that already lost its connection once.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-27-thinkrail-template-overwrite",
+    "date": "2026-12-27",
+    "tier": "confirmed",
+    "name": "ThinkRail",
+    "url": "https://thinkrail.ai",
+    "source": "GitHub issue #1802 (repro with screenshots, reproduced by a second user)",
+    "source_url": "https://github.com/JetBrains/thinkrail/issues/1802",
+    "evidence": "issue",
+    "category": "coding-agent",
+    "pricing": "Free and open source (Apache-2.0)",
+    "pain_points": [
+      "Creating a new prompt template with a name that is already used silently replaces the old template's text and description, with no warning",
+      "The New dialog closes as if the save succeeded; the existing \"name taken\" check is only used when the dialog is opened from the repeat hint"
+    ],
+    "workaround": "Until the fix ships, give each new template a unique name and keep a copy of important templates outside ThinkRail.",
+    "status": "tracked"
+  },
+  {
     "id": "2026-12-26-claude-code-mcp-price-text",
     "date": "2026-12-26",
     "tier": "confirmed",
@@ -123,6 +158,19 @@
     ],
     "workaround": "Do not auto-approve tools on readOnlyHint alone; pin server versions and review tool-text diffs on every upgrade.",
     "status": "tracked"
+  },
+  {
+    "id": "2026-12-27-loglane",
+    "date": "2026-12-27",
+    "tier": "watch",
+    "name": "Loglane",
+    "url": "https://loglane.dev",
+    "source": "Loglane site; Product Hunt #4 (2026-12-26)",
+    "source_url": "https://loglane.dev",
+    "category": "devtools",
+    "pricing": "Self-hosted free (MIT), needs Cloudflare Workers Paid ($5/mo) plus usage; Loglane Cloud in early access, price not stated",
+    "claim": "Open-source, OpenTelemetry-native observability built for agents: your coding agent can query every log, trace and metric, find what broke and check that the fix worked.",
+    "status": "new"
   },
   {
     "id": "2026-12-26-diffkind",
