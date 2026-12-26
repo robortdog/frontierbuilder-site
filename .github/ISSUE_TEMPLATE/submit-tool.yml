@@ -8,6 +8,16 @@ body:
       value: |
         Thanks for contributing! Fields map 1:1 to `data/radar.json`.
         感谢投稿！以下字段与 `data/radar.json` 一一对应。
+  - type: dropdown
+    id: tier
+    attributes:
+      label: Type · 类型 (tier)
+      description: A reported pitfall needs an evidence link. A new tool with no reports yet goes on the watchlist. · 有证据的坑进雷达；还没人报告过坑的新工具进观察名单。
+      options:
+        - confirmed (a reported pitfall, with evidence)
+        - watch (a new AI tool, no reports yet)
+    validations:
+      required: true
   - type: input
     id: name
     attributes:
@@ -47,19 +57,24 @@ body:
     id: pain_points
     attributes:
       label: Pain points · 痛点 (pain_points)
-      description: One per line. Be concrete. · 每行一条，越具体越好。
+      description: For a pitfall. One per line. Be concrete. · 坑：每行一条，越具体越好。
       placeholder: |
         - Loses context on large repos
         - No per-task cost visibility
     validations:
-      required: true
+      required: false
   - type: input
     id: source_url
     attributes:
       label: Evidence link · 证据链接 (source_url)
       description: A link that shows the pitfall (GitHub issue, changelog, docs, a public report with numbers or an error). Product Hunt pages don't count. · 能证明这个坑的链接，Product Hunt 页面不算。
     validations:
-      required: true
+      required: false
+  - type: textarea
+    id: claim
+    attributes:
+      label: Claim · 自称能解决 (claim)
+      description: For a watchlist tool. What does the tool say it solves? Link its own site or launch post. · 观察名单：工具自己说能解决什么，附官网或发布页链接。
   - type: textarea
     id: workaround
     attributes:

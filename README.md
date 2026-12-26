@@ -38,19 +38,22 @@ Edit the `CONFIG` object at the top of `app.js`:
 
 ## Add a radar entry
 
-A radar entry is a **reported pitfall of an existing AI tool** (cost surprise, silent failure, breaking change, limit, security/permission gotcha, misleading claim), not a launch summary and not our own idea. Rules (owner, 2026-12-26):
+The radar has two tiers (owner, 2026-12-26). `tier` defaults to `confirmed`.
+
+### Tier 1: confirmed pitfalls (`"tier": "confirmed"`)
+
+A **reported pitfall of an existing AI tool** (cost surprise, silent failure, breaking change, limit, security/permission gotcha, misleading claim), not a launch summary and not our own idea.
 
 1. Each pitfall needs a source link that opens and shows it: a GitHub issue/discussion, an official changelog/docs/status page, a public user report with specifics (numbers, error, repro), research with a method, or our own Field Tests on frontierbuilder.ai. Product Hunt pages and launch blurbs alone do not count.
 2. Record the evidence type and, where possible, a workaround or alternative.
-3. No tool ideas; no speculative pain points. Brand-new launches with no real user reports do not go in.
+3. No tool ideas; no speculative pain points.
 4. English only, kebab-case categories, no revenue/money content. Fewer, solid entries beat many weak ones.
-
-Prepend an object to the array in `data/radar.json` with exactly these fields:
 
 ```json
 {
   "id": "2026-12-26-foo-agent-silent-retry",
   "date": "2026-12-26",
+  "tier": "confirmed",
   "name": "Foo Agent",
   "url": "https://foo.example",
   "source": "GitHub issue #123 (12 reports)",
@@ -64,16 +67,43 @@ Prepend an object to the array in `data/radar.json` with exactly these fields:
 }
 ```
 
-- `id` must be unique; `date` is `YYYY-MM-DD` (list is sorted newest first).
 - `url` is the tool's own page; `source_url` is where the pitfall is shown (never a Product Hunt page).
-- `evidence`: `issue`, `changelog`, `docs`, `user-report`, `research`, `our-test`.
-- `pain_points`: 1-3 strings. `category` is kebab-case; new categories automatically appear as filter chips.
+- `evidence`: `issue`, `changelog`, `docs`, `user-report`, `research`, `our-test`. `pain_points`: 1-3 strings.
 - `status`: `new`, `tracking`, `tracked`, `building`, `shipped`.
+
+### Tier 2: watchlist (`"tier": "watch"`)
+
+A **new AI tool with no reported pitfall yet**. The site labels it "New - no user reports yet" and shows it in a separate, quieter "Watchlist - new, unverified" block under the confirmed radar.
+
+- `claim` says only what the tool claims to solve, taken from its own site or launch post. Product Hunt is acceptable as the source here.
+- No `pain_points`, no `workaround`, no tool ideas, no revenue content. English only. `pricing` only if the tool states it, else `Not stated`.
+- The tool's own page (`url`) must open. Skip non-AI tools, dead links and money-only products.
+- When a real pitfall with an openable source appears, promote the entry: set `tier` to `confirmed`, replace `claim` with `evidence` / `pain_points` / `workaround`, point `source_url` at the evidence, and set `status` to `tracked`.
+
+```json
+{
+  "id": "2026-12-26-bar-agent",
+  "date": "2026-12-26",
+  "tier": "watch",
+  "name": "Bar Agent",
+  "url": "https://bar.example",
+  "source": "Bar site; Product Hunt #3 (2026-12-25)",
+  "source_url": "https://bar.example",
+  "category": "agent-eval",
+  "pricing": "Not stated",
+  "claim": "Replays failed agent runs so you can test a fix against the same inputs.",
+  "status": "new"
+}
+```
+
+### Both tiers
+
+- `id` must be unique; `date` is `YYYY-MM-DD`. `category` is kebab-case; new categories automatically appear as filter chips, which filter both tiers.
 - Validate before pushing: `node scripts/validate-radar.mjs`. The `Radar check` GitHub Action runs the same script on every PR and push that touches `data/radar.json`.
 
 ### Where new entries come from
 
-The owner's Grok "鬼点子" bot writes `YYYY-MM-DD 每日鬼点子.md` (about 06:05 SGT) into Google Drive. Its `## radar.json 条目` block is a lead list, not radar data: most are fresh launches with ideas attached. A daily Orca automation (prompt: `scripts/radar-automation-prompt.md`) reads new files, keeps only leads with a verifiable reported pitfall, and opens one PR for the owner to approve. Merging to `main` redeploys Cloudflare Pages, and the MCP at `mcp.frontierbuilder.ai` picks the new file up within 5 minutes.
+The owner's Grok "鬼点子" bot writes `YYYY-MM-DD 每日鬼点子.md` (about 06:05 SGT) into Google Drive. Its products and `## radar.json 条目` block are leads, not radar data. A daily Orca automation (prompt: `scripts/radar-automation-prompt.md`) reads new files. Leads with a verifiable reported pitfall become confirmed entries, and other genuine new AI tools go on the watchlist. It opens one PR for the owner to approve. Merging to `main` redeploys Cloudflare Pages, and the MCP at `mcp.frontierbuilder.ai` picks the new file up within 5 minutes.
 
 ## Tool: 2026 Agent Driver's License
 
