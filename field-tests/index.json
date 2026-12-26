@@ -1,5 +1,20 @@
 [
   {
+    "id": "005-boris-cherny-claude-code-workflow",
+    "title": "Boris Cherny's Claude Code Workflow: How Much of It Can a Normal Builder Copy?",
+    "date": "2026-12-26",
+    "url": "https://frontierbuilder.ai/field-tests/005-boris-cherny-claude-code-workflow/",
+    "md_url": "https://frontierbuilder.ai/field-tests/005-boris-cherny-claude-code-workflow/article.md",
+    "summary": "Boris Cherny's 12 Claude Code tips, tested: the 4 a Pro user can copy from the CLI (a verify skill, outcome prompts, principle docs, auto mode) on 3 tasks, 15 headless runs and 11 hidden tests. The plain baseline passed 11/11. With auto mode removed, 3/3 runs never ran a test and 2 left one failing; the verify skill ran the real CLI 3/3 times at +47% wall time; the principle docs were opened 0 times.",
+    "cover": "https://frontierbuilder.ai/field-tests/005-boris-cherny-claude-code-workflow/images/cover.png",
+    "time_spent": "~1 afternoon to read the thread and build a graded harness, 8 minutes of total agent time across 15 headless runs, then an evening of checking the transcripts by hand",
+    "real_cost": "15 headless Claude Code runs on a Claude Pro plan (Sonnet 5.5): 2.27M input-side tokens (mostly cache reads) + 61k output tokens, $1.72 at API list price. On Pro that came out of the plan's usage limits, not billed. Plus one run cut off by a restart, whose usage wasn't reported.",
+    "key_pitfall": "Three small tasks on a healthy repo with tests: the plain baseline passed every hidden check. Most of the thread's advantage only shows up when something goes wrong, so a small easy benchmark mostly measures overhead.",
+    "languages": [
+      "en"
+    ]
+  },
+  {
     "id": "004-ten-mcp-servers",
     "title": "What Happens When an Agent Loads 10 MCP Servers at Once",
     "date": "2026-12-25",

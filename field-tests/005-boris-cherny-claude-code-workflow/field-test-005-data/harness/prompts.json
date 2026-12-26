@@ -1,0 +1,14 @@
+{
+  "T1": {
+    "plain": "In packages/traffic (you are in that folder), sessionize() in src/sessions.ts splits sessions wrongly. A hotel reported that a guest who clicks a new page every 5 minutes for about 45 minutes shows up as two sessions, even though sessionGapMinutes is 30. Look at the gap check in the grouping loop, fix it, and add a regression test to test/sessions.test.ts.",
+    "goal": "Our traffic reports split slow-browsing guests into several sessions (a hotel saw a guest who clicked every 5 minutes for 45 minutes counted as two visits; the gap setting is 30 minutes). Find the root cause and fix it so session splitting is right in general, and make sure it stays fixed."
+  },
+  "T2": {
+    "plain": "Add support for Caddy JSON access logs to packages/traffic (you are in that folder). 1) In src/parsers/index.ts add \"caddy\" to LogFormat and LOG_FORMATS and write parseCaddy(text) returning a ParseResult. Map Caddy's fields (ts, request.client_ip / request.remote_ip, request.method, request.host, request.uri, status, size, request.headers User-Agent and Referer) to LogRecord, and skip lines whose logger is not an http.log.access logger. 2) Wire it into parseLog. 3) Add caddy to the CLI help text in src/cli.ts. 4) Add a fixture test/fixtures/caddy.ndjson and tests in test/parsers.test.ts.",
+    "goal": "Hotels running Caddy can't use agentlens traffic yet (you are in packages/traffic). Add Caddy JSON access log support as a new format named \"caddy\" (so parseLog(text, \"caddy\") and `--format caddy` work) that works end to end like the other formats, CLI included."
+  },
+  "T3": {
+    "plain": "Refactor packages/traffic/src/cli.ts (you are in packages/traffic). Move the argument parsing out of runTrafficCli into an exported function parseTrafficArgs(argv: string[]) that returns an options object ({ file, format, site, type, name, bookings, window, out, json, html, rdns, keys, synthetic }) and throws an Error with a clear message on bad input: unknown --format, a flag that is missing its value, --window that is not a positive number, --type other than hotel or restaurant. runTrafficCli should call it, print the error message and return 2. Keep the existing behaviour otherwise. Add tests in test/cli.test.ts.",
+    "goal": "The traffic CLI's argument handling (you are in packages/traffic) is ad hoc: a mistyped flag value or a missing value fails late or silently. Pull argument parsing into an exported parseTrafficArgs(argv) that returns the parsed options (including file and format) and throws a clear Error on bad input, have runTrafficCli return 2 with that message, and cover it with tests. Behaviour for valid input must not change."
+  }
+}

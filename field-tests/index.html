@@ -25,7 +25,7 @@
   <meta name="twitter:title" content="Field Tests · Frontier Builder">
   <meta name="twitter:description" content="Hands-on AI agent field tests with real time spent, real cost and the key pitfall hit.">
   <meta name="twitter:image" content="https://frontierbuilder.ai/og-image.png">
-  <link rel="stylesheet" href="/styles.css?v=3258cbaa">
+  <link rel="stylesheet" href="/styles.css?v=d80c0303">
 </head>
 <body>
 <!--email_off-->
@@ -52,6 +52,18 @@
         <p>We run the agent so you don’t have to. Real time, real cost, real pitfalls. Machine-readable list: <a href="/field-tests/index.json">index.json</a> · <a href="/feed.xml">RSS</a></p>
       </div>
       <div class="grid">
+        <article class="card">
+          <a class="card-cover" href="/field-tests/005-boris-cherny-claude-code-workflow/" tabindex="-1" aria-hidden="true"><img src="/field-tests/005-boris-cherny-claude-code-workflow/images/cover.png" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
+          <p class="label">Field Test #005 · <time datetime="2026-12-26">2026-12-26</time></p>
+          <h3><a href="/field-tests/005-boris-cherny-claude-code-workflow/">Boris Cherny's Claude Code Workflow: How Much of It Can a Normal Builder Copy?</a></h3>
+          <p>Boris Cherny's 12 Claude Code tips, tested: the 4 a Pro user can copy from the CLI (a verify skill, outcome prompts, principle docs, auto mode) on 3 tasks, 15 headless runs and 11 hidden tests. The plain baseline passed 11/11. With auto mode removed, 3/3 runs never ran a test and 2 left one failing; the verify skill ran the real CLI 3/3 times at +47% wall time; the principle docs were opened 0 times.</p>
+          <ul class="tags">
+            <li>Time spent: <b>~1 afternoon + 8 min of agent runs</b></li>
+            <li>Real cost: <b>$1.72 API-equiv. (Pro plan, not billed)</b></li>
+            <li class="warn">Key pitfall: <b>Baseline passed 11/11; easy tasks mostly measure overhead</b></li>
+          </ul>
+          <a class="more" href="/field-tests/005-boris-cherny-claude-code-workflow/">Read →</a>
+        </article>
         <article class="card">
           <a class="card-cover" href="/field-tests/004-ten-mcp-servers/" tabindex="-1" aria-hidden="true"><img src="/field-tests/004-ten-mcp-servers/images/cover.png" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
           <p class="label">Field Test #004 · <time datetime="2026-12-25">2026-12-25</time></p>
