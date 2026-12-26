@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>MCP Schema Drift Radar · Frontier Builder</title>
+  <meta name="description" content="Daily, read-only re-scan of 589 public MCP servers: which ones added or removed tools, made breaking parameter changes, added write/delete tools, or gained suspicious or instruction-like description text. Signals, not accusations.">
+  <meta name="theme-color" content="#07090E">
+  <link rel="canonical" href="https://frontierbuilder.ai/tools/mcp-drift/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Frontier Builder field tests">
+  <link rel="alternate" type="application/json" href="https://raw.githubusercontent.com/robortdog/frontierbuilder-mcp/drift-data/latest/drift.json" title="Latest drift report (JSON)">
+  <meta property="og:site_name" content="Frontier Builder">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MCP Schema Drift Radar">
+  <meta property="og:description" content="MCP servers change their tools at runtime with no versioning. A daily read-only re-scan of 589 public servers shows who changed what.">
+  <meta property="og:url" content="https://frontierbuilder.ai/tools/mcp-drift/">
+  <meta property="og:image" content="https://frontierbuilder.ai/field-tests/006-mcp-drift-week-1/images/cover.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="MCP Schema Drift Radar: 1 in 6 open MCP servers changed their tools in 7 days">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@fbuilder_ai">
+  <meta name="twitter:creator" content="@fbuilder_ai">
+  <meta name="twitter:title" content="MCP Schema Drift Radar">
+  <meta name="twitter:description" content="MCP servers change their tools at runtime with no versioning. A daily read-only re-scan of 589 public servers shows who changed what.">
+  <meta name="twitter:image" content="https://frontierbuilder.ai/field-tests/006-mcp-drift-week-1/images/cover.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"MCP Schema Drift Radar","description":"Daily read-only re-scan of 589 public MCP servers that reports tool additions and removals, breaking parameter changes, new write/delete tools and new suspicious description text.","url":"https://frontierbuilder.ai/tools/mcp-drift/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","isAccessibleForFree":true,"license":"https://opensource.org/licenses/MIT","codeRepository":"https://github.com/robortdog/frontierbuilder-mcp","author":{"@type":"Organization","name":"Frontier Builder","url":"https://frontierbuilder.ai/"}}</script>
+  <link rel="stylesheet" href="/styles.css?v=6d1f2a07">
+  <link rel="stylesheet" href="drift.css?v=1">
+</head>
+<body data-title-en="MCP Schema Drift Radar · Frontier Builder" data-title-zh="MCP Schema Drift Radar · Frontier Builder">
+<!--email_off-->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="logo" href="/" aria-label="Frontier Builder home">
+        <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0F1420"/><path d="M9 23V9h12M9 16h9" stroke="#22D3EE" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="23.5" cy="22.5" r="2.5" fill="#22D3EE"/></svg>
+        <span>Frontier Builder</span>
+      </a>
+      <nav class="nav nav-sub" aria-label="Sections">
+        <a href="/#tools" data-i18n="nav.tools">Tools</a>
+        <a href="/field-tests/" data-i18n="nav.tests">Field Tests</a>
+        <a href="/guides/" data-i18n="nav.guides">Guides</a>
+        <a href="/#radar" data-i18n="nav.radar">Radar</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap article-wrap tool-wrap" lang="en">
+    <header class="article-head">
+      <p class="eyebrow"><a href="/#tools">Tool #003</a> · free · data updated daily · English only</p>
+      <h1>MCP Schema Drift Radar</h1>
+      <p class="article-meta">An MCP server sends its tool names, parameters and descriptions every time your agent connects, and nothing versions them. Every day at 02:00 UTC this radar re-scans the 589 public servers that answered <code>tools/list</code> without auth in our <a href="/field-tests/003-mcp-audit/">2026-12-19 registry sample</a>. It records which servers added or removed tools, made breaking parameter changes, added write/delete tools, or gained suspicious or instruction-like text. First results: <a href="/field-tests/006-mcp-drift-week-1/">Week 1 report</a>.</p>
+      <p class="md-note"><b>Signals, not accusations.</b> A removed tool or a new <code>delete_*</code> tool is usually a normal release, and a pattern match on a description is not proof of intent. Scans are read-only (<code>initialize</code> + <code>tools/list</code>, no tool calls) and run from GitHub Actions. Some servers block those IP ranges, so a status change can be about the scanner rather than the server. A server whose tool list differs on a second back-to-back call is marked <i>unstable</i> and left out of alerts.</p>
+    </header>
+
+    <p class="radar-status" id="md-status" aria-live="polite">Loading drift data…</p>
+
+    <section class="md-panel" aria-labelledby="md-h1">
+      <h2 id="md-h1">Latest run</h2>
+      <div class="md-scroll"><table><tbody id="md-headline"></tbody></table></div>
+      <p class="md-cap"><span id="md-headline-cap"></span> <span id="md-links"></span></p>
+    </section>
+
+    <section class="md-panel" aria-labelledby="md-h2">
+      <h2 id="md-h2">All runs</h2>
+      <div class="md-scroll"><table>
+        <thead><tr><th>Run</th><th>vs</th><th>Diff</th><th>Answering</th><th>Changed</th><th>Breaking</th><th>New write</th><th>New suspicious</th></tr></thead>
+        <tbody id="md-runs"></tbody>
+      </table></div>
+      <p class="md-cap">The first run (week 1) is a metrics-only diff against 2026-12-19, which didn't keep raw tool lists. From then on, each run is a full snapshot-to-snapshot diff against the previous run.</p>
+    </section>
+
+    <section class="md-panel" aria-labelledby="md-h3">
+      <h2 id="md-h3">Check a server</h2>
+      <form class="md-lookup" id="md-lookup-form" role="search">
+        <input class="search" id="md-lookup" type="url" inputmode="url" placeholder="https://example.com/mcp" aria-label="MCP server URL">
+        <button class="btn btn-primary btn-sm" type="submit">Look up</button>
+      </form>
+      <div id="md-lookup-out" aria-live="polite"></div>
+    </section>
+
+    <section class="section md-sec" aria-labelledby="md-h4">
+      <h2 id="md-h4" class="md-h">Per-server timeline</h2>
+      <div class="radar-controls">
+        <div class="chips" id="md-chips" role="group" aria-label="Filter changes">
+          <button type="button" class="chip" data-f="all" aria-pressed="true">All changes</button>
+          <button type="button" class="chip" data-f="breaking" aria-pressed="false">Breaking</button>
+          <button type="button" class="chip" data-f="write" aria-pressed="false">New write tools</button>
+          <button type="button" class="chip" data-f="suspicious" aria-pressed="false">Suspicious</button>
+          <button type="button" class="chip" data-f="status" aria-pressed="false">Status changes</button>
+        </div>
+        <input class="search" id="md-search" type="search" placeholder="Filter by name or URL…" aria-label="Filter by server name or URL">
+      </div>
+      <p class="radar-status" id="md-count"></p>
+      <ul class="radar-list" id="md-list"></ul>
+    </section>
+
+    <div class="prose md-notes">
+      <h2>How it works</h2>
+      <ul>
+        <li><strong>Breaking</strong> means a tool was removed, a parameter was removed, a new required parameter was added, an optional parameter became required, a type narrowed, or an enum value was removed. Widening a type (for example integer → number) and adding an optional parameter are not breaking.</li>
+        <li><strong>New write tools</strong> are added tools, or existing tools that became write-like, flagged either by the server's own annotations (<code>destructiveHint: true</code>, <code>readOnlyHint: false</code>) or by a leading write verb in the name or description. A tool that says <code>readOnlyHint: true</code> is trusted.</li>
+        <li><strong>Suspicious</strong> uses the <a href="/field-tests/003-mcp-audit/">Field Test #003</a> rules (hidden-instruction tags, "ignore previous instructions", concealment from the user, credential paths, Unicode smuggling) plus instruction-like phrases such as "always call this tool" or "do not ask the user for confirmation". Only hits that weren't there in the previous run count as new.</li>
+        <li>Data: <a href="https://raw.githubusercontent.com/robortdog/frontierbuilder-mcp/drift-data/latest/drift.json">latest/drift.json</a> · <a href="https://raw.githubusercontent.com/robortdog/frontierbuilder-mcp/drift-data/latest/timeline.json">latest/timeline.json</a> · <a href="https://github.com/robortdog/frontierbuilder-mcp/tree/drift-data">drift-data branch</a> (hash index plus one gzip per distinct tool list) · <a href="https://github.com/robortdog/frontierbuilder-mcp/blob/main/.github/workflows/mcp-drift.yml">workflow</a> · <a href="https://github.com/robortdog/frontierbuilder-mcp/blob/main/audit/src/drift.ts">diff rules</a>. If the live data can't be loaded, this page shows a bundled copy of week 1.</li>
+        <li>Want your server tracked, or think a flag is wrong? <a href="https://github.com/robortdog/frontierbuilder-mcp/issues">Open an issue</a> or email <a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a>.</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>Frontier Builder</strong>
+        <p class="muted small" data-i18n="footer.note">Independent, hands-on, no sponsored rankings.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/">frontierbuilder.ai</a></li>
+        <li><a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a></li>
+        <li><a href="/feed.xml">RSS</a></li>
+        <li><a href="/llms.txt">/llms.txt</a></li>
+        <li><a href="https://x.com/fbuilder_ai" target="_blank" rel="noopener">X @fbuilder_ai</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/app.js?v=6d1f2a07" defer></script>
+  <script src="drift.js?v=1" defer></script>
+<!--/email_off-->
+</body>
+</html>

@@ -24,7 +24,7 @@
   <meta name="twitter:title" content="Frontier Builder">
   <meta name="twitter:description" content="Hands-on AI Agent field tests, pain-point radar, and micro-tools you can actually use.">
   <meta name="twitter:image" content="https://frontierbuilder.ai/og-image.png">
-  <link rel="stylesheet" href="/styles.css?v=d80c0303">
+  <link rel="stylesheet" href="/styles.css?v=6d1f2a07">
 </head>
 <body>
 <!--email_off-->
@@ -71,6 +71,17 @@
       </div>
       <div class="grid">
         <article class="card">
+          <a class="card-cover" href="/tools/mcp-drift/" tabindex="-1" aria-hidden="true"><img src="/field-tests/006-mcp-drift-week-1/images/cover.png" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
+          <p class="label"><span>Tool #003</span> · <span data-i18n="tools.t4.files">589 MCP servers · re-scanned daily</span></p>
+          <h3><a href="/tools/mcp-drift/" data-i18n="tools.t4.name">MCP Schema Drift Radar</a></h3>
+          <p class="label" data-i18n="common.painPoint">Pain point</p>
+          <p data-i18n="tools.t4.pain">MCP servers change tool names, parameters and descriptions at runtime with no versioning. Agents break, or quietly gain write/delete tools, and nobody is told.</p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="/tools/mcp-drift/" data-i18n="tools.t1.open">Open tool</a>
+            <a class="btn btn-ghost btn-sm" href="/field-tests/006-mcp-drift-week-1/" data-i18n="tests.a6.no">Field Test #006</a>
+          </div>
+        </article>
+        <article class="card">
           <a class="card-cover" href="/tools/agent-license/" tabindex="-1" aria-hidden="true"><img src="/tools/agent-license/og.png" alt="" width="1200" height="675" loading="lazy" decoding="async"></a>
           <p class="label"><span>Tool #002</span> · <span data-i18n="tools.t3.files">Claude Code + Codex logs → PNG card</span></p>
           <h3><a href="/tools/agent-license/" data-i18n="tools.t3.name">2026 Agent Driver's License</a></h3>
@@ -112,6 +123,17 @@
       </div>
       <div class="grid">
         <article class="card card-link">
+          <a class="card-cover" href="/field-tests/006-mcp-drift-week-1/" tabindex="-1" aria-hidden="true"><img src="/field-tests/006-mcp-drift-week-1/images/cover.png" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
+          <p class="label"><span data-i18n="tests.a6.no">Field Test #006</span> · 2026-12-26</p>
+          <h3><a href="/field-tests/006-mcp-drift-week-1/" data-i18n="tests.a6.title">MCP Schema Drift, Week 1: 1 in 6 Open MCP Servers Changed Their Tools in 7 Days</a></h3>
+          <ul class="tags">
+            <li><span data-i18n="common.time">Time spent</span>: <b data-i18n="tests.a6.time">~1 session (3-min re-scan + noise check)</b></li>
+            <li><span data-i18n="common.cost">Real cost</span>: <b data-i18n="tests.a6.cost">$0 (read-only scan, no API calls)</b></li>
+            <li class="warn"><span data-i18n="common.pitfall">Key pitfall</span>: <b data-i18n="tests.a6.pit">week-1 baseline kept no raw schemas; params not comparable</b></li>
+          </ul>
+          <a class="more" href="/field-tests/006-mcp-drift-week-1/" data-i18n="common.read">Read →</a>
+        </article>
+        <article class="card card-link">
           <a class="card-cover" href="/field-tests/005-boris-cherny-claude-code-workflow/" tabindex="-1" aria-hidden="true"><img src="/field-tests/005-boris-cherny-claude-code-workflow/images/cover.png" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
           <p class="label"><span data-i18n="tests.a5.no">Field Test #005</span> · 2026-12-26</p>
           <h3><a href="/field-tests/005-boris-cherny-claude-code-workflow/" data-i18n="tests.a5.title">Boris Cherny's Claude Code Workflow: How Much of It Can a Normal Builder Copy?</a></h3>
@@ -132,17 +154,6 @@
             <li class="warn"><span data-i18n="common.pitfall">Key pitfall</span>: <b data-i18n="tests.a4.pit">clone servers inflate collisions 32% → 49%</b></li>
           </ul>
           <a class="more" href="/field-tests/004-ten-mcp-servers/" data-i18n="common.read">Read →</a>
-        </article>
-        <article class="card card-link">
-          <a class="card-cover" href="/field-tests/003-mcp-audit/" tabindex="-1" aria-hidden="true"><img src="/field-tests/003-mcp-audit/images/cover.png" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
-          <p class="label"><span data-i18n="tests.a3.no">Field Test #003</span> · 2026-12-20</p>
-          <h3><a href="/field-tests/003-mcp-audit/" data-i18n="tests.a3.title">I Audited 1,000 Public MCP Servers: What Your Agent Actually Loads</a></h3>
-          <ul class="tags">
-            <li><span data-i18n="common.time">Time spent</span>: <b data-i18n="tests.a3.time">~1 evening + 8 min scan</b></li>
-            <li><span data-i18n="common.cost">Real cost</span>: <b data-i18n="tests.a3.cost">$0 (public registry, no API keys)</b></li>
-            <li class="warn"><span data-i18n="common.pitfall">Key pitfall</span>: <b data-i18n="tests.a3.pit">one server held 68% of all tools; check medians</b></li>
-          </ul>
-          <a class="more" href="/field-tests/003-mcp-audit/" data-i18n="common.read">Read →</a>
         </article>
       </div>
       <p class="section-more"><a href="/field-tests/" data-i18n="tests.all">All field tests →</a></p>
@@ -195,7 +206,7 @@
     </div>
   </footer>
 
-  <script src="/app.js?v=d80c0303" defer></script>
+  <script src="/app.js?v=6d1f2a07" defer></script>
 <!--/email_off-->
 </body>
 </html>

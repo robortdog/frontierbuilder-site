@@ -6,7 +6,15 @@
     <atom:link href="https://frontierbuilder.ai/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Hands-on AI agent field tests (real time spent, real cost, real pitfalls), micro-tools, and guides for building agents that act.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 26 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 14:00:00 GMT</lastBuildDate>
+    <item>
+      <title>MCP Schema Drift, Week 1: 1 in 6 Open MCP Servers Changed Their Tools in 7 Days</title>
+      <link>https://frontierbuilder.ai/field-tests/006-mcp-drift-week-1/</link>
+      <guid isPermaLink="true">https://frontierbuilder.ai/field-tests/006-mcp-drift-week-1/</guid>
+      <pubDate>Sat, 26 Dec 2026 14:00:00 GMT</pubDate>
+      <description>589 open MCP servers re-scanned read-only 7 days apart: 581 still answer, 100 changed their tools, 265 tools added and 149 removed (on 3 servers), 61 new write/delete-type tools, 0 new suspicious hits, and 62 servers changed tools without bumping serverInfo.version. Now a daily radar.</description>
+      <enclosure url="https://frontierbuilder.ai/field-tests/006-mcp-drift-week-1/images/cover.png" length="105823" type="image/png"/>
+    </item>
     <item>
       <title>Boris Cherny's Claude Code Workflow: How Much of It Can a Normal Builder Copy?</title>
       <link>https://frontierbuilder.ai/field-tests/005-boris-cherny-claude-code-workflow/</link>

@@ -1,5 +1,20 @@
 [
   {
+    "id": "006-mcp-drift-week-1",
+    "title": "MCP Schema Drift, Week 1: 1 in 6 Open MCP Servers Changed Their Tools in 7 Days",
+    "date": "2026-12-26",
+    "url": "https://frontierbuilder.ai/field-tests/006-mcp-drift-week-1/",
+    "md_url": "https://frontierbuilder.ai/field-tests/006-mcp-drift-week-1/article.md",
+    "summary": "589 open MCP servers re-scanned read-only 7 days apart: 581 still answer, 100 changed their tools, 265 tools added and 149 removed (on 3 servers), 61 new write/delete-type tools, 0 new suspicious hits, and 62 servers changed tools without bumping serverInfo.version. Now a daily radar.",
+    "cover": "https://frontierbuilder.ai/field-tests/006-mcp-drift-week-1/images/cover.png",
+    "time_spent": "~1 session: a 3-minute read-only re-scan of 589 servers, a same-day repeat pass as a noise check, an offline diff",
+    "real_cost": "$0 (two rounds of initialize + tools/list per server, no tool calls, no API calls, no model calls)",
+    "key_pitfall": "The 2026-12-19 baseline kept metrics, not raw tool lists. Week 1 can see which tools were added or removed and whether tool text changed, but not which parameter changed. Full snapshots are saved from now on.",
+    "languages": [
+      "en"
+    ]
+  },
+  {
     "id": "005-boris-cherny-claude-code-workflow",
     "title": "Boris Cherny's Claude Code Workflow: How Much of It Can a Normal Builder Copy?",
     "date": "2026-12-26",
