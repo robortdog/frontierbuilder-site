@@ -6,7 +6,15 @@
     <atom:link href="https://frontierbuilder.ai/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Hands-on AI agent field tests (real time spent, real cost, real pitfalls), micro-tools, and guides for building agents that act.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 25 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Boris Cherny's Claude Code Workflow: How Much of It Can a Normal Builder Copy?</title>
+      <link>https://frontierbuilder.ai/field-tests/005-boris-cherny-claude-code-workflow/</link>
+      <guid isPermaLink="true">https://frontierbuilder.ai/field-tests/005-boris-cherny-claude-code-workflow/</guid>
+      <pubDate>Sat, 26 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Boris Cherny's 12 Claude Code tips, tested: the 4 a Pro user can copy from the CLI (a verify skill, outcome prompts, principle docs, auto mode) on 3 tasks, 15 headless runs and 11 hidden tests. The plain baseline passed 11/11. With auto mode removed, 3/3 runs never ran a test and 2 left one failing; the verify skill ran the real CLI 3/3 times at +47% wall time; the principle docs were opened 0 times.</description>
+      <enclosure url="https://frontierbuilder.ai/field-tests/005-boris-cherny-claude-code-workflow/images/cover.png" length="236855" type="image/png"/>
+    </item>
     <item>
       <title>What Happens When an Agent Loads 10 MCP Servers at Once</title>
       <link>https://frontierbuilder.ai/field-tests/004-ten-mcp-servers/</link>

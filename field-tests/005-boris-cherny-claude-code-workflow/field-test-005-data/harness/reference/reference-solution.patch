@@ -1,0 +1,109 @@
+diff --git a/packages/traffic/src/cli.ts b/packages/traffic/src/cli.ts
+index e561a89..af0c375 100644
+--- a/packages/traffic/src/cli.ts
++++ b/packages/traffic/src/cli.ts
+@@ -16,7 +16,7 @@ import type { KeyDirectories } from "./webbotauth.js";
+ export const TRAFFIC_HELP = `agentlens traffic — who is visiting: people, crawlers, or AI agents?
+ 
+ Usage
+-  agentlens traffic <logfile> --format nginx|apache|cloudflare-json|vercel
++  agentlens traffic <logfile> --format nginx|apache|cloudflare-json|vercel|caddy
+                     [--site site.json] [--type hotel|restaurant] [--name "Site name"]
+                     [--bookings bookings.csv|bookings.ndjson] [--window 45]
+                     [--out dir] [--json] [--html] [--rdns] [--keys key-directories.json] [--synthetic]
+@@ -71,15 +71,33 @@ export function formatSummary(r: TrafficReport): string {
+   return out.join("\n");
+ }
+ 
++const VALUE_FLAGS = ["--format", "--site", "--type", "--name", "--bookings", "--window", "--out", "--keys"];
++export function parseTrafficArgs(argv: string[]) {
++  const [file, ...rest] = argv;
++  for (const f of VALUE_FLAGS) {
++    const i = rest.indexOf(f);
++    if (i >= 0 && (rest[i + 1] == null || rest[i + 1].startsWith("--"))) throw new Error(`${f} needs a value`);
++  }
++  const format = (arg(rest, "--format") ?? "nginx") as LogFormat;
++  if (!LOG_FORMATS.includes(format)) throw new Error(`Unknown --format ${format}. Use one of: ${LOG_FORMATS.join(", ")}`);
++  const w = arg(rest, "--window");
++  if (w != null && !(Number(w) > 0)) throw new Error(`--window must be a positive number of minutes`);
++  const type = arg(rest, "--type");
++  if (type != null && type !== "hotel" && type !== "restaurant") throw new Error(`--type must be hotel or restaurant`);
++  return { file, format, type, window: w ? Number(w) : undefined };
++}
++
+ export async function runTrafficCli(argv: string[]): Promise<number> {
+   const [file, ...rest] = argv;
+   if (!file || file === "-h" || file === "--help") {
+     console.log(TRAFFIC_HELP);
+     return file ? 0 : 2;
+   }
+-  const format = (arg(rest, "--format") ?? "nginx") as LogFormat;
+-  if (!LOG_FORMATS.includes(format)) {
+-    console.error(`Unknown --format ${format}. Use one of: ${LOG_FORMATS.join(", ")}`);
++  let format: LogFormat;
++  try {
++    format = parseTrafficArgs(argv).format;
++  } catch (e) {
++    console.error((e as Error).message);
+     return 2;
+   }
+   const siteFile = arg(rest, "--site");
+diff --git a/packages/traffic/src/parsers/index.ts b/packages/traffic/src/parsers/index.ts
+index ac19618..a3ce45b 100644
+--- a/packages/traffic/src/parsers/index.ts
++++ b/packages/traffic/src/parsers/index.ts
+@@ -1,7 +1,7 @@
+ import type { LogRecord } from "../types.js";
+ 
+-export type LogFormat = "nginx" | "apache" | "cloudflare-json" | "vercel";
+-export const LOG_FORMATS: LogFormat[] = ["nginx", "apache", "cloudflare-json", "vercel"];
++export type LogFormat = "nginx" | "apache" | "cloudflare-json" | "vercel" | "caddy";
++export const LOG_FORMATS: LogFormat[] = ["nginx", "apache", "cloudflare-json", "vercel", "caddy"];
+ 
+ export interface ParseResult {
+   records: LogRecord[];
+@@ -187,6 +187,23 @@ export function parseVercel(text: string): ParseResult {
+   return { records, errors };
+ }
+ 
++export function parseCaddy(text: string): ParseResult {
++  const errors: ParseResult["errors"] = [];
++  const records: LogRecord[] = [];
++  for (const { obj: o, line } of jsonObjects(text, errors)) {
++    if (!String(o.logger ?? "").startsWith("http.log.access")) continue;
++    const q = (o.request ?? {}) as Record<string, unknown>;
++    const time = parseFlexibleTime(o.ts);
++    const ip = q.client_ip ?? q.remote_ip;
++    if (!time || !ip) { errors.push({ line, reason: "access entry without ts or client ip" }); continue; }
++    const headers: Record<string, string> = {};
++    for (const [k, v] of Object.entries((q.headers ?? {}) as Record<string, unknown>)) headers[k.toLowerCase()] = Array.isArray(v) ? v.join(", ") : String(v);
++    const { "user-agent": ua = "", referer, ...rest } = headers;
++    records.push({ time, ip: String(ip), method: String(q.method ?? "GET"), host: q.host ? String(q.host) : undefined, path: String(q.uri ?? "/"), status: Number(o.status ?? 0), bytes: o.size != null ? Number(o.size) : undefined, referer: dash(referer), userAgent: ua, headers: Object.keys(rest).length ? rest : undefined, line });
++  }
++  return { records, errors };
++}
++
+ export function parseLog(text: string, format: LogFormat): ParseResult {
+   switch (format) {
+     case "nginx":
+@@ -196,5 +213,7 @@ export function parseLog(text: string, format: LogFormat): ParseResult {
+       return parseCloudflare(text);
+     case "vercel":
+       return parseVercel(text);
++    case "caddy":
++      return parseCaddy(text);
+   }
+ }
+diff --git a/packages/traffic/src/sessions.ts b/packages/traffic/src/sessions.ts
+index 99f5daf..d641f67 100644
+--- a/packages/traffic/src/sessions.ts
++++ b/packages/traffic/src/sessions.ts
+@@ -53,7 +53,7 @@ export function sessionize(records: LogRecord[], site: SiteConfig, opts: Classif
+     const key = `${r.ip}\u0000${r.userAgent}`;
+     const groups = open.get(key) ?? [];
+     const last = groups.at(-1);
+-    if (last && Date.parse(r.time) - Date.parse(last[0].time) <= gapMs) last.push(r);
++    if (last && Date.parse(r.time) - Date.parse(last.at(-1)!.time) <= gapMs) last.push(r);
+     else groups.push([r]);
+     open.set(key, groups);
+   }

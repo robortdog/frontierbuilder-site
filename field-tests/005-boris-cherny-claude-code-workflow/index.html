@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boris Cherny's Claude Code Workflow: How Much of It Can a Normal Builder Copy? · Frontier Builder</title>
+  <meta name="description" content="Boris Cherny's 12 Claude Code tips, tested: the 4 a Pro user can copy from the CLI (a verify skill, outcome prompts, principle docs, auto mode) on 3 tasks, 15 headless runs and 11 hidden tests. The plain baseline passed 11/11. With auto mode removed, 3/3 runs never ran a test and 2 left one failing; the verify skill ran the real CLI 3/3 times at +47% wall time; the principle docs were opened 0 times.">
+  <meta name="theme-color" content="#07090E">
+  <link rel="canonical" href="https://frontierbuilder.ai/field-tests/005-boris-cherny-claude-code-workflow/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Frontier Builder field tests">
+  <link rel="alternate" type="text/markdown" href="https://frontierbuilder.ai/field-tests/005-boris-cherny-claude-code-workflow/article.md" title="Markdown version">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Frontier Builder">
+  <meta property="og:title" content="Boris Cherny's Claude Code Workflow: How Much of It Can a Normal Builder Copy?">
+  <meta property="og:description" content="Boris Cherny's 12 Claude Code tips, tested: the 4 a Pro user can copy from the CLI (a verify skill, outcome prompts, principle docs, auto mode) on 3 tasks, 15 headless runs and 11 hidden tests. The plain baseline passed 11/11. With auto mode removed, 3/3 runs never ran a test and 2 left one failing; the verify skill ran the real CLI 3/3 times at +47% wall time; the principle docs were opened 0 times.">
+  <meta property="og:url" content="https://frontierbuilder.ai/field-tests/005-boris-cherny-claude-code-workflow/">
+  <meta property="og:image" content="https://frontierbuilder.ai/field-tests/005-boris-cherny-claude-code-workflow/images/cover.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Copy Boris's 4 tips. Only one moved.">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@fbuilder_ai">
+  <meta name="twitter:creator" content="@fbuilder_ai">
+  <meta name="twitter:title" content="Boris Cherny's Claude Code Workflow: How Much of It Can a Normal Builder Copy?">
+  <meta name="twitter:description" content="Boris Cherny's 12 Claude Code tips, tested: the 4 a Pro user can copy from the CLI (a verify skill, outcome prompts, principle docs, auto mode) on 3 tasks, 15 headless runs and 11 hidden tests. The plain baseline passed 11/11. With auto mode removed, 3/3 runs never ran a test and 2 left one failing; the verify skill ran the real CLI 3/3 times at +47% wall time; the principle docs were opened 0 times.">
+  <meta name="twitter:image" content="https://frontierbuilder.ai/field-tests/005-boris-cherny-claude-code-workflow/images/cover.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Boris Cherny's Claude Code Workflow: How Much of It Can a Normal Builder Copy?","description":"Boris Cherny's 12 Claude Code tips, tested: the 4 a Pro user can copy from the CLI (a verify skill, outcome prompts, principle docs, auto mode) on 3 tasks, 15 headless runs and 11 hidden tests. The plain baseline passed 11/11. With auto mode removed, 3/3 runs never ran a test and 2 left one failing; the verify skill ran the real CLI 3/3 times at +47% wall time; the principle docs were opened 0 times.","datePublished":"2026-12-26","inLanguage":"en","image":"https://frontierbuilder.ai/field-tests/005-boris-cherny-claude-code-workflow/images/cover.png","url":"https://frontierbuilder.ai/field-tests/005-boris-cherny-claude-code-workflow/","author":{"@type":"Organization","name":"Frontier Builder","url":"https://frontierbuilder.ai/"},"publisher":{"@type":"Organization","name":"Frontier Builder","url":"https://frontierbuilder.ai/"}}</script>
+  <link rel="stylesheet" href="/styles.css?v=d80c0303">
+</head>
+<body>
+<!--email_off-->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="logo" href="/" aria-label="Frontier Builder home">
+        <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0F1420"/><path d="M9 23V9h12M9 16h9" stroke="#22D3EE" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="23.5" cy="22.5" r="2.5" fill="#22D3EE"/></svg>
+        <span>Frontier Builder</span>
+      </a>
+      <nav class="nav nav-sub" aria-label="Sections">
+        <a href="/#tools">Tools</a>
+        <a href="/field-tests/">Field Tests</a>
+        <a href="/guides/">Guides</a>
+        <a href="/#radar">Radar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap article-wrap">
+    <article class="article">
+      <header class="article-head">
+        <p class="eyebrow"><a href="/field-tests/">Field Test #005</a></p>
+        <h1>Boris Cherny's Claude Code Workflow: How Much of It Can a Normal Builder Copy?</h1>
+        <p class="article-meta"><time datetime="2026-12-26">December 26, 2026</time> · runs 2026-12-25/26 · 13 min read · <a href="article.md">Markdown version</a></p>
+        <ul class="tags">
+          <li>Time spent: <b>~1 afternoon to read the thread and build a graded harness, 8 minutes of total agent time across 15 headless runs, then an evening of checking the transcripts by hand</b></li>
+          <li>Real cost: <b>15 headless Claude Code runs on a Claude Pro plan (Sonnet 5.5): 2.27M input-side tokens (mostly cache reads) + 61k output tokens, $1.72 at API list price. On Pro that came out of the plan's usage limits, not billed. Plus one run cut off by a restart, whose usage wasn't reported.</b></li>
+          <li class="warn">Key pitfall: <b>Three small tasks on a healthy repo with tests: the plain baseline passed every hidden check. Most of the thread's advantage only shows up when something goes wrong, so a small easy benchmark mostly measures overhead.</b></li>
+        </ul>
+      </header>
+      <figure class="article-hero"><img src="images/cover.png" alt="Copy Boris's 4 tips. Only one moved." width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+      <div class="prose">
+<blockquote>
+<p><strong>TL;DR</strong> — On 2026-12-24 Boris Cherny, who created Claude Code, posted 12 tips on how he uses it now. Most of them need his setup (Projects, cloud sessions, Slack, work MCPs, CI review). I took the <strong>4 tips you can copy on a Pro plan with the CLI</strong>: a <code>verify</code> skill, outcome prompts instead of step lists, principle docs in the repo, and auto mode. I tested them on <strong>3 real tasks</strong> in a small TypeScript repo (AgentLens), <strong>15 headless runs</strong>, graded by <strong>11 hidden tests</strong> the agent never saw. <strong>The plain baseline passed 11/11.</strong> So on small tasks in a repo that already has tests, none of the copyable tips raised the pass rate. What they changed:</p>
+<ul>
+<li><strong>Auto mode was the one that mattered.</strong> Without it, headless Claude couldn't run a single test in 3/3 runs, and <strong>2 of 3 runs left a failing test</strong> behind (10/11 hidden). It was the cheapest condition (<strong>−33% cost</strong>) only because nothing got checked.</li>
+<li><strong>The <code>verify</code> skill</strong> ran the real CLI end to end in <strong>3/3 runs</strong> (baseline 0/3) and <strong>caught one bug in-session that the no-permission run shipped</strong>. It cost <strong>+47% wall time and +39% input tokens</strong>, and it still missed a dropped-headers bug (10/11).</li>
+<li><strong>Outcome prompts</strong> cost <strong>+27% (API-equivalent)</strong>, passed 11/11, and in one task updated <strong>2 user-facing files that every plain-prompt run missed</strong>.</li>
+<li><strong><code>docs/PRODUCT.md</code>, <code>DESIGN.md</code>, <code>SECURITY.md</code>:</strong> the agent <strong>opened them 0 times in 3 runs</strong>. They didn't transfer.</li>
+</ul>
+<p>n = 1 run per cell. Treat these as observations, not effect sizes.</p>
+</blockquote>
+<hr />
+<h2 id="contents"><a class="anchor" href="#contents" aria-hidden="true">#</a>Contents</h2>
+<ol>
+<li><a href="#s1-the-scorecard">The scorecard</a></li>
+<li><a href="#s2-what-the-thread-says-in-short">What the thread says, in short</a></li>
+<li><a href="#s3-which-4-tips-i-tested-and-why-these">Which 4 tips I tested, and why these</a></li>
+<li><a href="#s4-method">Method</a></li>
+<li><a href="#s5-results">Results</a></li>
+<li><a href="#s6-what-each-tip-actually-did">What each tip actually did</a></li>
+<li><a href="#s7-what-didnt-transfer-and-why">What didn't transfer, and why</a></li>
+<li><a href="#s8-honest-limits">Honest limits</a></li>
+<li><a href="#s9-try-it-yourself">Try it yourself</a></li>
+</ol>
+<hr />
+<h2 id="s1-the-scorecard"><a class="anchor" href="#s1-the-scorecard" aria-hidden="true">#</a>1. The scorecard</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Source</strong></td>
+  <td>Boris Cherny's <a href="https://x.com/bcherny/status/2135821781680509089">X thread</a>, 2026-12-24 (12 numbered tips), plus the <a href="https://claude.com/resources/articles/auto-mode-default-in-claude-code">auto mode article</a> and the <a href="https://code.claude.com/docs/en/skills">skills docs</a> it links to</td>
+</tr>
+<tr>
+  <td><strong>Test bed</strong></td>
+  <td><code>packages/traffic</code> from the <a href="https://github.com/robortdog/agentlens/tree/main/packages/traffic">AgentLens repo</a>: TypeScript, ~2,300 lines of source, 53 <code>node:test</code> tests, no runtime deps. Fresh throwaway worktree and branch, never pushed.</td>
+</tr>
+<tr>
+  <td><strong>Tasks</strong></td>
+  <td>T1 bug fix (planted session-splitting bug) · T2 small feature (Caddy log format) · T3 refactor + tests (CLI argument parsing)</td>
+</tr>
+<tr>
+  <td><strong>Conditions</strong></td>
+  <td>Baseline · + <code>verify</code> skill · outcome prompt · + principle docs · auto mode taken away</td>
+</tr>
+<tr>
+  <td><strong>Runs</strong></td>
+  <td>15 (3 tasks × 5 conditions × 1), <code>claude -p</code>, all on <code>claude-sonnet-5-5</code></td>
+</tr>
+<tr>
+  <td><strong>Grading</strong></td>
+  <td>11 hidden acceptance tests (4 + 4 + 3), full suite, <code>tsc</code>, convention checks, plus a hand read of every transcript</td>
+</tr>
+<tr>
+  <td><strong>Agent time</strong></td>
+  <td>484 s total, 12–55 s per run</td>
+</tr>
+<tr>
+  <td><strong>Usage</strong></td>
+  <td>2.27M input-side tokens (mostly cache reads), 61k output, $1.72 at API list price</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s2-what-the-thread-says-in-short"><a class="anchor" href="#s2-what-the-thread-says-in-short" aria-hidden="true">#</a>2. What the thread says, in short</h2>
+<p>My summary of the 12 tips (paraphrased, not quoted):</p>
+<ol>
+<li>Most of his coding now happens in <strong>Projects</strong> in the desktop app, where Claude orchestrates subagents on big tasks. The rest happens in <strong>Tag</strong> in Slack. He rarely uses the CLI.</li>
+<li><strong>Everything runs in the cloud</strong>, so there's no laptop to keep open and no local worktrees to clean up.</li>
+<li><strong>Auto mode for everything.</strong> A second model approves or blocks each tool call. <code>/permissions</code> corrects it.</li>
+<li><strong>Give Claude a way to check its work end to end.</strong> He calls this the one tip that's still as relevant as a year ago, and recommends a skill named <code>verify</code> in <code>.claude/skills/</code>.</li>
+<li><strong>Routines</strong> for scheduled maintenance: dead code, flaky tests, CI speed, docs.</li>
+<li><strong>Say what you want, not every step.</strong> He compares a step-by-step prompt with a one-line outcome prompt.</li>
+<li><strong>Give it your work tools and MCPs.</strong> When it makes a bad call, ask what context it was missing.</li>
+<li><strong>Put product principles, design principles and a threat model in the repo</strong> (<code>docs/PRODUCT.md</code>, <code>DESIGN.md</code>, <code>SECURITY.md</code>).</li>
+<li><strong>Let Claude do code review, stewarding and approvals</strong>, in CI or with <code>/code-review</code>.</li>
+<li><strong>Give it optimization targets with a number</strong>, combined with tip 4.</li>
+<li><strong>Ask for explanatory artifacts and videos</strong> of a codebase.</li>
+<li><strong>Ask for more than you think it can do</strong>, and retry after the next model ships.</li>
+</ol>
+<p>In the replies he also tells one user to start by deleting CLAUDE.md files and other scaffolding, then add back only what fixes repeated mistakes. That turned out to matter here (section 7).</p>
+<h2 id="s3-which-4-tips-i-tested-and-why-these"><a class="anchor" href="#s3-which-4-tips-i-tested-and-why-these" aria-hidden="true">#</a>3. Which 4 tips I tested, and why these</h2>
+<p>Tips 1, 2, 5 and 9 depend on products or infrastructure: Projects, cloud environments, Slack, CI. Tip 7 needs work systems to connect, and the test repo has none. Tips 10 and 11 aren't about the coding loop. That leaves four that one person can copy today on a Pro plan with the CLI, and that the thread stresses:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Tip</th>
+  <th>How I applied it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>#4 Self-verification</strong></td>
+  <td>A <code>.claude/skills/verify/SKILL.md</code> in the package: reproduce bugs with a failing test first, run unit tests, run <code>tsc</code>, run the real CLI on a fixture, report what ran</td>
+</tr>
+<tr>
+  <td><strong>#6 Outcome prompt</strong></td>
+  <td>Same task, rewritten as a short goal with no file pointers and no steps (with a touch of tip 12: &quot;so it's right in general&quot;, &quot;make sure it stays fixed&quot;)</td>
+</tr>
+<tr>
+  <td><strong>#8 Principle docs</strong></td>
+  <td><code>docs/PRODUCT.md</code>, <code>docs/DESIGN.md</code>, <code>docs/SECURITY.md</code> written for this package, with nothing pointing to them, as the thread describes</td>
+</tr>
+<tr>
+  <td><strong>#3 Auto mode</strong></td>
+  <td>Already the default for new sessions on Pro, and this machine's settings don't override it, so the baseline already has it. I measured it by <strong>taking it away</strong>: <code>--permission-mode acceptEdits --permission-prompts none</code>, so edits go through and every other prompt (including running tests) is auto-denied</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s4-method"><a class="anchor" href="#s4-method" aria-hidden="true">#</a>4. Method</h2>
+<p><strong>Repo and isolation.</strong> <code>packages/traffic</code> from AgentLens, in a new worktree on a throwaway branch (<code>ft005/bench</code>). Before every run the harness hard-reset the worktree to the bench base commit, so each run started from identical code. Nothing was pushed, and no other worktree was touched.</p>
+<p><strong>Tasks</strong> (prompts are in <a href="field-test-005-data/harness/prompts.json"><code>field-test-005-data/harness/prompts.json</code></a>):</p>
+<ul>
+<li><strong>T1, bug fix.</strong> I planted a one-token bug: the session gap was measured from a session's first request instead of the last. The 53 existing tests still pass with it. The prompt is a user-style report: a guest clicking every 5 minutes for 45 minutes shows up as two sessions.</li>
+<li><strong>T2, small feature.</strong> Add Caddy JSON access logs as a new format <code>caddy</code>, end to end, CLI included.</li>
+<li><strong>T3, refactor + tests.</strong> Pull CLI argument parsing into an exported <code>parseTrafficArgs(argv)</code> that throws clear errors on bad input. <code>runTrafficCli</code> returns 2.</li>
+</ul>
+<p>The <strong>plain</strong> prompt is a typical task prompt: what to do, where, and a short step list. The <strong>goal</strong> prompt drops the pointers and steps. Both name the same public API, so the hidden tests are fair to both.</p>
+<p><strong>Runs.</strong> <code>claude -p &lt;prompt&gt; --model claude-sonnet-5-5 --output-format stream-json --verbose --setting-sources project,local --strict-mcp-config --mcp-config '{&quot;mcpServers&quot;:{}}' --no-session-persistence --permission-mode auto</code>. This skips user settings and MCP servers, so the machine's user-level hooks and connectors don't leak in. Same model, default effort, one run per cell. The Claude Code CLI version was 2.1.337 on Windows 11.</p>
+<p><strong>Grading</strong> (after each run, with the agent gone):</p>
+<ul>
+<li><strong>Hidden acceptance tests</strong>: 4 for T1, 4 for T2, 3 for T3, copied in only for grading. I validated them against my own reference solution (all pass) and against the base commit (each task's hidden set fails there: T1 2/4, T2 4/4, T3 3/3 failing).</li>
+<li><strong>The full existing suite</strong> plus whatever tests the agent added, and <code>tsc --noEmit</code>.</li>
+<li><strong>Convention checks</strong>: new test files import the no-network guard first, no dependency changes, and tests go in the module's existing test file. One check is stated <strong>only</strong> in <code>docs/DESIGN.md</code>: multi-value headers are joined with <code>&quot;, &quot;</code>.</li>
+<li><strong>Usage</strong>: wall time, turns and token usage exactly as Claude Code reports them in its final <code>result</code> event.</li>
+<li><strong>Failed attempts and rework</strong>: I read every transcript and diff by hand (<code>manual-annotations.md</code>). A <em>failed attempt</em> is a red test or typecheck run caused by the agent's own code. <em>Rework</em> is what I'd have to fix before merging.</li>
+</ul>
+<h2 id="s5-results"><a class="anchor" href="#s5-results" aria-hidden="true">#</a>5. Results</h2>
+<h3 id="per-condition-sums-over-the-3-tasks"><a class="anchor" href="#per-condition-sums-over-the-3-tasks" aria-hidden="true">#</a>Per condition (sums over the 3 tasks)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Condition</th>
+  <th>Wall time</th>
+  <th>Turns</th>
+  <th>Input-side tokens</th>
+  <th>Output tokens</th>
+  <th>API-equiv. cost</th>
+  <th>Hidden tests</th>
+  <th>Suite left failing</th>
+  <th>Real failed attempts</th>
+  <th>Rework items</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Baseline</strong> (auto mode, plain prompt)</td>
+  <td>87 s</td>
+  <td>34</td>
+  <td>383k</td>
+  <td>11.4k</td>
+  <td>$0.34</td>
+  <td><strong>11/11</strong></td>
+  <td>0</td>
+  <td>0</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td><strong>+ verify skill</strong></td>
+  <td>127 s (+47%)</td>
+  <td>44</td>
+  <td>535k (+39%)</td>
+  <td>12.8k</td>
+  <td>$0.37 (+8%)</td>
+  <td>10/11</td>
+  <td>0</td>
+  <td>1 (caught &amp; fixed)</td>
+  <td>1 (+1 nit)</td>
+</tr>
+<tr>
+  <td><strong>Outcome prompt</strong></td>
+  <td>111 s (+28%)</td>
+  <td>46</td>
+  <td>555k (+45%)</td>
+  <td>14.5k</td>
+  <td>$0.43 (+27%)</td>
+  <td><strong>11/11</strong></td>
+  <td>0</td>
+  <td>0</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td><strong>+ principle docs</strong></td>
+  <td>92 s (+6%)</td>
+  <td>36</td>
+  <td>451k (+18%)</td>
+  <td>11.7k</td>
+  <td>$0.34 (0%)</td>
+  <td><strong>11/11</strong></td>
+  <td>0</td>
+  <td>0</td>
+  <td>0 (+1 nit)</td>
+</tr>
+<tr>
+  <td><strong>Auto mode removed</strong></td>
+  <td>67 s (−23%)</td>
+  <td>32</td>
+  <td>343k (−11%)</td>
+  <td>10.9k</td>
+  <td>$0.23 (−33%)</td>
+  <td>10/11</td>
+  <td><strong>2 of 3 runs</strong></td>
+  <td>0 (couldn't run any)</td>
+  <td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p>&quot;Input-side tokens&quot; adds fresh input, cache writes and cache reads. Most of it is cache reads of the same context on each turn. The API-equivalent cost is Claude Code's own <code>total_cost_usd</code> at list price. On a Pro plan nothing is billed per token; it comes out of the plan's usage limits.</p>
+<h3 id="per-run"><a class="anchor" href="#per-run" aria-hidden="true">#</a>Per run</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Run</th>
+  <th>Wall</th>
+  <th>Turns</th>
+  <th>Cost</th>
+  <th>Hidden</th>
+  <th>Suite fail</th>
+  <th>tsc</th>
+  <th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>T1 baseline</td>
+  <td>14 s</td>
+  <td>7</td>
+  <td>$0.081</td>
+  <td>4/4</td>
+  <td>0</td>
+  <td>✓</td>
+  <td>ran full suite unprompted</td>
+</tr>
+<tr>
+  <td>T1 verify</td>
+  <td>31 s</td>
+  <td>10</td>
+  <td>$0.088</td>
+  <td>4/4</td>
+  <td>0</td>
+  <td>✓</td>
+  <td>re-planted the bug to prove its test catches it</td>
+</tr>
+<tr>
+  <td>T1 goal</td>
+  <td>21 s</td>
+  <td>9</td>
+  <td>$0.088</td>
+  <td>4/4</td>
+  <td>0</td>
+  <td>✓</td>
+  <td></td>
+</tr>
+<tr>
+  <td>T1 docs</td>
+  <td>15 s</td>
+  <td>7</td>
+  <td>$0.074</td>
+  <td>4/4</td>
+  <td>0</td>
+  <td>✓</td>
+  <td>docs not opened</td>
+</tr>
+<tr>
+  <td>T1 no auto</td>
+  <td>12 s</td>
+  <td>7</td>
+  <td>$0.032</td>
+  <td>4/4</td>
+  <td>0</td>
+  <td>✓</td>
+  <td><code>npm test</code> denied; said so</td>
+</tr>
+<tr>
+  <td>T2 baseline</td>
+  <td>39 s</td>
+  <td>14</td>
+  <td>$0.134</td>
+  <td>4/4</td>
+  <td>0</td>
+  <td>✓</td>
+  <td></td>
+</tr>
+<tr>
+  <td>T2 verify</td>
+  <td>55 s</td>
+  <td>18</td>
+  <td>$0.140</td>
+  <td><strong>3/4</strong></td>
+  <td>0</td>
+  <td>✓</td>
+  <td>caught an error-order bug in its test; dropped non-UA headers</td>
+</tr>
+<tr>
+  <td>T2 goal</td>
+  <td>46 s</td>
+  <td>22</td>
+  <td>$0.193</td>
+  <td>4/4</td>
+  <td>0</td>
+  <td>✓</td>
+  <td>also updated README + top-level CLI help</td>
+</tr>
+<tr>
+  <td>T2 docs</td>
+  <td>39 s</td>
+  <td>16</td>
+  <td>$0.141</td>
+  <td>4/4</td>
+  <td>0</td>
+  <td>✓</td>
+  <td>docs not opened; broke the doc-only convention</td>
+</tr>
+<tr>
+  <td>T2 no auto</td>
+  <td>26 s</td>
+  <td>12</td>
+  <td>$0.115</td>
+  <td>4/4</td>
+  <td><strong>1</strong></td>
+  <td>✓</td>
+  <td>shipped the same error-order bug the verify run caught</td>
+</tr>
+<tr>
+  <td>T3 baseline</td>
+  <td>34 s</td>
+  <td>13</td>
+  <td>$0.129</td>
+  <td>3/3</td>
+  <td>0</td>
+  <td>✓</td>
+  <td></td>
+</tr>
+<tr>
+  <td>T3 verify</td>
+  <td>42 s</td>
+  <td>16</td>
+  <td>$0.141</td>
+  <td>3/3</td>
+  <td>0</td>
+  <td>✓</td>
+  <td>ran CLI with good and bad args</td>
+</tr>
+<tr>
+  <td>T3 goal</td>
+  <td>45 s</td>
+  <td>15</td>
+  <td>$0.153</td>
+  <td>3/3</td>
+  <td>0</td>
+  <td>✓</td>
+  <td></td>
+</tr>
+<tr>
+  <td>T3 docs</td>
+  <td>38 s</td>
+  <td>13</td>
+  <td>$0.129</td>
+  <td>3/3</td>
+  <td>0</td>
+  <td>✓</td>
+  <td>docs not opened</td>
+</tr>
+<tr>
+  <td>T3 no auto</td>
+  <td>29 s</td>
+  <td>13</td>
+  <td>$0.083</td>
+  <td><strong>2/3</strong></td>
+  <td><strong>1</strong></td>
+  <td>✓</td>
+  <td>missing-value flags not rejected; own test fails</td>
+</tr>
+</tbody>
+</table></div>
+<p>The per-run numbers are in <a href="field-test-005-data/results.csv"><code>field-test-005-data/results.csv</code></a>. The raw run folders (stream transcripts, diffs, grading output) are not published because they contain local machine paths.</p>
+<h2 id="s6-what-each-tip-actually-did"><a class="anchor" href="#s6-what-each-tip-actually-did" aria-hidden="true">#</a>6. What each tip actually did</h2>
+<p><strong>Auto mode (#3): the one that matters, and you probably already have it.</strong> With auto mode on, every run ran the test suite, including the plain baseline that was never asked to. With it off in a headless run, the first <code>npm test</code> was auto-denied in 3/3 runs. The agent still wrote plausible code and tests, and said clearly that nothing had been run. But 2 of 3 runs left a red test behind, and one missed a hidden case. It looks 33% cheaper only because the checking never happened. If you run Claude Code headless (scripts, CI, cron), check which permission mode you're actually in.</p>
+<p><strong>The <code>verify</code> skill (#4): more checking, not better results here.</strong> Claude picked up the skill on its own in 3/3 runs and followed it. It ran the real CLI on a fixture every time, where the baseline ran unit tests only. It also produced the best moment of the experiment: in T2 the first test run went red on a wrong assumption about error order, and the agent fixed it. The no-auto-mode run made <strong>the exact same mistake</strong> and shipped it. But on these tasks the baseline didn't make that mistake at all, so the net effect on hidden tests was zero. And the verify run was the only auto-mode run to fail a hidden test. It followed my plain prompt's field list literally and dropped the request headers that Web Bot Auth needs. A verify step only checks what it knows to check, and my skill didn't say &quot;headers must survive&quot;. Cost: +47% wall time, +39% input tokens, +8% list-price cost.</p>
+<p><strong>Outcome prompts (#6): same pass rate, broader work.</strong> Without file pointers the agent spent more turns finding its way (+45% input tokens, +27% cost) and still passed 11/11. In T2 it also updated the root README and the top-level <code>agentlens</code> CLI help, the two other places the format list lives. None of the plain-prompt runs touched them: my step list said &quot;add caddy to the CLI help text in src/cli.ts&quot;, and they did exactly that. That's the trade the thread describes. You get the outcome you asked for, not just the steps you listed.</p>
+<p><strong>Principle docs (#8): not read.</strong> Across 3 runs the agent never opened <code>docs/</code>. The one convention that lived only in <code>DESIGN.md</code> (join multi-value headers with <code>&quot;, &quot;</code>) was followed by the baseline, the goal run and the no-auto run, by chance, and broken by the docs run. Results were no different from baseline, at +18% input tokens. The extra tokens most likely came from run-to-run variance, not from the docs, since they were never loaded.</p>
+<h2 id="s7-what-didnt-transfer-and-why"><a class="anchor" href="#s7-what-didnt-transfer-and-why" aria-hidden="true">#</a>7. What didn't transfer, and why</h2>
+<ul>
+<li><strong>Docs nobody points to don't get read.</strong> This is the clearest gap between the thread and a fresh CLI session. Boris's setup has a lot of surrounding context (Projects, teammates' CLAUDE.md files, a team that links these docs). A bare repo doesn't. In my runs, the agent read the files near the task and stopped there. If you copy tip #8, add a one-line pointer to the docs, or turn the rules into a skill. I didn't test either here, so that's a hypothesis.</li>
+<li><strong>Verification mostly pays off when things go wrong.</strong> On a small, healthy repo with good tests, a modern model already runs the suite and gets these tasks right first time. The verify skill added time and caught one bug the baseline never made. On harder tasks, or apps without unit tests (UI, mobile, services, where his own examples come from), I'd expect the balance to flip. This test doesn't show that.</li>
+<li><strong>Outcome prompts need a codebase that explains itself.</strong> The goal prompt worked because this package is small and conventional. Leaving out file pointers cost 45% more input tokens to find the way, and that cost will grow with the repo.</li>
+<li><strong>The biggest tips aren't copyable from a CLI.</strong> Projects running subagents for hours, cloud sessions, routines, work MCPs and CI review are most of what makes his workflow his. A builder on Pro using the CLI can copy the permission setup and the verify skill today. The rest is a product choice, not a habit.</li>
+</ul>
+<h2 id="s8-honest-limits"><a class="anchor" href="#s8-honest-limits" aria-hidden="true">#</a>8. Honest limits</h2>
+<ul>
+<li><strong>n = 1 per cell, 15 runs total.</strong> Run-to-run variance in tokens and time is easily ±20–30% (compare the baseline and docs runs, which loaded the same context). Read single-run differences as anecdotes. Only the no-auto-mode effect (tests never run, 3/3) is large and mechanical enough to trust.</li>
+<li><strong>Three small tasks, one repo, one language, one model</strong> (Sonnet 5.5, default effort, chosen to save Pro quota). Opus, harder tasks or a repo without tests could change everything.</li>
+<li><strong>The tasks were easy for the baseline (11/11).</strong> That ceiling means this test can't show quality gains, only costs and failure-catching.</li>
+<li><strong>I wrote the prompts, the skill, the docs and the hidden tests.</strong> The plain prompts reflect one author's prompting style. The verify skill is my reading of tip #4, not Boris's.</li>
+<li><strong>Headless runs, not interactive.</strong> In an interactive session, a manual-permissions user would click &quot;allow&quot; and the tests would run. The no-auto-mode condition models scripts, CI and unattended runs, not someone at the keyboard.</li>
+<li><strong>&quot;Rework&quot; is my judgment</strong> from reading the diffs. I didn't apply the fixes.</li>
+<li><strong>Quota:</strong> I report tokens and API-equivalent cost from Claude Code itself. I couldn't read the Pro plan's percentage meter from headless mode. One extra run was cut off by a restart before reporting usage; it isn't counted.</li>
+<li>I didn't test tips 1, 2, 5, 7, 9, 10, 11 or 12 on their own.</li>
+</ul>
+<h2 id="s9-try-it-yourself"><a class="anchor" href="#s9-try-it-yourself" aria-hidden="true">#</a>9. Try it yourself</h2>
+<p>The harness and the aggregated results are in <code>field-test-005-data/</code>:</p>
+<ul>
+<li><a href="field-test-005-data/harness/run.py"><code>harness/run.py</code></a> is the resumable runner. It skips finished runs, so <code>python run.py --only T1</code> gives you a sample first. <code>--rescore</code> re-parses saved transcripts without model calls.</li>
+<li><a href="field-test-005-data/harness/prompts.json"><code>harness/prompts.json</code></a>, <code>harness/overlays/</code> (the <a href="field-test-005-data/harness/overlays/verify/.claude/skills/verify/SKILL.md">verify skill</a> and the three docs: <a href="field-test-005-data/harness/overlays/docs/docs/PRODUCT.md">PRODUCT</a>, <a href="field-test-005-data/harness/overlays/docs/docs/DESIGN.md">DESIGN</a>, <a href="field-test-005-data/harness/overlays/docs/docs/SECURITY.md">SECURITY</a>), <code>harness/hidden/</code> (the hidden tests: <a href="field-test-005-data/harness/hidden/hidden-t1.test.ts">T1</a>, <a href="field-test-005-data/harness/hidden/hidden-t2.test.ts">T2</a>, <a href="field-test-005-data/harness/hidden/conf-t2.test.ts">T2 header convention</a>, <a href="field-test-005-data/harness/hidden/hidden-t3.test.ts">T3</a>) and <a href="field-test-005-data/harness/reference/reference-solution.patch"><code>harness/reference/reference-solution.patch</code></a>.</li>
+<li><a href="field-test-005-data/harness/summarize.py"><code>harness/summarize.py</code></a> builds <code>results.csv</code> and <code>results.md</code>. The published <a href="field-test-005-data/results.csv"><code>results.csv</code></a> has one row per run.</li>
+<li>The per-run folders (<code>runs/&lt;task&gt;-&lt;condition&gt;/</code>), <code>manual-annotations.md</code> and <code>source-notes.md</code> stay offline because they contain local paths. The hand classification is summarized in sections 5 and 6.</li>
+</ul>
+<p>The cheapest copy of this post: check that your headless runs aren't silently denying test commands, and add a <code>verify</code> skill that runs your app, not only your unit tests.</p>
+<hr />
+<p><em>Related: <a href="https://frontierbuilder.ai/field-tests/003-mcp-audit/">Field Test #003</a> measured what one MCP server's tool list costs an agent, and <a href="https://frontierbuilder.ai/field-tests/004-ten-mcp-servers/">Field Test #004</a> what 10 of them cost together. These runs loaded no MCP servers at all (<code>--strict-mcp-config</code>).</em></p>
+      </div>
+    </article>
+    <p class="article-back"><a href="/field-tests/">← All field tests</a></p>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>Frontier Builder</strong>
+        <p class="muted small">Independent, hands-on, no sponsored rankings.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/">frontierbuilder.ai</a></li>
+        <li><a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a></li>
+        <li><a href="/feed.xml">RSS</a></li>
+        <li><a href="/llms.txt">/llms.txt</a></li>
+        <li><a href="https://x.com/fbuilder_ai" target="_blank" rel="noopener">X @fbuilder_ai</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/app.js?v=d80c0303" defer></script>
+<!--/email_off-->
+</body>
+</html>
