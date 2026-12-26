@@ -1,12 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Frontier Builder · Field Tests, Tools &amp; Guides</title>
+    <title>Frontier Builder · Field Tests, Tools, Guides &amp; Weekly</title>
     <link>https://frontierbuilder.ai/field-tests/</link>
     <atom:link href="https://frontierbuilder.ai/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Hands-on AI agent field tests (real time spent, real cost, real pitfalls), micro-tools, and guides for building agents that act.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 26 Dec 2026 14:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>AI Product Weekly #001: What You Can Actually Use From Dec 20 to 26, 2026</title>
+      <link>https://frontierbuilder.ai/weekly/001/</link>
+      <guid isPermaLink="true">https://frontierbuilder.ai/weekly/001/</guid>
+      <pubDate>Sun, 27 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Weekly</category>
+      <description>18 AI launches from Dec 20 to 26, 2026, each with an availability badge checked on the official page (GA, public beta, approved only or announced), region limits and one pitfall: Claude Opus 5.6 and Sonnet 5.6, Voxtral 3.1, Kimi K3.2 Flash, three open-weight models, four gated cyber and frontier models, Things MCP, Claude 3D Builds and more. Plus 3 things worth trying this week.</description>
+      <enclosure url="https://frontierbuilder.ai/weekly/001/images/cover.png" length="98450" type="image/png"/>
+    </item>
     <item>
       <title>MCP Schema Drift, Week 1: 1 in 6 Open MCP Servers Changed Their Tools in 7 Days</title>
       <link>https://frontierbuilder.ai/field-tests/006-mcp-drift-week-1/</link>
