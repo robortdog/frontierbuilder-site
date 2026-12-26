@@ -10,6 +10,7 @@ Frontier Builder is an independent site. Field tests report real time spent, rea
 - [Tools](https://frontierbuilder.ai/#tools): micro-tools, each with the pain point it solves, a live demo, and source on GitHub
 - [Field Tests](https://frontierbuilder.ai/field-tests/): hands-on agent tests tagged with time spent, real cost, and key pitfall
 - [Guides](https://frontierbuilder.ai/guides/): essays and how-tos on building agents that act, distilled from the field tests
+- [AI Product Weekly](https://frontierbuilder.ai/weekly/): weekly roundup of AI launches sorted by whether a builder can use them today, with availability badges checked on official pages (GA / public beta / approved only / announced), region limits and one pitfall per item
 - [Pain-Point Radar](https://frontierbuilder.ai/#radar): browsable, filterable view of the radar data
 
 ## Field tests
@@ -26,6 +27,10 @@ Frontier Builder is an independent site. Field tests report real time spent, rea
 ## Guides
 
 - [Stop Guarding Agents with Prompts: Four Safety Valves for Agents That Act](https://frontierbuilder.ai/guides/agent-guardrails/) (2026-12-20): enforce agent red lines in code, not prompts: JSON tools with exit codes (0 ok, 1 error, 2 refused by a rule, 3 needs a human), allowlists, database constraints and pure functions, fail-closed checks (missing data = BLIND = KILL), and three gates (ticket, independent risk check, human typed confirmation); generic Python/SQL examples and a six-question checklist. [Markdown](https://frontierbuilder.ai/guides/agent-guardrails/article.md)
+
+## AI Product Weekly
+
+- [AI Product Weekly #001: What You Can Actually Use From Dec 20 to 26, 2026](https://frontierbuilder.ai/weekly/001/) (2026-12-27, covers 2026-12-20..2026-12-26, availability checked 2026-12-26): 18 items in 4 groups (models, agent and dev tools, products, video and media), each with official link, availability badge, region/plan limits and one pitfall. GA: Claude Opus 5.6 and Sonnet 5.6 (thinking always on; Opus $4/$20, Sonnet $2/$10 per MTok), Proton Translate (web, free; API $5 per 1M chars), Raycast Agents (Mac), open weights GLM-5.4 (license "other"), Ling-3.3-flash (MIT, no hosted API), Hy4.1 flash (Tencent Hy License). Public beta: Voxtral 3.1 (Mistral, "Public Preview"), Things MCP (local server reads all data, cloud server write-only), Claude Projects cross-messaging, Claude 3D Builds, Pi Roam (alpha). Approved only: GPT-Ada via OpenAI Voyager, GPT-6.2 Cyber, Gemini Helium for cyber; announced: Beam 2.0 Base weights, Kimi K3.2 Flash API and weights. Worth trying: Voxtral Mini Transcribe 3.1, Proton Translate, Sonnet 5.6. Dropped as unverified: Devin iOS app (not on official Cognition pages). [Markdown](https://frontierbuilder.ai/weekly/001/article.md)
 
 ## Tools
 
