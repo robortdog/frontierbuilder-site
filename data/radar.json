@@ -1,5 +1,50 @@
 [
   {
+    "id": "2026-12-26-pushary-for-partners",
+    "date": "2026-12-26",
+    "name": "Pushary for Partners",
+    "url": "https://pushary.com",
+    "source": "Product Hunt #1 (2026-12-25, 171 points)",
+    "category": "agent-security",
+    "pricing": "Not disclosed",
+    "pain_points": [
+      "Background agents stall, or take risky actions unapproved, when the user has already closed the web app",
+      "Small-business owners will not install another approval app, but already live in WhatsApp and Telegram"
+    ],
+    "tool_idea": "A two-tap chat approval bridge: an MCP tool that pauses high-risk quotes, refunds or bookings and sends an Approve / Edit card to the owner's Telegram or WhatsApp.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-26-langchain-raven-1",
+    "date": "2026-12-26",
+    "name": "LangChain raven-1",
+    "url": "https://www.producthunt.com/posts/langchain-raven-1",
+    "source": "Product Hunt #5 (2026-12-25, 109 points)",
+    "category": "agent-eval",
+    "pricing": "Not disclosed (available via LangSmith, OpenRouter, Vercel AI Gateway)",
+    "pain_points": [
+      "Finding the root cause of a multi-step agent failure across huge message and tool-call logs is slow",
+      "Small teams rarely stress-test agents against persistent user pushback before launch, though models often cave under repeated pressure"
+    ],
+    "tool_idea": "A BYOK stress-test CLI that runs 5 pushy user personas against your own prompt for 3 turns, marks the exact cave-in lines and exports regression-cases.json.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-26-diffkind",
+    "date": "2026-12-26",
+    "name": "Diffkind",
+    "url": "https://diffkind.com",
+    "source": "Product Hunt #14 (2026-12-25, 70 points)",
+    "category": "devtools",
+    "pricing": "Free scan for public repos; paid tiers not disclosed",
+    "pain_points": [
+      "PRs that call external APIs break silently when the provider changes its docs or endpoints",
+      "Third-party MCP servers change tool schemas, permissions and descriptions at runtime with no versioned changelog"
+    ],
+    "tool_idea": "MCP Schema Drift Radar (now live at /tools/mcp-drift/): snapshot public MCP tools/list daily and flag breaking argument changes and new write/delete tools.",
+    "status": "shipped"
+  },
+  {
     "id": "2026-12-19-orca",
     "date": "2026-12-19",
     "name": "Orca (stablyai/orca)",

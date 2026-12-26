@@ -58,7 +58,12 @@ Append an object to the array in `data/radar.json`. Use exactly these fields:
 - `id` must be unique; `date` is `YYYY-MM-DD` (list is sorted newest first).
 - `category` is a kebab-case string; new categories automatically appear as filter chips.
 - `status`: `example`, `new`, `tracking`, `building`, `shipped`. Remove the three `example` entries once you have real data.
-- Validate before pushing: `python -m json.tool data/radar.json > /dev/null`.
+- `status` `tracked` is also accepted (used by the live entries).
+- Validate before pushing: `node scripts/validate-radar.mjs` (JSON, required fields, unique ids, `YYYY-MM-DD` dates, kebab-case categories). The `Radar check` GitHub Action runs the same script on every PR and push that touches `data/radar.json`.
+
+### Where new entries come from
+
+The owner's Grok "鬼点子" bot writes `YYYY-MM-DD 每日鬼点子.md` (about 06:05 SGT) into the Google Drive folder 「鬼点子summary vault」. Each file ends with a `## radar.json 条目` JSON block of about 3 entries. Those entries are not copied to the site automatically: someone (the Frontier 技术 bot's daily Orca automation, or a person) has to normalise them (kebab-case category, verified URL, `status`), prepend them here, validate and push. Pushing to `main` redeploys Cloudflare Pages, and the MCP at `mcp.frontierbuilder.ai` picks the new file up within 5 minutes.
 
 Submissions from the GitHub issue form (`submit-tool.yml`) use the same field names, so you can copy them over directly.
 
