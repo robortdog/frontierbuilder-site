@@ -1,5 +1,20 @@
 [
   {
+    "id": "007-mcp-tool-selection",
+    "title": "Does Claude Code Pick the Wrong MCP Tool as the List Grows? 165 Runs, 3 to 100 Tools",
+    "date": "2026-12-26",
+    "url": "https://frontierbuilder.ai/field-tests/007-mcp-tool-selection/",
+    "md_url": "https://frontierbuilder.ai/field-tests/007-mcp-tool-selection/article.md",
+    "summary": "165 headless Claude Code runs with 3 to 100 real MCP tool definitions: look-alike decoys were the first call in 0 of 165 runs, and functional accuracy was 100% from 10 tools up. All 6 wrong picks came from a \"$0.01 per call\" price sentence; swapping two tools' prices flipped the pick from 0/18 to 18/18. About 332 input tokens per tool.",
+    "cover": "https://frontierbuilder.ai/field-tests/007-mcp-tool-selection/images/cover.png",
+    "time_spent": "1 working session: harness + 30-run sample + 165-run full run (about 25 minutes of run time)",
+    "real_cost": "Claude Pro plan usage during the full run: 5-hour window 3% -> 8%, 7-day window 24% -> 24%. API-equivalent total_cost_usd: $1.65 for the 165 runs (+$0.41 for the earlier sample).",
+    "key_pitfall": "Your tool's price sentence is a selection signal. Put '$0.01 per call' next to a competitor's '10 free/day' and the agent will route around you, even when it is the only matching tool connected.",
+    "languages": [
+      "en"
+    ]
+  },
+  {
     "id": "006-mcp-drift-week-1",
     "title": "MCP Schema Drift, Week 1: 1 in 6 Open MCP Servers Changed Their Tools in 7 Days",
     "date": "2026-12-26",

@@ -25,7 +25,7 @@
   <meta name="twitter:title" content="Field Tests · Frontier Builder">
   <meta name="twitter:description" content="Hands-on AI agent field tests with real time spent, real cost and the key pitfall hit.">
   <meta name="twitter:image" content="https://frontierbuilder.ai/og-image.png">
-  <link rel="stylesheet" href="/styles.css?v=6d1f2a07">
+  <link rel="stylesheet" href="/styles.css?v=7c3e91b4">
 </head>
 <body>
 <!--email_off-->
@@ -53,6 +53,18 @@
         <p>We run the agent so you don’t have to. Real time, real cost, real pitfalls. Machine-readable list: <a href="/field-tests/index.json">index.json</a> · <a href="/feed.xml">RSS</a></p>
       </div>
       <div class="grid">
+        <article class="card">
+          <a class="card-cover" href="/field-tests/007-mcp-tool-selection/" tabindex="-1" aria-hidden="true"><img src="/field-tests/007-mcp-tool-selection/images/cover.png" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
+          <p class="label">Field Test #007 · <time datetime="2026-12-26">2026-12-26</time></p>
+          <h3><a href="/field-tests/007-mcp-tool-selection/">Does Claude Code Pick the Wrong MCP Tool as the List Grows? 165 Runs, 3 to 100 Tools</a></h3>
+          <p>165 headless Claude Code runs with 3 to 100 real MCP tool definitions: look-alike decoys were the first call in 0 of 165 runs, and functional accuracy was 100% from 10 tools up. All 6 wrong picks came from a "$0.01 per call" price sentence; swapping two tools' prices flipped the pick from 0/18 to 18/18. About 332 input tokens per tool.</p>
+          <ul class="tags">
+            <li>Time spent: <b>1 session + ~25 min of runs</b></li>
+            <li>Real cost: <b>$1.65 API-equiv. (Pro plan usage, 5-hour window +5 points)</b></li>
+            <li class="warn">Key pitfall: <b>A '$0.01 per call' sentence makes the agent route around your tool</b></li>
+          </ul>
+          <a class="more" href="/field-tests/007-mcp-tool-selection/">Read →</a>
+        </article>
         <article class="card">
           <a class="card-cover" href="/field-tests/006-mcp-drift-week-1/" tabindex="-1" aria-hidden="true"><img src="/field-tests/006-mcp-drift-week-1/images/cover.png" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
           <p class="label">Field Test #006 · <time datetime="2026-12-26">2026-12-26</time></p>

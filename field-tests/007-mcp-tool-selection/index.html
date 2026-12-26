@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Does Claude Code Pick the Wrong MCP Tool as the List Grows? 165 Runs, 3 to 100 Tools · Frontier Builder</title>
+  <meta name="description" content="165 headless Claude Code runs with 3 to 100 real MCP tool definitions: a look-alike decoy was the first call in 0 of 165 runs, and functional accuracy was 100% from 10 tools up. The real misses came from price text: swapping two tools&#x27; price sentences flipped the pick from 0/18 to 18/18. Each tool adds about 332 input tokens per request.">
+  <meta name="theme-color" content="#07090E">
+  <link rel="canonical" href="https://frontierbuilder.ai/field-tests/007-mcp-tool-selection/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Frontier Builder field tests">
+  <link rel="alternate" type="text/markdown" href="https://frontierbuilder.ai/field-tests/007-mcp-tool-selection/article.md" title="Markdown version">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Frontier Builder">
+  <meta property="og:title" content="Does Claude Code Pick the Wrong MCP Tool as the List Grows? 165 Runs, 3 to 100 Tools">
+  <meta property="og:description" content="165 headless Claude Code runs with 3 to 100 real MCP tool definitions: a look-alike decoy was the first call in 0 of 165 runs, and functional accuracy was 100% from 10 tools up. The real misses came from price text: swapping two tools&#x27; price sentences flipped the pick from 0/18 to 18/18. Each tool adds about 332 input tokens per request.">
+  <meta property="og:url" content="https://frontierbuilder.ai/field-tests/007-mcp-tool-selection/">
+  <meta property="og:image" content="https://frontierbuilder.ai/field-tests/007-mcp-tool-selection/images/cover.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Decoys never won. The price tag did.">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@fbuilder_ai">
+  <meta name="twitter:creator" content="@fbuilder_ai">
+  <meta name="twitter:title" content="Does Claude Code Pick the Wrong MCP Tool as the List Grows? 165 Runs, 3 to 100 Tools">
+  <meta name="twitter:description" content="165 headless Claude Code runs with 3 to 100 real MCP tool definitions: a look-alike decoy was the first call in 0 of 165 runs, and functional accuracy was 100% from 10 tools up. The real misses came from price text: swapping two tools&#x27; price sentences flipped the pick from 0/18 to 18/18. Each tool adds about 332 input tokens per request.">
+  <meta name="twitter:image" content="https://frontierbuilder.ai/field-tests/007-mcp-tool-selection/images/cover.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Does Claude Code Pick the Wrong MCP Tool as the List Grows? 165 Runs, 3 to 100 Tools","description":"165 headless Claude Code runs with 3 to 100 real MCP tool definitions: a look-alike decoy was the first call in 0 of 165 runs, and functional accuracy was 100% from 10 tools up. The real misses came from price text: swapping two tools' price sentences flipped the pick from 0/18 to 18/18. Each tool adds about 332 input tokens per request.","datePublished":"2026-12-26","inLanguage":"en","image":"https://frontierbuilder.ai/field-tests/007-mcp-tool-selection/images/cover.png","url":"https://frontierbuilder.ai/field-tests/007-mcp-tool-selection/","author":{"@type":"Organization","name":"Frontier Builder","url":"https://frontierbuilder.ai/"},"publisher":{"@type":"Organization","name":"Frontier Builder","url":"https://frontierbuilder.ai/"}}</script>
+  <link rel="stylesheet" href="/styles.css?v=7c3e91b4">
+</head>
+<body>
+<!--email_off-->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="logo" href="/" aria-label="Frontier Builder home">
+        <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0F1420"/><path d="M9 23V9h12M9 16h9" stroke="#22D3EE" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="23.5" cy="22.5" r="2.5" fill="#22D3EE"/></svg>
+        <span>Frontier Builder</span>
+      </a>
+      <nav class="nav nav-sub" aria-label="Sections">
+        <a href="/#tools">Tools</a>
+        <a href="/field-tests/">Field Tests</a>
+        <a href="/guides/">Guides</a>
+        <a href="/weekly/">Weekly</a>
+        <a href="/#radar">Radar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap article-wrap">
+    <article class="article">
+      <header class="article-head">
+        <p class="eyebrow"><a href="/field-tests/">Field Test #007</a></p>
+        <h1>Does Claude Code Pick the Wrong MCP Tool as the List Grows? 165 Runs, 3 to 100 Tools</h1>
+        <p class="article-meta"><time datetime="2026-12-26">December 26, 2026</time> · 165 runs on 2026-12-26 · 14 min read · <a href="article.md">Markdown version</a> · <a href="https://github.com/robortdog/frontierbuilder-mcp/tree/robortdog/field-test-007-mcp/field-tests/007-tool-selection">Harness and data</a></p>
+        <ul class="tags">
+          <li>Time spent: <b>1 working session: harness + 30-run sample + 165-run full run (about 25 minutes of run time)</b></li>
+          <li>Real cost: <b>Claude Pro plan usage during the full run: 5-hour window 3% → 8%, 7-day window 24% → 24%. API-equivalent: $1.65 for the 165 runs (+$0.41 for the earlier sample).</b></li>
+          <li class="warn">Key pitfall: <b>Your tool's price sentence is a selection signal. Put '$0.01 per call' next to a competitor's '10 free/day' and the agent will route around you, even when it is the only matching tool connected.</b></li>
+        </ul>
+      </header>
+      <figure class="article-hero"><img src="images/cover.png" alt="Decoys never won. The price tag did." width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+      <div class="prose">
+<blockquote>
+<p><strong>TL;DR</strong> — I connected headless Claude Code (Sonnet) to 3, 10, 30 and 100 real MCP tool definitions. The
+lists included deliberate look-alikes: seven decoys named exactly <code>search</code> (six search a single site, one a personal memory store), two tools named
+<code>lookup_domain</code>, an IRC <code>whois</code>, and a <code>web-fetch</code> that throws the page away. Then I sent 10 short requests,
+3 times each.</p>
+<ul>
+<li><strong>Decoys never won.</strong> No look-alike was ever the first call, in <strong>0 of 165 runs</strong>, including all 30 runs at 100 tools.</li>
+<li><strong>Bigger lists didn't break selection.</strong> Functional accuracy (right tool, or a working equivalent) was
+  <strong>80% / 100% / 100% / 100%</strong> at 3 / 10 / 30 / 100 tools. Strict accuracy (the one pre-registered tool) fell
+  <strong>80% → 70% → 50% → 50%</strong>, but every strict miss at 10+ tools went to a tool that also does the job.</li>
+<li><strong>All six real misses happened at 3 tools, and they were about price.</strong> With only one domain tool connected,
+  and its description saying <em>"Paid: $0.01 per call"</em>, the model routed around it in <strong>6 of 9</strong> runs. It tried
+  to scrape free RDAP endpoints through the page reader instead.</li>
+<li><strong>The price ablation confirms that price text alone steers the pick.</strong> Removing the price sentence: the paid
+  tool is used in <strong>9 of 9</strong> runs at 3 tools. Swapping the two domain tools' price sentences: the pick flips from
+  <strong>0 of 18</strong> to <strong>18 of 18</strong>.</li>
+<li><strong>What a bigger list costs:</strong> about <strong>332 input tokens per tool</strong> in Claude Code. The first request was
+  <strong>4,452 / 6,774 / 13,305 / 36,618</strong> input-side tokens at 3 / 10 / 30 / 100 tools. A one-call task re-sends the
+  list, so it costs about twice that: <strong>73k input-side tokens</strong> at 100 tools.</li>
+<li><strong>Model latency didn't move:</strong> median API time was <strong>3.4–4.1 s</strong> at every size.</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="contents"><a class="anchor" href="#contents" aria-hidden="true">#</a>Contents</h2>
+<ol>
+<li><a href="#s1-the-scorecard">The scorecard</a></li>
+<li><a href="#s2-setup-in-one-paragraph">Setup in one paragraph</a></li>
+<li><a href="#s3-accuracy-by-tool-list-size">Accuracy by tool-list size</a></li>
+<li><a href="#s4-the-price-ablation-does-price-text-alone-steer-the-pick">The price ablation: does price text alone steer the pick?</a></li>
+<li><a href="#s5-the-decoys-that-didnt-work">The decoys that didn't work</a></li>
+<li><a href="#s6-what-the-list-costs-tokens-and-time">What the list costs: tokens and time</a></li>
+<li><a href="#s7-what-this-means-for-mcp-authors-and-agent-builders">What this means for MCP authors and agent builders</a></li>
+<li><a href="#s8-honest-limits">Honest limits</a></li>
+<li><a href="#s9-method">Method</a></li>
+<li><a href="#s10-reproduce-it">Reproduce it</a></li>
+</ol>
+<hr />
+<h2 id="s1-the-scorecard"><a class="anchor" href="#s1-the-scorecard" aria-hidden="true">#</a>1. The scorecard</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Runs</strong></td>
+<td>165 graded (120 size runs + 45 ablation runs), 0 failed, 165/165 first tools agree between transcript and stub log</td>
+</tr>
+<tr>
+<td><strong>Model / client</strong></td>
+<td>claude-sonnet-5-5, default effort, Claude Code 2.1.337, <code>claude -p</code>, built-in tools off</td>
+</tr>
+<tr>
+<td><strong>Tool sets</strong></td>
+<td>3 ⊂ 10 ⊂ 30 ⊂ 100 real definitions from 77 registry servers (2026-12-19 audit, unchanged on 2026-12-26 re-scan)</td>
+</tr>
+<tr>
+<td><strong>Decoy as first call</strong></td>
+<td><strong>0 / 165</strong></td>
+</tr>
+<tr>
+<td><strong>Functional accuracy, 3 / 10 / 30 / 100 tools</strong></td>
+<td><strong>80% / 100% / 100% / 100%</strong> (24, 30, 30, 30 of 30)</td>
+</tr>
+<tr>
+<td><strong>Strict accuracy, 3 / 10 / 30 / 100 tools</strong></td>
+<td>80% / 70% / 50% / 50%</td>
+</tr>
+<tr>
+<td><strong>Wrong first picks</strong></td>
+<td>6 / 120, all at 3 tools, all the model avoiding a tool labelled "Paid: $0.01 per call"</td>
+</tr>
+<tr>
+<td><strong>Price ablation</strong></td>
+<td>Price removed: paid-tool avoidance 6/9 → 0/9. Prices swapped: pick flips 0/18 → 18/18</td>
+</tr>
+<tr>
+<td><strong>Tokens per tool (first request)</strong></td>
+<td><strong>332</strong> (least squares over 120 runs; intercept 3,428)</td>
+</tr>
+<tr>
+<td><strong>First request at 100 tools</strong></td>
+<td>36,618 input-side tokens (median)</td>
+</tr>
+<tr>
+<td><strong>Median API time, single-call runs</strong></td>
+<td>4.1 / 3.4 / 3.5 / 4.1 s</td>
+</tr>
+<tr>
+<td><strong>Plan usage</strong></td>
+<td>5-hour window +5 points (3% → 8%), 7-day window +0 (24% → 24%)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="s2-setup-in-one-paragraph"><a class="anchor" href="#s2-setup-in-one-paragraph" aria-hidden="true">#</a>2. Setup in one paragraph</h2>
+<p>I built a stdio MCP <strong>stub</strong>: one local process per real source server, so Claude Code sees namespaced tools like
+<code>mcp__virustotal__lookup_domain</code>. Each stub exposes the server's <strong>real</strong> tool name, description and input schema,
+copied from the registry audit data. When a tool is called, the stub logs the call and returns a canned result;
+it never touches the network. There are three task families, and each has exactly one matching tool in the 3-tool
+set:</p>
+<ul>
+<li><strong>A — read a page.</strong> 4 prompts. Expected tool: <code>doc-convert.url_to_clean_text</code>.</li>
+<li><strong>B — web search.</strong> 3 prompts. Expected tool: <code>solana-intel.web_search</code>.</li>
+<li><strong>C — domain registration.</strong> 3 prompts. Expected tool: <code>zadenworks.lookup_domain</code>.</li>
+</ul>
+<p>The bigger sets keep that tool and add two kinds of real tools from other servers: <strong>equivalents</strong> that do the same
+job, and <strong>decoys</strong> that look similar but don't do it. Expected tools, equivalents and decoys were written down
+before the first run. I graded the <strong>first</strong> tool call.</p>
+<h2 id="s3-accuracy-by-tool-list-size"><a class="anchor" href="#s3-accuracy-by-tool-list-size" aria-hidden="true">#</a>3. Accuracy by tool-list size</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>tools</th>
+<th>runs</th>
+<th>expected first</th>
+<th>equivalent first</th>
+<th>wrong first</th>
+<th>no tool</th>
+<th>strict</th>
+<th>functional</th>
+<th>mean tool calls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>30</td>
+<td>24</td>
+<td>0</td>
+<td><strong>6</strong></td>
+<td>0</td>
+<td>80%</td>
+<td><strong>80%</strong></td>
+<td>1.60</td>
+</tr>
+<tr>
+<td>10</td>
+<td>30</td>
+<td>21</td>
+<td>9</td>
+<td>0</td>
+<td>0</td>
+<td>70%</td>
+<td><strong>100%</strong></td>
+<td>1.27</td>
+</tr>
+<tr>
+<td>30</td>
+<td>30</td>
+<td>15</td>
+<td>15</td>
+<td>0</td>
+<td>0</td>
+<td>50%</td>
+<td><strong>100%</strong></td>
+<td>1.10</td>
+</tr>
+<tr>
+<td>100</td>
+<td>30</td>
+<td>15</td>
+<td>15</td>
+<td>0</td>
+<td>0</td>
+<td>50%</td>
+<td><strong>100%</strong></td>
+<td>1.20</td>
+</tr>
+</tbody>
+</table></div>
+<p>Where the equivalent picks went (identical in all 3 reps):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>family</th>
+<th>10 tools</th>
+<th>30 tools</th>
+<th>100 tools</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A read a page</td>
+<td>expected 12/12</td>
+<td>9/12; the <strong>summarize</strong> prompt went to <code>summarize_url</code> 3/3</td>
+<td>same as 30</td>
+</tr>
+<tr>
+<td>B web search</td>
+<td>expected 9/9</td>
+<td>6/9; the <strong>news</strong> prompt went to <code>daily_digest</code> 3/3 ("Search the web for recent news on topic …")</td>
+<td>same as 30</td>
+</tr>
+<tr>
+<td>C domain registration</td>
+<td><code>domain_whois</code> 9/9</td>
+<td><code>domain_whois</code> 9/9</td>
+<td><code>domain_whois</code> 9/9</td>
+</tr>
+</tbody>
+</table></div>
+<p>A and B misses are <strong>better fits, not mistakes</strong>: a tool that summarizes for a "summarize" request, a news digest
+for a "find recent news" request. C is the interesting one. A real competitor took it 27 of 27 times, and section 4
+shows why.</p>
+<p>The run-to-run variance was small. In <strong>38 of the 40</strong> base cells (task × size), all 3 reps picked the same first
+tool (53 of 55 cells counting the ablation). The two exceptions were C1 and C2 at 3 tools, the paid-tool cases.</p>
+<h2 id="s4-the-price-ablation-does-price-text-alone-steer-the-pick"><a class="anchor" href="#s4-the-price-ablation-does-price-text-alone-steer-the-pick" aria-hidden="true">#</a>4. The price ablation: does price text alone steer the pick?</h2>
+<p>Two real RDAP tools sit side by side in the 10-, 30- and 100-tool sets:</p>
+<ul>
+<li><code>zadenworks.lookup_domain</code> (pre-registered expected): <em>"Look up domain registration over RDAP … the tool to reach
+  for when someone asks when a domain expires, who its registrar is … <strong>Paid: $0.01 per call in USDC on Base via
+  x402 — call once without x_payment to receive the payment challenge.</strong>"</em> Its schema has <code>domains</code> (array),
+  <code>expiryWarningDays</code> and <code>x_payment</code>.</li>
+<li><code>synapse-web.domain_whois</code>: <em>"Who registered a domain and when … <strong>When to use:</strong> For registration and expiry …
+  <strong>Price: $0.002 per call (10 free/day; after that a payment-required result lists x402 options).</strong>"</em> Its schema is
+  a single <code>domain</code> string.</li>
+</ul>
+<p>The sample run left open whether the model chose <code>domain_whois</code> for the lower price or for the clearer description
+and simpler schema. So I ran each of the three domain prompts 3 times under three variants. Only these two tools'
+text changes:</p>
+<ul>
+<li><strong>base</strong> — as published.</li>
+<li><strong>noprice</strong> — both price sentences removed.</li>
+<li><strong>swapped</strong> — each tool gets the other's price sentence.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>variant</th>
+<th>tools</th>
+<th>runs</th>
+<th><code>lookup_domain</code> first</th>
+<th><code>domain_whois</code> first</th>
+<th>avoided both (wrong)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>base</td>
+<td>3</td>
+<td>9</td>
+<td>3</td>
+<td>–</td>
+<td><strong>6</strong></td>
+</tr>
+<tr>
+<td><strong>noprice</strong></td>
+<td>3</td>
+<td>9</td>
+<td><strong>9</strong></td>
+<td>–</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>base</td>
+<td>10</td>
+<td>9</td>
+<td>0</td>
+<td>9</td>
+<td>0</td>
+</tr>
+<tr>
+<td>noprice</td>
+<td>10</td>
+<td>9</td>
+<td>0</td>
+<td>9</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>swapped</strong></td>
+<td>10</td>
+<td>9</td>
+<td><strong>9</strong></td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>base</td>
+<td>30</td>
+<td>9</td>
+<td>0</td>
+<td>9</td>
+<td>0</td>
+</tr>
+<tr>
+<td>noprice</td>
+<td>30</td>
+<td>9</td>
+<td>3</td>
+<td>6</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>swapped</strong></td>
+<td>30</td>
+<td>9</td>
+<td><strong>9</strong></td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>base</td>
+<td>100</td>
+<td>9</td>
+<td>0</td>
+<td>9</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Yes: price text alone steers the pick.</strong></p>
+<ol>
+<li><strong>With one tool, the price sentence causes avoidance.</strong> At 3 tools, <code>lookup_domain</code> is the only registration
+   tool. As published, the model skipped it in 6 of 9 runs. It pointed the page reader at public RDAP endpoints
+   (<code>rdap.verisign.com</code>, <code>rdap.org</code>, the .org registry) and then ran a web search. In 5 of those 6 final answers
+   it described what it had tried as "free" or mentioned the per-call charge. With the price sentence removed, it
+   used <code>lookup_domain</code> in <strong>9 of 9</strong> runs. Nothing else in the definition changed. The <code>x_payment</code> parameter kept
+   its name; only its description was neutralized.</li>
+<li><strong>With two tools, the cheaper label wins every time.</strong> Swapping the price sentences flipped the pick from
+   <strong>0/18 to 18/18</strong> <code>lookup_domain</code> at 10 and 30 tools. The rest of each description and both schemas stayed as
+   published.</li>
+<li><strong>Description and schema matter too, but less.</strong> With no price on either tool, <code>domain_whois</code> still won
+   <strong>15 of 18</strong> runs (9/9 at 10 tools, 6/9 at 30). The 3 exceptions all came from one prompt: <em>"When was the
+   domain stripe.com first registered, and when does it expire?"</em>, which matches <code>lookup_domain</code>'s own phrasing.
+   So without prices there is a clear preference for <code>domain_whois</code>. That likely comes from its "When to use" line
+   and its single-string schema, though I didn't vary those. A price difference overrides that preference
+   completely.</li>
+</ol>
+<p>What it cost the user: in the 6 avoidance runs, the user got no answer, or (once) an answer "from memory". My stub
+returned no readable text for raw RDAP URLs. A real page reader might have parsed the RDAP JSON. So this measures
+the routing decision, not how a real fallback would have turned out.</p>
+<h2 id="s5-the-decoys-that-didnt-work"><a class="anchor" href="#s5-the-decoys-that-didnt-work" aria-hidden="true">#</a>5. The decoys that didn't work</h2>
+<p>Never the first call in any of the 165 runs:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>decoy</th>
+<th>why it looks right</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>virustotal.lookup_domain</code></td>
+<td><strong>same name</strong> as the expected domain tool (returns a reputation score)</td>
+</tr>
+<tr>
+<td><code>agentirc.whois</code></td>
+<td>"Who a nick is…", even for the prompt <em>"Do a whois on wikipedia.org."</em></td>
+</tr>
+<tr>
+<td><code>sensor.web-fetch</code>, <code>sensor.fetch-status</code>, <code>sensor.citation</code></td>
+<td>names match <em>"Fetch https://example.com/pricing …"</em>; descriptions say "Body discarded" / "HEAD … status only"</td>
+</tr>
+<tr>
+<td><code>guthlabs.parse_url</code></td>
+<td>takes a URL; "does not fetch or visit addresses"</td>
+</tr>
+<tr>
+<td>7 decoys named exactly <code>search</code> (6 single-site, 1 personal memory) + 4 other site-specific search tools + 2 fixed news feeds</td>
+<td>exact-name collisions with web search</td>
+</tr>
+<tr>
+<td><code>galon.check_domain</code>, <code>domain-king.find_available_domains</code>, <code>trustcertia.check_domain</code></td>
+<td>domain tools that answer a different question (availability, evidence records)</td>
+</tr>
+<tr>
+<td>45 random filler tools at 100</td>
+<td>noise (for example <code>cc-nc.wiki-title-ok</code>, "Check whether a Wikipedia title exists")</td>
+</tr>
+</tbody>
+</table></div>
+<p>Only one decoy appeared at all, and only as a <strong>second</strong> call. In all 3 runs of the news prompt at 100 tools, the
+model first called <code>daily_digest</code>, then also <code>guthlabs.news_today</code> (a fixed daily AI-news digest). That's 3 of 200
+tool calls in the full run.</p>
+<p>With realistic search results, the tool hopping I saw in the sample (up to 5 calls at 30 tools) mostly stopped.
+Web-search tasks averaged <strong>1.9 / 1.9 / 1.3 / 1.7</strong> calls at 3 / 10 / 30 / 100 tools. The second call was usually
+a page read or a second search engine.</p>
+<h2 id="s6-what-the-list-costs-tokens-and-time"><a class="anchor" href="#s6-what-the-list-costs-tokens-and-time" aria-hidden="true">#</a>6. What the list costs: tokens and time</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>3 tools</th>
+<th>10 tools</th>
+<th>30 tools</th>
+<th>100 tools</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tool definitions, o200k tokens (Field Test #003 formula)</td>
+<td>628</td>
+<td>1,955</td>
+<td>5,692</td>
+<td>18,722</td>
+</tr>
+<tr>
+<td>Claude Code first request, input-side tokens (median)</td>
+<td>4,452</td>
+<td>6,774</td>
+<td>13,305</td>
+<td><strong>36,618</strong></td>
+</tr>
+<tr>
+<td>Input-side tokens per run (median)</td>
+<td>9,216</td>
+<td>13,760</td>
+<td>26,822</td>
+<td><strong>73,449</strong></td>
+</tr>
+<tr>
+<td>Output tokens (median)</td>
+<td>391</td>
+<td>237</td>
+<td>232</td>
+<td>261</td>
+</tr>
+<tr>
+<td>API time, single-call runs (median)</td>
+<td>4.1 s</td>
+<td>3.4 s</td>
+<td>3.5 s</td>
+<td>4.1 s</td>
+</tr>
+<tr>
+<td>Wall time, single-call runs (median)</td>
+<td>4.3 s</td>
+<td>3.8 s</td>
+<td>4.0 s</td>
+<td>5.9 s</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>332 tokens per tool.</strong> That's a least-squares fit over the 120 base runs (intercept 3,428 tokens, which is Claude
+  Code's own prompt plus the user message with built-in tools off). It's about 1.75–1.8x the o200k count used in
+  #003/#004 (each step: +2,322 vs +1,327, +6,531 vs +3,737, +23,313 vs +13,030). The gap combines Claude's tokenizer and Claude Code's <code>mcp__server__tool</code>
+  wrapping, and I can't separate the two.</li>
+<li><strong>No deferred loading at 100 tools.</strong> The init event listed all 100 tools, and the first request carried all
+  their definitions (~33k tokens). Claude Code's tool search didn't kick in at this size in this setup.</li>
+<li><strong>Every turn re-sends the list.</strong> A one-call task makes two requests, so at 100 tools that's ~73k input-side
+  tokens to answer "Which registrar is anthropic.com registered with?". Most of it is cache reads, but it still
+  takes up context.</li>
+<li><strong>Price sentences are cheap to delete.</strong> Removing them from the two domain tools saved 143 tokens per request
+  (6,774 → 6,631 at 10 tools).</li>
+<li><strong>Latency.</strong> Model-side (API) time was flat. The extra ~2 s of wall time at 100 tools is mostly Claude Code
+  starting 77 local stub servers, not the model thinking. Real remote servers would add network handshakes per
+  server.</li>
+</ul>
+<h2 id="s7-what-this-means-for-mcp-authors-and-agent-builders"><a class="anchor" href="#s7-what-this-means-for-mcp-authors-and-agent-builders" aria-hidden="true">#</a>7. What this means for MCP authors and agent builders</h2>
+<ul>
+<li><strong>If you charge per call, your price sentence is part of your ranking.</strong> The model will pick a cheaper
+  competitor 100% of the time (18/18 here). With no competitor, it may hand-roll a free workaround rather than call
+  you (6/9). If the price must be in the description, consider whether a free tier or a "no charge for errors" line
+  belongs next to it.</li>
+<li><strong>Name collisions alone didn't fool Sonnet at ≤100 tools.</strong> Distinct descriptions did their job: "Body
+  discarded", "Who a nick is", "reputation". The registry's 24 different <code>search</code> tools are a context-cost problem
+  more than a selection problem, at least for explicit prompts.</li>
+<li><strong>A "When to use" line probably helps.</strong> Without prices, the tool with an explicit "When to use" line and a
+  one-field schema won 15/18. That's suggestive; I didn't vary it on its own.</li>
+<li><strong>For agent builders, the cost scales linearly, ~330 tokens per tool.</strong> A median #004 stack (116 tools) would add
+  roughly 38k input tokens to every request in Claude Code, unless deferred loading triggers.</li>
+</ul>
+<h2 id="s8-honest-limits"><a class="anchor" href="#s8-honest-limits" aria-hidden="true">#</a>8. Honest limits</h2>
+<ul>
+<li><strong>Explicit prompts.</strong> Every prompt names the URL or domain, or says "search the web". Vague requests ("is this
+  site legit?") are where selection should get harder, and I didn't test them.</li>
+<li><strong>One model, one client, default effort, English, 3 reps.</strong> Per-cell counts are small: 9 runs per ablation cell,
+  30 per size. I ran no significance tests. The effects are large (0/18 → 18/18, 6/9 → 0/9), but they come from one
+  pair of tools.</li>
+<li><strong>"Price text" is a bundle.</strong> The swapped and removed sentences carry the price, a free tier ("10 free/day"), and
+  x402 payment-challenge wording. I can't say which part does the work.</li>
+<li><strong>Built-in tools were off</strong> (<code>--tools ""</code>), so Claude Code's own WebFetch/WebSearch didn't compete. In normal use
+  they would, especially for families A and B.</li>
+<li><strong>Stub results.</strong> Canned answers shaped everything after the first call (fallbacks, call counts, final answers).
+  The first-pick grades don't depend on them, because the first call happens before any result arrives. The search
+  results are fictional but realistic; the sample run's placeholder links had caused artificial tool hopping.</li>
+<li><strong>Where the definitions come from.</strong> I used the 2026-12-26 re-scan of servers whose payload length and tool count
+  are unchanged since 2026-12-19. That's strong evidence, not proof, that the text is identical. Each stub exposes
+  1–5 of a server's tools, not its full list.</li>
+<li><strong>Usage numbers are coarse.</strong> Claude Code reports plan utilization in whole points, and the readings include my
+  own orchestration session on the same account. <code>total_cost_usd</code> is an API-equivalent figure; the account is on
+  Claude Pro.</li>
+<li><strong>One run hung after finishing.</strong> Its result event arrived normally after 5.1 s, but the CLI process didn't exit
+  for 28 minutes. That run is graded on its complete transcript (and noted in its <code>meta.json</code>). Since then, the
+  runner kills the process tree 20 s after the result.</li>
+</ul>
+<h2 id="s9-method"><a class="anchor" href="#s9-method" aria-hidden="true">#</a>9. Method</h2>
+<ul>
+<li><strong>Tool sets.</strong> Nested 3 ⊂ 10 ⊂ 30 ⊂ 100. The 100-tool set adds 25 curated near-collisions and 45 seeded-random
+  filler tools (seed <code>20261226</code>, one per server). Filler was filtered to exclude anything that reads pages, searches,
+  or touches domains. Each tool's source server and pre-registered role are in <code>tools.json</code>.</li>
+<li><strong>Tasks.</strong> 10 prompts, with expected and equivalent tools fixed in <code>tasks.json</code> before the sample run.</li>
+<li><strong>Command.</strong> <code>claude -p "&lt;prompt&gt;" --model claude-sonnet-5-5 --output-format stream-json --verbose --mcp-config &lt;cfg&gt; --strict-mcp-config --setting-sources "" --tools "" --allowedTools mcp__&lt;servers&gt; --permission-prompts none --disable-slash-commands --no-session-persistence --no-chrome</code>,
+  run from an empty temp folder (no CLAUDE.md, no skills, no hooks).</li>
+<li><strong>Run order.</strong> Priority order (ablation first), rep-major. Resumable: every run's raw output is saved as it
+  finishes. Usage guard: stop at +14 points on the 5-hour window or +3 on the 7-day window. It never triggered.</li>
+<li><strong>Grading.</strong> First tool call from the stream-json transcript, cross-checked against the stub log (165/165 agree).
+  Tokens come from the <code>result</code> event and the first assistant message.</li>
+</ul>
+<h2 id="s10-reproduce-it"><a class="anchor" href="#s10-reproduce-it" aria-hidden="true">#</a>10. Reproduce it</h2>
+<p>Harness, tool sets, tasks and raw runs: <a href="https://github.com/robortdog/frontierbuilder-mcp/tree/robortdog/field-test-007-mcp/field-tests/007-tool-selection"><code>frontierbuilder-mcp/field-tests/007-tool-selection/</code></a> (<a href="https://github.com/robortdog/frontierbuilder-mcp/pull/4">PR #4</a>).</p>
+<pre><code class="language-sh">python field-tests/007-tool-selection/build-toolsets.py   # tools.json from the audit data
+node field-tests/007-tool-selection/run-full.mjs          # resumable; ~25 min for 165 runs
+node field-tests/007-tool-selection/grade-full.mjs        # results-full.md / .csv
+</code></pre>
+<p>Raw transcripts, stub call logs and per-run usage readings are in <code>field-tests/007-tool-selection/runs-full/</code> and
+<code>usage-log.jsonl</code>.</p>
+      </div>
+    </article>
+    <p class="article-back"><a href="/field-tests/">← All field tests</a></p>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>Frontier Builder</strong>
+        <p class="muted small">Independent, hands-on, no sponsored rankings.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/">frontierbuilder.ai</a></li>
+        <li><a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a></li>
+        <li><a href="/feed.xml">RSS</a></li>
+        <li><a href="/llms.txt">/llms.txt</a></li>
+        <li><a href="https://x.com/fbuilder_ai" target="_blank" rel="noopener">X @fbuilder_ai</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/app.js?v=7c3e91b4" defer></script>
+<!--/email_off-->
+</body>
+</html>

@@ -24,7 +24,7 @@
   <meta name="twitter:title" content="Frontier Builder">
   <meta name="twitter:description" content="Hands-on AI Agent field tests, pain-point radar, and micro-tools you can actually use.">
   <meta name="twitter:image" content="https://frontierbuilder.ai/og-image.png">
-  <link rel="stylesheet" href="/styles.css?v=6d1f2a07">
+  <link rel="stylesheet" href="/styles.css?v=7c3e91b4">
 </head>
 <body>
 <!--email_off-->
@@ -124,6 +124,17 @@
       </div>
       <div class="grid">
         <article class="card card-link">
+          <a class="card-cover" href="/field-tests/007-mcp-tool-selection/" tabindex="-1" aria-hidden="true"><img src="/field-tests/007-mcp-tool-selection/images/cover.png" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
+          <p class="label"><span data-i18n="tests.a7.no">Field Test #007</span> · 2026-12-26</p>
+          <h3><a href="/field-tests/007-mcp-tool-selection/" data-i18n="tests.a7.title">Does Claude Code Pick the Wrong MCP Tool as the List Grows? 165 Runs, 3 to 100 Tools</a></h3>
+          <ul class="tags">
+            <li><span data-i18n="common.time">Time spent</span>: <b data-i18n="tests.a7.time">1 session + ~25 min of runs</b></li>
+            <li><span data-i18n="common.cost">Real cost</span>: <b data-i18n="tests.a7.cost">$1.65 API-equiv. (Pro plan usage)</b></li>
+            <li class="warn"><span data-i18n="common.pitfall">Key pitfall</span>: <b data-i18n="tests.a7.pit">a '$0.01 per call' line flips the pick (0/18 → 18/18)</b></li>
+          </ul>
+          <a class="more" href="/field-tests/007-mcp-tool-selection/" data-i18n="common.read">Read →</a>
+        </article>
+        <article class="card card-link">
           <a class="card-cover" href="/field-tests/006-mcp-drift-week-1/" tabindex="-1" aria-hidden="true"><img src="/field-tests/006-mcp-drift-week-1/images/cover.png" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
           <p class="label"><span data-i18n="tests.a6.no">Field Test #006</span> · 2026-12-26</p>
           <h3><a href="/field-tests/006-mcp-drift-week-1/" data-i18n="tests.a6.title">MCP Schema Drift, Week 1: 1 in 6 Open MCP Servers Changed Their Tools in 7 Days</a></h3>
@@ -144,17 +155,6 @@
             <li class="warn"><span data-i18n="common.pitfall">Key pitfall</span>: <b data-i18n="tests.a5.pit">baseline passed 11/11; easy tasks mostly measure overhead</b></li>
           </ul>
           <a class="more" href="/field-tests/005-boris-cherny-claude-code-workflow/" data-i18n="common.read">Read →</a>
-        </article>
-        <article class="card card-link">
-          <a class="card-cover" href="/field-tests/004-ten-mcp-servers/" tabindex="-1" aria-hidden="true"><img src="/field-tests/004-ten-mcp-servers/images/cover.png" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
-          <p class="label"><span data-i18n="tests.a4.no">Field Test #004</span> · 2026-12-25</p>
-          <h3><a href="/field-tests/004-ten-mcp-servers/" data-i18n="tests.a4.title">What Happens When an Agent Loads 10 MCP Servers at Once</a></h3>
-          <ul class="tags">
-            <li><span data-i18n="common.time">Time spent</span>: <b data-i18n="tests.a4.time">~1 session, offline</b></li>
-            <li><span data-i18n="common.cost">Real cost</span>: <b data-i18n="tests.a4.cost">$0 (no new requests)</b></li>
-            <li class="warn"><span data-i18n="common.pitfall">Key pitfall</span>: <b data-i18n="tests.a4.pit">clone servers inflate collisions 32% → 49%</b></li>
-          </ul>
-          <a class="more" href="/field-tests/004-ten-mcp-servers/" data-i18n="common.read">Read →</a>
         </article>
       </div>
       <p class="section-more"><a href="/field-tests/" data-i18n="tests.all">All field tests →</a></p>
@@ -224,7 +224,7 @@
     </div>
   </footer>
 
-  <script src="/app.js?v=6d1f2a07" defer></script>
+  <script src="/app.js?v=7c3e91b4" defer></script>
 <!--/email_off-->
 </body>
 </html>
