@@ -53,11 +53,18 @@ body:
         - No per-task cost visibility
     validations:
       required: true
-  - type: textarea
-    id: tool_idea
+  - type: input
+    id: source_url
     attributes:
-      label: Tool idea · 工具点子 (tool_idea)
-      description: Optional. What micro-tool would fix it? · 可选：什么小工具能解决？
+      label: Evidence link · 证据链接 (source_url)
+      description: A link that shows the pitfall (GitHub issue, changelog, docs, a public report with numbers or an error). Product Hunt pages don't count. · 能证明这个坑的链接，Product Hunt 页面不算。
+    validations:
+      required: true
+  - type: textarea
+    id: workaround
+    attributes:
+      label: Workaround · 绕行办法 (workaround)
+      description: Optional. How did you get around it? · 可选：你是怎么绕过去的？
   - type: input
     id: source
     attributes:

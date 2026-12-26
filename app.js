@@ -106,7 +106,7 @@
       'common.copied': 'Copied',
       'common.download': 'Download',
       'radar.title': 'Pain-Point Radar',
-      'radar.desc': 'AI products we track, what hurts when using them, and the tool that could fix it.',
+      'radar.desc': 'Reported pitfalls of AI tools, each with a source you can open, and a workaround.',
       'radar.search': 'Search name, pain point, idea…',
       'radar.all': 'All',
       'radar.loading': 'Loading radar…',
@@ -115,7 +115,9 @@
       'radar.count': '{n} of {total} entries',
       'radar.pricing': 'Pricing',
       'radar.pains': 'Pain points',
-      'radar.idea': 'Tool idea',
+      'radar.workaround': 'Workaround',
+      'radar.source': 'Source',
+      'radar.evidence': 'evidence',
       'radar.example': 'example',
       'footer.note': 'Independent, hands-on, no sponsored rankings.'
     },
@@ -196,7 +198,7 @@
       'common.copied': '已复制',
       'common.download': '下载',
       'radar.title': '痛点雷达',
-      'radar.desc': '我们追踪的 AI 产品、用起来哪里痛，以及能解决它的工具点子。',
+      'radar.desc': 'AI 工具真实踩过的坑，每条都附可打开的来源和绕行办法。',
       'radar.search': '搜索名称、痛点、点子…',
       'radar.all': '全部',
       'radar.loading': '雷达加载中…',
@@ -205,7 +207,9 @@
       'radar.count': '共 {total} 条，显示 {n} 条',
       'radar.pricing': '定价',
       'radar.pains': '痛点',
-      'radar.idea': '工具点子',
+      'radar.workaround': '绕行办法',
+      'radar.source': '来源',
+      'radar.evidence': '证据',
       'radar.example': '示例',
       'footer.note': '独立、亲测、无付费排名。'
     }
@@ -327,7 +331,7 @@
 
   function matches(item, q) {
     if (!q) return true;
-    var hay = [item.name, item.category, item.pricing, item.tool_idea, item.source]
+    var hay = [item.name, item.category, item.pricing, item.workaround, item.source, item.evidence]
       .concat(asList(item.pain_points)).join(' ').toLowerCase();
     return q.split(/\s+/).every(function (w) { return hay.indexOf(w) !== -1; });
   }
@@ -354,7 +358,7 @@
     var meta = el('div', { 'class': 'radar-meta' }, [
       item.category ? el('span', { 'class': 'pill cat', text: item.category }) : null,
       item.date ? el('span', { 'class': 'pill', text: item.date }) : null,
-      item.source ? el('span', { 'class': 'pill', text: item.source }) : null,
+      item.evidence ? el('span', { 'class': 'pill', text: t('radar.evidence') + ': ' + item.evidence }) : null,
       item.status === 'example' ? el('span', { 'class': 'pill ex', text: t('radar.example') })
         : (item.status ? el('span', { 'class': 'pill', text: item.status }) : null)
     ]);
@@ -364,11 +368,13 @@
     ]);
     var col2 = el('div', null, [
       el('p', { 'class': 'label', text: t('radar.pains') }),
-      el('ul', null, asList(item.pain_points).map(function (p) { return el('li', { text: p }); }))
+      el('ul', null, asList(item.pain_points).map(function (p) { return el('li', { text: p }); })),
+      item.source ? el('p', { 'class': 'price' }, [el('span', { text: t('radar.source') + ': ' }),
+        safeUrl(item.source_url) ? el('a', { href: safeUrl(item.source_url), target: '_blank', rel: 'noopener nofollow', text: item.source }) : el('span', { text: item.source })]) : null
     ]);
     var col3 = el('div', null, [
-      el('p', { 'class': 'label', text: t('radar.idea') }),
-      el('p', { 'class': 'idea', text: item.tool_idea || '—' })
+      el('p', { 'class': 'label', text: t('radar.workaround') }),
+      el('p', { 'class': 'idea', text: item.workaround || '—' })
     ]);
     return el('li', { 'class': 'radar-item' }, [col1, col2, col3]);
   }

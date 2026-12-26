@@ -1,0 +1,24 @@
+# Validates data/radar.json on every PR / push that touches it, so a bad entry
+# (broken JSON, duplicate id, Title Case category) never reaches the site or the
+# frontierbuilder MCP. No secrets needed.
+name: Radar check
+
+on:
+  pull_request:
+    paths: ['data/radar.json', 'scripts/validate-radar.mjs']
+  push:
+    branches: [main]
+    paths: ['data/radar.json', 'scripts/validate-radar.mjs']
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/validate-radar.mjs data/radar.json
