@@ -8,6 +8,14 @@
     <language>en</language>
     <lastBuildDate>Sun, 27 Dec 2026 12:00:00 GMT</lastBuildDate>
     <item>
+      <title>Quick test: Did Bun 1.5's AOT Compiler Really Cut Claude Code's Memory and CPU by 40%? (Windows)</title>
+      <link>https://frontierbuilder.ai/field-tests/quick-bun-claude-code/</link>
+      <guid isPermaLink="true">https://frontierbuilder.ai/field-tests/quick-bun-claude-code/</guid>
+      <pubDate>Sat, 26 Dec 2026 15:20:00 GMT</pubDate>
+      <description>Bun 1.5 says its AOT compiler cut Claude Code's memory and CPU by 40%. On Windows, Claude Code 2.1.337 (JIT) vs 2.1.339 (AOT): peak RSS -39% to -41%, CPU -37% to -47%, --help startup -36%, binary -22%. The claim holds for short sessions; long sessions were not tested, and the builds are adjacent releases, not a pure A/B.</description>
+      <enclosure url="https://frontierbuilder.ai/field-tests/quick-bun-claude-code/images/cover.png" length="243724" type="image/png"/>
+    </item>
+    <item>
       <title>How Do MCP Servers Ask for Your Keys? 1,001 Remote Servers, 106,893 Registry Entries</title>
       <link>https://frontierbuilder.ai/field-tests/008-mcp-credentials/</link>
       <guid isPermaLink="true">https://frontierbuilder.ai/field-tests/008-mcp-credentials/</guid>

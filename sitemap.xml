@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://frontierbuilder.ai/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://frontierbuilder.ai/field-tests/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://frontierbuilder.ai/field-tests/quick-bun-claude-code/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://frontierbuilder.ai/field-tests/008-mcp-credentials/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://frontierbuilder.ai/field-tests/007-mcp-tool-selection/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://frontierbuilder.ai/field-tests/006-mcp-drift-week-1/</loc><lastmod>2026-12-26</lastmod></url>
