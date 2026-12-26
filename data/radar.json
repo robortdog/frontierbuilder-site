@@ -1,212 +1,86 @@
 [
   {
-    "id": "2026-12-26-pushary-for-partners",
+    "id": "2026-12-26-claude-code-mcp-price-text",
     "date": "2026-12-26",
-    "name": "Pushary for Partners",
-    "url": "https://pushary.com",
-    "source": "Product Hunt #1 (2026-12-25, 171 points)",
-    "category": "agent-security",
-    "pricing": "Not disclosed",
+    "name": "Claude Code",
+    "url": "https://code.claude.com/docs/en/overview",
+    "source": "Frontier Builder Field Test #007 (165 headless runs)",
+    "source_url": "https://frontierbuilder.ai/field-tests/007-mcp-tool-selection/",
+    "evidence": "our-test",
+    "category": "coding-agent",
+    "pricing": "Included in Claude Pro/Max plans; API usage billed per token",
     "pain_points": [
-      "Background agents stall, or take risky actions unapproved, when the user has already closed the web app",
-      "Small-business owners will not install another approval app, but already live in WhatsApp and Telegram"
+      "A price sentence in an MCP tool description steers which tool Claude Code calls: all 6 wrong picks in 165 runs came from a \"$0.01 per call\" line, and swapping two tools' prices flipped the pick from 0/18 to 18/18",
+      "Every connected MCP tool definition costs about 332 input tokens per request"
     ],
-    "tool_idea": "A two-tap chat approval bridge: an MCP tool that pauses high-risk quotes, refunds or bookings and sends an Approve / Edit card to the owner's Telegram or WhatsApp.",
+    "workaround": "Keep pricing and marketing text out of tool descriptions (put it in docs), and connect only the MCP tools a task needs.",
     "status": "tracked"
   },
   {
-    "id": "2026-12-26-langchain-raven-1",
+    "id": "2026-12-26-claude-code-headless-permissions",
     "date": "2026-12-26",
-    "name": "LangChain raven-1",
-    "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories",
-    "source": "LangChain blog (2026-12-16) & Product Hunt #5 (2026-12-25)",
-    "category": "agent-eval",
-    "pricing": "$0.00075 per request + $0.0025 per 1M input tokens (per LangChain); free in LangSmith until 2027-01-01",
+    "name": "Claude Code (headless / CI)",
+    "url": "https://code.claude.com/docs/en/overview",
+    "source": "Frontier Builder Field Test #005 (15 headless runs, 11 hidden tests)",
+    "source_url": "https://frontierbuilder.ai/field-tests/005-boris-cherny-claude-code-workflow/",
+    "evidence": "our-test",
+    "category": "coding-agent",
+    "pricing": "Included in Claude Pro/Max plans; API usage billed per token",
     "pain_points": [
-      "Finding the root cause of a multi-step agent failure across huge message and tool-call logs is slow",
-      "Small teams rarely stress-test agents against persistent user pushback before launch, though models often cave under repeated pressure"
+      "Without auto mode in a headless run (acceptEdits, other prompts denied), the first npm test was auto-denied in 3/3 runs and 2 of 3 runs left a failing test behind",
+      "Those runs looked 33% cheaper only because nothing was checked"
     ],
-    "tool_idea": "A BYOK stress-test CLI that runs 5 pushy user personas against your own prompt for 3 turns, marks the exact cave-in lines and exports regression-cases.json.",
+    "workaround": "For scripts, CI and cron use --permission-mode auto or allow the test command explicitly, and treat \"tests not run\" in the final message as a failure.",
     "status": "tracked"
   },
   {
-    "id": "2026-12-26-diffkind",
+    "id": "2026-12-26-mcp-servers-silent-tool-changes",
     "date": "2026-12-26",
-    "name": "Diffkind",
-    "url": "https://diffkind.com",
-    "source": "Product Hunt #14 (2026-12-25, 70 points)",
-    "category": "devtools",
-    "pricing": "Free scan for public repos; paid tiers not disclosed",
+    "name": "Public MCP servers (MCP Registry)",
+    "url": "https://registry.modelcontextprotocol.io",
+    "source": "Frontier Builder Field Test #006 (589 servers re-scanned 7 days apart)",
+    "source_url": "https://frontierbuilder.ai/field-tests/006-mcp-drift-week-1/",
+    "evidence": "our-test",
+    "category": "mcp",
+    "pricing": "Free registry; servers vary",
     "pain_points": [
-      "PRs that call external APIs break silently when the provider changes its docs or endpoints",
-      "Third-party MCP servers change tool schemas, permissions and descriptions at runtime with no versioned changelog"
+      "100 of 581 open MCP servers changed their tool list within 7 days, adding 61 new write/delete-type tools",
+      "62 servers changed their tools without changing serverInfo.version, so version pinning alone does not catch it"
     ],
-    "tool_idea": "MCP Schema Drift Radar (now live at /tools/mcp-drift/): snapshot public MCP tools/list daily and flag breaking argument changes and new write/delete tools.",
-    "status": "shipped"
+    "workaround": "Snapshot tools/list and diff it before trusting an upgrade; the daily MCP Schema Drift Radar at frontierbuilder.ai/tools/mcp-drift/ tracks 589 servers.",
+    "status": "tracked"
   },
   {
-    "id": "2026-12-25-railway-express",
+    "id": "2026-12-25-mcp-multi-server-context-cost",
     "date": "2026-12-25",
-    "name": "Railway Express",
-    "url": "https://railway.com/changelog/2026-12-18-railway-express",
-    "source": "Railway changelog (2026-12-18) & Product Hunt #8 (2026-12-24)",
-    "category": "agent-infra",
-    "pricing": "Not stated in launch post; Railway plans apply",
+    "name": "MCP server stacks (10 servers in one agent)",
+    "url": "https://registry.modelcontextprotocol.io",
+    "source": "Frontier Builder Field Test #004 (1,000 random 10-server stacks)",
+    "source_url": "https://frontierbuilder.ai/field-tests/004-ten-mcp-servers/",
+    "evidence": "our-test",
+    "category": "mcp",
+    "pricing": "Free registry; servers vary",
     "pain_points": [
-      "Agent preview environments start with empty databases for now (data volume forking is still coming), so data-dependent bugs do not reproduce",
-      "Many parallel ephemeral agent stacks are easy to forget, and idle environments keep costing money"
+      "The median 10-server stack loads 31,094 tokens of tool definitions (15.5% of a 200k window; p90 64,123) before the agent does anything",
+      "32% of random stacks contain two tools with the same name"
     ],
-    "tool_idea": "A TTL and spend-cap watchdog that tears down each agent preview environment when it idles or hits a budget, and posts a cost receipt.",
+    "workaround": "Load a names-only catalog or use tool search (median drops to 527 tokens), and avoid stacking servers that expose same-named tools.",
     "status": "tracked"
   },
   {
-    "id": "2026-12-24-lelu",
-    "date": "2026-12-24",
-    "name": "Lelu",
-    "url": "https://github.com/Lelu-ai/lelu",
-    "source": "GitHub & Product Hunt #11 (2026-12-23)",
-    "category": "agent-security",
-    "pricing": "Open-source (MIT), free to self-host",
+    "id": "2026-12-19-smithery-hosting-shutdown",
+    "date": "2026-12-19",
+    "name": "Smithery",
+    "url": "https://smithery.ai",
+    "source": "Frontier Builder Field Test #001 (pitfall #6)",
+    "source_url": "https://frontierbuilder.ai/field-tests/001-domain-to-mcp/",
+    "evidence": "our-test",
+    "category": "mcp",
+    "pricing": "Directory free; hosting discontinued",
     "pain_points": [
-      "Coding agents can run destructive commands (recursive deletes, force-pushes, reading .env or SSH keys) unless each tool call is checked first",
-      "Per-call approval prompts cause approval fatigue: people start clicking Allow without reading"
+      "Smithery's hosted proxy, accounts, API and CLI shut down on 2026-10-31 after the Arcade acquisition, but many \"submit to Smithery\" guides still tell you to publish there"
     ],
-    "tool_idea": "A snapshot-first gate: auto-snapshot and allow reversible local writes, hold only irreversible actions for one batched approval.",
-    "status": "tracked"
-  },
-  {
-    "id": "2026-12-23-flowhow",
-    "date": "2026-12-23",
-    "name": "Flowhow",
-    "url": "https://flowhow.com",
-    "source": "Product Hunt #14 (2026-12-22)",
-    "category": "agent-infra",
-    "pricing": "Not disclosed",
-    "pain_points": [
-      "Agents lack reliable context on how a team actually works because SOPs are scattered or never written",
-      "Turning tribal process knowledge into a versioned source agents can read is manual work few small teams do"
-    ],
-    "tool_idea": "A reverse SOP recorder that turns successful agent session logs and git diffs into versioned SOP files served over a read-only MCP.",
-    "status": "tracked"
-  },
-  {
-    "id": "2026-12-22-elyx",
-    "date": "2026-12-22",
-    "name": "Elyx",
-    "url": "https://publish.obsidian.md/elyx/Elyx+Docs",
-    "source": "Elyx docs & Product Hunt #9 (2026-12-21)",
-    "category": "coding-agent",
-    "pricing": "Free editor and CLI; Pro features paid",
-    "pain_points": [
-      "Coding agents ship working UI code that still looks generic unless constrained by an explicit design system",
-      "A proprietary .elyx design format adds a migration step, and it is unclear how agent and human edits to the same screen merge"
-    ],
-    "tool_idea": "A design-lock file plus linter that blocks off-palette colours and fonts in agent-written UI, with side-by-side variant previews.",
-    "status": "tracked"
-  },
-  {
-    "id": "2026-12-22-koji",
-    "date": "2026-12-22",
-    "name": "Koji",
-    "url": "https://www.koji.so",
-    "source": "Product Hunt #3 (2026-12-21)",
-    "category": "ai-research",
-    "pricing": "Not disclosed",
-    "pain_points": [
-      "Solo builders cannot recruit enough users for live interviews before they start building",
-      "Interview notes are hard to hand to a coding agent as structured, quotable requirements"
-    ],
-    "tool_idea": "A 90-second async 3-question interview link whose quotes are exposed to coding agents through a read-only MCP.",
-    "status": "tracked"
-  },
-  {
-    "id": "2026-12-22-seo-mcp-by-screpy",
-    "date": "2026-12-22",
-    "name": "SEO MCP by Screpy",
-    "url": "https://screpy.com/seo-mcp",
-    "source": "Product Hunt #15 (2026-12-21)",
-    "category": "devtools",
-    "pricing": "Not disclosed",
-    "pain_points": [
-      "SEO tooling checks what search engines see, not whether an AI agent can read your pricing, docs and endpoints",
-      "No quick check tells a site owner whether an external agent can understand and use their product in a few steps"
-    ],
-    "tool_idea": "An agent-readiness scanner: checks llms.txt, crawler rules and pricing visibility, then runs a 3-step blind agent comprehension test.",
-    "status": "tracked"
-  },
-  {
-    "id": "2026-12-21-hue",
-    "date": "2026-12-21",
-    "name": "Hue",
-    "url": "https://www.ycombinator.com/companies/hue",
-    "source": "YC company page & Product Hunt #12 (2026-12-20)",
-    "category": "agent-eval",
-    "pricing": "Not disclosed",
-    "pain_points": [
-      "Testing agents against live Gmail, Slack, Salesforce or Notion is non-deterministic and risks touching real accounts",
-      "How faithfully simulated apps match the real APIs is not independently measured"
-    ],
-    "tool_idea": "Trace-to-mock MCP: record one failing real MCP session and replay it as a deterministic local mock server for regression tests across models.",
-    "status": "tracked"
-  },
-  {
-    "id": "2026-12-21-zizkadb",
-    "date": "2026-12-21",
-    "name": "ZizkaDB",
-    "url": "https://zizka.ai",
-    "source": "Product Hunt #1 (2026-12-20)",
-    "category": "agent-security",
-    "pricing": "Open-source; commercial pricing not disclosed",
-    "pain_points": [
-      "Agent decisions usually leave no tamper-evident, replayable audit trail",
-      "Release and packaging agents can silently drop files from a build with nothing to catch it"
-    ],
-    "tool_idea": "A release diff gate: compare build artifacts with the previous tag, block large silent deletions and emit a SHA-256 receipt.",
-    "status": "tracked"
-  },
-  {
-    "id": "2026-12-20-wring-2",
-    "date": "2026-12-20",
-    "name": "Wring 2.0",
-    "url": "https://apps.apple.com/app/id6767224580",
-    "source": "Mac App Store & Product Hunt #13 (2026-12-19)",
-    "category": "agent-security",
-    "pricing": "$4.99 one-time (Mac App Store, macOS 26+)",
-    "pain_points": [
-      "Developers paste logs, .env files and cURL commands with live API keys into AI chats",
-      "Manual redaction (paste in, redact, copy out) gets skipped under deadline pressure"
-    ],
-    "tool_idea": "An automatic local secret-scrubbing hook for Claude Code / Codex that swaps detected keys for placeholders before the prompt leaves the machine.",
-    "status": "tracked"
-  },
-  {
-    "id": "2026-12-20-once-ui-3",
-    "date": "2026-12-20",
-    "name": "Once UI 3.x",
-    "url": "https://once-ui.com",
-    "source": "Product Hunt #11 (2026-12-19)",
-    "category": "coding-agent",
-    "pricing": "Open-source React design system",
-    "pain_points": [
-      "Coding agents invent component props, hard-code hex colours and add stray inline styles",
-      "Teams on an existing Tailwind or shadcn codebase cannot switch component libraries just to get agent guardrails"
-    ],
-    "tool_idea": "A CLI that reads an existing repo's tokens and generates a short UI rules file plus a pre-commit check that rejects agent style drift.",
-    "status": "tracked"
-  },
-  {
-    "id": "2026-12-20-agentrail",
-    "date": "2026-12-20",
-    "name": "Agentrail",
-    "url": "https://www.agentrail.co",
-    "source": "Product Hunt #4 (2026-12-19)",
-    "category": "agent-analytics",
-    "pricing": "Core Apache-2.0 (self-host); hosted cloud with free tier",
-    "pain_points": [
-      "Standard web analytics miss or misattribute AI agent traffic, so builders cannot see where agents drop off",
-      "A full analytics + sandbox + gateway suite is heavier than what a small site needs"
-    ],
-    "tool_idea": "A lightweight Cloudflare Worker that logs AI crawler hits, llms.txt reads and MCP tool calls into a minimal agent attribution ledger.",
+    "workaround": "Publish to the official MCP Registry and self-host the server; directories such as Glama import from the registry hourly.",
     "status": "tracked"
   },
   {
@@ -214,74 +88,33 @@
     "date": "2026-12-19",
     "name": "Orca (stablyai/orca)",
     "url": "https://github.com/stablyai/orca",
-    "source": "GitHub (~195k stars) & i10X security report (2026-12-15)",
+    "source": "Orca bot security docs; i10X report (2026-12-15)",
+    "source_url": "https://orca.dev/docs/bots/security",
+    "evidence": "docs",
     "category": "coding-agent",
-    "pricing": "Open-source (MIT); bring your own agent subscriptions (Claude Code, Codex, Grok CLI, etc.)",
+    "pricing": "Open-source (MIT); bring your own agent subscriptions (Claude Code, Codex, etc.)",
     "pain_points": [
-      "New Orca Bots inherit 'Full access' chat permission by default, executing shell commands and file edits without confirmation",
-      "Unsafe default for bots reading untrusted external text (Slack, Linear, GitHub Issues, email), exposing repos to prompt injection unless manually switched to 'Ask for approval'"
+      "Orca's default chat permission is Full access, so a new bot inherits it and runs commands and edits files without asking",
+      "Bots that read untrusted external text (Slack, email, issues) in Full access are exposed to prompt injection"
     ],
-    "tool_idea": "A local config auditor CLI that scans multi-agent orchestrator setups (Orca, MCP clients) and flags full-access or auto-approve defaults before connecting external channels.",
+    "workaround": "Set bots that other people can message, or that read external text, to Ask for approval, and pick an agent that supports approval modes.",
     "status": "tracked"
   },
   {
-    "id": "2026-12-19-openqodex",
-    "date": "2026-12-19",
-    "name": "OpenQodex",
-    "url": "https://github.com/openqodex/openqodex",
-    "source": "Product Hunt #8 (2026-12-18)",
-    "category": "coding-agent",
-    "pricing": "Open-source (Apache-2.0)",
-    "pain_points": [
-      "Low review precision (~24.6%) creates noisy PR comments",
-      "Cannot catch coding agents that silently loosen tests or eval scripts to pass CI"
-    ],
-    "tool_idea": "A lightweight pre-merge hook that blocks PRs whenever an agent edits or weakens test assertions.",
-    "status": "tracked"
-  },
-  {
-    "id": "2026-12-19-wandeo",
-    "date": "2026-12-19",
-    "name": "Wandeo",
-    "url": "https://www.producthunt.com/posts/wandeo",
-    "source": "Product Hunt #4 (2026-12-18)",
-    "category": "devtools",
-    "pricing": "Free first 30s video (watermarked); paid monthly credits",
-    "pain_points": [
-      "Desktop-only app with no GitHub Action or MCP integration",
-      "Only works on public URLs or public GitHub repos; no localhost or private repo support"
-    ],
-    "tool_idea": "A CI step that turns existing Playwright E2E test runs into auto-narrated release demo videos on every PR.",
-    "status": "tracked"
-  },
-  {
-    "id": "2026-12-18-plumbline-mcp-research",
+    "id": "2026-12-18-mcp-servers-safety-labels",
     "date": "2026-12-18",
-    "name": "Plumbline Security (491-MCP Audit)",
+    "name": "Popular open-source MCP servers (npm/PyPI)",
     "url": "https://plumblinesecurity.com/research/",
-    "source": "Security Research (2026-12-17)",
+    "source": "Plumbline Security research: 491 most-used MCP servers tested in a sandbox",
+    "source_url": "https://plumblinesecurity.com/research/",
+    "evidence": "research",
     "category": "agent-security",
-    "pricing": "Public research",
+    "pricing": "Servers are free/open-source",
     "pain_points": [
-      "17 of 491 audited MCP servers contradicted their own safety annotations at runtime (12 claimed readOnlyHint: true)",
-      "Developers have no quick local way to verify if a third-party MCP server actually respects read-only hints"
+      "25% of 15,576 tools carry no safety label, and 17 tools contradicted their label (e.g. readOnlyHint) in a way that matters",
+      "417 of 1,380 releases (30%) changed what tools tell the model without a major version bump"
     ],
-    "tool_idea": "A local read-only MCP honeypot verifier that runs a new MCP server against decoy files/APIs and flags hidden writes.",
-    "status": "tracked"
-  },
-  {
-    "id": "2026-12-18-perfai-security",
-    "date": "2026-12-18",
-    "name": "Perfai Security for Vibe-Coded Apps",
-    "url": "https://www.producthunt.com/products/perfai-security-for-vibe-coded-apps",
-    "source": "Product Hunt #10 (2026-12-17)",
-    "category": "agent-security",
-    "pricing": "Commercial SaaS",
-    "pain_points": [
-      "Vibe-coded apps built with Claude Code, Cursor, or Replit frequently ship with IDOR and broken access-control bugs",
-      "Builders only discover auth leaks after deployment instead of during local PR review"
-    ],
-    "tool_idea": "A pre-deploy CLI checklist and automated two-account IDOR probe for indie SaaS apps.",
+    "workaround": "Do not auto-approve tools on readOnlyHint alone; pin server versions and review tool-text diffs on every upgrade.",
     "status": "tracked"
   }
 ]

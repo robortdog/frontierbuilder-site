@@ -4,11 +4,18 @@
 // snapshot if it is invalid, so run this on every change:
 //   node scripts/validate-radar.mjs [path]
 // Exit code 0 = ok, 1 = problems (listed on stderr).
+//
+// Each entry is a reported pitfall of an existing AI tool, backed by a source you can open.
+// `evidence` says what kind of source it is. There is no `tool_idea` field: ideas stay out of the radar.
 import { readFileSync } from 'node:fs';
 
 const path = process.argv[2] || 'data/radar.json';
-const STATUSES = new Set(['example', 'new', 'tracking', 'tracked', 'building', 'shipped']);
-const REQUIRED = ['id', 'date', 'name', 'url', 'source', 'category', 'pricing', 'pain_points', 'tool_idea', 'status'];
+const STATUSES = new Set(['new', 'tracking', 'tracked', 'building', 'shipped']);
+const EVIDENCE = new Set(['issue', 'changelog', 'docs', 'user-report', 'research', 'our-test']);
+const REQUIRED = ['id', 'date', 'name', 'url', 'source', 'source_url', 'evidence', 'category',
+  'pricing', 'pain_points', 'workaround', 'status'];
+const STRINGS = REQUIRED.filter((k) => k !== 'pain_points');
+const HTTPS = /^https:\/\/\S+$/;
 const errors = [];
 
 let data;
@@ -29,7 +36,7 @@ data.forEach((r, i) => {
   if (!r || typeof r !== 'object' || Array.isArray(r)) { errors.push(`${at}: not an object`); return; }
   for (const k of REQUIRED) if (!(k in r)) errors.push(`${at}: missing "${k}"`);
   for (const k of Object.keys(r)) if (!REQUIRED.includes(k)) errors.push(`${at}: unknown field "${k}"`);
-  for (const k of ['id', 'date', 'name', 'url', 'source', 'category', 'pricing', 'tool_idea', 'status']) {
+  for (const k of STRINGS) {
     if (k in r && (typeof r[k] !== 'string' || !r[k].trim())) errors.push(`${at}: "${k}" must be a non-empty string`);
   }
   if (typeof r.id === 'string') {
@@ -39,7 +46,15 @@ data.forEach((r, i) => {
   if (typeof r.date === 'string' && (!/^\d{4}-\d{2}-\d{2}$/.test(r.date) || isNaN(Date.parse(r.date)))) {
     errors.push(`${at}: "date" must be YYYY-MM-DD`);
   }
-  if (typeof r.url === 'string' && !/^https:\/\/\S+$/.test(r.url)) errors.push(`${at}: "url" must be an https URL`);
+  for (const k of ['url', 'source_url']) {
+    if (typeof r[k] === 'string' && !HTTPS.test(r[k])) errors.push(`${at}: "${k}" must be an https URL`);
+  }
+  if (typeof r.source_url === 'string' && /producthunt\.com/i.test(r.source_url)) {
+    errors.push(`${at}: "source_url" cannot be a Product Hunt page; link the issue, changelog, docs, report or field test`);
+  }
+  if (typeof r.evidence === 'string' && !EVIDENCE.has(r.evidence)) {
+    errors.push(`${at}: "evidence" must be one of ${[...EVIDENCE].join(', ')}`);
+  }
   // Categories become filter chips on the site; keep them kebab-case so they stay consistent.
   if (typeof r.category === 'string' && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(r.category)) {
     errors.push(`${at}: "category" must be kebab-case (e.g. "coding-agent"), got "${r.category}"`);
@@ -48,11 +63,12 @@ data.forEach((r, i) => {
     errors.push(`${at}: "status" must be one of ${[...STATUSES].join(', ')}`);
   }
   if ('pain_points' in r) {
-    if (!Array.isArray(r.pain_points) || r.pain_points.length === 0 ||
+    if (!Array.isArray(r.pain_points) || r.pain_points.length === 0 || r.pain_points.length > 3 ||
         r.pain_points.some((p) => typeof p !== 'string' || !p.trim())) {
-      errors.push(`${at}: "pain_points" must be a non-empty array of strings`);
+      errors.push(`${at}: "pain_points" must be an array of 1-3 non-empty strings`);
     }
   }
+  if (/[^\x00-\x7F]/.test(JSON.stringify(r))) errors.push(`${at}: use English / ASCII text only`);
 });
 
 if (errors.length) {

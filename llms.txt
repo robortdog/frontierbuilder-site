@@ -2,7 +2,7 @@
 
 > Frontier Builder (https://frontierbuilder.ai) publishes hands-on AI Agent field tests, a pain-point radar of AI products, and small micro-tools built from those pain points. Content is bilingual (English / 中文). Contact: hi@frontierbuilder.ai, X: [@fbuilder_ai](https://x.com/fbuilder_ai).
 
-Frontier Builder is an independent site. Field tests report real time spent, real cost, and the key pitfall hit while using an AI agent or product. The Pain-Point Radar is a machine-readable JSON list of tracked products. Entries with `"status": "example"` are placeholders, not real findings.
+Frontier Builder is an independent site. Field tests report real time spent, real cost, and the key pitfall hit while using an AI agent or product. The Pain-Point Radar is a machine-readable JSON list of reported pitfalls of existing AI tools; every entry links the source that shows the pitfall and names the evidence type.
 
 ## Site
 
@@ -46,12 +46,14 @@ Frontier Builder is an independent site. Field tests report real time spent, rea
   - `date` (string, YYYY-MM-DD): date the entry was added or last reviewed
   - `name` (string): product or tool name
   - `url` (string): product homepage
-  - `source` (string): where the signal came from (hands-on test, user submission, community thread, ...)
+  - `source` (string): short description of the evidence
+  - `source_url` (string): link that shows the pitfall (issue, changelog, docs, user report, research, or a Frontier Builder field test)
+  - `evidence` (string): `issue`, `changelog`, `docs`, `user-report`, `research`, or `our-test`
   - `category` (string): kebab-case category, e.g. `coding-agent`, `browser-agent`, `devtools`
   - `pricing` (string): pricing summary as observed on `date`
-  - `pain_points` (array of strings): concrete problems users hit
-  - `tool_idea` (string): a micro-tool that could relieve the pain points
-  - `status` (string): `example`, `new`, `tracked`, `tracking`, `building`, or `shipped`
+  - `pain_points` (array of 1-3 strings): concrete, reported problems
+  - `workaround` (string): workaround or alternative
+  - `status` (string): `new`, `tracked`, `tracking`, `building`, or `shipped`
 
 ## MCP server (for AI agents)
 

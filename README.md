@@ -38,34 +38,42 @@ Edit the `CONFIG` object at the top of `app.js`:
 
 ## Add a radar entry
 
-Append an object to the array in `data/radar.json`. Use exactly these fields:
+A radar entry is a **reported pitfall of an existing AI tool** (cost surprise, silent failure, breaking change, limit, security/permission gotcha, misleading claim), not a launch summary and not our own idea. Rules (owner, 2026-12-26):
+
+1. Each pitfall needs a source link that opens and shows it: a GitHub issue/discussion, an official changelog/docs/status page, a public user report with specifics (numbers, error, repro), research with a method, or our own Field Tests on frontierbuilder.ai. Product Hunt pages and launch blurbs alone do not count.
+2. Record the evidence type and, where possible, a workaround or alternative.
+3. No tool ideas; no speculative pain points. Brand-new launches with no real user reports do not go in.
+4. English only, kebab-case categories, no revenue/money content. Fewer, solid entries beat many weak ones.
+
+Prepend an object to the array in `data/radar.json` with exactly these fields:
 
 ```json
 {
-  "id": "coding-agent-foo-2026-12",
-  "date": "2026-12-19",
+  "id": "2026-12-26-foo-agent-silent-retry",
+  "date": "2026-12-26",
   "name": "Foo Agent",
   "url": "https://foo.example",
-  "source": "hands-on test",
+  "source": "GitHub issue #123 (12 reports)",
+  "source_url": "https://github.com/foo/agent/issues/123",
+  "evidence": "issue",
   "category": "coding-agent",
   "pricing": "Free tier, Pro $20/mo",
-  "pain_points": ["Loses context on large repos", "No per-task cost visibility"],
-  "tool_idea": "Per-task cost meter",
-  "status": "tracking"
+  "pain_points": ["Retries failed tool calls silently and bills each retry"],
+  "workaround": "Set max_retries=0 and retry in your own code",
+  "status": "tracked"
 }
 ```
 
 - `id` must be unique; `date` is `YYYY-MM-DD` (list is sorted newest first).
-- `category` is a kebab-case string; new categories automatically appear as filter chips.
-- `status`: `example`, `new`, `tracking`, `building`, `shipped`. Remove the three `example` entries once you have real data.
-- `status` `tracked` is also accepted (used by the live entries).
-- Validate before pushing: `node scripts/validate-radar.mjs` (JSON, required fields, unique ids, `YYYY-MM-DD` dates, kebab-case categories). The `Radar check` GitHub Action runs the same script on every PR and push that touches `data/radar.json`.
+- `url` is the tool's own page; `source_url` is where the pitfall is shown (never a Product Hunt page).
+- `evidence`: `issue`, `changelog`, `docs`, `user-report`, `research`, `our-test`.
+- `pain_points`: 1-3 strings. `category` is kebab-case; new categories automatically appear as filter chips.
+- `status`: `new`, `tracking`, `tracked`, `building`, `shipped`.
+- Validate before pushing: `node scripts/validate-radar.mjs`. The `Radar check` GitHub Action runs the same script on every PR and push that touches `data/radar.json`.
 
 ### Where new entries come from
 
-The owner's Grok "鬼点子" bot writes `YYYY-MM-DD 每日鬼点子.md` (about 06:05 SGT) into the Google Drive folder 「鬼点子summary vault」. Each file ends with a `## radar.json 条目` JSON block of about 3 entries. Those entries are not copied to the site automatically: someone (the Frontier 技术 bot's daily Orca automation, or a person) has to normalise them (kebab-case category, verified URL, `status`), prepend them here, validate and push. Pushing to `main` redeploys Cloudflare Pages, and the MCP at `mcp.frontierbuilder.ai` picks the new file up within 5 minutes.
-
-Submissions from the GitHub issue form (`submit-tool.yml`) use the same field names, so you can copy them over directly.
+The owner's Grok "鬼点子" bot writes `YYYY-MM-DD 每日鬼点子.md` (about 06:05 SGT) into Google Drive. Its `## radar.json 条目` block is a lead list, not radar data: most are fresh launches with ideas attached. A daily Orca automation (prompt: `scripts/radar-automation-prompt.md`) reads new files, keeps only leads with a verifiable reported pitfall, and opens one PR for the owner to approve. Merging to `main` redeploys Cloudflare Pages, and the MCP at `mcp.frontierbuilder.ai` picks the new file up within 5 minutes.
 
 ## Tool: 2026 Agent Driver's License
 
