@@ -8,6 +8,14 @@
     <language>en</language>
     <lastBuildDate>Sun, 27 Dec 2026 12:00:00 GMT</lastBuildDate>
     <item>
+      <title>Does Claude Code Pick the Wrong MCP Tool as the List Grows? 165 Runs, 3 to 100 Tools</title>
+      <link>https://frontierbuilder.ai/field-tests/007-mcp-tool-selection/</link>
+      <guid isPermaLink="true">https://frontierbuilder.ai/field-tests/007-mcp-tool-selection/</guid>
+      <pubDate>Sat, 26 Dec 2026 13:00:00 GMT</pubDate>
+      <description>165 headless Claude Code runs with 3 to 100 real MCP tool definitions: look-alike decoys were the first call in 0 of 165 runs, and functional accuracy was 100% from 10 tools up. All 6 wrong picks came from a "$0.01 per call" price sentence; swapping two tools' prices flipped the pick from 0/18 to 18/18. About 332 input tokens per tool.</description>
+      <enclosure url="https://frontierbuilder.ai/field-tests/007-mcp-tool-selection/images/cover.png" length="241248" type="image/png"/>
+    </item>
+    <item>
       <title>AI Product Weekly #001: What You Can Actually Use From Dec 20 to 26, 2026</title>
       <link>https://frontierbuilder.ai/weekly/001/</link>
       <guid isPermaLink="true">https://frontierbuilder.ai/weekly/001/</guid>
