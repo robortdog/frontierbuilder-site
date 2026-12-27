@@ -26,7 +26,7 @@
   <meta name="twitter:title" content="Frontier Builder: independent risk data for AI agent tools">
   <meta name="twitter:description" content="Check any MCP server&#39;s auth, write tools and recent changes before your agent calls it. Agents can query it directly over MCP.">
   <meta name="twitter:image" content="https://frontierbuilder.ai/og-image.png">
-  <link rel="stylesheet" href="/styles.css?v=d4f4678c">
+  <link rel="stylesheet" href="/styles.css?v=ed3c552a">
   <link rel="stylesheet" href="/deadlines/deadlines.css?v=1">
 </head>
 <body>
@@ -40,7 +40,7 @@
       <nav class="nav" aria-label="Sections">
         <a href="/mcp/servers/">Servers</a>
         <a href="/deadlines/">Deadlines</a>
-        <a href="#radar">Radar</a>
+        <a href="/radar/">Radar</a>
         <a href="#tools">Tools</a>
         <a href="/field-tests/">Field Tests</a>
         <a href="/weekly/">Weekly</a>
@@ -58,7 +58,7 @@
         <code id="install-cmd">claude mcp add --transport http frontierbuilder https://mcp.frontierbuilder.ai/mcp</code>
         <button type="button" class="btn btn-primary btn-sm" data-copy-target="install-cmd" data-i18n="common.copy" aria-label="Copy install command">Copy</button>
       </div>
-      <form class="lookup" id="server-lookup" action="/mcp/servers/" method="get" role="search">
+      <form class="lookup" id="server-lookup" action="/mcp/servers/" method="get" role="search" data-lookup data-lookup-max="8">
         <label for="server-search">Check an MCP server</label>
         <div class="lookup-row">
           <input class="search" id="server-search" type="search" autocomplete="off" spellcheck="false" placeholder="Name, domain or URL, e.g. github or mcp.example.com" aria-describedby="server-status" aria-controls="server-results">
@@ -190,6 +190,20 @@
           <p class="label"><span>Data</span> · <span>one page per server</span></p>
           <h3><a href="/mcp/servers/">MCP servers: scan facts</a></h3>
           <p>Last scan, auth seen, tool count, write- and delete-type tools, suspicious-text rule hits and recent tool changes for every server we scan. Facts only, no scores.</p>
+          <form class="lookup lookup-card" id="server-lookup-card" action="/mcp/servers/" method="get" role="search" data-lookup data-lookup-max="3">
+            <label for="server-search-card">Look up a server</label>
+            <input class="search" id="server-search-card" type="search" autocomplete="off" spellcheck="false" placeholder="Name, domain or URL" aria-describedby="server-status-card" aria-controls="server-results-card">
+            <p class="lookup-status" id="server-status-card" aria-live="polite"></p>
+            <ul class="lookup-results" id="server-results-card"></ul>
+            <div class="lookup-examples">
+              <p class="label">Examples</p>
+              <ul class="lookup-results">
+                <li><a href="/mcp/servers/com-stripe-mcp/"><span class="lk-name">com.stripe/mcp</span><span class="lk-url">https://mcp.stripe.com</span></a></li>
+                <li><a href="/mcp/servers/io-usefulapi-confluence/"><span class="lk-name">Atlassian Confluence MCP by usefulapi</span><span class="lk-url">https://confluence.usefulapi.io/mcp</span></a></li>
+                <li><a href="/mcp/servers/tv-3speak-mcp/"><span class="lk-name">3Speak</span><span class="lk-url">https://mcp.3speak.tv/mcp/directory</span></a></li>
+              </ul>
+            </div>
+          </form>
           <div class="card-actions">
             <a class="btn btn-primary btn-sm" href="/mcp/servers/">Browse servers</a>
             <a class="btn btn-ghost btn-sm" href="/mcp/servers/#method">Method</a>
@@ -199,19 +213,24 @@
     </section>
     <section class="section wrap" id="radar" aria-labelledby="radar-h">
       <div class="section-head">
-        <h2 id="radar-h" data-i18n="radar.title">Pain-Point Radar</h2>
+        <h2 id="radar-h"><a class="h-link" href="/radar/" data-i18n="radar.title">Pain-Point Radar</a></h2>
         <p data-i18n="radar.desc">Reported pitfalls of AI tools, each with a source you can open, and a workaround.</p>
       </div>
-      <div class="radar-controls">
-        <div class="chips" id="radar-chips" role="group" aria-label="Category filter"></div>
-        <input class="search" id="radar-search" type="search" placeholder="Search…" data-i18n-placeholder="radar.search" aria-label="Search radar">
-      </div>
-      <p class="radar-status" id="radar-status" aria-live="polite"></p>
-      <ul class="radar-list" id="radar-list"></ul>
-      <div class="radar-watch" id="radar-watch" hidden>
-        <h3 class="radar-watch-h" data-i18n="radar.watchTitle">Watchlist - new, unverified</h3>
-        <p class="radar-watch-desc" data-i18n="radar.watchDesc">New AI tools we are watching. No user reports yet: the text below is what each tool says it does, not a finding.</p>
-        <ul class="radar-list" id="radar-watch-list"></ul>
+      <div class="radar-preview" id="radar-preview">
+        <div class="radar-controls">
+          <nav class="chips" id="radar-chips" aria-label="Radar categories"></nav>
+          <form class="radar-search-form" action="/radar/" method="get" role="search">
+            <input class="search" id="radar-search" name="q" type="search" placeholder="Search…" data-i18n-placeholder="radar.search" aria-label="Search the radar">
+          </form>
+        </div>
+        <p class="radar-status" id="radar-status" aria-live="polite"></p>
+        <ul class="rrows" id="radar-preview-list"></ul>
+        <noscript><p class="radar-status">The radar needs JavaScript here. Open the <a href="/radar/">full radar</a> or the raw data at <a href="/data/radar.json">/data/radar.json</a>.</p></noscript>
+        <div class="radar-foot">
+          <a class="btn btn-primary btn-sm" id="radar-more" href="/radar/">See all pitfalls →</a>
+          <a class="radar-watch-link" id="radar-watch-link" href="/radar/#watchlist" hidden></a>
+          <a class="radar-watch-link" href="/data/radar.json">JSON</a>
+        </div>
       </div>
     </section>
     <section class="section wrap" id="field-tests" aria-labelledby="tests-h">
@@ -364,7 +383,7 @@
     </div>
   </footer>
 
-  <script src="/app.js?v=d4f4678c" defer></script>
+  <script src="/app.js?v=ed3c552a" defer></script>
   <script src="/deadlines/deadlines.js?v=1" defer></script>
 <!--/email_off-->
 </body>
