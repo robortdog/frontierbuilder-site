@@ -1,0 +1,27 @@
+# Tests the MCP server page generator and checks the committed pages match it. No secrets needed.
+name: MCP server pages check
+
+on:
+  pull_request:
+    paths: ['scripts/build-mcp-servers*.mjs', 'mcp/**', 'sitemap.xml']
+  push:
+    branches: [main]
+    paths: ['scripts/build-mcp-servers*.mjs', 'mcp/**', 'sitemap.xml']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test scripts/build-mcp-servers.test.mjs
+      - name: Every page has a method link and the source line
+        run: |
+          n=$(ls mcp/servers/*/index.html | wc -l)
+          m=$(grep -l 'href="/mcp/servers/#method"' mcp/servers/*/index.html | xargs grep -l 'Source: Frontier Builder' | wc -l)
+          echo "pages=$n with-footer=$m"; test "$n" -gt 0; test "$n" = "$m"

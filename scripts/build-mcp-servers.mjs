@@ -1,0 +1,302 @@
+#!/usr/bin/env node
+// Generates the static MCP server pages from the per-server index that the daily MCP drift radar
+// publishes (frontierbuilder-mcp, drift-data branch, latest/servers.json):
+//
+//   mcp/servers/index.html            index of every scanned server + method section (#method)
+//   mcp/servers/<slug>/index.html     one page per server (facts only, plain table)
+//   sitemap.xml                       block between the mcp-servers markers is rewritten
+//
+// Pages for servers that never answered tools/list are marked noindex and left out of the sitemap.
+// No dependencies. Usage:
+//   node scripts/build-mcp-servers.mjs                    # fetch the live servers.json
+//   node scripts/build-mcp-servers.mjs path/to/servers.json
+import { mkdir, readFile, rm, writeFile, readdir } from "node:fs/promises";
+import { existsSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+export const SERVERS_URL = "https://raw.githubusercontent.com/robortdog/frontierbuilder-mcp/drift-data/latest/servers.json";
+export const SITE = "https://frontierbuilder.ai";
+export const BASE_PATH = "/mcp/servers/";
+export const MCP_ENDPOINT = "https://mcp.frontierbuilder.ai/mcp";
+export const METHOD_PATH = `${BASE_PATH}#method`;
+const CSS_VERSION = "f5da5d6d";
+
+export const esc = (s) =>
+  String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+const STATUS_TEXT = {
+  ok: "tools/list answered",
+  auth_required: "credentials required",
+  unreachable: "unreachable (DNS, timeout or connection error)",
+  error: "error (HTTP or protocol error)",
+};
+const AUTH_TEXT = { none: "none", api_key: "API key", oauth: "OAuth", unknown: "unknown" };
+
+export const isIndexable = (s) => !!s.lastOk;
+const slugOk = (s) => typeof s === "string" && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(s);
+
+export function validate(idx) {
+  if (!idx || !Array.isArray(idx.servers) || typeof idx.latestScan !== "string") throw new Error("servers.json: missing servers / latestScan");
+  const seen = new Set();
+  for (const s of idx.servers) {
+    if (!slugOk(s.slug)) throw new Error(`servers.json: bad slug ${JSON.stringify(s.slug)}`);
+    if (seen.has(s.slug)) throw new Error(`servers.json: duplicate slug ${s.slug}`);
+    seen.add(s.slug);
+    if (typeof s.name !== "string" || typeof s.url !== "string" || !Array.isArray(s.writeTools)) throw new Error(`servers.json: bad entry ${s.slug}`);
+  }
+  return idx;
+}
+
+const names = (xs, max = 40) => {
+  if (!xs.length) return "";
+  const shown = xs.slice(0, max).map((n) => `<code>${esc(n)}</code>`).join(", ");
+  return xs.length > max ? `${shown}, +${xs.length - max} more` : shown;
+};
+
+export function recentHtml(s) {
+  const r = s.recent;
+  if (!r) return s.tracking === "once" ? "Not available (scanned once, not in the daily re-scan cohort)" : "Not available (fewer than two successful scans)";
+  const parts = [
+    r.added.length ? `${r.added.length} tool(s) added: ${names(r.added)}` : "No tools added",
+    r.removed.length ? `${r.removed.length} tool(s) removed: ${names(r.removed)}` : "no tools removed",
+    r.versionChanged
+      ? `server version changed (<code>${esc(r.versionFrom ?? "none")}</code> → <code>${esc(r.versionTo ?? "none")}</code>)`
+      : `server version unchanged${r.versionTo ? ` (<code>${esc(r.versionTo)}</code>)` : ""}`,
+  ];
+  return `${esc(r.from)} → ${esc(r.to)}: ${parts.join("; ")}`;
+}
+
+/** [label, html] rows: the same facts check_mcp_server returns. */
+export function factRows(s) {
+  const rows = [
+    ["Server", esc(s.name)],
+    ["Registry name", `<code>${esc(s.registryId)}</code>`],
+    ["URL", `<code>${esc(s.url)}</code> (${esc(s.transport)})`],
+    ["Tracking", s.tracking === "daily" ? "Re-scanned daily since 2026-12-19" : "Scanned once, on 2026-12-19; not re-scanned daily"],
+    ["Last scanned", `${esc(s.lastScanned)}, result: ${esc(STATUS_TEXT[s.lastStatus] ?? s.lastStatus)}${s.lastStatusDetail ? ` (<code>${esc(s.lastStatusDetail)}</code>)` : ""}`],
+    ["Last successful tools/list", esc(s.lastOk ?? "never")],
+    ["Auth seen", `${esc(AUTH_TEXT[s.auth] ?? s.auth)} — ${esc(s.authEvidence)}`],
+  ];
+  if (s.serverVersion) rows.push(["Server version (serverInfo)", `<code>${esc(s.serverVersion)}</code>`]);
+  if (s.toolCount === null || s.toolCount === undefined) {
+    rows.push(["Tools", "Not seen (tools/list never answered our scanner)"]);
+  } else {
+    rows.push(["Tools", `${esc(s.toolCount)}${s.lastOk && s.lastOk !== s.lastScanned ? ` as of ${esc(s.lastOk)}` : ""}`]);
+    rows.push(["Write/delete-type tools", s.writeTools.length ? `${s.writeTools.length}: ${names(s.writeTools)}` : "0"]);
+    rows.push(["of which destructive/delete-type", s.destructiveTools.length ? `${s.destructiveTools.length}: ${names(s.destructiveTools)}` : "0"]);
+    rows.push(["Suspicious-text rule hits", s.suspiciousRules.length ? names(s.suspiciousRules) : "none"]);
+  }
+  rows.push(["Recent changes (scans about 7 days apart)", recentHtml(s)]);
+  if (s.unstable) rows.push(["Note", "The tool list differed between two back-to-back calls in the latest run."]);
+  return rows;
+}
+
+function layout({ title, description, path, noindex, body }) {
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(description)}">
+${noindex ? '  <meta name="robots" content="noindex">\n' : ""}  <meta name="theme-color" content="#07090E">
+  <link rel="canonical" href="${SITE}${path}">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:site_name" content="Frontier Builder">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:url" content="${SITE}${path}">
+  <link rel="stylesheet" href="/styles.css?v=${CSS_VERSION}">
+  <link rel="stylesheet" href="/tools/mcp-drift/drift.css?v=1">
+</head>
+<body data-title-en="${esc(title)}" data-title-zh="${esc(title)}">
+<!--email_off-->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="logo" href="/" aria-label="Frontier Builder home">
+        <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0F1420"/><path d="M9 23V9h12M9 16h9" stroke="#22D3EE" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="23.5" cy="22.5" r="2.5" fill="#22D3EE"/></svg>
+        <span>Frontier Builder</span>
+      </a>
+      <nav class="nav nav-sub" aria-label="Sections">
+        <a href="/games/" data-i18n="nav.games">Games</a>
+        <a href="/#tools" data-i18n="nav.tools">Tools</a>
+        <a href="/field-tests/" data-i18n="nav.tests">Field Tests</a>
+        <a href="/guides/" data-i18n="nav.guides">Guides</a>
+        <a href="/weekly/" data-i18n="nav.weekly">Weekly</a>
+        <a href="/#radar" data-i18n="nav.radar">Radar</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap article-wrap tool-wrap" lang="en">
+${body}
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>Frontier Builder</strong>
+        <p class="muted small" data-i18n="footer.note">Independent, hands-on, no sponsored rankings.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/">frontierbuilder.ai</a></li>
+        <li><a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a></li>
+        <li><a href="/feed.xml">RSS</a></li>
+        <li><a href="/llms.txt">/llms.txt</a></li>
+        <li><a href="https://x.com/fbuilder_ai" target="_blank" rel="noopener">X @fbuilder_ai</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/app.js?v=${CSS_VERSION}" defer></script>
+<!--/email_off-->
+</body>
+</html>
+`;
+}
+
+const sourceLine = (scanDate) =>
+  `    <p class="md-cap">Scan date: ${esc(scanDate)}. Method: <a href="${METHOD_PATH}">${SITE}${METHOD_PATH}</a><br>Source: Frontier Builder — <a href="/">https://frontierbuilder.ai</a></p>`;
+
+export function serverPage(s) {
+  const path = `${BASE_PATH}${s.slug}/`;
+  const tools = s.toolCount === null || s.toolCount === undefined ? "tools not seen" : `${s.toolCount} tools, ${s.writeTools.length} write/delete-type`;
+  const description = `Scan facts for the MCP server ${s.name} (${s.url}): last scanned ${s.lastScanned}, auth seen ${AUTH_TEXT[s.auth] ?? s.auth}, ${tools}. From Frontier Builder's read-only scanner.`;
+  const rows = factRows(s).map(([k, v]) => `          <tr><th scope="row">${esc(k)}</th><td>${v}</td></tr>`).join("\n");
+  const call = JSON.stringify({ server: s.url });
+  const body = `    <header class="article-head">
+      <p class="eyebrow"><a href="${BASE_PATH}">MCP servers</a> · scan facts · English only</p>
+      <h1>${esc(s.name)}</h1>
+      <p class="article-meta">What Frontier Builder's read-only scanner observed for this remote MCP server. Facts only: no scores or ratings.${s.lastOk ? "" : " This server never answered <code>tools/list</code> to our scanner, so there is little to show."}</p>
+    </header>
+
+    <section class="md-panel">
+      <h2>Scan facts</h2>
+      <div class="md-scroll"><table>
+        <tbody>
+${rows}
+        </tbody>
+      </table></div>
+${sourceLine(s.lastScanned)}
+    </section>
+
+    <div class="prose md-notes">
+      <h2>Query this from an agent</h2>
+      <p>The same facts are available over MCP: connect to <code>${MCP_ENDPOINT}</code> (no auth) and call <code>check_mcp_server(${esc(call)})</code>. Claude Code: <code>claude mcp add --transport http frontierbuilder ${MCP_ENDPOINT}</code>.</p>
+      <p>How these fields are measured: <a href="${METHOD_PATH}">method</a>. All scanned servers: <a href="${BASE_PATH}">MCP servers</a>. Daily changes across servers: <a href="/tools/mcp-drift/">MCP Schema Drift Radar</a>. Think something here is wrong? <a href="https://github.com/robortdog/frontierbuilder-mcp/issues">Open an issue</a>.</p>
+    </div>`;
+  return layout({ title: `${s.name}: MCP server scan facts · Frontier Builder`, description, path, noindex: !isIndexable(s), body });
+}
+
+export function indexPage(idx) {
+  const servers = [...idx.servers].sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }) || a.slug.localeCompare(b.slug));
+  const ok = idx.servers.filter(isIndexable).length;
+  const daily = idx.servers.filter((s) => s.tracking === "daily").length;
+  const recentShort = (s) => {
+    const r = s.recent;
+    if (!r) return "—";
+    const p = [];
+    if (r.added.length) p.push(`+${r.added.length}`);
+    if (r.removed.length) p.push(`−${r.removed.length}`);
+    if (r.versionChanged) p.push("version");
+    return p.length ? p.join(", ") : "none";
+  };
+  const rows = servers.map((s) => {
+    const tools = s.toolCount === null || s.toolCount === undefined ? "—" : String(s.toolCount);
+    const wr = s.toolCount === null || s.toolCount === undefined ? "—" : `${s.writeTools.length} (${s.destructiveTools.length})`;
+    return `          <tr><td><a href="${BASE_PATH}${s.slug}/">${esc(s.name)}</a><br><code class="md-url">${esc(s.url)}</code></td><td>${esc(s.lastScanned)}</td><td>${esc(STATUS_TEXT[s.lastStatus]?.split(" (")[0] ?? s.lastStatus)}</td><td>${esc(AUTH_TEXT[s.auth] ?? s.auth)}</td><td>${tools}</td><td>${wr}</td><td>${recentShort(s)}</td></tr>`;
+  }).join("\n");
+  const body = `    <header class="article-head">
+      <p class="eyebrow"><a href="/#tools">Tools</a> · MCP servers · data updated daily · English only</p>
+      <h1>MCP servers: scan facts</h1>
+      <p class="article-meta">One page per remote MCP server that Frontier Builder's read-only scanner has looked at: ${idx.servers.length} servers from a fixed random sample of the official MCP Registry (2026-12-19), ${daily} of them re-scanned daily. Each page lists what we observed: last scan, auth seen, tool count, write- and delete-type tools, suspicious-text rule hits and recent tool changes. Facts only, no scores or ratings. Agents can query the same data over MCP: <code>check_mcp_server</code> at <code>${MCP_ENDPOINT}</code>.</p>
+    </header>
+
+    <section class="md-panel">
+      <h2>All scanned servers</h2>
+      <div class="md-scroll"><table>
+        <thead><tr><th>Server</th><th>Last scanned</th><th>Result</th><th>Auth seen</th><th>Tools</th><th>Write (delete)</th><th>Recent changes</th></tr></thead>
+        <tbody>
+${rows}
+        </tbody>
+      </table></div>
+      <p class="md-cap">${ok} servers answered <code>tools/list</code> at least once; the other ${idx.servers.length - ok} pages are kept out of search indexes.</p>
+${sourceLine(idx.latestScan)}
+    </section>
+
+    <div class="prose md-notes">
+      <h2 id="method">Method</h2>
+      <ul>
+        <li><strong>Which servers.</strong> A fixed-seed random sample (seed 20261219) of 1,000 unique remote endpoints from the official MCP Registry, scanned on 2026-12-19 (<a href="/field-tests/003-mcp-audit/">Field Test #003</a>). The servers that answered <code>tools/list</code> without credentials that day are re-scanned every day at 02:00 UTC by the <a href="/tools/mcp-drift/">MCP Schema Drift Radar</a>. The rest were scanned once. A server that is not listed here is not tracked, which is not a signal either way.</li>
+        <li><strong>Read-only.</strong> Each scan sends only <code>initialize</code>, <code>notifications/initialized</code> and <code>tools/list</code>; no tool is ever called. 10 s timeout, at most 1 retry, one request per host at a time. Daily scans run from GitHub Actions, and some servers block those IP ranges, so "unreachable" or "credentials required" can be about the scanner rather than the server.</li>
+        <li><strong>Auth seen.</strong> <i>none</i>: <code>tools/list</code> answered without credentials. <i>unknown</i>: the server asked for credentials (HTTP 401/403, a <code>WWW-Authenticate</code> header or an auth error), or never answered. The scanner does not yet record whether it wants an API key or OAuth, so we never claim either.</li>
+        <li><strong>Write/delete-type tools.</strong> A tool counts as write-type if the server's own annotations say so (<code>readOnlyHint: false</code> or <code>destructiveHint: true</code>) or its name or description starts with a write verb (create, update, send, delete…). <i>Destructive/delete-type</i> is the subset with <code>destructiveHint: true</code> or a destructive verb (delete, remove, cancel, transfer…). A tool marked <code>readOnlyHint: true</code> is trusted. This is a name/annotation classification, not a test of what the tool does.</li>
+        <li><strong>Suspicious-text rule hits.</strong> Rule ids that matched tool or parameter descriptions: the medium- and high-severity rules from <a href="/field-tests/003-mcp-audit/">Field Test #003</a> (hidden-instruction tags, "ignore previous instructions", concealment from the user, credential paths, Unicode smuggling, system-prompt references) plus instruction-like phrases such as "always call this tool". A match is a pattern hit, not proof of intent.</li>
+        <li><strong>Recent changes.</strong> Tool names in the latest successful <code>tools/list</code> compared with the newest one at least 7 days older (or the oldest we have), plus whether <code>serverInfo.version</code> changed. The two dates compared are shown.</li>
+        <li><strong>Data and code.</strong> <a href="${esc(SERVERS_URL)}">servers.json</a> (regenerated daily) · <a href="https://github.com/robortdog/frontierbuilder-mcp/blob/main/audit/src/serverindex.ts">index builder</a> · <a href="https://github.com/robortdog/frontierbuilder-mcp/blob/main/audit/src/checks.ts">classification rules</a>. These pages are rebuilt from servers.json with <code>scripts/build-mcp-servers.mjs</code>, so the scan date on each page shows how fresh it is.</li>
+        <li>Want a server added, or think a fact is wrong? <a href="https://github.com/robortdog/frontierbuilder-mcp/issues">Open an issue</a> or email <a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a>.</li>
+      </ul>
+    </div>`;
+  return layout({
+    title: "MCP servers: scan facts · Frontier Builder",
+    description: `Read-only scan facts for ${idx.servers.length} remote MCP servers from the official MCP Registry: auth seen, tool count, write/delete-type tools, suspicious-text rule hits and recent tool changes. No scores.`,
+    path: BASE_PATH,
+    noindex: false,
+    body,
+  });
+}
+
+export const SITEMAP_START = "  <!-- mcp-servers:start (generated by scripts/build-mcp-servers.mjs) -->";
+export const SITEMAP_END = "  <!-- mcp-servers:end -->";
+
+export function updateSitemap(xml, idx) {
+  const lines = [`  <url><loc>${SITE}${BASE_PATH}</loc><lastmod>${esc(idx.latestScan)}</lastmod></url>`];
+  for (const s of [...idx.servers].filter(isIndexable).sort((a, b) => a.slug.localeCompare(b.slug))) {
+    lines.push(`  <url><loc>${SITE}${BASE_PATH}${s.slug}/</loc><lastmod>${esc(s.lastScanned)}</lastmod></url>`);
+  }
+  const block = [SITEMAP_START, ...lines, SITEMAP_END].join("\n");
+  const re = /  <!-- mcp-servers:start[^\n]*-->\n[\s\S]*?  <!-- mcp-servers:end -->/;
+  if (re.test(xml)) return xml.replace(re, block);
+  if (!xml.includes("</urlset>")) throw new Error("sitemap.xml: no </urlset>");
+  return xml.replace("</urlset>", `${block}\n</urlset>`);
+}
+
+export async function build(idx, root) {
+  validate(idx);
+  const dir = join(root, "mcp", "servers");
+  // Drop pages for servers that left the index.
+  if (existsSync(dir)) {
+    const keep = new Set(idx.servers.map((s) => s.slug));
+    for (const d of await readdir(dir, { withFileTypes: true })) {
+      if (d.isDirectory() && !keep.has(d.name)) await rm(join(dir, d.name), { recursive: true });
+    }
+  }
+  for (const s of idx.servers) {
+    await mkdir(join(dir, s.slug), { recursive: true });
+    await writeFile(join(dir, s.slug, "index.html"), serverPage(s));
+  }
+  await writeFile(join(dir, "index.html"), indexPage(idx));
+  const smPath = join(root, "sitemap.xml");
+  await writeFile(smPath, updateSitemap(await readFile(smPath, "utf8"), idx));
+  return { pages: idx.servers.length, indexable: idx.servers.filter(isIndexable).length };
+}
+
+async function main() {
+  const src = process.argv[2];
+  const idx = src
+    ? JSON.parse(await readFile(src, "utf8"))
+    : await (async () => { const r = await fetch(SERVERS_URL); if (!r.ok) throw new Error(`${SERVERS_URL}: HTTP ${r.status}`); return r.json(); })();
+  const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+  const res = await build(idx, root);
+  console.log(`mcp servers: ${res.pages} pages (${res.indexable} indexable), latest scan ${idx.latestScan}`);
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  main().catch((e) => { console.error(e); process.exit(1); });
+}
