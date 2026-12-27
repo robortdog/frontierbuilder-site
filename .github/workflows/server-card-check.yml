@@ -1,0 +1,29 @@
+# Validates the MCP Server Card (SEP-2127) against the schema in
+# modelcontextprotocol/experimental-ext-server-card, pinned to a commit so a
+# schema change upstream shows up as a deliberate bump here. No secrets needed.
+name: Server card check
+
+on:
+  pull_request:
+    paths: ['server-cards/**', '.well-known/ai-catalog.json', 'scripts/validate-server-card.mjs', '.github/workflows/server-card-check.yml']
+  push:
+    branches: [main]
+    paths: ['server-cards/**', '.well-known/ai-catalog.json', 'scripts/validate-server-card.mjs', '.github/workflows/server-card-check.yml']
+
+permissions:
+  contents: read
+
+env:
+  SCHEMA_URL: https://raw.githubusercontent.com/modelcontextprotocol/experimental-ext-server-card/28db12c9b4a379489d46e49bf1bd4a991f05c9b7/schema.json
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: curl -fsSL "$SCHEMA_URL" -o "$RUNNER_TEMP/server-card.schema.json"
+      - run: npm install --no-save --no-package-lock ajv@8 ajv-formats@3
+      - run: node scripts/validate-server-card.mjs "$RUNNER_TEMP/server-card.schema.json"

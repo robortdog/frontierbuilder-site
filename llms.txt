@@ -12,6 +12,7 @@ Frontier Builder is an independent site. Field tests report real time spent, rea
   - `list_categories()`: list the valid categories with the number of tracked tools in each
   - All three tools are annotated read-only and idempotent.
   - Claude Code: `claude mcp add --transport http frontierbuilder https://mcp.frontierbuilder.ai/mcp`
+  - [MCP Server Card](https://frontierbuilder.ai/server-cards/frontierbuilder-radar.json) (SEP-2127, `application/mcp-server-card+json`): name, version, transport and endpoint for pre-connection discovery; listed in the [AI Catalog](https://frontierbuilder.ai/.well-known/ai-catalog.json)
   - Official MCP Registry name: `io.github.robortdog/frontierbuilder-radar` ([registry entry](https://registry.modelcontextprotocol.io/v0.1/servers?search=frontierbuilder))
   - [Source code](https://github.com/robortdog/frontierbuilder-mcp)
 

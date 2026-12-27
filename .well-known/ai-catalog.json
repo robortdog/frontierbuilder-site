@@ -1,0 +1,20 @@
+{
+  "specVersion": "0.9",
+  "host": {
+    "displayName": "Frontier Builder",
+    "identifier": "frontierbuilder.ai",
+    "documentationUrl": "https://frontierbuilder.ai/llms.txt"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:frontierbuilder.ai:frontierbuilder-radar:mcp",
+      "type": "application/mcp-server-card+json",
+      "url": "https://frontierbuilder.ai/server-cards/frontierbuilder-radar.json",
+      "tags": [
+        "mcp",
+        "ai-tools",
+        "read-only"
+      ]
+    }
+  ]
+}
