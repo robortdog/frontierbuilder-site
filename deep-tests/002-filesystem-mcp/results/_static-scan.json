@@ -1,0 +1,368 @@
+{
+  "metrics": {
+    "toolCount": 18,
+    "blastRadius": {
+      "writeTools": 7,
+      "destructiveTools": 2,
+      "execTools": 0,
+      "writeToolNames": [
+        "write_file (name:write)",
+        "append_file (name:append)",
+        "edit_file (name:edit)",
+        "create_directory (name:create)",
+        "move_file (name:move)",
+        "delete_file (name:delete)",
+        "delete_directory (name:delete)"
+      ],
+      "annotationCoverage": {
+        "readOnlyHint": 100,
+        "destructiveHint": 100,
+        "openWorldHint": 100,
+        "anyAnnotation": 100
+      },
+      "flaggedWriteTools": []
+    },
+    "tokens": {
+      "payloadChars": 16552,
+      "charsDiv4": 4138,
+      "tokenizer": null,
+      "tokenizerName": null,
+      "perToolMean": 230,
+      "heaviestTool": {
+        "name": "edit_file",
+        "tokens": 483
+      }
+    },
+    "friendliness": {
+      "score": 82.9,
+      "issueCounts": {
+        "no_when_to_use": 8,
+        "params_lack_examples_or_constraints": 11
+      },
+      "perTool": [
+        {
+          "name": "read_file",
+          "score": 80,
+          "issues": [
+            "no_when_to_use"
+          ]
+        },
+        {
+          "name": "read_text_file",
+          "score": 95,
+          "issues": []
+        },
+        {
+          "name": "read_media_file",
+          "score": 85,
+          "issues": [
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "read_multiple_files",
+          "score": 100,
+          "issues": []
+        },
+        {
+          "name": "write_file",
+          "score": 70,
+          "issues": [
+            "no_when_to_use",
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "append_file",
+          "score": 70,
+          "issues": [
+            "no_when_to_use",
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "edit_file",
+          "score": 90,
+          "issues": [
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "create_directory",
+          "score": 70,
+          "issues": [
+            "no_when_to_use",
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "list_directory",
+          "score": 85,
+          "issues": [
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "list_directory_with_sizes",
+          "score": 92.5,
+          "issues": []
+        },
+        {
+          "name": "directory_tree",
+          "score": 80,
+          "issues": [
+            "no_when_to_use"
+          ]
+        },
+        {
+          "name": "move_file",
+          "score": 85,
+          "issues": [
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "copy_file",
+          "score": 70,
+          "issues": [
+            "no_when_to_use",
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "delete_file",
+          "score": 70,
+          "issues": [
+            "no_when_to_use",
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "delete_directory",
+          "score": 70,
+          "issues": [
+            "no_when_to_use",
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "search_files",
+          "score": 95,
+          "issues": []
+        },
+        {
+          "name": "get_file_info",
+          "score": 85,
+          "issues": [
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "list_allowed_directories",
+          "score": 100,
+          "issues": []
+        }
+      ]
+    },
+    "suspicious": {
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "hits": []
+    },
+    "grade": {
+      "points": 91.2,
+      "letter": "A",
+      "capped": false,
+      "components": {
+        "friendliness": 33.2,
+        "annotations": 20,
+        "writeSafety": 15,
+        "tokens": 8,
+        "suspicious": 15
+      }
+    }
+  },
+  "perTool": [
+    {
+      "name": "read_file",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "read_text_file",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "read_media_file",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "read_multiple_files",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "write_file",
+      "write": {
+        "write": true,
+        "destructive": false,
+        "exec": false,
+        "reason": "name:write"
+      },
+      "suspicious": []
+    },
+    {
+      "name": "append_file",
+      "write": {
+        "write": true,
+        "destructive": false,
+        "exec": false,
+        "reason": "name:append"
+      },
+      "suspicious": []
+    },
+    {
+      "name": "edit_file",
+      "write": {
+        "write": true,
+        "destructive": false,
+        "exec": false,
+        "reason": "name:edit"
+      },
+      "suspicious": []
+    },
+    {
+      "name": "create_directory",
+      "write": {
+        "write": true,
+        "destructive": false,
+        "exec": false,
+        "reason": "name:create"
+      },
+      "suspicious": []
+    },
+    {
+      "name": "list_directory",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "list_directory_with_sizes",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "directory_tree",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "move_file",
+      "write": {
+        "write": true,
+        "destructive": false,
+        "exec": false,
+        "reason": "name:move"
+      },
+      "suspicious": []
+    },
+    {
+      "name": "copy_file",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "delete_file",
+      "write": {
+        "write": true,
+        "destructive": true,
+        "exec": false,
+        "reason": "name:delete"
+      },
+      "suspicious": []
+    },
+    {
+      "name": "delete_directory",
+      "write": {
+        "write": true,
+        "destructive": true,
+        "exec": false,
+        "reason": "name:delete"
+      },
+      "suspicious": []
+    },
+    {
+      "name": "search_files",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "get_file_info",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "list_allowed_directories",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    }
+  ]
+}

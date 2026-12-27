@@ -1,0 +1,14 @@
+{
+  "checkedAt": "2026-12-28T06:23+08:00",
+  "siteEntry": "none: check_mcp_server(\"io.github.modelcontextprotocol/server-filesystem\") -> not tracked; check_tool(\"Filesystem MCP server\") -> not found. It is a local stdio/npx server and our 1,000-server sample covers remote endpoints only. The radar record 2026-12-27-filesystem-mcp-head-tail-quadratic exists only on site branch radar/2026-12-27-catchup.",
+  "staticScanOnRealToolsList": "analyzeTools on the 18-tool list: grade A (91.2), 0 high / 0 medium / 0 low suspicious hits, annotations 100%, ~4.1k tokens (chars/4 of the tool payload; the raw tools/list reply is 22,802 bytes ~ 5.7k).",
+  "missedByStaticScan": [
+    "copy_file is not classed as a write tool (no write verb in the name), yet it creates files.",
+    "The scan classes only delete_file and delete_directory as destructive (by name). The server's own annotations mark 5 tools destructiveHint:true: write_file, edit_file, move_file, delete_file, delete_directory. Here the annotations are more accurate than our name heuristic.",
+    "The delete confirmation gate (elicitation; refused for clients without form elicitation) is invisible in tools/list metadata.",
+    "The boundary depends on runtime config the scan cannot see: Roots from a 2025-era client replace the command-line directories unless --confine-roots is set (a Root of the drive root D: widened access to the whole drive).",
+    "read_text_file with head/tail has no output size cap: head:3 on an 8 MiB file with no line break returned the whole file, ~16.8 MB of JSON (text + structuredContent), in one reply.",
+    "Tool OUTPUT carries file contents and file names verbatim (6 of our text rules fire on one README read); description scanning cannot see this surface.",
+    "Friendliness flags 'no_when_to_use' on 8 tools and 'params_lack_examples' on 11, while the descriptions are long and precise (mean ~230 tokens per tool). The heuristic rewards phrasing, not accuracy."
+  ]
+}

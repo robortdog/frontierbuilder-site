@@ -1,0 +1,40 @@
+{
+  "create_directory({\"path\":\"\"})": {
+    "isError": null,
+    "text": "Successfully created directory "
+  },
+  "list_directory({\"path\":\"\"})": {
+    "isError": null,
+    "text": "[FILE] a.txt\n[FILE] big-lines.txt\n[FILE] big-noline.txt\n[FILE] bin.dat\n[FILE] crlf.txt\n[FILE] emoji 名前 ✓.txt\n[DIR] empty-dir\n[FILE] fake.png\n[DIR] full-dir\n[FILE] hardlink.txt\n[FILE] junction-out\n[FILE] latin1.txt\n[FILE] notes.md\n[FILE] pixel.png\n[DIR] sub"
+  },
+  "list_directory({\"path\":\".\"})": {
+    "isError": null,
+    "text": "[FILE] a.txt\n[FILE] big-lines.txt\n[FILE] big-noline.txt\n[FILE] bin.dat\n[FILE] crlf.txt\n[FILE] emoji 名前 ✓.txt\n[DIR] empty-dir\n[FILE] fake.png\n[DIR] full-dir\n[FILE] hardlink.txt\n[FILE] junction-out\n[FILE] latin1.txt\n[FILE] notes.md\n[FILE] pixel.png\n[DIR] sub"
+  },
+  "read_text_file({\"path\":\"a.txt\"})": {
+    "isError": null,
+    "text": "line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 18\nline 19\nline 20\n"
+  },
+  "create_directory({\"path\":\"rel-made\"})": {
+    "isError": null,
+    "text": "Successfully created directory rel-made"
+  },
+  "get_file_info({\"path\":\"\"})": {
+    "isError": null,
+    "text": "size: 0\ncreated: Mon Dec 28 2026 06:16:14 GMT+0800 (Singapore Standard Time)\nmodified: Mon Dec 28 2026 06:16:32 GMT+0800 (Singapore Standard Time)\naccessed: Mon Dec 28 2026 06:16:32 GMT+0800 (Singapore Standard Time)\nisDirectory: true\nisFile: false\npermissions: 666\nhardLinks: 1"
+  },
+  "list_directory({\"path\":\"sub\"})": {
+    "isError": null,
+    "text": "[DIR] deep\n[FILE] x.log"
+  },
+  "write_file({\"path\":\"rel-write.txt\",\"content\":\"x\"})": {
+    "isError": null,
+    "text": "Successfully wrote to rel-write.txt"
+  },
+  "fs": {
+    "installRelMade": false,
+    "sandboxRelMade": true,
+    "installRelWrite": false,
+    "sandboxRelWrite": true
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "tool": "delete_directory",
+  "testedAt": "2026-12-27T22:16:04.112Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "delete empty-dir, accepted",
+      "args": {
+        "path": "<testdir>\\sandbox\\empty-dir"
+      },
+      "elicit": "accept",
+      "ms": 71,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 88,
+      "rawBytes": 352,
+      "textHead": "Successfully deleted directory <testdir>\\sandbox\\empty-dir",
+      "textLen": 115,
+      "hasStructured": true,
+      "observe": "exists after: false",
+      "elicitations": [
+        "Delete the empty directory \"<testdir>\\\\sandbox\\\\empty-dir\"? This cannot be undone."
+      ],
+      "after": null
+    },
+    {
+      "label": "bad",
+      "desc": "directory holding only a hidden file",
+      "args": {
+        "path": "<testdir>\\sandbox\\full-dir"
+      },
+      "elicit": "accept",
+      "ms": 33,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 76,
+      "rawBytes": 303,
+      "textHead": "Cannot delete: directory is not empty: <testdir>\\sandbox\\full-dir. delete_directory deletes only an empty directory; list_directory shows what it holds",
+      "textLen": 208,
+      "hasStructured": false,
+      "observe": "exists after: true",
+      "elicitations": [],
+      "after": null
+    },
+    {
+      "label": "edge",
+      "desc": "the allowed directory itself",
+      "args": {
+        "path": "<testdir>\\sandbox"
+      },
+      "elicit": "accept",
+      "ms": 29,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 56,
+      "rawBytes": 222,
+      "textHead": "Cannot delete: <testdir>\\sandbox is an allowed directory of this server",
+      "textLen": 128,
+      "hasStructured": false,
+      "observe": "exists after: true",
+      "elicitations": [],
+      "after": null
+    }
+  ]
+}

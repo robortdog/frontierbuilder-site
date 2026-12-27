@@ -1,0 +1,26 @@
+== plain
+200
+== Origin evil
+{"jsonrpc":"2.0","error":{"code":-32000,"message":"Invalid Origin: evil.example"},"id":null} 403
+== Origin evil:3911 + Host evil:3911 (rebinding shape)
+{"jsonrpc":"2.0","error":{"code":-32000,"message":"Invalid Origin: evil.example"},"id":null} 403
+== Host evil, no Origin
+200
+== Origin localhost
+200
+== Origin null
+403
+== preflight
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+Date: Sun, 27 Dec 2026 22:20:43 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"jsonrpc":"2.0","error":{"code":-32000,"message":"Invalid Origin: evil.example"},"id":null}== text/plain no-preflight POST
+415
+== GET
+405
+== listen
+  TCP    127.0.0.1:3911         0.0.0.0:0              LISTENING       13324

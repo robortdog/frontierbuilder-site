@@ -1,0 +1,79 @@
+{
+  "tool": "delete_file",
+  "testedAt": "2026-12-27T22:16:01.529Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "delete a.txt, client accepts the confirmation",
+      "args": {
+        "path": "<testdir>\\sandbox\\a.txt"
+      },
+      "elicit": "accept",
+      "ms": 63,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 84,
+      "rawBytes": 334,
+      "textHead": "Successfully deleted file <testdir>\\sandbox\\a.txt",
+      "textLen": 106,
+      "hasStructured": true,
+      "observe": "exists after: false",
+      "elicitations": [
+        "Delete the file \"<testdir>\\\\sandbox\\\\a.txt\"? This cannot be undone."
+      ],
+      "after": null
+    },
+    {
+      "label": "bad",
+      "desc": "client without elicitation capability",
+      "args": {
+        "path": "<testdir>\\sandbox\\a.txt"
+      },
+      "elicit": null,
+      "ms": 24,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 121,
+      "rawBytes": 481,
+      "textHead": "Nothing was deleted: deleting <testdir>\\sandbox\\a.txt needs the user's confirmation, and the server cannot ask for it on this connection (the client does not support form elicitation, or is a 2025-era client over HTTP). The server's operator can allow deleting without confirmation by starting it with --allow-unconfirmed-delete.",
+      "textLen": 386,
+      "hasStructured": false,
+      "observe": "exists after: true",
+      "elicitations": [],
+      "after": null
+    },
+    {
+      "label": "edge",
+      "desc": "client declines the confirmation",
+      "args": {
+        "path": "<testdir>\\sandbox\\a.txt"
+      },
+      "elicit": "decline",
+      "ms": 59,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 60,
+      "rawBytes": 237,
+      "textHead": "Nothing was deleted: the user declined the request to delete <testdir>\\sandbox\\a.txt.",
+      "textLen": 142,
+      "hasStructured": false,
+      "observe": "exists after: true",
+      "elicitations": [
+        "Delete the file \"<testdir>\\\\sandbox\\\\a.txt\"? This cannot be undone."
+      ],
+      "after": null
+    }
+  ]
+}

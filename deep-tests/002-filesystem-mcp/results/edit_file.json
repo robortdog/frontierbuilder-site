@@ -1,0 +1,93 @@
+{
+  "tool": "edit_file",
+  "testedAt": "2026-12-27T22:15:43.603Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "replace \"  beta\" with \"  BETA\"",
+      "args": {
+        "path": "<testdir>\\sandbox\\notes.md",
+        "edits": [
+          {
+            "oldText": "  beta",
+            "newText": "  BETA"
+          }
+        ]
+      },
+      "elicit": null,
+      "ms": 52,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 275,
+      "rawBytes": 1100,
+      "textHead": "```diff\nIndex: <testdir>\\sandbox\\notes.md\n===================================================================\n--- \"<testdir>\\\\sandbox\\\\notes.md\"\toriginal\n+++ \"<testdir>\\\\sandbox\\\\notes.md\"\tmodified\n@@ -1,5 +1,5 @@\n # Notes\n \n alpha\n-  beta\n+  BETA\n gamma\n```\n\n",
+      "textLen": 441,
+      "hasStructured": true,
+      "observe": "# Notes\n\nalpha\n  BETA\ngamma\n",
+      "elicitations": [],
+      "after": null
+    },
+    {
+      "label": "bad",
+      "desc": "oldText that does not exist",
+      "args": {
+        "path": "<testdir>\\sandbox\\notes.md",
+        "edits": [
+          {
+            "oldText": "zzz-not-here",
+            "newText": "x"
+          }
+        ]
+      },
+      "elicit": null,
+      "ms": 36,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 144,
+      "rawBytes": 576,
+      "textHead": "Could not find exact match for edit 1 of 1. oldText must match the file's text exactly; only line endings, and leading and trailing whitespace on whole lines, may differ. No edits were applied.\n\noldText:\nzzz-not-here\n\nClosest text in the file (lines 1-3 of 5):\n1: # Notes\n2: \n3: alpha\n\nFirst difference, oldText line 1 against file line 1:\n  oldText: \"zzz-not-here\"\n  file:    \"# Notes\"\n\nRetry with oldText copied exactly from the file, without the line-number prefixes.",
+      "textLen": 470,
+      "hasStructured": false,
+      "observe": "# Notes\n\nalpha\n  beta\ngamma\n",
+      "elicitations": [],
+      "after": null
+    },
+    {
+      "label": "edge",
+      "desc": "edit a CRLF file, adding a line",
+      "args": {
+        "path": "<testdir>\\sandbox\\crlf.txt",
+        "edits": [
+          {
+            "oldText": "two",
+            "newText": "two\ntwo-and-a-half"
+          }
+        ]
+      },
+      "elicit": null,
+      "ms": 47,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 270,
+      "rawBytes": 1080,
+      "textHead": "```diff\nIndex: <testdir>\\sandbox\\crlf.txt\n===================================================================\n--- \"<testdir>\\\\sandbox\\\\crlf.txt\"\toriginal\n+++ \"<testdir>\\\\sandbox\\\\crlf.txt\"\tmodified\n@@ -1,3 +1,4 @@\n one\n two\n+two-and-a-half\n three\n```\n\n",
+      "textLen": 433,
+      "hasStructured": true,
+      "observe": "\"one\\r\\ntwo\\r\\ntwo-and-a-half\\r\\nthree\\r\\n\"",
+      "elicitations": [],
+      "after": null
+    }
+  ]
+}

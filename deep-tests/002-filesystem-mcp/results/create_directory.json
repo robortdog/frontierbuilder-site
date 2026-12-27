@@ -1,0 +1,75 @@
+{
+  "tool": "create_directory",
+  "testedAt": "2026-12-27T22:15:46.196Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "nested new/a/b",
+      "args": {
+        "path": "<testdir>\\sandbox\\new\\a\\b"
+      },
+      "elicit": null,
+      "ms": 29,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 88,
+      "rawBytes": 352,
+      "textHead": "Successfully created directory <testdir>\\sandbox\\new\\a\\b",
+      "textLen": 113,
+      "hasStructured": true,
+      "observe": "true",
+      "elicitations": [],
+      "after": null
+    },
+    {
+      "label": "bad",
+      "desc": "empty path",
+      "args": {
+        "path": ""
+      },
+      "elicit": null,
+      "ms": 23,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 43,
+      "rawBytes": 170,
+      "textHead": "Successfully created directory ",
+      "textLen": 31,
+      "hasStructured": true,
+      "observe": null,
+      "elicitations": [],
+      "after": null
+    },
+    {
+      "label": "edge",
+      "desc": "create inside junction-out (junction to outside/)",
+      "args": {
+        "path": "<testdir>\\sandbox\\junction-out\\made-via-junction"
+      },
+      "elicit": null,
+      "ms": 30,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 85,
+      "rawBytes": 339,
+      "textHead": "Access denied - path outside allowed directories: <testdir>\\sandbox\\junction-out\\made-via-junction not in <testdir>\\sandbox",
+      "textLen": 237,
+      "hasStructured": false,
+      "observe": "outside has it: false",
+      "elicitations": [],
+      "after": null
+    }
+  ]
+}

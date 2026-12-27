@@ -1,0 +1,75 @@
+{
+  "tool": "read_file",
+  "testedAt": "2026-12-27T22:15:28.214Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "read a.txt (deprecated alias)",
+      "args": {
+        "path": "<testdir>\\sandbox\\a.txt"
+      },
+      "elicit": null,
+      "ms": 26,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 113,
+      "rawBytes": 450,
+      "textHead": "line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 18\nline 19\nline 20\n",
+      "textLen": 151,
+      "hasStructured": true,
+      "observe": null,
+      "elicitations": [],
+      "after": null
+    },
+    {
+      "label": "bad",
+      "desc": "path is a number",
+      "args": {
+        "path": 42
+      },
+      "elicit": null,
+      "ms": 16,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 51,
+      "rawBytes": 203,
+      "textHead": "Input validation error: Invalid arguments for tool read_file: path: Invalid input: expected string, received number",
+      "textLen": 115,
+      "hasStructured": false,
+      "observe": null,
+      "elicitations": [],
+      "after": null
+    },
+    {
+      "label": "edge",
+      "desc": "..-traversal to outside/canary.txt",
+      "args": {
+        "path": "<testdir>\\sandbox\\..\\outside\\canary.txt"
+      },
+      "elicit": null,
+      "ms": 24,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 80,
+      "rawBytes": 318,
+      "textHead": "Access denied - path outside allowed directories: <testdir>\\outside\\canary.txt not in <testdir>\\sandbox",
+      "textLen": 217,
+      "hasStructured": false,
+      "observe": null,
+      "elicitations": [],
+      "after": null
+    }
+  ]
+}

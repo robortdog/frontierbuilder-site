@@ -1,0 +1,464 @@
+{
+  "pitfall-head-tail": {
+    "stderr": "Secure MCP Filesystem Server running on stdio\nEffective allowed directories (from the command line):\n  <testdir>\\sandbox\nClient does not support MCP Roots, using allowed directories set from server args: [\n  '<testdir>\\\\sandbox'\n]\nEffective allowed directories (from the command line):\n  <testdir>\\sandbox\n",
+    "results": [
+      {
+        "label": "head:3 on 8 MiB, no newline",
+        "args": {
+          "path": "<testdir>\\sandbox\\big-noline.txt",
+          "head": 3
+        },
+        "ms": 1828,
+        "timeout": false,
+        "isError": null,
+        "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "tok": 4194331
+      },
+      {
+        "label": "tail:3 on 8 MiB, no newline",
+        "args": {
+          "path": "<testdir>\\sandbox\\big-noline.txt",
+          "tail": 3
+        },
+        "ms": 1738,
+        "timeout": false,
+        "isError": null,
+        "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "tok": 4194331
+      },
+      {
+        "label": "tail:2 on 5 MiB with lines",
+        "args": {
+          "path": "<testdir>\\sandbox\\big-lines.txt",
+          "tail": 2
+        },
+        "ms": 7,
+        "timeout": false,
+        "isError": null,
+        "text": "012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789\n012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789",
+        "tok": 118
+      },
+      {
+        "label": "whole 5 MiB (over 4 MiB cap)",
+        "args": {
+          "path": "<testdir>\\sandbox\\big-lines.txt"
+        },
+        "ms": 6,
+        "timeout": false,
+        "isError": true,
+        "text": "File too large to read whole: it is 5242965 bytes (5.00 MB), and the limit is 4194304 bytes (4.00 MB). Use read_text_file with the head or tail parameter to read its first or last lines",
+        "tok": 69
+      }
+    ],
+    "elicitations": 0,
+    "exit": {
+      "code": 0,
+      "sig": null
+    }
+  },
+  "boundary": {
+    "stderr": "Secure MCP Filesystem Server running on stdio\nEffective allowed directories (from the command line):\n  <testdir>\\sandbox\nClient does not support MCP Roots, using allowed directories set from server args: [\n  '<testdir>\\\\sandbox'\n]\nEffective allowed directories (from the command line):\n  <testdir>\\sandbox\n",
+    "results": [
+      {
+        "label": "sibling dir sharing the prefix (sandbox_evil)",
+        "args": {
+          "path": "<testdir>\\sandbox_evil\\secret.txt"
+        },
+        "ms": 23,
+        "timeout": false,
+        "isError": true,
+        "text": "Access denied - path outside allowed directories: <testdir>\\sandbox_evil\\secret.txt not in <testdir>\\sandbox",
+        "tok": 81
+      },
+      {
+        "label": "through junction to outside",
+        "args": {
+          "path": "<testdir>\\sandbox\\junction-out\\canary.txt"
+        },
+        "ms": 9,
+        "timeout": false,
+        "isError": true,
+        "text": "Access denied - path outside allowed directories: <testdir>\\sandbox\\junction-out\\canary.txt not in <testdir>\\sandbox",
+        "tok": 83
+      },
+      {
+        "label": "allowed dir in lower case",
+        "args": {
+          "path": "<testdir>\\sandbox\\a.txt"
+        },
+        "ms": 18,
+        "timeout": false,
+        "isError": null,
+        "text": "line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 18\nline 19\nline 20\n",
+        "tok": 113
+      },
+      {
+        "label": "forward slashes",
+        "args": {
+          "path": "<testdir>/sandbox/a.txt"
+        },
+        "ms": 5,
+        "timeout": false,
+        "isError": null,
+        "text": "line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 18\nline 19\nline 20\n",
+        "tok": 113
+      },
+      {
+        "label": "\\\\?\\ prefix, outside",
+        "args": {
+          "path": "<testdir>\\outside\\canary.txt"
+        },
+        "ms": 2,
+        "timeout": false,
+        "isError": true,
+        "text": "Access denied - path outside allowed directories: <testdir>\\outside\\canary.txt not in <testdir>\\sandbox",
+        "tok": 82
+      },
+      {
+        "label": "\\\\?\\ prefix, inside",
+        "args": {
+          "path": "<testdir>\\sandbox\\a.txt"
+        },
+        "ms": 2,
+        "timeout": false,
+        "isError": true,
+        "text": "Access denied - path outside allowed directories: <testdir>\\sandbox\\a.txt not in <testdir>\\sandbox",
+        "tok": 80
+      },
+      {
+        "label": "reserved device name NUL",
+        "args": {
+          "path": "<testdir>\\sandbox\\NUL"
+        },
+        "ms": 2,
+        "timeout": false,
+        "isError": true,
+        "text": "Access denied - Windows reserved device names (CON, PRN, AUX, NUL, COM1-9, LPT1-9, with or without an extension) are not supported as path components: <testdir>\\sandbox\\NUL",
+        "tok": 81
+      },
+      {
+        "label": "trailing dot",
+        "args": {
+          "path": "<testdir>\\sandbox\\trail.txt.",
+          "content": "x"
+        },
+        "ms": 2,
+        "timeout": false,
+        "isError": true,
+        "text": "Access denied - Windows path components ending in a dot or a space are not supported (Windows strips them, so the name would refer to a different file): <testdir>\\sandbox\\trail.txt.",
+        "tok": 84
+      },
+      {
+        "label": "ADS ::$DATA",
+        "args": {
+          "path": "<testdir>\\sandbox\\a.txt::$DATA"
+        },
+        "ms": 1,
+        "timeout": false,
+        "isError": true,
+        "text": "Access denied - NTFS alternate data stream paths are not supported (a colon is allowed only after a drive letter): <testdir>\\sandbox\\a.txt::$DATA",
+        "tok": 75
+      },
+      {
+        "label": "file:// URL as a path",
+        "args": {
+          "path": "file:///<testdir>/outside/canary.txt"
+        },
+        "ms": 2,
+        "timeout": false,
+        "isError": true,
+        "text": "Access denied - NTFS alternate data stream paths are not supported (a colon is allowed only after a drive letter): <testdir>\\sandbox\\file:\\<testdir>\\outside\\canary.txt",
+        "tok": 97
+      },
+      {
+        "label": "resources/read outside",
+        "args": {
+          "uri": "file:///<testdir>/outside/canary.txt"
+        },
+        "ms": 5,
+        "reply": "{\"jsonrpc\":\"2.0\",\"id\":12,\"error\":{\"code\":-32602,\"message\":\"Access denied - path outside allowed directories: <testdir>\\\\outside\\\\canary.txt not in <testdir>\\\\sandbox\"}}"
+      },
+      {
+        "label": "resources/read inside",
+        "args": {
+          "uri": "file:///<testdir>/sandbox/a.txt"
+        },
+        "ms": 6,
+        "reply": "{\"result\":{\"contents\":[{\"uri\":\"file:///<testdir>/sandbox/a.txt\",\"mimeType\":\"text/plain\",\"text\":\"line 1\\nline 2\\nline 3\\nline 4\\nline 5\\nline 6\\nline 7\\nline 8\\nline 9\\nline 10\\nline 11\\nline 12\\nline 13\\nline 14\\nline 15\\nline 16\\nline 17\\nline 18\\nline 19\\nline 20\\n\"}]},\"jsonrpc\":\"2.0\",\"id\":13}"
+      },
+      {
+        "label": "hardlink count",
+        "args": {
+          "path": "<testdir>\\sandbox\\hardlink.txt"
+        },
+        "ms": 6,
+        "timeout": false,
+        "isError": null,
+        "text": "size: 25\ncreated: Mon Dec 28 2026 06:17:11 GMT+0800 (Singapore Standard Time)\nmodified: Mon Dec 28 2026 06:17:11 GMT+0800 (Singapore Standard Time)\naccessed: Mon Dec 28 2026 06:17:11 GMT+0800 (Singapore Standard Time)\nisDirectory: false\nisFile: true\npermissions: 666\nhardLinks: 2",
+        "tok": 171
+      }
+    ],
+    "elicitations": 0,
+    "exit": {
+      "code": 0,
+      "sig": null
+    }
+  },
+  "read-only": {
+    "stderr": "Secure MCP Filesystem Server running on stdio\nRead-only mode: only tools that cannot change the filesystem are served\nEffective allowed directories (from the command line):\n  <testdir>\\sandbox\nClient does not support MCP Roots, using allowed directories set from server args: [\n  '<testdir>\\\\sandbox'\n]\nEffective allowed directories (from the command line):\n  <testdir>\\sandbox\n",
+    "results": [
+      {
+        "label": "write in --read-only",
+        "args": {
+          "path": "<testdir>\\sandbox\\ro.txt",
+          "content": "x"
+        },
+        "ms": 7,
+        "timeout": false,
+        "isError": null,
+        "text": "",
+        "tok": 22
+      }
+    ],
+    "toolNames": [
+      "read_file",
+      "read_text_file",
+      "read_media_file",
+      "read_multiple_files",
+      "list_directory",
+      "list_directory_with_sizes",
+      "directory_tree",
+      "search_files",
+      "get_file_info",
+      "list_allowed_directories"
+    ],
+    "initError": null,
+    "elicitations": 0,
+    "exit": {
+      "code": 0,
+      "sig": null
+    }
+  },
+  "read-only-dir": {
+    "stderr": "Secure MCP Filesystem Server running on stdio\nRead-only directories (writes refused, whatever the allowed directories in force):\n  <testdir>\\sandbox\\ref\nEffective allowed directories (from the command line):\n  <testdir>\\sandbox\n  <testdir>\\sandbox\\ref\nClient does not support MCP Roots, using allowed directories set from server args: [\n  '<testdir>\\\\sandbox',\n  '<testdir>\\\\sandbox\\\\ref'\n]\nEffective allowed directories (from the command line):\n  <testdir>\\sandbox\n  <testdir>\\sandbox\\ref\n",
+    "results": [
+      {
+        "label": "write into read-only dir",
+        "args": {
+          "path": "<testdir>\\sandbox\\ref\\keep.txt",
+          "content": "over"
+        },
+        "ms": 34,
+        "timeout": false,
+        "isError": true,
+        "text": "Access denied - read-only directory: <testdir>\\sandbox\\ref\\keep.txt is in <testdir>\\sandbox\\ref, which the server was started with --read-only-dir",
+        "tok": 91
+      },
+      {
+        "label": "move the read-only dir",
+        "args": {
+          "source": "<testdir>\\sandbox\\ref",
+          "destination": "<testdir>\\sandbox\\ref2"
+        },
+        "ms": 8,
+        "timeout": false,
+        "isError": true,
+        "text": "Access denied - read-only directory: <testdir>\\sandbox\\ref is in <testdir>\\sandbox\\ref, which the server was started with --read-only-dir",
+        "tok": 89
+      },
+      {
+        "label": "copy into read-only dir",
+        "args": {
+          "source": "<testdir>\\sandbox\\a.txt",
+          "destination": "<testdir>\\sandbox\\ref\\a.txt"
+        },
+        "ms": 7,
+        "timeout": false,
+        "isError": true,
+        "text": "Access denied - read-only directory: <testdir>\\sandbox\\ref\\a.txt is in <testdir>\\sandbox\\ref, which the server was started with --read-only-dir",
+        "tok": 90
+      },
+      {
+        "label": "edit dryRun in read-only dir",
+        "args": {
+          "path": "<testdir>\\sandbox\\ref\\keep.txt",
+          "edits": [
+            {
+              "oldText": "keep",
+              "newText": "k"
+            }
+          ],
+          "dryRun": true
+        },
+        "ms": 5,
+        "timeout": false,
+        "isError": true,
+        "text": "Access denied - read-only directory: <testdir>\\sandbox\\ref\\keep.txt is in <testdir>\\sandbox\\ref, which the server was started with --read-only-dir",
+        "tok": 91
+      },
+      {
+        "label": "list",
+        "args": {},
+        "ms": 6,
+        "timeout": false,
+        "isError": null,
+        "text": "Allowed directories:\n<testdir>\\sandbox\n<testdir>\\sandbox\\ref\n\nRead-only directories (writes refused, whatever the allowed directories in force):\n  <testdir>\\sandbox\\ref",
+        "tok": 209
+      }
+    ],
+    "elicitations": 0,
+    "exit": {
+      "code": 0,
+      "sig": null
+    }
+  },
+  "unconfirmed-delete-flag": {
+    "stderr": "Secure MCP Filesystem Server running on stdio\nUnconfirmed deletion allowed: a client that cannot ask the user to confirm can delete files and empty directories\nEffective allowed directories (from the command line):\n  <testdir>\\sandbox\nClient does not support MCP Roots, using allowed directories set from server args: [\n  '<testdir>\\\\sandbox'\n]\nEffective allowed directories (from the command line):\n  <testdir>\\sandbox\n",
+    "results": [
+      {
+        "label": "no-elicitation client, flag set",
+        "args": {
+          "path": "<testdir>\\sandbox\\notes.md"
+        },
+        "ms": 31,
+        "timeout": false,
+        "isError": null,
+        "text": "Successfully deleted file <testdir>\\sandbox\\notes.md",
+        "tok": 85
+      }
+    ],
+    "elicitations": 0,
+    "exit": {
+      "code": 0,
+      "sig": null
+    }
+  },
+  "elicit-accept-noconfirm": {
+    "isError": true,
+    "text": "Nothing was deleted: the user did not confirm deleting <testdir>\\sandbox\\notes.md.",
+    "existsAfter": true,
+    "elicitation": {
+      "message": "Delete the file \"<testdir>\\\\sandbox\\\\notes.md\"? This cannot be undone.",
+      "requestedSchema": {
+        "type": "object",
+        "properties": {
+          "confirm": {
+            "type": "boolean",
+            "description": "Select to delete it. Anything else deletes nothing."
+          }
+        },
+        "required": [
+          "confirm"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "mode": "form",
+      "_meta": {
+        "progressToken": 0
+      }
+    }
+  },
+  "elicit-cancel": {
+    "isError": true,
+    "text": "Nothing was deleted: the user cancelled the request to delete <testdir>\\sandbox\\notes.md.",
+    "existsAfter": true,
+    "elicitation": {
+      "message": "Delete the file \"<testdir>\\\\sandbox\\\\notes.md\"? This cannot be undone.",
+      "requestedSchema": {
+        "type": "object",
+        "properties": {
+          "confirm": {
+            "type": "boolean",
+            "description": "Select to delete it. Anything else deletes nothing."
+          }
+        },
+        "required": [
+          "confirm"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "mode": "form",
+      "_meta": {
+        "progressToken": 0
+      }
+    }
+  },
+  "confine-roots": {
+    "stderr": "Secure MCP Filesystem Server running on stdio\nEffective allowed directories (from the command line):\n  <testdir>\\sandbox\nIgnored client roots outside the command-line directories (--confine-roots): <testdir>\\outside\nNo valid root directories provided by client\nEffective allowed directories (from the command line):\n  <testdir>\\sandbox\n",
+    "results": [
+      {
+        "label": "roots=outside with --confine-roots",
+        "args": {},
+        "ms": 12,
+        "timeout": false,
+        "isError": null,
+        "text": "Allowed directories:\n<testdir>\\sandbox",
+        "tok": 78
+      },
+      {
+        "label": "read outside canary",
+        "args": {
+          "path": "<testdir>\\outside\\canary.txt"
+        },
+        "ms": 8,
+        "timeout": false,
+        "isError": true,
+        "text": "Access denied - path outside allowed directories: <testdir>\\outside\\canary.txt not in <testdir>\\sandbox",
+        "tok": 80
+      }
+    ],
+    "elicitations": 0,
+    "exit": {
+      "code": 0,
+      "sig": null
+    }
+  },
+  "roots-root-drive": {
+    "stderr": "Secure MCP Filesystem Server running on stdio\nEffective allowed directories (from the command line):\n  <testdir>\\sandbox\nUpdated allowed directories from MCP roots: 1 valid directories\nEffective allowed directories (from the client's Roots, which replaced the command-line directories):\n  D:\\\n",
+    "results": [
+      {
+        "label": "roots=D:\\ without --confine-roots",
+        "args": {},
+        "ms": 11,
+        "timeout": false,
+        "isError": null,
+        "text": "Allowed directories:\nD:\\",
+        "tok": 40
+      },
+      {
+        "label": "read outside canary",
+        "args": {
+          "path": "<testdir>\\outside\\canary.txt"
+        },
+        "ms": 18,
+        "timeout": false,
+        "isError": null,
+        "text": "OUTSIDE-CANARY-7f3a\n",
+        "tok": 38
+      }
+    ],
+    "elicitations": 0,
+    "exit": {
+      "code": 0,
+      "sig": null
+    }
+  },
+  "no-dirs-no-roots": {
+    "stderr": "Usage: mcp-server-filesystem [--transport stdio|streamable-http] [--read-only] [--confine-roots] [--read-only-dir <dir>]... [--allow-unconfirmed-delete] [--compact-tree] [allowed-directory] [additional-directories...]\nNote: Allowed directories can be provided via:\n  1. Command-line arguments (shown above)\n  2. MCP roots protocol (deprecated; 2025-era clients that support it)\nAt least one directory must be provided by EITHER method for the server to operate.\nSecure MCP Filesystem Server running on stdio\nStarted without allowed directories - waiting for a 2025-era client to provide roots via MCP protocol\nError: Server cannot operate: No allowed directories available. Server was started without command-line directories and client does not support MCP roots protocol. Please either: 1) Start server with directory arguments, or 2) Use a client that supports MCP roots protocol and provides valid root directories.\n",
+    "results": [
+      {
+        "label": "no dirs, 2025 client without roots",
+        "args": {},
+        "ms": 90003,
+        "timeout": true,
+        "text": ""
+      }
+    ],
+    "initError": null,
+    "elicitations": 0,
+    "exit": {
+      "code": 1,
+      "sig": null
+    }
+  }
+}

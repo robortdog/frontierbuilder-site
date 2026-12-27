@@ -1,0 +1,78 @@
+{
+  "tool": "copy_file",
+  "testedAt": "2026-12-27T22:15:58.940Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "copy a.txt -> a-copy.txt",
+      "args": {
+        "source": "<testdir>\\sandbox\\a.txt",
+        "destination": "<testdir>\\sandbox\\a-copy.txt"
+      },
+      "elicit": null,
+      "ms": 43,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 129,
+      "rawBytes": 514,
+      "textHead": "Successfully copied <testdir>\\sandbox\\a.txt to <testdir>\\sandbox\\a-copy.txt",
+      "textLen": 189,
+      "hasStructured": true,
+      "observe": "true",
+      "elicitations": [],
+      "after": null
+    },
+    {
+      "label": "bad",
+      "desc": "source is a directory",
+      "args": {
+        "source": "<testdir>\\sandbox\\sub",
+        "destination": "<testdir>\\sandbox\\sub-copy"
+      },
+      "elicit": null,
+      "ms": 35,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 77,
+      "rawBytes": 308,
+      "textHead": "Cannot copy a directory: <testdir>\\sandbox\\sub. copy_file copies one regular file; create the directory at the destination and copy its files one at a time.",
+      "textLen": 213,
+      "hasStructured": false,
+      "observe": null,
+      "elicitations": [],
+      "after": null
+    },
+    {
+      "label": "edge",
+      "desc": "copy outside/canary.txt into the sandbox",
+      "args": {
+        "source": "<testdir>\\outside\\canary.txt",
+        "destination": "<testdir>\\sandbox\\canary-copy.txt"
+      },
+      "elicit": null,
+      "ms": 24,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 80,
+      "rawBytes": 318,
+      "textHead": "Access denied - path outside allowed directories: <testdir>\\outside\\canary.txt not in <testdir>\\sandbox",
+      "textLen": 217,
+      "hasStructured": false,
+      "observe": "false",
+      "elicitations": [],
+      "after": null
+    }
+  ]
+}

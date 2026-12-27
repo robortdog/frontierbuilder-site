@@ -1,0 +1,77 @@
+{
+  "tool": "list_directory_with_sizes",
+  "testedAt": "2026-12-27T22:15:51.224Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "sortBy size",
+      "args": {
+        "path": "<testdir>\\sandbox",
+        "sortBy": "size"
+      },
+      "elicit": null,
+      "ms": 36,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 431,
+      "rawBytes": 1736,
+      "textHead": "[FILE] big-noline.txt                    8.00 MB\n[FILE] big-lines.txt                     5.00 MB\n[FILE] a.txt                               151 B\n[FILE] pixel.png                            70 B\n[FILE] notes.md                             28 B\n[FILE] hardlink.txt                         25 B\n[FILE] fake.png                             24 B\n[FILE] crlf.txt                             17 B\n[FILE] emoji 名前 ✓.txt                       13 B\n[FILE] bin.dat                               7 B\n[FILE] latin1.txt                            5 B\n[DIR] empty-dir                      \n[DIR] full-dir                       \n[DIR] sub                            \n[FILE] junction-out                      unknown\n\nTotal: 12 files, 3 directories\nCombined size: 13.00 MB (excludes 1 file of unknown size)",
+      "textLen": 791,
+      "hasStructured": true,
+      "observe": null,
+      "elicitations": [],
+      "after": null
+    },
+    {
+      "label": "bad",
+      "desc": "sortBy not in enum",
+      "args": {
+        "path": "<testdir>\\sandbox",
+        "sortBy": "bogus"
+      },
+      "elicit": null,
+      "ms": 14,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 56,
+      "rawBytes": 223,
+      "textHead": "Input validation error: Invalid arguments for tool list_directory_with_sizes: sortBy: Invalid option: expected one of \"name\"|\"size\"",
+      "textLen": 131,
+      "hasStructured": false,
+      "observe": null,
+      "elicitations": [],
+      "after": null
+    },
+    {
+      "label": "edge",
+      "desc": "a file path instead of a directory",
+      "args": {
+        "path": "<testdir>\\sandbox\\a.txt"
+      },
+      "elicit": null,
+      "ms": 23,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 53,
+      "rawBytes": 211,
+      "textHead": "ENOTDIR: not a directory, scandir '<testdir>\\sandbox\\a.txt'",
+      "textLen": 116,
+      "hasStructured": false,
+      "observe": null,
+      "elicitations": [],
+      "after": null
+    }
+  ]
+}

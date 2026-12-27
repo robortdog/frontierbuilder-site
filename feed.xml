@@ -6,7 +6,14 @@
     <atom:link href="https://frontierbuilder.ai/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Hands-on AI agent field tests (real time spent, real cost, real pitfalls), micro-tools, and guides for building agents that act.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 27 Dec 2026 16:30:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 23:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Deep Test #002: We Tried to Break Out of Filesystem MCP (1.2 Million Weekly Downloads)</title>
+      <link>https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/</link>
+      <guid isPermaLink="true">https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/</guid>
+      <pubDate>Sun, 27 Dec 2026 23:00:00 GMT</pubDate>
+      <description>All 18 tools of @modelcontextprotocol/server-filesystem 2.6.0, 54 cases: 18/18 normal calls work, 16/18 bad inputs fail cleanly, and 12 of 12 ways out of the sandbox were refused. Client Roots replace the command-line folders unless --confine-roots is set; head/tail has no size cap (16.8 MB from head: 3); file contents and names reach the agent unlabelled.</description>
+    </item>
     <item>
       <title>Deep Test #001: We Ran Every Tool in Playwright MCP (10 Million Weekly Downloads)</title>
       <link>https://frontierbuilder.ai/deep-tests/001-playwright-mcp/</link>
