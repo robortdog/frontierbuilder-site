@@ -36,6 +36,7 @@ test("server page: facts, method link, source line; noindex only without a succe
   assert.ok(ok.includes("server version changed"));
   assert.ok(ok.includes('href="/mcp/servers/#method"'));
   assert.ok(ok.includes("Source: Frontier Builder — "));
+  assert.ok(ok.includes("Data source: the official MCP Registry (<a href=\"https://registry.modelcontextprotocol.io\">"));
   assert.ok(ok.includes("Scan date: 2026-12-27."));
   assert.ok(ok.includes("check_mcp_server("));
   assert.ok(!ok.includes("noindex"));

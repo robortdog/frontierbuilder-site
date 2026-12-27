@@ -20,6 +20,8 @@ export const SITE = "https://frontierbuilder.ai";
 export const BASE_PATH = "/mcp/servers/";
 export const MCP_ENDPOINT = "https://mcp.frontierbuilder.ai/mcp";
 export const METHOD_PATH = `${BASE_PATH}#method`;
+export const REGISTRY_SOURCE =
+  "Data source: the official MCP Registry (<a href=\"https://registry.modelcontextprotocol.io\">https://registry.modelcontextprotocol.io</a>), public API <code>/v0/servers</code>; we re-scan the listed remote servers that answer without credentials read-only every day.";
 const CSS_VERSION = "d4f4678c";
 
 export const esc = (s) =>
@@ -142,6 +144,7 @@ ${body}
       <div>
         <strong>Frontier Builder</strong>
         <p class="muted small" data-i18n="footer.note">Independent, hands-on, no sponsored rankings.</p>
+        <p class="muted small">${REGISTRY_SOURCE}</p>
       </div>
       <ul class="footer-links">
         <li><a href="/">frontierbuilder.ai</a></li>
@@ -233,6 +236,7 @@ ${sourceLine(idx.latestScan)}
     <div class="prose md-notes">
       <h2 id="method">Method</h2>
       <ul>
+        <li><strong>Data source.</strong> ${REGISTRY_SOURCE.replace("Data source: the", "The")}</li>
         <li><strong>Which servers.</strong> A fixed-seed random sample (seed 20261219) of 1,000 unique remote endpoints from the official MCP Registry, scanned on 2026-12-19 (<a href="/field-tests/003-mcp-audit/">Field Test #003</a>). The servers that answered <code>tools/list</code> without credentials that day are re-scanned every day at 02:00 UTC by the <a href="/tools/mcp-drift/">MCP Schema Drift Radar</a>. The rest were scanned once. A server that is not listed here is not tracked, which is not a signal either way.</li>
         <li><strong>Read-only.</strong> Each scan sends only <code>initialize</code>, <code>notifications/initialized</code> and <code>tools/list</code>; no tool is ever called. 10 s timeout, at most 1 retry, one request per host at a time. Daily scans run from GitHub Actions, and some servers block those IP ranges, so "unreachable" or "credentials required" can be about the scanner rather than the server.</li>
         <li><strong>Auth seen.</strong> <i>none</i>: <code>tools/list</code> answered without credentials. <i>unknown</i>: the server asked for credentials (HTTP 401/403, a <code>WWW-Authenticate</code> header or an auth error), or never answered. The scanner does not yet record whether it wants an API key or OAuth, so we never claim either.</li>
