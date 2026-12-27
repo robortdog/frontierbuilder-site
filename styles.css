@@ -245,7 +245,7 @@ a[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
   .radar-item { grid-template-columns: 1fr; gap: 14px; }
   .search { flex-basis: 100%; }
   .install { padding: 8px 8px 8px 12px; }
-  .install code { font-size: 12.5px; }
+  .install code { font-size: 12.5px; white-space: normal; overflow-wrap: anywhere; overflow-x: visible; }
   .section { padding: 44px 0; scroll-margin-top: 100px; }
   .prose h2, .prose h3 { scroll-margin-top: 108px; }
   .nav a { white-space: nowrap; font-size: 13px; }
