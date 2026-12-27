@@ -61,3 +61,6 @@
 
 /games/001-singapore-midnight-rain/play/assets/*
   Cache-Control: public, max-age=86400
+
+/games/001-singapore-midnight-rain/play/
+  X-Robots-Tag: noindex, indexifembedded
