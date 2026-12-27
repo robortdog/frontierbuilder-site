@@ -69,14 +69,3 @@
 
 /field-tests/005-boris-cherny-claude-code-workflow/field-test-005-data/*.csv
   Content-Type: text/csv; charset=utf-8
-
-/games/001-singapore-midnight-rain/play/*
-  ! X-Frame-Options
-  X-Frame-Options: SAMEORIGIN
-  Content-Security-Policy: frame-ancestors 'self'
-
-/games/001-singapore-midnight-rain/play/assets/*
-  Cache-Control: public, max-age=86400
-
-/games/001-singapore-midnight-rain/play/
-  X-Robots-Tag: noindex, indexifembedded

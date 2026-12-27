@@ -180,7 +180,6 @@ const html = `<!doctype html>
         <a href="/#tools">Tools</a>
         <a href="/field-tests/">Field Tests</a>
         <a href="/weekly/">Weekly</a>
-        <a href="/games/">Games</a>
       </nav>
     </div>
   </header>
