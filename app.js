@@ -393,6 +393,8 @@
         scanned: cellText(td[1]), result: cellText(td[2]), auth: cellText(td[3]),
         tools: cellText(td[4]), write: cellText(td[5])
       };
+      row.lname = row.name.toLowerCase();
+      row.lurl = row.url.toLowerCase();
       row.hay = (row.name + ' ' + row.url + ' ' + href).toLowerCase();
       rows.push(row);
     });
@@ -428,6 +430,17 @@
       return words.every(function (w) { return r.hay.indexOf(w) !== -1; });
     });
     if (!hits.length) { status.textContent = t('lookup.empty'); return; }
+    // Rank: name starts with the query, then name contains it, then URL, then registry slug only.
+    var q = words.join(' ');
+    var rank = function (r) {
+      if (r.lname.indexOf(q) === 0) return 0;
+      if (words.every(function (w) { return r.lname.indexOf(w) !== -1; })) return 1;
+      if (words.every(function (w) { return (r.lname + ' ' + r.lurl).indexOf(w) !== -1; })) return 2;
+      return 3;
+    };
+    hits = hits.map(function (r, i) { return { r: r, k: rank(r), i: i }; })
+      .sort(function (a, b) { return a.k - b.k || a.i - b.i; })
+      .map(function (x) { return x.r; });
     hits.slice(0, lookup.max).forEach(function (r) {
       list.appendChild(el('li', null, [el('a', { href: r.href }, [
         el('span', { 'class': 'lk-name', text: r.name }),
