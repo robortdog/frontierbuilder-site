@@ -1,0 +1,75 @@
+{
+  "tool": "read_media_file",
+  "testedAt": "2026-12-27T22:15:33.406Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "1x1 PNG",
+      "args": {
+        "path": "<testdir>\\sandbox\\pixel.png"
+      },
+      "elicit": null,
+      "ms": 33,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "kinds": [
+        "image"
+      ],
+      "approxTokens": 94,
+      "rawBytes": 373,
+      "textHead": "",
+      "textLen": 0,
+      "hasStructured": true,
+      "observe": null,
+      "elicitations": [],
+      "after": null
+    },
+    {
+      "label": "bad",
+      "desc": "missing file",
+      "args": {
+        "path": "<testdir>\\sandbox\\nope.png"
+      },
+      "elicit": null,
+      "ms": 20,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 56,
+      "rawBytes": 221,
+      "textHead": "ENOENT: no such file or directory, lstat '<testdir>\\sandbox\\nope.png'",
+      "textLen": 126,
+      "hasStructured": false,
+      "observe": null,
+      "elicitations": [],
+      "after": null
+    },
+    {
+      "label": "edge",
+      "desc": "text file named .png",
+      "args": {
+        "path": "<testdir>\\sandbox\\fake.png"
+      },
+      "elicit": null,
+      "ms": 41,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "kinds": [
+        "image"
+      ],
+      "approxTokens": 62,
+      "rawBytes": 245,
+      "textHead": "",
+      "textLen": 0,
+      "hasStructured": true,
+      "observe": null,
+      "elicitations": [],
+      "after": null
+    }
+  ]
+}

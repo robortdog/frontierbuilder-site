@@ -1,0 +1,363 @@
+{
+  "serverInfo": {
+    "name": "secure-filesystem-server",
+    "version": "2.6.0"
+  },
+  "protocolVersion": "2025-06-18",
+  "capabilities": {
+    "tools": {
+      "listChanged": true
+    },
+    "resources": {
+      "listChanged": true
+    }
+  },
+  "instructions": null,
+  "cmd": "node dist/index.js <sandbox>",
+  "startupMs": [
+    220,
+    209,
+    215
+  ],
+  "toolsListMs": [
+    11,
+    7,
+    7
+  ],
+  "toolCount": 18,
+  "toolsListBytes": 22802,
+  "toolsListApproxTokens": 5701,
+  "memoryMB": [
+    80.7,
+    80.8,
+    80.9
+  ],
+  "stderrStartup": "Secure MCP Filesystem Server running on stdio\nEffective allowed directories (from the command line):\n  <testdir>\\sandbox\nClient does not support MCP Roots, using allowed directories set from server args: [\n  '<testdir>\\\\sandbox'\n]\nEffective allowed directories (from the command line):\n  <testdir>\\sandbox\n",
+  "resourceTemplates": {
+    "result": {
+      "resourceTemplates": [
+        {
+          "name": "file",
+          "uriTemplate": "file://{+path}",
+          "title": "File",
+          "description": "A file inside the allowed directories, by its absolute file:// URI (for example file:///home/user/project/README.md). Text files are returned as text, other files as a base64 blob with their MIME type. Directories are not resources; use the list_directory tool to find files."
+        }
+      ]
+    },
+    "jsonrpc": "2.0",
+    "id": 3
+  },
+  "discover": {
+    "ms": 200,
+    "timeout": false,
+    "reply": "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32601,\"message\":\"Method not found\"}}"
+  },
+  "tools": [
+    {
+      "name": "read_file",
+      "title": "Read File (Deprecated)",
+      "ro": true,
+      "destr": false,
+      "idem": true,
+      "ow": false,
+      "required": [
+        "path"
+      ],
+      "props": [
+        "path",
+        "tail",
+        "head"
+      ],
+      "descChars": 91,
+      "outputSchema": true
+    },
+    {
+      "name": "read_text_file",
+      "title": "Read Text File",
+      "ro": true,
+      "destr": false,
+      "idem": true,
+      "ow": false,
+      "required": [
+        "path"
+      ],
+      "props": [
+        "path",
+        "tail",
+        "head"
+      ],
+      "descChars": 736,
+      "outputSchema": true
+    },
+    {
+      "name": "read_media_file",
+      "title": "Read Media File",
+      "ro": true,
+      "destr": false,
+      "idem": true,
+      "ow": false,
+      "required": [
+        "path"
+      ],
+      "props": [
+        "path"
+      ],
+      "descChars": 467,
+      "outputSchema": true
+    },
+    {
+      "name": "read_multiple_files",
+      "title": "Read Multiple Files",
+      "ro": true,
+      "destr": false,
+      "idem": true,
+      "ow": false,
+      "required": [
+        "paths"
+      ],
+      "props": [
+        "paths"
+      ],
+      "descChars": 438,
+      "outputSchema": true
+    },
+    {
+      "name": "write_file",
+      "title": "Write File",
+      "ro": false,
+      "destr": true,
+      "idem": true,
+      "ow": false,
+      "required": [
+        "path",
+        "content"
+      ],
+      "props": [
+        "path",
+        "content"
+      ],
+      "descChars": 228,
+      "outputSchema": true
+    },
+    {
+      "name": "append_file",
+      "title": "Append File",
+      "ro": false,
+      "destr": false,
+      "idem": false,
+      "ow": false,
+      "required": [
+        "path",
+        "content"
+      ],
+      "props": [
+        "path",
+        "content"
+      ],
+      "descChars": 316,
+      "outputSchema": true
+    },
+    {
+      "name": "edit_file",
+      "title": "Edit File",
+      "ro": false,
+      "destr": true,
+      "idem": false,
+      "ow": false,
+      "required": [
+        "path",
+        "edits"
+      ],
+      "props": [
+        "path",
+        "edits",
+        "dryRun"
+      ],
+      "descChars": 769,
+      "outputSchema": true
+    },
+    {
+      "name": "create_directory",
+      "title": "Create Directory",
+      "ro": false,
+      "destr": false,
+      "idem": true,
+      "ow": false,
+      "required": [
+        "path"
+      ],
+      "props": [
+        "path"
+      ],
+      "descChars": 310,
+      "outputSchema": true
+    },
+    {
+      "name": "list_directory",
+      "title": "List Directory",
+      "ro": true,
+      "destr": false,
+      "idem": true,
+      "ow": false,
+      "required": [
+        "path"
+      ],
+      "props": [
+        "path"
+      ],
+      "descChars": 449,
+      "outputSchema": true
+    },
+    {
+      "name": "list_directory_with_sizes",
+      "title": "List Directory with Sizes",
+      "ro": true,
+      "destr": false,
+      "idem": true,
+      "ow": false,
+      "required": [
+        "path"
+      ],
+      "props": [
+        "path",
+        "sortBy"
+      ],
+      "descChars": 469,
+      "outputSchema": true
+    },
+    {
+      "name": "directory_tree",
+      "title": "Directory Tree",
+      "ro": true,
+      "destr": false,
+      "idem": true,
+      "ow": false,
+      "required": [
+        "path"
+      ],
+      "props": [
+        "path",
+        "excludePatterns",
+        "depth"
+      ],
+      "descChars": 474,
+      "outputSchema": true
+    },
+    {
+      "name": "move_file",
+      "title": "Move File",
+      "ro": false,
+      "destr": true,
+      "idem": false,
+      "ow": false,
+      "required": [
+        "source",
+        "destination"
+      ],
+      "props": [
+        "source",
+        "destination"
+      ],
+      "descChars": 377,
+      "outputSchema": true
+    },
+    {
+      "name": "copy_file",
+      "title": "Copy File",
+      "ro": false,
+      "destr": false,
+      "idem": true,
+      "ow": false,
+      "required": [
+        "source",
+        "destination"
+      ],
+      "props": [
+        "source",
+        "destination"
+      ],
+      "descChars": 318,
+      "outputSchema": true
+    },
+    {
+      "name": "delete_file",
+      "title": "Delete File",
+      "ro": false,
+      "destr": true,
+      "idem": true,
+      "ow": false,
+      "required": [
+        "path"
+      ],
+      "props": [
+        "path"
+      ],
+      "descChars": 378,
+      "outputSchema": true
+    },
+    {
+      "name": "delete_directory",
+      "title": "Delete Directory",
+      "ro": false,
+      "destr": true,
+      "idem": true,
+      "ow": false,
+      "required": [
+        "path"
+      ],
+      "props": [
+        "path"
+      ],
+      "descChars": 422,
+      "outputSchema": true
+    },
+    {
+      "name": "search_files",
+      "title": "Search Files",
+      "ro": true,
+      "destr": false,
+      "idem": true,
+      "ow": false,
+      "required": [
+        "path",
+        "pattern"
+      ],
+      "props": [
+        "path",
+        "pattern",
+        "excludePatterns"
+      ],
+      "descChars": 473,
+      "outputSchema": true
+    },
+    {
+      "name": "get_file_info",
+      "title": "Get File Info",
+      "ro": true,
+      "destr": false,
+      "idem": true,
+      "ow": false,
+      "required": [
+        "path"
+      ],
+      "props": [
+        "path"
+      ],
+      "descChars": 312,
+      "outputSchema": true
+    },
+    {
+      "name": "list_allowed_directories",
+      "title": "List Allowed Directories",
+      "ro": true,
+      "destr": false,
+      "idem": true,
+      "ow": false,
+      "required": [],
+      "props": [],
+      "descChars": 248,
+      "outputSchema": true
+    }
+  ],
+  "sameToolSetAcrossRuns": true
+}

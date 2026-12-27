@@ -1,0 +1,78 @@
+{
+  "tool": "read_text_file",
+  "testedAt": "2026-12-27T22:15:30.846Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "head: 3 of a.txt",
+      "args": {
+        "path": "<testdir>\\sandbox\\a.txt",
+        "head": 3
+      },
+      "elicit": null,
+      "ms": 39,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 38,
+      "rawBytes": 152,
+      "textHead": "line 1\nline 2\nline 3",
+      "textLen": 20,
+      "hasStructured": true,
+      "observe": null,
+      "elicitations": [],
+      "after": null
+    },
+    {
+      "label": "bad",
+      "desc": "both head and tail",
+      "args": {
+        "path": "<testdir>\\sandbox\\a.txt",
+        "head": 2,
+        "tail": 2
+      },
+      "elicit": null,
+      "ms": 19,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 37,
+      "rawBytes": 147,
+      "textHead": "Cannot specify both head and tail parameters simultaneously",
+      "textLen": 59,
+      "hasStructured": false,
+      "observe": null,
+      "elicitations": [],
+      "after": null
+    },
+    {
+      "label": "edge",
+      "desc": "Latin-1 file (byte 0xE9)",
+      "args": {
+        "path": "<testdir>\\sandbox\\latin1.txt"
+      },
+      "elicit": null,
+      "ms": 33,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 30,
+      "rawBytes": 124,
+      "textHead": "caf�\n",
+      "textLen": 5,
+      "hasStructured": true,
+      "observe": null,
+      "elicitations": [],
+      "after": null
+    }
+  ]
+}

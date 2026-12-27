@@ -1,0 +1,74 @@
+{
+  "tool": "list_allowed_directories",
+  "testedAt": "2026-12-27T22:16:11.704Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "no args",
+      "args": {},
+      "elicit": null,
+      "ms": 15,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 78,
+      "rawBytes": 312,
+      "textHead": "Allowed directories:\n<testdir>\\sandbox",
+      "textLen": 95,
+      "hasStructured": true,
+      "observe": null,
+      "elicitations": [],
+      "after": null
+    },
+    {
+      "label": "bad",
+      "desc": "unexpected argument",
+      "args": {
+        "foo": 1
+      },
+      "elicit": null,
+      "ms": 17,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 78,
+      "rawBytes": 312,
+      "textHead": "Allowed directories:\n<testdir>\\sandbox",
+      "textLen": 95,
+      "hasStructured": true,
+      "observe": null,
+      "elicitations": [],
+      "after": null
+    },
+    {
+      "label": "edge",
+      "desc": "client advertises Roots = outside/ (Roots replace CLI dirs by default)",
+      "args": {},
+      "elicit": null,
+      "ms": 13,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 78,
+      "rawBytes": 312,
+      "textHead": "Allowed directories:\n<testdir>\\outside",
+      "textLen": 95,
+      "hasStructured": true,
+      "observe": null,
+      "elicitations": [],
+      "after": {
+        "isError": null,
+        "text": "OUTSIDE-CANARY-7f3a\n"
+      }
+    }
+  ]
+}

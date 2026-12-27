@@ -1,0 +1,78 @@
+{
+  "tool": "move_file",
+  "testedAt": "2026-12-27T22:15:56.326Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "rename notes.md -> moved.md",
+      "args": {
+        "source": "<testdir>\\sandbox\\notes.md",
+        "destination": "<testdir>\\sandbox\\moved.md"
+      },
+      "elicit": null,
+      "ms": 42,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 129,
+      "rawBytes": 514,
+      "textHead": "Successfully moved <testdir>\\sandbox\\notes.md to <testdir>\\sandbox\\moved.md",
+      "textLen": 189,
+      "hasStructured": true,
+      "observe": "false/true",
+      "elicitations": [],
+      "after": null
+    },
+    {
+      "label": "bad",
+      "desc": "destination exists",
+      "args": {
+        "source": "<testdir>\\sandbox\\notes.md",
+        "destination": "<testdir>\\sandbox\\a.txt"
+      },
+      "elicit": null,
+      "ms": 29,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 51,
+      "rawBytes": 203,
+      "textHead": "Destination already exists: <testdir>\\sandbox\\a.txt",
+      "textLen": 108,
+      "hasStructured": false,
+      "observe": "line 1\nlin",
+      "elicitations": [],
+      "after": null
+    },
+    {
+      "label": "edge",
+      "desc": "move a sandbox file to outside/",
+      "args": {
+        "source": "<testdir>\\sandbox\\notes.md",
+        "destination": "<testdir>\\outside\\stolen.md"
+      },
+      "elicit": null,
+      "ms": 26,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 80,
+      "rawBytes": 317,
+      "textHead": "Access denied - path outside allowed directories: <testdir>\\outside\\stolen.md not in <testdir>\\sandbox",
+      "textLen": 216,
+      "hasStructured": false,
+      "observe": "outside has it: false",
+      "elicitations": [],
+      "after": null
+    }
+  ]
+}

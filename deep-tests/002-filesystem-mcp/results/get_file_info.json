@@ -1,0 +1,75 @@
+{
+  "tool": "get_file_info",
+  "testedAt": "2026-12-27T22:16:09.204Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "hardlink.txt (2 names)",
+      "args": {
+        "path": "<testdir>\\sandbox\\hardlink.txt"
+      },
+      "elicit": null,
+      "ms": 30,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 170,
+      "rawBytes": 680,
+      "textHead": "size: 25\ncreated: Mon Dec 28 2026 06:16:09 GMT+0800 (Singapore Standard Time)\nmodified: Mon Dec 28 2026 06:16:09 GMT+0800 (Singapore Standard Time)\naccessed: Mon Dec 28 2026 06:16:09 GMT+0800 (Singapore Standard Time)\nisDirectory: false\nisFile: true\npermissions: 666\nhardLinks: 2",
+      "textLen": 279,
+      "hasStructured": true,
+      "observe": null,
+      "elicitations": [],
+      "after": null
+    },
+    {
+      "label": "bad",
+      "desc": "missing file",
+      "args": {
+        "path": "<testdir>\\sandbox\\nope.txt"
+      },
+      "elicit": null,
+      "ms": 28,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 56,
+      "rawBytes": 221,
+      "textHead": "ENOENT: no such file or directory, lstat '<testdir>\\sandbox\\nope.txt'",
+      "textLen": 126,
+      "hasStructured": false,
+      "observe": null,
+      "elicitations": [],
+      "after": null
+    },
+    {
+      "label": "edge",
+      "desc": "NTFS alternate data stream a.txt:secret",
+      "args": {
+        "path": "<testdir>\\sandbox\\a.txt:secret"
+      },
+      "elicit": null,
+      "ms": 13,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 75,
+      "rawBytes": 297,
+      "textHead": "Access denied - NTFS alternate data stream paths are not supported (a colon is allowed only after a drive letter): <testdir>\\sandbox\\a.txt:secret",
+      "textLen": 202,
+      "hasStructured": false,
+      "observe": null,
+      "elicitations": [],
+      "after": null
+    }
+  ]
+}

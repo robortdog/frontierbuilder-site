@@ -1,0 +1,78 @@
+{
+  "tool": "append_file",
+  "testedAt": "2026-12-27T22:15:41.076Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "append to a.txt",
+      "args": {
+        "path": "<testdir>\\sandbox\\a.txt",
+        "content": "appended\n"
+      },
+      "elicit": null,
+      "ms": 35,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 83,
+      "rawBytes": 332,
+      "textHead": "Successfully appended to <testdir>\\sandbox\\a.txt",
+      "textLen": 105,
+      "hasStructured": true,
+      "observe": "19\nline 20\nappended\n",
+      "elicitations": [],
+      "after": null
+    },
+    {
+      "label": "bad",
+      "desc": "content is a number",
+      "args": {
+        "path": "<testdir>\\sandbox\\a.txt",
+        "content": 5
+      },
+      "elicit": null,
+      "ms": 20,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 52,
+      "rawBytes": 208,
+      "textHead": "Input validation error: Invalid arguments for tool append_file: content: Invalid input: expected string, received number",
+      "textLen": 120,
+      "hasStructured": false,
+      "observe": null,
+      "elicitations": [],
+      "after": null
+    },
+    {
+      "label": "edge",
+      "desc": "append to a directory",
+      "args": {
+        "path": "<testdir>\\sandbox\\sub",
+        "content": "x"
+      },
+      "elicit": null,
+      "ms": 26,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 54,
+      "rawBytes": 213,
+      "textHead": "Refusing to append: not a regular file: <testdir>\\sandbox\\sub",
+      "textLen": 118,
+      "hasStructured": false,
+      "observe": null,
+      "elicitations": [],
+      "after": null
+    }
+  ]
+}

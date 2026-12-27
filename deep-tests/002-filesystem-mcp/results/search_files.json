@@ -1,0 +1,77 @@
+{
+  "tool": "search_files",
+  "testedAt": "2026-12-27T22:16:06.661Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "**/*.log",
+      "args": {
+        "path": "<testdir>\\sandbox",
+        "pattern": "**/*.log"
+      },
+      "elicit": null,
+      "ms": 53,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 123,
+      "rawBytes": 492,
+      "textHead": "<testdir>\\sandbox\\sub\\deep\\y.log\n<testdir>\\sandbox\\sub\\x.log",
+      "textLen": 174,
+      "hasStructured": true,
+      "observe": null,
+      "elicitations": [],
+      "after": null
+    },
+    {
+      "label": "bad",
+      "desc": "missing pattern",
+      "args": {
+        "path": "<testdir>\\sandbox"
+      },
+      "elicit": null,
+      "ms": 19,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 53,
+      "rawBytes": 212,
+      "textHead": "Input validation error: Invalid arguments for tool search_files: pattern: Invalid input: expected string, received undefined",
+      "textLen": 124,
+      "hasStructured": false,
+      "observe": null,
+      "elicitations": [],
+      "after": null
+    },
+    {
+      "label": "edge",
+      "desc": "*.log (only top level: no match)",
+      "args": {
+        "path": "<testdir>\\sandbox",
+        "pattern": "*.log"
+      },
+      "elicit": null,
+      "ms": 58,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 225,
+      "rawBytes": 898,
+      "textHead": "No matches found for pattern '*.log' under <testdir>\\sandbox. The pattern is a glob matched case-sensitively against each entry's path relative to that directory: it matches names, never file contents. It has no '**', so it only matches at one depth ('*.ext' only directly under the directory); try '**/*.log' to match at any depth.",
+      "textLen": 389,
+      "hasStructured": true,
+      "observe": null,
+      "elicitations": [],
+      "after": null
+    }
+  ]
+}

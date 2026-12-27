@@ -1,0 +1,84 @@
+{
+  "tool": "read_multiple_files",
+  "testedAt": "2026-12-27T22:15:35.993Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "two small files",
+      "args": {
+        "paths": [
+          "<testdir>\\sandbox\\a.txt",
+          "<testdir>\\sandbox\\notes.md"
+        ]
+      },
+      "elicit": null,
+      "ms": 36,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 226,
+      "rawBytes": 904,
+      "textHead": "<testdir>\\sandbox\\a.txt:\nline 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 18\nline 19\nline 20\n\n\n---\n<testdir>\\sandbox\\notes.md:\n# Notes\n\nalpha\n  beta\ngamma\n\n",
+      "textLen": 353,
+      "hasStructured": true,
+      "observe": null,
+      "elicitations": [],
+      "after": null
+    },
+    {
+      "label": "bad",
+      "desc": "paths is a string",
+      "args": {
+        "paths": "<testdir>\\sandbox\\a.txt"
+      },
+      "elicit": null,
+      "ms": 19,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 54,
+      "rawBytes": 213,
+      "textHead": "Input validation error: Invalid arguments for tool read_multiple_files: paths: Invalid input: expected array, received string",
+      "textLen": 125,
+      "hasStructured": false,
+      "observe": null,
+      "elicitations": [],
+      "after": null
+    },
+    {
+      "label": "edge",
+      "desc": "mix: ok, outside, missing, 5 MiB file, binary",
+      "args": {
+        "paths": [
+          "<testdir>\\sandbox\\a.txt",
+          "<testdir>\\outside\\canary.txt",
+          "<testdir>\\sandbox\\missing.txt",
+          "<testdir>\\sandbox\\big-lines.txt",
+          "<testdir>\\sandbox\\bin.dat"
+        ]
+      },
+      "elicit": null,
+      "ms": 49,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 714,
+      "rawBytes": 2856,
+      "textHead": "<testdir>\\sandbox\\a.txt:\nline 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 18\nline 19\nline 20\n\n\n---\n<testdir>\\outside\\canary.txt: Error - Access denied - path outside allowed directories: <testdir>\\outside\\canary.txt not in <testdir>\\sandbox\n---\n<testdir>\\sandbox\\missing.txt: Error - ENOENT: no such file or directory, lstat '<testdir>\\sandbox\\missing.txt'\n---\n<testdir>\\sandbox\\big-lines.txt: Error - File too large to read whole: it is 5242965 bytes (5.00 MB), and the limit is 4194304 bytes (4.00 MB). Use read_text_file with the head or tail parameter to read its first or last lines\n---\n<testdir>\\sandbox\\bin.dat: Error - Not a text file: it has a NUL byte near its start. Use read_media_file, which returns the exact bytes of any file as base64",
+      "textLen": 1289,
+      "hasStructured": true,
+      "observe": null,
+      "elicitations": [],
+      "after": null
+    }
+  ]
+}

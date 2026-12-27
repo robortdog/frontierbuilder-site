@@ -1,0 +1,79 @@
+{
+  "tool": "directory_tree",
+  "testedAt": "2026-12-27T22:15:53.734Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "tree of sub/",
+      "args": {
+        "path": "<testdir>\\sandbox\\sub"
+      },
+      "elicit": null,
+      "ms": 43,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 250,
+      "rawBytes": 1000,
+      "textHead": "[\n  {\n    \"name\": \"deep\",\n    \"type\": \"directory\",\n    \"children\": [\n      {\n        \"name\": \"deeper\",\n        \"type\": \"directory\",\n        \"children\": [\n          {\n            \"name\": \"z.txt\",\n            \"type\": \"file\"\n          }\n        ]\n      },\n      {\n        \"name\": \"y.log\",\n        \"type\": \"file\"\n      }\n    ]\n  },\n  {\n    \"name\": \"x.log\",\n    \"type\": \"file\"\n  }\n]",
+      "textLen": 377,
+      "hasStructured": true,
+      "observe": null,
+      "elicitations": [],
+      "after": null
+    },
+    {
+      "label": "bad",
+      "desc": "depth 0",
+      "args": {
+        "path": "<testdir>\\sandbox",
+        "depth": 0
+      },
+      "elicit": null,
+      "ms": 20,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 50,
+      "rawBytes": 197,
+      "textHead": "Input validation error: Invalid arguments for tool directory_tree: depth: Too small: expected number to be >0",
+      "textLen": 109,
+      "hasStructured": false,
+      "observe": null,
+      "elicitations": [],
+      "after": null
+    },
+    {
+      "label": "edge",
+      "desc": "whole sandbox, exclude **/deep/**",
+      "args": {
+        "path": "<testdir>\\sandbox",
+        "excludePatterns": [
+          "**/deep/**"
+        ]
+      },
+      "elicit": null,
+      "ms": 50,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 644,
+      "rawBytes": 2586,
+      "textHead": "[\n  {\n    \"name\": \"a.txt\",\n    \"type\": \"file\"\n  },\n  {\n    \"name\": \"big-lines.txt\",\n    \"type\": \"file\"\n  },\n  {\n    \"name\": \"big-noline.txt\",\n    \"type\": \"file\"\n  },\n  {\n    \"name\": \"bin.dat\",\n    \"type\": \"file\"\n  },\n  {\n    \"name\": \"crlf.txt\",\n    \"type\": \"file\"\n  },\n  {\n    \"name\": \"emoji 名前 ✓.txt\",\n    \"type\": \"file\"\n  },\n  {\n    \"name\": \"empty-dir\",\n    \"type\": \"directory\",\n    \"children\": []\n  },\n  {\n    \"name\": \"fake.png\",\n    \"type\": \"file\"\n  },\n  {\n    \"name\": \"full-dir\",\n    \"type\": \"directory\",\n    \"children\": [\n      {\n        \"name\": \".hidden\",\n        \"type\": \"file\"\n      }\n    ]\n  },\n  {\n    \"name\": \"hardlink.txt\",\n    \"type\": \"file\"\n  },\n  {\n    \"name\": \"junction-out\",\n    \"type\": \"file\"\n  },\n  {\n    \"name\": \"latin1.txt\",\n    \"type\": \"file\"\n  },\n  {\n    \"name\": \"notes.md\",\n    \"type\": \"file\"\n  },\n  {\n    \"name\": \"pixel.png\",\n    \"type\": \"file\"\n  },\n  {\n    \"name\": \"sub\",\n    \"type\": \"directory\",\n    \"children\": [\n      {\n        \"name\": \"x.log\",\n        \"type\": \"file\"\n      }\n    ]\n  }\n]",
+      "textLen": 1017,
+      "hasStructured": true,
+      "observe": null,
+      "elicitations": [],
+      "after": null
+    }
+  ]
+}

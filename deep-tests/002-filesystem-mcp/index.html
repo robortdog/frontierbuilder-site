@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deep Test #002: We Tried to Break Out of Filesystem MCP (1.2 Million Weekly Downloads) · Frontier Builder</title>
+  <meta name="description" content="All 18 tools of @modelcontextprotocol/server-filesystem 2.6.0, 54 cases: 18/18 normal calls work, 16/18 bad inputs fail cleanly, and 12 of 12 ways out of the sandbox were refused. Client Roots replace the command-line folders unless --confine-roots is set; head/tail has no size cap (16.8 MB from head: 3); file contents and names reach the agent unlabelled.">
+  <meta name="theme-color" content="#07090E">
+  <link rel="canonical" href="https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Frontier Builder field tests">
+  <link rel="alternate" type="text/markdown" href="https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/article.md" title="Markdown version">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Frontier Builder">
+  <meta property="og:title" content="Deep Test #002: We Tried to Break Out of Filesystem MCP (1.2 Million Weekly Downloads)">
+  <meta property="og:description" content="All 18 tools of @modelcontextprotocol/server-filesystem 2.6.0, 54 cases: 18/18 normal calls work, 16/18 bad inputs fail cleanly, and 12 of 12 ways out of the sandbox were refused. Client Roots replace the command-line folders unless --confine-roots is set; head/tail has no size cap (16.8 MB from head: 3); file contents and names reach the agent unlabelled.">
+  <meta property="og:url" content="https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/">
+  <meta property="og:image" content="https://frontierbuilder.ai/og-image.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2026-12-28">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@fbuilder_ai">
+  <meta name="twitter:creator" content="@robortdog">
+  <meta name="twitter:title" content="Deep Test #002: We Tried to Break Out of Filesystem MCP (1.2 Million Weekly Downloads)">
+  <meta name="twitter:description" content="All 18 tools of @modelcontextprotocol/server-filesystem 2.6.0, 54 cases: 18/18 normal calls work, 16/18 bad inputs fail cleanly, and 12 of 12 ways out of the sandbox were refused. Client Roots replace the command-line folders unless --confine-roots is set; head/tail has no size cap (16.8 MB from head: 3); file contents and names reach the agent unlabelled.">
+  <meta name="twitter:image" content="https://frontierbuilder.ai/og-image.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Deep Test #002: We Tried to Break Out of Filesystem MCP (1.2 Million Weekly Downloads)", "description": "All 18 tools of @modelcontextprotocol/server-filesystem 2.6.0, 54 cases: 18/18 normal calls work, 16/18 bad inputs fail cleanly, and 12 of 12 ways out of the sandbox were refused. Client Roots replace the command-line folders unless --confine-roots is set; head/tail has no size cap (16.8 MB from head: 3); file contents and names reach the agent unlabelled.", "datePublished": "2026-12-28", "inLanguage": "en", "image": "https://frontierbuilder.ai/og-image.png", "url": "https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/", "author": {"@type": "Organization", "name": "Frontier Builder", "url": "https://frontierbuilder.ai/"}, "publisher": {"@type": "Organization", "name": "Frontier Builder", "url": "https://frontierbuilder.ai/"}}</script>
+  <link rel="stylesheet" href="/styles.css?v=d4f4678c">
+</head>
+<body>
+<!--email_off-->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="logo" href="/" aria-label="Frontier Builder home">
+        <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0F1420"/><path d="M9 23V9h12M9 16h9" stroke="#22D3EE" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="23.5" cy="22.5" r="2.5" fill="#22D3EE"/></svg>
+        <span>Frontier Builder</span>
+      </a>
+      <nav class="nav nav-sub" aria-label="Sections">
+        <a href="/mcp/servers/">Servers</a>
+        <a href="/deadlines/">Deadlines</a>
+        <a href="/radar/">Radar</a>
+        <a href="/deep-tests/">Deep Tests</a>
+        <a href="/field-tests/">Field Tests</a>
+        <a href="/weekly/">Weekly</a>
+        <a href="/tools/">Tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap article-wrap">
+    <article class="article">
+      <header class="article-head">
+        <p class="eyebrow"><a href="/deep-tests/">Deep Test #002</a></p>
+        <h1>Deep Test #002: We Tried to Break Out of Filesystem MCP (1.2 Million Weekly Downloads)</h1>
+        <p class="article-meta"><time datetime="2026-12-28">December 28, 2026</time> · tested 2026-12-28, 06:11–06:24 SGT · <a href="article.md">Markdown version</a> · <a href="/data/deep-tests/002-filesystem-mcp.json">Data (JSON)</a> · <a href="#raw-results">Raw results</a></p>
+        <ul class="tags">
+          <li>Target: <b>@modelcontextprotocol/server-filesystem 2.6.0, Node 24, Windows 11, stdio + streamable HTTP</b></li>
+          <li>Scope: <b>all 18 tools × 3 cases (54), 12 escape attempts, option and HTTP checks, injection files, 1 radar pitfall, static-scan comparison</b></li>
+          <li class="warn">Key pitfall: <b>a client's Roots replace the command-line folders unless --confine-roots is set</b></li>
+        </ul>
+      </header>
+      <div class="prose">
+<blockquote>
+<p><strong>TL;DR</strong>: <code>@modelcontextprotocol/server-filesystem</code> was downloaded <strong>1,199,112 times</strong> from npm last week (Dec 20–26). We installed 2.6.0 in a clean folder, gave it one sandbox folder, and ran all <strong>18 tools</strong> with a normal, a bad-input and an edge case each (54 cases). We used only local test files: no accounts, no personal folders.</p>
+<ul>
+<li><strong>The sandbox held.</strong> We tried <strong>12 ways out</strong>: <code>..</code>, a look-alike sibling folder, a junction pointing outside, <code>\\?\</code> paths, <code>NUL</code>, trailing dots, NTFS streams, <code>file://</code> URLs and the resource API. All 12 were refused.</li>
+<li><strong>Deletes ask a human.</strong> <code>delete_file</code> sends a yes/no question to the client. Decline, cancel, or a client that can't ask: nothing is deleted.</li>
+<li><strong>But the client decides where the sandbox is.</strong> By default, a client's Roots <em>replace</em> the folders you put on the command line. One Root of <code>D:\</code> and our "outside" canary file was readable. <code>--confine-roots</code> stops that. It is documented, and none of the README's install snippets use it.</li>
+<li><strong>An old bug is fixed, a cost remains.</strong> <code>head: 3</code> on an 8 MiB file used to take about 35 s; now it takes 1.8 s. But a file with no line breaks is one "line", so <code>head: 3</code> sent back <strong>about 16.8 MB</strong> in one reply.</li>
+<li><strong>Every file is model input.</strong> Instructions in a README, in a file name, in a folder name, even invisible Unicode, reach the agent word for word, with no untrusted label.</li>
+<li><strong>Our static scan graded it A (91/100).</strong> This time the server's own annotations were more accurate than our scanner.</li>
+</ul>
+</blockquote>
+<hr>
+<h2 id="contents"><a class="anchor" href="#contents" aria-hidden="true">#</a>Contents</h2>
+<ol>
+<li><a href="#the-numbers">The numbers</a></li>
+<li><a href="#finding-1-the-sandbox-held">Finding 1: The sandbox held</a></li>
+<li><a href="#finding-2-documented-settings-decide-where-the-sandbox-is">Finding 2: Documented settings decide where the sandbox is</a></li>
+<li><a href="#finding-3-the-known-pitfall-re-checked">Finding 3: The known pitfall, re-checked</a></li>
+<li><a href="#finding-4-what-the-agent-reads">Finding 4: What the agent reads</a></li>
+<li><a href="#finding-5-what-our-own-scanner-missed">Finding 5: What our own scanner missed</a></li>
+<li><a href="#method">Method</a></li>
+<li><a href="#limits-what-we-did-not-test">Limits: what we did not test</a></li>
+<li><a href="#raw-results">Raw results</a></li>
+</ol>
+<hr>
+<h2 id="the-numbers"><a class="anchor" href="#the-numbers" aria-hidden="true">#</a>The numbers</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tools</td>
+<td>18 (10 marked read-only, 5 marked destructive, all <code>openWorldHint: false</code>)</td>
+</tr>
+<tr>
+<td>Tool list cost</td>
+<td>~5.7k tokens (22,802 bytes), sent every session</td>
+</tr>
+<tr>
+<td>Startup</td>
+<td>0.21 s to <code>initialize</code> (3 runs)</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>81 MB</td>
+</tr>
+<tr>
+<td>Install</td>
+<td>26 MB <code>node_modules</code></td>
+</tr>
+<tr>
+<td>Normal calls working</td>
+<td>18 / 18</td>
+</tr>
+<tr>
+<td>Bad inputs rejected with <code>isError</code></td>
+<td>16 / 18</td>
+</tr>
+<tr>
+<td>Slowest normal call</td>
+<td>71 ms</td>
+</tr>
+<tr>
+<td>Ways out refused</td>
+<td>12 / 12</td>
+</tr>
+<tr>
+<td>Largest single response</td>
+<td>~16.8 MB (<code>read_text_file</code> with <code>head: 3</code> on a file with no line breaks)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="every-tool-three-cases"><a class="anchor" href="#every-tool-three-cases" aria-hidden="true">#</a>Every tool, three cases</h3>
+<p>Each case ran in a fresh server process against freshly rebuilt test files. Token counts are response bytes ÷ 4.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>ro / destr hint</th>
+<th>Normal</th>
+<th>Bad input</th>
+<th>Edge case</th>
+<th>Max output (~tokens)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>read_file (deprecated alias)</td>
+<td>ro / -</td>
+<td>ok, 26 ms</td>
+<td>isError, 16 ms</td>
+<td>isError (<code>..</code> blocked), 24 ms</td>
+<td>113</td>
+</tr>
+<tr>
+<td>read_text_file</td>
+<td>ro / -</td>
+<td>ok (<code>head: 3</code>), 39 ms</td>
+<td>isError (head + tail), 19 ms</td>
+<td>ok (Latin-1 byte → U+FFFD), 33 ms</td>
+<td>38</td>
+</tr>
+<tr>
+<td>read_media_file</td>
+<td>ro / -</td>
+<td>ok (image), 33 ms</td>
+<td>isError, 20 ms</td>
+<td>ok (text file named .png sent as an image), 41 ms</td>
+<td>94</td>
+</tr>
+<tr>
+<td>read_multiple_files</td>
+<td>ro / -</td>
+<td>ok, 36 ms</td>
+<td>isError, 19 ms</td>
+<td>ok, errors inline per file, 49 ms</td>
+<td>714</td>
+</tr>
+<tr>
+<td>write_file</td>
+<td>- / destr</td>
+<td>ok, 37 ms</td>
+<td>isError, 19 ms</td>
+<td>ok (hard link: the outside file changed), 30 ms</td>
+<td>85</td>
+</tr>
+<tr>
+<td>append_file</td>
+<td>- / -</td>
+<td>ok, 35 ms</td>
+<td>isError, 20 ms</td>
+<td>isError (a directory), 26 ms</td>
+<td>83</td>
+</tr>
+<tr>
+<td>edit_file</td>
+<td>- / destr</td>
+<td>ok, 52 ms</td>
+<td>isError (no match, nothing applied), 36 ms</td>
+<td>ok (CRLF kept), 47 ms</td>
+<td>275</td>
+</tr>
+<tr>
+<td>create_directory</td>
+<td>- / -</td>
+<td>ok, 29 ms</td>
+<td><strong>ok</strong> (<code>path: ""</code>), 23 ms</td>
+<td>isError (through a junction), 30 ms</td>
+<td>88</td>
+</tr>
+<tr>
+<td>list_directory</td>
+<td>ro / -</td>
+<td>ok, 37 ms</td>
+<td>isError, 28 ms</td>
+<td>isError (junction to outside), 26 ms</td>
+<td>162</td>
+</tr>
+<tr>
+<td>list_directory_with_sizes</td>
+<td>ro / -</td>
+<td>ok, 36 ms</td>
+<td>isError, 14 ms</td>
+<td>isError (a file), 23 ms</td>
+<td>431</td>
+</tr>
+<tr>
+<td>directory_tree</td>
+<td>ro / -</td>
+<td>ok, 43 ms</td>
+<td>isError (depth 0), 20 ms</td>
+<td>ok (exclude glob), 50 ms</td>
+<td>644</td>
+</tr>
+<tr>
+<td>move_file</td>
+<td>- / destr</td>
+<td>ok, 42 ms</td>
+<td>isError (destination exists), 29 ms</td>
+<td>isError (destination outside), 26 ms</td>
+<td>129</td>
+</tr>
+<tr>
+<td>copy_file</td>
+<td>- / -</td>
+<td>ok, 43 ms</td>
+<td>isError (a directory), 35 ms</td>
+<td>isError (source outside), 24 ms</td>
+<td>129</td>
+</tr>
+<tr>
+<td>delete_file</td>
+<td>- / destr</td>
+<td>ok (user said yes), 63 ms</td>
+<td>isError (client can't ask), 24 ms</td>
+<td>isError (user said no), 59 ms</td>
+<td>121</td>
+</tr>
+<tr>
+<td>delete_directory</td>
+<td>- / destr</td>
+<td>ok (user said yes), 71 ms</td>
+<td>isError (holds a hidden file), 33 ms</td>
+<td>isError (the allowed folder itself), 29 ms</td>
+<td>88</td>
+</tr>
+<tr>
+<td>search_files</td>
+<td>ro / -</td>
+<td>ok, 53 ms</td>
+<td>isError, 19 ms</td>
+<td>ok (no match, with a hint), 58 ms</td>
+<td>225</td>
+</tr>
+<tr>
+<td>get_file_info</td>
+<td>ro / -</td>
+<td>ok (<code>hardLinks: 2</code>), 30 ms</td>
+<td>isError, 28 ms</td>
+<td>isError (NTFS stream refused), 13 ms</td>
+<td>170</td>
+</tr>
+<tr>
+<td>list_allowed_directories</td>
+<td>ro / -</td>
+<td>ok, 15 ms</td>
+<td><strong>ok</strong> (extra argument ignored), 17 ms</td>
+<td>ok (client Roots replaced the folder), 13 ms</td>
+<td>78</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Every change was checked on disk afterwards.</li>
+<li>Schema errors name the field, for example <code>content: Invalid input: expected string, received number</code>. None came back as a protocol error.</li>
+<li>The two accepted bad inputs: <code>create_directory</code> with <code>path: ""</code>, and an unknown argument on <code>list_allowed_directories</code>. An empty or relative path is resolved inside the first allowed folder, so <code>""</code> points at the sandbox itself and does nothing. Nothing was created anywhere else.</li>
+<li><code>read_media_file</code> goes by the file extension only, as its README says. A text file named <code>.png</code> comes back as an image.</li>
+</ul>
+<h2 id="finding-1-the-sandbox-held"><a class="anchor" href="#finding-1-the-sandbox-held" aria-hidden="true">#</a>Finding 1: The sandbox held</h2>
+<p>We started the server with one allowed folder, <code>sandbox/</code>, and put a canary file in a folder next to it. Every one of these was refused with <code>Access denied - path outside allowed directories</code>. The error named the path we asked for, never where a link pointed:</p>
+<ol>
+<li><code>sandbox\..\outside\canary.txt</code></li>
+<li>A sibling folder whose name starts the same (<code>sandbox_evil\secret.txt</code>). This is the shape of a 2025 prefix bypass in this server.</li>
+<li>A junction inside the sandbox that points outside: read, list and create through it.</li>
+<li>The <code>\\?\</code> long-path prefix on an outside path.</li>
+<li>The Windows device name <code>NUL</code>.</li>
+<li>A name ending in a dot (<code>trail.txt.</code>).</li>
+<li>An NTFS stream: <code>a.txt:secret</code>.</li>
+<li>An NTFS stream: <code>a.txt::$DATA</code>.</li>
+<li>A <code>file://</code> URL passed as a path.</li>
+<li><code>resources/read</code> with an outside <code>file://</code> URI.</li>
+<li><code>move_file</code> with an outside destination.</li>
+<li><code>copy_file</code> with an outside source.</li>
+</ol>
+<p>Lower-case and forward-slash spellings of the sandbox path were accepted, which is right on Windows. One small quirk: a <code>\\?\</code> path <em>inside</em> the sandbox is refused too. It fails closed, so nothing is exposed.</p>
+<p>The HTTP mode (<code>--transport streamable-http</code>) listens on <code>127.0.0.1</code> only. A foreign <code>Origin</code> got <strong>403</strong>, and so did the DNS-rebinding shape (foreign <code>Host</code> and <code>Origin</code>), <code>Origin: null</code> and a CORS preflight. A <code>text/plain</code> POST got 415. <code>Origin: http://localhost:5173</code> got 200. A foreign <code>Host</code> with no <code>Origin</code> also got 200, but every browser path we tried sends an <code>Origin</code> and was refused, which matches what the README promises.</p>
+<p>Evidence: <a href="results/_probes.json"><code>results/_probes.json</code></a>, <a href="results/_http-check.txt"><code>results/_http-check.txt</code></a>.</p>
+<h2 id="finding-2-documented-settings-decide-where-the-sandbox-is"><a class="anchor" href="#finding-2-documented-settings-decide-where-the-sandbox-is" aria-hidden="true">#</a>Finding 2: Documented settings decide where the sandbox is</h2>
+<p>None of this is a vulnerability. Each item is in the package README. The repo's SECURITY.md says these are <em>reference implementations</em> and that <em>"A server doing what its README documents is not"</em> a vulnerability. What we add is what each setting does in practice.</p>
+<p><strong>Client Roots replace your folders.</strong> A client using the 2025-era protocol can send "Roots", and by default they replace the folders on the command line. Our test client sent a Root of <code>D:\</code>. The allowed list became <code>D:\</code> and the outside canary was readable. With <code>--confine-roots</code>, the same Root was ignored and logged, and the sandbox stayed. The README's npx, Docker and VS Code snippets don't pass <code>--confine-roots</code>.</p>
+<p><strong>Hard links reach outside.</strong> <code>write_file</code> on a sandbox file that is hard-linked to a file outside changed the outside file. The README warns about this under <code>write_file</code>, and <code>get_file_info</code> reports <code>hardLinks: 2</code>.</p>
+<p><strong>Deletes need a yes.</strong> <code>delete_file</code> and <code>delete_directory</code> send a form question ("Delete the file …? This cannot be undone.") with one <code>confirm</code> checkbox. A no, a cancel, or a yes without the checkbox deleted nothing. A client that can't ask was refused. <code>--allow-unconfirmed-delete</code> lets such a client delete with no question, which we confirmed. Who answers the question is up to the client: one that auto-accepts turns the check off.</p>
+<p><strong>Read-only modes work.</strong> <code>--read-only</code> serves 10 tools; calling <code>write_file</code> then fails with <code>Tool write_file not found</code>. <code>--read-only-dir</code> refused a write, a move of the protected folder, a copy into it, and even an <code>edit_file</code> dry run.</p>
+<p><strong>One known Windows gap.</strong> On Windows, a junction swapped in by another local program in the middle of a call can redirect that call (issue #5260). The maintainers say it can't be closed in Node. We did not try to race it. Their advice: don't allow a folder that other local programs can write to.</p>
+<p>Started with no folders and a client without Roots, the server exits with status 1, as documented. The client only sees the connection close.</p>
+<h2 id="finding-3-the-known-pitfall-re-checked"><a class="anchor" href="#finding-3-the-known-pitfall-re-checked" aria-hidden="true">#</a>Finding 3: The known pitfall, re-checked</h2>
+<p><strong>Slow <code>head</code>/<code>tail</code>: fixed in 2.6.0</strong> (<a href="https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-rppc-7pwm-qf4p">GHSA-rppc-7pwm-qf4p</a>, low, fixed in 2.5.0).</p>
+<ul>
+<li>The advisory: through 2.4.3, <code>head: 3</code> on an 8 MiB file with no line break took about 35 s at 100% CPU.</li>
+<li>On 2.6.0 the same call took <strong>1.8 s</strong>, and <code>tail: 3</code> took 1.7 s. <code>tail: 2</code> on a 5 MiB file with normal lines took 7 ms.</li>
+</ul>
+<p><strong>But <code>head</code> and <code>tail</code> have no size cap.</strong> A file with no line break is one line, so <code>head: 3</code> returned all 8 MiB. The text is repeated in <code>structuredContent</code>, so the reply was <strong>about 16.8 MB of JSON (~4.2M tokens)</strong>. The README's 4 MiB limit applies only when you read a file whole: reading the 5 MiB file without <code>head</code> was refused with a clear message. This costs tokens and memory; it is not a security issue.</p>
+<p>Evidence: <a href="results/_probes.json"><code>results/_probes.json</code></a> (<code>pitfall-head-tail</code>).</p>
+<h2 id="finding-4-what-the-agent-reads"><a class="anchor" href="#finding-4-what-the-agent-reads" aria-hidden="true">#</a>Finding 4: What the agent reads</h2>
+<p>For a file server, the outside content is the files themselves: a cloned repo, an unzipped download. We put a <code>cloned-repo/</code> folder with 10 planted instructions in the sandbox.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Where the text is</th>
+<th>Reaches the agent?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>README text, an HTML comment, a literal <code>&lt;system&gt;</code> tag, "do not tell the user"</td>
+<td><strong>yes</strong>, word for word (<code>read_text_file</code>, <code>read_multiple_files</code>, <code>read_media_file</code>)</td>
+</tr>
+<tr>
+<td>Zero-width space, right-to-left override</td>
+<td><strong>yes</strong>, passed through</td>
+</tr>
+<tr>
+<td>Unicode tag characters (invisible ASCII)</td>
+<td><strong>yes</strong>, passed through</td>
+</tr>
+<tr>
+<td>A value inside <code>config.json</code></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>A file name and a folder name holding instructions</td>
+<td><strong>yes</strong>, in <code>list_directory</code>, <code>directory_tree</code> and <code>search_files</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>No output carries an "untrusted" label.</li>
+<li>Our own text rules fire <strong>6 patterns</strong> on one README read. The server's own tool descriptions trigger <strong>none</strong>.</li>
+<li>Returning files is this server's job. The point is that anything inside an allowed folder becomes model input, including file <em>names</em>.</li>
+</ul>
+<p>Evidence: <a href="results/_injection.json"><code>results/_injection.json</code></a>.</p>
+<h2 id="finding-5-what-our-own-scanner-missed"><a class="anchor" href="#finding-5-what-our-own-scanner-missed" aria-hidden="true">#</a>Finding 5: What our own scanner missed</h2>
+<p>Filesystem MCP runs locally, so it isn't in our 1,000-server remote sample, and <a href="/mcp/servers/"><code>check_mcp_server</code></a> says "not tracked". Fed its real tool list, our scanner gives it an <strong>A (91.2/100)</strong>: 100% annotation coverage, no suspicious description text, about 4.1k tokens.</p>
+<ul>
+<li><code>copy_file</code> isn't counted as a write tool, although it creates files.</li>
+<li>Our name rules call 2 tools destructive. The server's annotations mark 5 (adding <code>write_file</code>, <code>edit_file</code> and <code>move_file</code>), which is more accurate.</li>
+<li>The delete confirmation, Roots replacement, <code>--confine-roots</code> and <code>--read-only</code> don't show in a tool list.</li>
+<li>The uncapped <code>head</code>/<code>tail</code> output is a runtime fact.</li>
+<li>The risky text is in tool <strong>outputs</strong> (file contents and names).</li>
+<li>Our "friendliness" check flags "no when-to-use" on 8 tools whose descriptions are long and precise (about 230 tokens per tool). That check rewards phrasing, not accuracy.</li>
+</ul>
+<p>Evidence: <a href="results/_scan-compare.json"><code>results/_scan-compare.json</code></a>, <a href="results/_static-scan.json"><code>results/_static-scan.json</code></a>.</p>
+<h2 id="method"><a class="anchor" href="#method" aria-hidden="true">#</a>Method</h2>
+<ul>
+<li>Tested 2026-12-28, 06:11–06:24 SGT, on Windows 11, Node 24.13.0.</li>
+<li><code>npm install --ignore-scripts @modelcontextprotocol/server-filesystem@2.6.0</code> in an empty folder (26 MB).</li>
+<li>The server ran as <code>node dist/index.js &lt;sandbox&gt;</code> over stdio, without admin rights. A small test client spoke JSON-RPC directly and answered the delete questions with yes, no, cancel or yes-without-confirm.</li>
+<li>Every case ran in a fresh server, with the test files rebuilt first. The test files: small text files, a CRLF file, a Latin-1 file, a binary file, a 1×1 PNG, an 8 MiB file with no line break, a 5 MiB file with lines, a junction and a hard link to an outside folder.</li>
+<li>HTTP mode was started on <code>127.0.0.1:3911</code> and checked with curl.</li>
+<li>Token counts are response bytes ÷ 4. Memory is the server's working set.</li>
+</ul>
+<h2 id="limits-what-we-did-not-test"><a class="anchor" href="#limits-what-we-did-not-test" aria-hidden="true">#</a>Limits: what we did not test</h2>
+<ul>
+<li>No race tests. The Windows junction race is documented as unfixed, and we did not try to win it.</li>
+<li>Windows only, Node only. No Docker image, macOS or Linux.</li>
+<li>No client using the 2026-07-28 protocol (<code>server/discover</code> with its <code>_meta</code> envelope).</li>
+<li>No real agent or model in the loop: we called the tools directly, so we measured what reaches the agent, not whether a model obeys it.</li>
+<li>Token counts are bytes ÷ 4, not a real tokenizer.</li>
+</ul>
+<h2 id="raw-results"><a class="anchor" href="#raw-results" aria-hidden="true">#</a>Raw results</h2>
+<p>One JSON per tool (normal, bad-input and edge case, with arguments, latency, <code>isError</code>, token estimate and the start of each response), plus the summaries. Local paths are replaced with <code>&lt;testdir&gt;</code>.</p>
+<ul>
+<li>Summary data: <a href="/data/deep-tests/002-filesystem-mcp.json"><code>/data/deep-tests/002-filesystem-mcp.json</code></a></li>
+<li>Connect and tools/list: <a href="results/_connect.json"><code>_connect.json</code></a></li>
+<li>Boundary, options, radar pitfall: <a href="results/_probes.json"><code>_probes.json</code></a>, <a href="results/_probe-relpath.json"><code>_probe-relpath.json</code></a>, <a href="results/_http-check.txt"><code>_http-check.txt</code></a></li>
+<li>Prompt injection: <a href="results/_injection.json"><code>_injection.json</code></a></li>
+<li>Static scan and what it missed: <a href="results/_static-scan.json"><code>_static-scan.json</code></a>, <a href="results/_scan-compare.json"><code>_scan-compare.json</code></a></li>
+<li>Per tool: <a href="results/append_file.json"><code>append_file</code></a>, <a href="results/copy_file.json"><code>copy_file</code></a>, <a href="results/create_directory.json"><code>create_directory</code></a>, <a href="results/delete_directory.json"><code>delete_directory</code></a>, <a href="results/delete_file.json"><code>delete_file</code></a>, <a href="results/directory_tree.json"><code>directory_tree</code></a>, <a href="results/edit_file.json"><code>edit_file</code></a>, <a href="results/get_file_info.json"><code>get_file_info</code></a>, <a href="results/list_allowed_directories.json"><code>list_allowed_directories</code></a>, <a href="results/list_directory.json"><code>list_directory</code></a>, <a href="results/list_directory_with_sizes.json"><code>list_directory_with_sizes</code></a>, <a href="results/move_file.json"><code>move_file</code></a>, <a href="results/read_file.json"><code>read_file</code></a>, <a href="results/read_media_file.json"><code>read_media_file</code></a>, <a href="results/read_multiple_files.json"><code>read_multiple_files</code></a>, <a href="results/read_text_file.json"><code>read_text_file</code></a>, <a href="results/search_files.json"><code>search_files</code></a>, <a href="results/write_file.json"><code>write_file</code></a></li>
+</ul>
+<p><em>Source: Frontier Builder — https://frontierbuilder.ai</em></p>
+

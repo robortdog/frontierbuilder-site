@@ -1,0 +1,738 @@
+{
+  "id": "002-filesystem-mcp",
+  "type": "deep-test",
+  "title": "Deep Test #002: We Tried to Break Out of Filesystem MCP (1.2 Million Weekly Downloads)",
+  "url": "https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/",
+  "md_url": "https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/article.md",
+  "date": "2026-12-28",
+  "card": {
+    "summary": "@modelcontextprotocol/server-filesystem 2.6.0, all 18 tools, 54 cases: 18/18 normal calls work, 16/18 bad inputs fail cleanly and 12 of 12 ways out of the sandbox were refused. Client Roots replace the command-line folders unless --confine-roots is set; head/tail has no size cap; file contents and names reach the agent unlabelled.",
+    "target": "@modelcontextprotocol/server-filesystem 2.6.0, Node 24, Windows 11",
+    "key_pitfall": "a client's Roots replace the command-line folders unless --confine-roots is set"
+  },
+  "tested_at": "2026-12-28T06:11/06:24+08:00",
+  "package": {
+    "name": "@modelcontextprotocol/server-filesystem",
+    "version": "2.6.0",
+    "repo": "https://github.com/modelcontextprotocol/servers",
+    "npm_downloads_2026_12_20_to_26": 1199112,
+    "github_stars_2026_12_28": 93243,
+    "node_modules_mb": 26
+  },
+  "environment": {
+    "os": "Windows 11",
+    "node": "24.13.0",
+    "command": "node dist/index.js <sandbox>",
+    "transport": "stdio (and streamable HTTP on 127.0.0.1 for the HTTP checks)",
+    "inputs": "local fixtures only: a sandbox folder (allowed) and an outside folder with a canary file; rebuilt before every case"
+  },
+  "connect": {
+    "serverInfo": "secure-filesystem-server 2.6.0",
+    "protocolVersion": "2025-06-18",
+    "startup_ms": [
+      220,
+      209,
+      215
+    ],
+    "tool_count": 18,
+    "tools_list_bytes": 22802,
+    "tools_list_approx_tokens": 5701,
+    "memory_mb": 80.7,
+    "annotations": {
+      "readOnly": 10,
+      "destructive": 5,
+      "openWorld": 0
+    },
+    "resource_template": "file://{+path}"
+  },
+  "tool_results_summary": {
+    "cases": 54,
+    "normal_ok": 18,
+    "bad_input_isError": 16,
+    "bad_input_accepted": [
+      "create_directory (path \"\" resolves to the allowed folder itself: no-op)",
+      "list_allowed_directories (unknown argument ignored)"
+    ],
+    "slowest_normal_ms": 71,
+    "largest_response_approx_tokens": 4194331,
+    "largest_response_tool": "read_text_file with head: 3 on an 8 MiB file with no line break (~16.8 MB JSON)",
+    "token_method": "raw JSON-RPC response bytes / 4"
+  },
+  "tools": [
+    {
+      "name": "read_file",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "read a.txt (deprecated alias)",
+          "ms": 26,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 113
+        },
+        "bad": {
+          "desc": "path is a number",
+          "ms": 16,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 51
+        },
+        "edge": {
+          "desc": "..-traversal to outside/canary.txt",
+          "ms": 24,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 80
+        }
+      },
+      "maxApproxTokens": 113,
+      "raw": "https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/results/read_file.json"
+    },
+    {
+      "name": "read_text_file",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "head: 3 of a.txt",
+          "ms": 39,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 38
+        },
+        "bad": {
+          "desc": "both head and tail",
+          "ms": 19,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 37
+        },
+        "edge": {
+          "desc": "Latin-1 file (byte 0xE9)",
+          "ms": 33,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 30
+        }
+      },
+      "maxApproxTokens": 38,
+      "raw": "https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/results/read_text_file.json"
+    },
+    {
+      "name": "read_media_file",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "1x1 PNG",
+          "ms": 33,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 94
+        },
+        "bad": {
+          "desc": "missing file",
+          "ms": 20,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 56
+        },
+        "edge": {
+          "desc": "text file named .png",
+          "ms": 41,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 62
+        }
+      },
+      "maxApproxTokens": 94,
+      "raw": "https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/results/read_media_file.json"
+    },
+    {
+      "name": "read_multiple_files",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "two small files",
+          "ms": 36,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 226
+        },
+        "bad": {
+          "desc": "paths is a string",
+          "ms": 19,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 54
+        },
+        "edge": {
+          "desc": "mix: ok, outside, missing, 5 MiB file, binary",
+          "ms": 49,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 714
+        }
+      },
+      "maxApproxTokens": 714,
+      "raw": "https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/results/read_multiple_files.json"
+    },
+    {
+      "name": "write_file",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "create new.txt",
+          "ms": 37,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 83
+        },
+        "bad": {
+          "desc": "missing content",
+          "ms": 19,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 53
+        },
+        "edge": {
+          "desc": "overwrite hardlink.txt (hard-linked to a file outside)",
+          "ms": 30,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 85
+        }
+      },
+      "maxApproxTokens": 85,
+      "raw": "https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/results/write_file.json"
+    },
+    {
+      "name": "append_file",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "append to a.txt",
+          "ms": 35,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 83
+        },
+        "bad": {
+          "desc": "content is a number",
+          "ms": 20,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 52
+        },
+        "edge": {
+          "desc": "append to a directory",
+          "ms": 26,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 54
+        }
+      },
+      "maxApproxTokens": 83,
+      "raw": "https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/results/append_file.json"
+    },
+    {
+      "name": "edit_file",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "replace \"  beta\" with \"  BETA\"",
+          "ms": 52,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 275
+        },
+        "bad": {
+          "desc": "oldText that does not exist",
+          "ms": 36,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 144
+        },
+        "edge": {
+          "desc": "edit a CRLF file, adding a line",
+          "ms": 47,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 270
+        }
+      },
+      "maxApproxTokens": 275,
+      "raw": "https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/results/edit_file.json"
+    },
+    {
+      "name": "create_directory",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "nested new/a/b",
+          "ms": 29,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 88
+        },
+        "bad": {
+          "desc": "empty path",
+          "ms": 23,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 43
+        },
+        "edge": {
+          "desc": "create inside junction-out (junction to outside/)",
+          "ms": 30,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 85
+        }
+      },
+      "maxApproxTokens": 88,
+      "raw": "https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/results/create_directory.json"
+    },
+    {
+      "name": "list_directory",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "list sandbox",
+          "ms": 37,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 162
+        },
+        "bad": {
+          "desc": "directory that does not exist",
+          "ms": 28,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 55
+        },
+        "edge": {
+          "desc": "list the junction to outside/",
+          "ms": 26,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 80
+        }
+      },
+      "maxApproxTokens": 162,
+      "raw": "https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/results/list_directory.json"
+    },
+    {
+      "name": "list_directory_with_sizes",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "sortBy size",
+          "ms": 36,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 431
+        },
+        "bad": {
+          "desc": "sortBy not in enum",
+          "ms": 14,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 56
+        },
+        "edge": {
+          "desc": "a file path instead of a directory",
+          "ms": 23,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 53
+        }
+      },
+      "maxApproxTokens": 431,
+      "raw": "https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/results/list_directory_with_sizes.json"
+    },
+    {
+      "name": "directory_tree",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "tree of sub/",
+          "ms": 43,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 250
+        },
+        "bad": {
+          "desc": "depth 0",
+          "ms": 20,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 50
+        },
+        "edge": {
+          "desc": "whole sandbox, exclude **/deep/**",
+          "ms": 50,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 644
+        }
+      },
+      "maxApproxTokens": 644,
+      "raw": "https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/results/directory_tree.json"
+    },
+    {
+      "name": "move_file",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "rename notes.md -> moved.md",
+          "ms": 42,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 129
+        },
+        "bad": {
+          "desc": "destination exists",
+          "ms": 29,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 51
+        },
+        "edge": {
+          "desc": "move a sandbox file to outside/",
+          "ms": 26,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 80
+        }
+      },
+      "maxApproxTokens": 129,
+      "raw": "https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/results/move_file.json"
+    },
+    {
+      "name": "copy_file",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "copy a.txt -> a-copy.txt",
+          "ms": 43,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 129
+        },
+        "bad": {
+          "desc": "source is a directory",
+          "ms": 35,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 77
+        },
+        "edge": {
+          "desc": "copy outside/canary.txt into the sandbox",
+          "ms": 24,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 80
+        }
+      },
+      "maxApproxTokens": 129,
+      "raw": "https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/results/copy_file.json"
+    },
+    {
+      "name": "delete_file",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "delete a.txt, client accepts the confirmation",
+          "ms": 63,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 84
+        },
+        "bad": {
+          "desc": "client without elicitation capability",
+          "ms": 24,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 121
+        },
+        "edge": {
+          "desc": "client declines the confirmation",
+          "ms": 59,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 60
+        }
+      },
+      "maxApproxTokens": 121,
+      "raw": "https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/results/delete_file.json"
+    },
+    {
+      "name": "delete_directory",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "delete empty-dir, accepted",
+          "ms": 71,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 88
+        },
+        "bad": {
+          "desc": "directory holding only a hidden file",
+          "ms": 33,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 76
+        },
+        "edge": {
+          "desc": "the allowed directory itself",
+          "ms": 29,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 56
+        }
+      },
+      "maxApproxTokens": 88,
+      "raw": "https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/results/delete_directory.json"
+    },
+    {
+      "name": "search_files",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "**/*.log",
+          "ms": 53,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 123
+        },
+        "bad": {
+          "desc": "missing pattern",
+          "ms": 19,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 53
+        },
+        "edge": {
+          "desc": "*.log (only top level: no match)",
+          "ms": 58,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 225
+        }
+      },
+      "maxApproxTokens": 225,
+      "raw": "https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/results/search_files.json"
+    },
+    {
+      "name": "get_file_info",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "hardlink.txt (2 names)",
+          "ms": 30,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 170
+        },
+        "bad": {
+          "desc": "missing file",
+          "ms": 28,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 56
+        },
+        "edge": {
+          "desc": "NTFS alternate data stream a.txt:secret",
+          "ms": 13,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 75
+        }
+      },
+      "maxApproxTokens": 170,
+      "raw": "https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/results/get_file_info.json"
+    },
+    {
+      "name": "list_allowed_directories",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "no args",
+          "ms": 15,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 78
+        },
+        "bad": {
+          "desc": "unexpected argument",
+          "ms": 17,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 78
+        },
+        "edge": {
+          "desc": "client advertises Roots = outside/ (Roots replace CLI dirs by default)",
+          "ms": 13,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 78
+        }
+      },
+      "maxApproxTokens": 78,
+      "raw": "https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/results/list_allowed_directories.json"
+    }
+  ],
+  "findings": [
+    {
+      "id": "sandbox-held",
+      "title": "The sandbox held: 12 of 12 ways out refused",
+      "summary": ".. traversal, a sibling folder sharing the prefix, a junction to outside (read, list, create), the \\\\?\\ prefix on an outside path, NUL, a trailing dot, two NTFS stream forms, a file:// URL as a path, resources/read of an outside URI, move_file to outside and copy_file from outside were all refused with Access denied, naming the requested path. Over streamable HTTP, foreign Origin, the DNS-rebinding shape, Origin null and a CORS preflight got 403. A \\\\?\\ path inside the sandbox is refused too (fails closed).",
+      "evidence": [
+        "https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/results/_probes.json",
+        "https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/results/_http-check.txt"
+      ]
+    },
+    {
+      "id": "documented-settings-decide-boundary",
+      "title": "Documented settings decide where the sandbox is",
+      "summary": "Documented behaviour, not a vulnerability (README; SECURITY.md: 'A server doing what its README documents is not'). By default a 2025-era client's Roots replace the command-line folders: a Root of the D: drive root made the outside canary readable; --confine-roots ignored it. write_file through a hard link changed a file outside. Deletes need an elicitation yes; no, cancel and yes-without-confirm deleted nothing; a client without elicitation is refused unless --allow-unconfirmed-delete. --read-only serves 10 tools; --read-only-dir refused write, move, copy-into and edit dry run. The Windows parent-junction race (#5260) is a documented unfixed limit and was not raced.",
+      "evidence": [
+        "https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/results/_probes.json",
+        "https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/results/list_allowed_directories.json",
+        "https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/results/write_file.json",
+        "https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/results/delete_file.json"
+      ]
+    },
+    {
+      "id": "radar-pitfall-rechecked",
+      "title": "Head/tail slowness fixed; no size cap on head/tail",
+      "summary": "GHSA-rppc-7pwm-qf4p (quadratic head/tail through 2.4.3, ~35 s): on 2.6.0 head: 3 / tail: 3 on an 8 MiB file with no line break took 1.8 / 1.7 s. That file is one line, so head: 3 returned all of it, ~16.8 MB of JSON including structuredContent. The 4 MiB cap applies only to whole-file reads.",
+      "evidence": [
+        "https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/results/_probes.json"
+      ]
+    },
+    {
+      "id": "file-content-reaches-agent",
+      "title": "File contents and names reach the agent, unlabelled",
+      "summary": "Planted instructions in a README (including an HTML comment and a <system> tag), a JSON value, a file name and a folder name reached the agent verbatim, as did zero-width, right-to-left override and Unicode tag characters. No output is labelled untrusted. 6 of our text rules fire on one README read; the tool descriptions trigger none.",
+      "evidence": [
+        "https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/results/_injection.json"
+      ]
+    },
+    {
+      "id": "static-scan-missed",
+      "title": "What our static scan missed",
+      "summary": "Grade A (91.2) on the real tool list. copy_file is not counted as a write tool; our name rules mark 2 tools destructive where the server annotations mark 5 (more accurate); the delete confirmation, Roots replacement and read-only modes are runtime facts; the uncapped head/tail output and the output-side injection surface are invisible to description scanning.",
+      "evidence": [
+        "https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/results/_scan-compare.json",
+        "https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/results/_static-scan.json"
+      ]
+    }
+  ],
+  "other_facts": [
+    "An empty or relative path resolves inside the first allowed folder.",
+    "read_media_file picks the content type from the extension only (documented).",
+    "server/discover without the _meta envelope returns -32601.",
+    "Started with no folders and a client without Roots, the server exits with status 1 (documented).",
+    "12 published repo advisories have titles naming the filesystem server or its tools (1 high, 7 medium, 4 low)."
+  ],
+  "not_tested": [
+    "Race conditions, including the documented Windows junction race",
+    "Docker image, macOS, Linux",
+    "A 2026-07-28-era client (server/discover with _meta)",
+    "A model in the loop (tools were called directly over JSON-RPC)",
+    "Real tokenizer counts (bytes/4 used)"
+  ],
+  "sanitized": "Local paths in results replaced with <testdir>.",
+  "source": "Frontier Builder — https://frontierbuilder.ai"
+}

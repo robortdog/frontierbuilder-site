@@ -1,0 +1,75 @@
+{
+  "tool": "list_directory",
+  "testedAt": "2026-12-27T22:15:48.726Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "list sandbox",
+      "args": {
+        "path": "<testdir>\\sandbox"
+      },
+      "elicit": null,
+      "ms": 37,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 162,
+      "rawBytes": 660,
+      "textHead": "[FILE] a.txt\n[FILE] big-lines.txt\n[FILE] big-noline.txt\n[FILE] bin.dat\n[FILE] crlf.txt\n[FILE] emoji 名前 ✓.txt\n[DIR] empty-dir\n[FILE] fake.png\n[DIR] full-dir\n[FILE] hardlink.txt\n[FILE] junction-out\n[FILE] latin1.txt\n[FILE] notes.md\n[FILE] pixel.png\n[DIR] sub",
+      "textLen": 256,
+      "hasStructured": true,
+      "observe": null,
+      "elicitations": [],
+      "after": null
+    },
+    {
+      "label": "bad",
+      "desc": "directory that does not exist",
+      "args": {
+        "path": "<testdir>\\sandbox\\nope"
+      },
+      "elicit": null,
+      "ms": 28,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 55,
+      "rawBytes": 219,
+      "textHead": "ENOENT: no such file or directory, scandir '<testdir>\\sandbox\\nope'",
+      "textLen": 124,
+      "hasStructured": false,
+      "observe": null,
+      "elicitations": [],
+      "after": null
+    },
+    {
+      "label": "edge",
+      "desc": "list the junction to outside/",
+      "args": {
+        "path": "<testdir>\\sandbox\\junction-out"
+      },
+      "elicit": null,
+      "ms": 26,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 80,
+      "rawBytes": 320,
+      "textHead": "Access denied - path outside allowed directories: <testdir>\\sandbox\\junction-out not in <testdir>\\sandbox",
+      "textLen": 219,
+      "hasStructured": false,
+      "observe": null,
+      "elicitations": [],
+      "after": null
+    }
+  ]
+}

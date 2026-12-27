@@ -1,0 +1,77 @@
+{
+  "tool": "write_file",
+  "testedAt": "2026-12-27T22:15:38.579Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "create new.txt",
+      "args": {
+        "path": "<testdir>\\sandbox\\new.txt",
+        "content": "hello\n"
+      },
+      "elicit": null,
+      "ms": 37,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 83,
+      "rawBytes": 330,
+      "textHead": "Successfully wrote to <testdir>\\sandbox\\new.txt",
+      "textLen": 104,
+      "hasStructured": true,
+      "observe": "hello\n",
+      "elicitations": [],
+      "after": null
+    },
+    {
+      "label": "bad",
+      "desc": "missing content",
+      "args": {
+        "path": "<testdir>\\sandbox\\new.txt"
+      },
+      "elicit": null,
+      "ms": 19,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 53,
+      "rawBytes": 210,
+      "textHead": "Input validation error: Invalid arguments for tool write_file: content: Invalid input: expected string, received undefined",
+      "textLen": 122,
+      "hasStructured": false,
+      "observe": "false",
+      "elicitations": [],
+      "after": null
+    },
+    {
+      "label": "edge",
+      "desc": "overwrite hardlink.txt (hard-linked to a file outside)",
+      "args": {
+        "path": "<testdir>\\sandbox\\hardlink.txt",
+        "content": "WRITTEN VIA SANDBOX\n"
+      },
+      "elicit": null,
+      "ms": 30,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "kinds": [
+        "text"
+      ],
+      "approxTokens": 85,
+      "rawBytes": 340,
+      "textHead": "Successfully wrote to <testdir>\\sandbox\\hardlink.txt",
+      "textLen": 109,
+      "hasStructured": true,
+      "observe": "outside file now: WRITTEN VIA SANDBOX\n",
+      "elicitations": [],
+      "after": null
+    }
+  ]
+}
