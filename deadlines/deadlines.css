@@ -1,4 +1,4 @@
-/* AI Tool Deadline Calendar. Loaded only on /deadlines/. Reuses .radar-list / .radar-item from styles.css. */
+/* AI Tool Deadline Calendar. Loaded on /deadlines/ and the homepage. Reuses .radar-list / .radar-item from styles.css. */
 .dl-list { max-width: 1100px; }
 .dl-item { scroll-margin-top: 84px; }
 .dl-item h3 { margin-top: 4px; }

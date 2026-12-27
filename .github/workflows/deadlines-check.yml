@@ -1,13 +1,13 @@
 # Validates data/deadlines.json and checks that the static page deadlines/index.html was
-# regenerated from it (node scripts/build-deadlines.mjs). No secrets needed.
+# regenerated from it, plus the homepage "Upcoming deadlines" block (node scripts/build-deadlines.mjs). No secrets needed.
 name: Deadlines check
 
 on:
   pull_request:
-    paths: ['data/deadlines.json', 'deadlines/**', 'scripts/build-deadlines.mjs']
+    paths: ['data/deadlines.json', 'deadlines/**', 'scripts/build-deadlines.mjs', 'index.html']
   push:
     branches: [main]
-    paths: ['data/deadlines.json', 'deadlines/**', 'scripts/build-deadlines.mjs']
+    paths: ['data/deadlines.json', 'deadlines/**', 'scripts/build-deadlines.mjs', 'index.html']
 
 permissions:
   contents: read

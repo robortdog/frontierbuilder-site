@@ -83,3 +83,12 @@ test("build writes pages and removes pages of servers that left the index", asyn
   assert.ok(!existsSync(join(root, "mcp", "servers", "gone")));
   assert.ok((await readFile(join(root, "sitemap.xml"), "utf8")).includes("com-x-x"));
 });
+
+test("shared head and nav: RSS alternate, Servers and Deadlines links, both X accounts", () => {
+  for (const html of [serverPage(srv()), indexPage(IDX)]) {
+    assert.ok(html.includes('<link rel="alternate" type="application/rss+xml" href="/feed.xml"'));
+    assert.ok(html.includes('<a href="/mcp/servers/">Servers</a>'));
+    assert.ok(html.includes('<a href="/deadlines/">Deadlines</a>'));
+    assert.ok(html.includes("https://x.com/robortdog") && html.includes("https://x.com/fbuilder_ai"));
+  }
+});
