@@ -124,7 +124,7 @@ ${noindex ? '  <meta name="robots" content="noindex">\n' : ""}  <meta name="them
       <nav class="nav nav-sub" aria-label="Sections">
         <a href="/mcp/servers/">Servers</a>
         <a href="/deadlines/">Deadlines</a>
-        <a href="/#radar">Radar</a>
+        <a href="/radar/">Radar</a>
         <a href="/#tools">Tools</a>
         <a href="/field-tests/">Field Tests</a>
         <a href="/weekly/">Weekly</a>

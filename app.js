@@ -123,7 +123,15 @@
       'radar.loading': 'Loading radar…',
       'radar.error': 'Could not load /data/radar.json. Please refresh, or open the file directly.',
       'radar.empty': 'No entries match your filter.',
-      'radar.count': '{n} of {total} entries',
+      'radar.count': '{n} of {total} confirmed entries',
+      'radar.previewCount': 'Newest {n} of {total} confirmed pitfalls',
+      'radar.seeAll': 'See all {n} pitfalls →',
+      'radar.watchMore': '+ {w} on the watchlist',
+      'radar.moreCats': 'More (+{n}) →',
+      'radar.moreCatsAll': 'More →',
+      'radar.showMore': 'Show {n} more ({left} left)',
+      'radar.tool': 'Tool',
+      'radar.watchShort': 'unverified',
       'radar.pricing': 'Pricing',
       'radar.pains': 'Pain points',
       'radar.workaround': 'Workaround',
@@ -145,8 +153,6 @@
     }
   };
 
-  var radar = { items: [], state: 'loading', category: 'all', query: '' };
-
   function t(key) {
     return Object.prototype.hasOwnProperty.call(I18N.en, key) ? I18N.en[key] : key;
   }
@@ -158,7 +164,6 @@
     document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
       el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
     });
-    renderRadar();
   }
 
   // ---------------------------------------------------------------------------
@@ -216,7 +221,19 @@
 
   // ---------------------------------------------------------------------------
   // Pain-Point Radar
+  //   Home (#radar-preview): the newest confirmed entries as one-line rows, top category
+  //   chips, a search box that submits to /radar/?q=, and links to the full radar.
+  //   /radar/ (#radar-page): filters + search, every entry collapsed to one row (click to
+  //   expand), confirmed first, watchlist in its own collapsed group, PAGE rows at a time.
+  //   Both read /data/radar.json as it is, so any number of entries works.
   // ---------------------------------------------------------------------------
+  var RADAR_PREVIEW_ROWS = 5;
+  var RADAR_PREVIEW_CHIPS = 6;
+  var RADAR_PAGE = 20;
+  var RADAR_PATH = '/radar/';
+
+  var radar = { items: [], state: 'loading', category: 'all', query: '', limit: RADAR_PAGE, watchLimit: RADAR_PAGE, open: {} };
+
   function el(tag, attrs, children) {
     var node = document.createElement(tag);
     if (attrs) Object.keys(attrs).forEach(function (k) {
@@ -236,6 +253,8 @@
     return v ? [String(v)] : [];
   }
 
+  function isWatch(item) { return item && item.tier === 'watch'; }
+
   function matches(item, q) {
     if (!q) return true;
     var hay = [item.name, item.category, item.pricing, item.workaround, item.source, item.evidence, item.claim]
@@ -243,21 +262,35 @@
     return q.split(/\s+/).every(function (w) { return hay.indexOf(w) !== -1; });
   }
 
-  function renderChips() {
-    var wrap = document.getElementById('radar-chips');
-    wrap.textContent = '';
-    if (radar.state !== 'ready') return;
-    var cats = [];
-    radar.items.forEach(function (i) { if (i.category && cats.indexOf(i.category) === -1) cats.push(i.category); });
-    cats.sort();
-    [['all', t('radar.all')]].concat(cats.map(function (c) { return [c, c]; })).forEach(function (pair) {
-      var b = el('button', { type: 'button', 'class': 'chip', 'data-cat': pair[0], 'aria-pressed': String(radar.category === pair[0]), text: pair[1] });
-      b.addEventListener('click', function () { radar.category = pair[0]; renderRadar(); });
-      wrap.appendChild(b);
-    });
+  // Categories sorted by number of entries (most first), then name.
+  function categoryCounts(items) {
+    var counts = {};
+    items.forEach(function (i) { if (i.category) counts[i.category] = (counts[i.category] || 0) + 1; });
+    return Object.keys(counts).map(function (c) { return { cat: c, n: counts[c] }; })
+      .sort(function (a, b) { return b.n - a.n || a.cat.localeCompare(b.cat); });
   }
 
-  function isWatch(item) { return item && item.tier === 'watch'; }
+  function rowKey(item, i) {
+    return String(item.id || ('entry-' + i)).replace(/[^A-Za-z0-9_-]/g, '-');
+  }
+
+  function firstLine(item) {
+    return isWatch(item) ? (item.claim || '—') : (asList(item.pain_points)[0] || '—');
+  }
+
+  // The one-line summary shared by both pages: tool, [category], evidence, date, first pitfall.
+  function rowSummary(item, withCategory) {
+    var badge = isWatch(item)
+      ? el('span', { 'class': 'pill watch rrow-ev', text: t('radar.watchShort') })
+      : (item.evidence ? el('span', { 'class': 'pill rrow-ev', text: item.evidence }) : el('span', { 'class': 'rrow-ev' }));
+    return [
+      el('span', { 'class': 'rrow-name', text: item.name || '—' }),
+      withCategory ? (item.category ? el('span', { 'class': 'pill cat rrow-cat', text: item.category }) : el('span', { 'class': 'rrow-cat' })) : null,
+      badge,
+      item.date ? el('time', { 'class': 'rrow-date', datetime: item.date, text: item.date }) : el('span', { 'class': 'rrow-date' }),
+      el('span', { 'class': 'rrow-pit', text: firstLine(item) })
+    ];
+  }
 
   function sourceLine(item) {
     if (!item.source) return null;
@@ -265,94 +298,40 @@
       safeUrl(item.source_url) ? el('a', { href: safeUrl(item.source_url), target: '_blank', rel: 'noopener nofollow', text: item.source }) : el('span', { text: item.source })]);
   }
 
-  function renderWatchItem(item) {
+  // Expanded detail: the same three columns the radar always had.
+  function rowDetail(item) {
     var url = safeUrl(item.url);
-    var title = el('h3', null, [
-      url ? el('a', { href: url, target: '_blank', rel: 'noopener nofollow', text: item.name || '\u2014' }) : el('span', { text: item.name || '\u2014' })
-    ]);
-    var meta = el('div', { 'class': 'radar-meta' }, [
-      el('span', { 'class': 'pill watch', text: t('radar.watchPill') }),
-      item.category ? el('span', { 'class': 'pill cat', text: item.category }) : null,
-      item.date ? el('span', { 'class': 'pill', text: item.date }) : null
-    ]);
     var col1 = el('div', null, [
-      title, meta,
-      el('p', { 'class': 'price' }, [el('span', { text: t('radar.pricing') + ': ' }), el('b', { text: item.pricing || '\u2014' })])
-    ]);
-    var col2 = el('div', null, [
-      el('p', { 'class': 'label', text: t('radar.claim') }),
-      el('p', { 'class': 'claim', text: item.claim || '\u2014' }),
-      sourceLine(item)
-    ]);
-    return el('li', { 'class': 'radar-item watch' }, [col1, col2]);
-  }
-
-  function renderItem(item) {
-    if (isWatch(item)) return renderWatchItem(item);
-    var url = safeUrl(item.url);
-    var title = el('h3', null, [
-      url ? el('a', { href: url, target: '_blank', rel: 'noopener nofollow', text: item.name || '—' }) : el('span', { text: item.name || '—' })
-    ]);
-    var meta = el('div', { 'class': 'radar-meta' }, [
-      item.category ? el('span', { 'class': 'pill cat', text: item.category }) : null,
-      item.date ? el('span', { 'class': 'pill', text: item.date }) : null,
-      item.evidence ? el('span', { 'class': 'pill', text: t('radar.evidence') + ': ' + item.evidence }) : null,
-      item.status === 'example' ? el('span', { 'class': 'pill ex', text: t('radar.example') })
-        : (item.status ? el('span', { 'class': 'pill', text: item.status }) : null)
-    ]);
-    var col1 = el('div', null, [
-      title, meta,
+      el('p', { 'class': 'label', text: t('radar.tool') }),
+      el('p', { 'class': 'rrow-tool' }, [url ? el('a', { href: url, target: '_blank', rel: 'noopener nofollow', text: item.name || '—' }) : el('span', { text: item.name || '—' })]),
+      el('div', { 'class': 'radar-meta' }, [
+        item.category ? el('span', { 'class': 'pill cat', text: item.category }) : null,
+        isWatch(item) ? el('span', { 'class': 'pill watch', text: t('radar.watchPill') })
+          : (item.evidence ? el('span', { 'class': 'pill', text: t('radar.evidence') + ': ' + item.evidence }) : null),
+        item.status === 'example' ? el('span', { 'class': 'pill ex', text: t('radar.example') }) : null
+      ]),
       el('p', { 'class': 'price' }, [el('span', { text: t('radar.pricing') + ': ' }), el('b', { text: item.pricing || '—' })])
     ]);
-    var col2 = el('div', null, [
-      el('p', { 'class': 'label', text: t('radar.pains') }),
-      el('ul', null, asList(item.pain_points).map(function (p) { return el('li', { text: p }); })),
-      sourceLine(item)
-    ]);
-    var col3 = el('div', null, [
-      el('p', { 'class': 'label', text: t('radar.workaround') }),
-      el('p', { 'class': 'idea', text: item.workaround || '—' })
-    ]);
-    return el('li', { 'class': 'radar-item' }, [col1, col2, col3]);
-  }
-
-  function renderRadar() {
-    var list = document.getElementById('radar-list');
-    var status = document.getElementById('radar-status');
-    var watchWrap = document.getElementById('radar-watch');
-    var watchList = document.getElementById('radar-watch-list');
-    if (!list) return;
-    renderChips();
-    list.textContent = '';
-    if (watchList) watchList.textContent = '';
-    if (watchWrap) watchWrap.hidden = true;
-    status.className = 'radar-status';
-
-    if (radar.state === 'loading') { status.textContent = t('radar.loading'); return; }
-    if (radar.state === 'error') { status.className = 'radar-status error'; status.setAttribute('role', 'alert'); status.textContent = t('radar.error'); return; }
-
-    var q = radar.query.trim().toLowerCase();
-    var shown = radar.items.filter(function (i) {
-      return (radar.category === 'all' || i.category === radar.category) && matches(i, q);
-    });
-    var watch = shown.filter(isWatch);
-    shown.filter(function (i) { return !isWatch(i); }).forEach(function (i) { list.appendChild(renderItem(i)); });
-    if (watchWrap && watchList && watch.length) {
-      watch.forEach(function (i) { watchList.appendChild(renderItem(i)); });
-      watchWrap.hidden = false;
+    if (isWatch(item)) {
+      return [col1, el('div', { 'class': 'rrow-wide' }, [
+        el('p', { 'class': 'label', text: t('radar.claim') }),
+        el('p', { 'class': 'claim', text: item.claim || '—' }),
+        sourceLine(item)
+      ])];
     }
-    var confirmedTotal = radar.items.filter(function (i) { return !isWatch(i); }).length;
-    status.textContent = shown.length
-      ? t('radar.count').replace('{n}', shown.length - watch.length).replace('{total}', confirmedTotal) +
-        (watch.length ? t('radar.watchCount').replace('{w}', watch.length) : '')
-      : t('radar.empty');
+    return [col1,
+      el('div', null, [
+        el('p', { 'class': 'label', text: t('radar.pains') }),
+        el('ul', null, asList(item.pain_points).map(function (p) { return el('li', { text: p }); })),
+        sourceLine(item)
+      ]),
+      el('div', null, [
+        el('p', { 'class': 'label', text: t('radar.workaround') }),
+        el('p', { 'class': 'idea', text: item.workaround || '—' })
+      ])];
   }
 
-  function initRadar() {
-    var search = document.getElementById('radar-search');
-    if (!search) return;
-    search.addEventListener('input', function () { radar.query = search.value; renderRadar(); });
-
+  function loadRadar(done) {
     fetch(CONFIG.RADAR_URL, { headers: { 'Accept': 'application/json' } })
       .then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -360,22 +339,230 @@
       })
       .then(function (data) {
         if (!Array.isArray(data)) throw new Error('radar.json must be an array');
-        radar.items = data.slice().sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+        radar.items = data.filter(function (i) { return i && typeof i === 'object'; })
+          .sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
         radar.state = 'ready';
-        renderRadar();
+        done();
       })
       .catch(function (err) {
         radar.state = 'error';
-        renderRadar();
+        done();
         if (window.console && console.warn) console.warn('[radar] load failed:', err && err.message);
       });
   }
 
+  function radarStatus(status) {
+    status.className = 'radar-status';
+    status.removeAttribute('role');
+    if (radar.state === 'loading') { status.textContent = t('radar.loading'); return false; }
+    if (radar.state === 'error') { status.className = 'radar-status error'; status.setAttribute('role', 'alert'); status.textContent = t('radar.error'); return false; }
+    return true;
+  }
+
+  function radarHref(params, hash) {
+    var qs = Object.keys(params).filter(function (k) { return params[k]; })
+      .map(function (k) { return k + '=' + encodeURIComponent(params[k]); }).join('&');
+    return RADAR_PATH + (qs ? '?' + qs : '') + (hash ? '#' + hash : '');
+  }
+
+  // --- Home preview ----------------------------------------------------------
+  function renderRadarPreview() {
+    var list = document.getElementById('radar-preview-list');
+    var status = document.getElementById('radar-status');
+    var chips = document.getElementById('radar-chips');
+    var more = document.getElementById('radar-more');
+    var watchLink = document.getElementById('radar-watch-link');
+    if (!list) return;
+    list.textContent = '';
+    chips.textContent = '';
+    if (!radarStatus(status)) return;
+
+    var confirmed = radar.items.filter(function (i) { return !isWatch(i); });
+    var watch = radar.items.length - confirmed.length;
+    var cats = categoryCounts(confirmed);
+    cats.slice(0, RADAR_PREVIEW_CHIPS).forEach(function (c) {
+      chips.appendChild(el('a', { 'class': 'chip', href: radarHref({ cat: c.cat }) }, [
+        el('span', { text: c.cat }), el('span', { 'class': 'chip-n', text: String(c.n) })
+      ]));
+    });
+    var hiddenCats = categoryCounts(radar.items).length - Math.min(RADAR_PREVIEW_CHIPS, cats.length);
+    chips.appendChild(el('a', { 'class': 'chip chip-more', href: RADAR_PATH,
+      text: hiddenCats > 0 ? t('radar.moreCats').replace('{n}', hiddenCats) : t('radar.moreCatsAll') }));
+
+    confirmed.slice(0, RADAR_PREVIEW_ROWS).forEach(function (item, i) {
+      list.appendChild(el('li', { 'class': 'rrow' }, [
+        el('a', { 'class': 'rrow-head', href: radarHref({}, rowKey(item, radar.items.indexOf(item))) }, rowSummary(item, false))
+      ]));
+    });
+    status.textContent = confirmed.length
+      ? t('radar.previewCount').replace('{n}', Math.min(RADAR_PREVIEW_ROWS, confirmed.length)).replace('{total}', confirmed.length)
+      : t('radar.empty');
+    if (more) {
+      more.textContent = t('radar.seeAll').replace('{n}', confirmed.length);
+      more.hidden = false;
+    }
+    if (watchLink) {
+      watchLink.textContent = t('radar.watchMore').replace('{w}', watch);
+      watchLink.hidden = !watch;
+    }
+  }
+
+  function initRadarPreview() {
+    if (!document.getElementById('radar-preview')) return;
+    renderRadarPreview();
+    loadRadar(renderRadarPreview);
+  }
+
+  // --- /radar/ page ----------------------------------------------------------
+  function toggleRow(li, head, body, key, open) {
+    head.setAttribute('aria-expanded', String(open));
+    body.hidden = !open;
+    li.classList.toggle('open', open);
+    if (open) radar.open[key] = true; else delete radar.open[key];
+  }
+
+  function renderPageRow(item, key) {
+    var bodyId = 'rd-' + key;
+    var li = el('li', { 'class': 'rrow' + (isWatch(item) ? ' watch' : ''), id: key });
+    var head = el('button', { type: 'button', 'class': 'rrow-head', 'aria-expanded': 'false', 'aria-controls': bodyId },
+      rowSummary(item, true).concat([el('span', { 'class': 'rrow-chev', 'aria-hidden': 'true' })]));
+    var body = el('div', { 'class': 'rrow-body' + (isWatch(item) ? ' watch' : ''), id: bodyId, hidden: '' }, rowDetail(item));
+    head.addEventListener('click', function () { toggleRow(li, head, body, key, body.hidden); });
+    li.appendChild(head);
+    li.appendChild(body);
+    if (radar.open[key]) toggleRow(li, head, body, key, true);
+    return li;
+  }
+
+  function renderList(list, moreBtn, entries, limit) {
+    list.textContent = '';
+    entries.slice(0, limit).forEach(function (e) { list.appendChild(renderPageRow(e.item, e.key)); });
+    var left = entries.length - limit;
+    moreBtn.hidden = left <= 0;
+    if (left > 0) moreBtn.textContent = t('radar.showMore').replace('{n}', Math.min(RADAR_PAGE, left)).replace('{left}', left);
+  }
+
+  function renderRadarChips() {
+    var wrap = document.getElementById('radar-chips');
+    wrap.textContent = '';
+    if (radar.state !== 'ready') return;
+    var cats = categoryCounts(radar.items);
+    [{ cat: 'all', label: t('radar.all'), n: radar.items.length }].concat(cats.map(function (c) { return { cat: c.cat, label: c.cat, n: c.n }; }))
+      .forEach(function (c) {
+        var b = el('button', { type: 'button', 'class': 'chip', 'aria-pressed': String(radar.category === c.cat) }, [
+          el('span', { text: c.label }), el('span', { 'class': 'chip-n', text: String(c.n) })
+        ]);
+        b.addEventListener('click', function () {
+          radar.category = c.cat;
+          radar.limit = RADAR_PAGE; radar.watchLimit = RADAR_PAGE;
+          syncRadarUrl();
+          renderRadarPage();
+        });
+        wrap.appendChild(b);
+      });
+  }
+
+  function syncRadarUrl() {
+    if (!window.history || !history.replaceState) return;
+    var url = radarHref({ q: radar.query.trim(), cat: radar.category === 'all' ? '' : radar.category }, location.hash.replace(/^#/, ''));
+    history.replaceState(null, '', url);
+  }
+
+  function renderRadarPage() {
+    var list = document.getElementById('radar-list');
+    var status = document.getElementById('radar-status');
+    var watchWrap = document.getElementById('watchlist');
+    var watchList = document.getElementById('radar-watch-list');
+    var watchCount = document.getElementById('radar-watch-count');
+    var more = document.getElementById('radar-more');
+    var watchMore = document.getElementById('radar-watch-more');
+    if (!list) return;
+    renderRadarChips();
+    list.textContent = '';
+    watchList.textContent = '';
+    more.hidden = true;
+    watchMore.hidden = true;
+    watchWrap.hidden = true;
+    if (!radarStatus(status)) return;
+
+    var q = radar.query.trim().toLowerCase();
+    var entries = radar.items.map(function (item, i) { return { item: item, key: rowKey(item, i) }; })
+      .filter(function (e) { return (radar.category === 'all' || e.item.category === radar.category) && matches(e.item, q); });
+    var confirmed = entries.filter(function (e) { return !isWatch(e.item); });
+    var watch = entries.filter(function (e) { return isWatch(e.item); });
+    renderList(list, more, confirmed, radar.limit);
+    if (watch.length) {
+      renderList(watchList, watchMore, watch, radar.watchLimit);
+      watchCount.textContent = String(watch.length);
+      watchWrap.hidden = false;
+    }
+    var confirmedTotal = radar.items.filter(function (i) { return !isWatch(i); }).length;
+    status.textContent = entries.length
+      ? t('radar.count').replace('{n}', confirmed.length).replace('{total}', confirmedTotal) +
+        (watch.length ? t('radar.watchCount').replace('{w}', watch.length) : '')
+      : t('radar.empty');
+  }
+
+  // /radar/#<entry-id> opens that entry (and shows enough rows to include it);
+  // /radar/#watchlist opens the watchlist group.
+  function openFromHash() {
+    var key = decodeURIComponent(location.hash.replace(/^#/, ''));
+    if (!key || radar.state !== 'ready') return;
+    var watchWrap = document.getElementById('watchlist');
+    if (key === 'watchlist') { watchWrap.open = true; return; }
+    var all = radar.items.map(function (item, i) { return { item: item, key: rowKey(item, i) }; });
+    var hit = null;
+    all.forEach(function (e) { if (e.key === key) hit = e; });
+    if (!hit) return;
+    radar.category = 'all'; radar.query = '';
+    document.getElementById('radar-search').value = '';
+    var group = all.filter(function (e) { return isWatch(e.item) === isWatch(hit.item); });
+    var pos = group.indexOf(hit) + 1;
+    if (isWatch(hit.item)) { radar.watchLimit = Math.max(radar.watchLimit, Math.ceil(pos / RADAR_PAGE) * RADAR_PAGE); watchWrap.open = true; }
+    else radar.limit = Math.max(radar.limit, Math.ceil(pos / RADAR_PAGE) * RADAR_PAGE);
+    radar.open[key] = true;
+    renderRadarPage();
+    var node = document.getElementById(key);
+    if (node) {
+      node.scrollIntoView({ block: 'start' });
+      var head = node.querySelector('.rrow-head');
+      if (head) head.focus({ preventScroll: true });
+    }
+  }
+
+  function initRadarPage() {
+    var search = document.getElementById('radar-search');
+    if (!document.getElementById('radar-page') || !search) return;
+    var params = new URLSearchParams(location.search);
+    radar.query = params.get('q') || '';
+    radar.category = params.get('cat') || 'all';
+    search.value = radar.query;
+    search.addEventListener('input', function () {
+      radar.query = search.value;
+      radar.limit = RADAR_PAGE; radar.watchLimit = RADAR_PAGE;
+      syncRadarUrl();
+      renderRadarPage();
+    });
+    var form = document.getElementById('radar-form');
+    if (form) form.addEventListener('submit', function (e) { e.preventDefault(); });
+    document.getElementById('radar-more').addEventListener('click', function () { radar.limit += RADAR_PAGE; renderRadarPage(); });
+    document.getElementById('radar-watch-more').addEventListener('click', function () { radar.watchLimit += RADAR_PAGE; renderRadarPage(); });
+    window.addEventListener('hashchange', openFromHash);
+    renderRadarPage();
+    loadRadar(function () {
+      // An unknown category in ?cat= falls back to All.
+      if (radar.category !== 'all' && !radar.items.some(function (i) { return i.category === radar.category; })) radar.category = 'all';
+      renderRadarPage();
+      openFromHash();
+    });
+  }
+
   // ---------------------------------------------------------------------------
   // MCP server lookup: filters the static /mcp/servers/ index table client-side.
-  // The index is fetched once, on first focus or input. No backend.
+  // The index is fetched once, on first focus or input. No backend. Every form[data-lookup]
+  // on the page (hero, drift card) gets its own box; a .lookup-examples block hides while typing.
   // ---------------------------------------------------------------------------
-  var lookup = { rows: null, state: 'idle', max: 8 };
+  var lookup = { rows: null, state: 'idle', forms: [] };
 
   function cellText(td) { return td ? td.textContent.trim() : ''; }
 
@@ -414,12 +601,12 @@
     return parts.join(' \u00b7 ');
   }
 
-  function renderLookup() {
-    var input = document.getElementById('server-search');
-    var list = document.getElementById('server-results');
-    var status = document.getElementById('server-status');
-    if (!input || !list) return;
+  function renderLookup() { lookup.forms.forEach(renderLookupForm); }
+
+  function renderLookupForm(f) {
+    var input = f.input, list = f.list, status = f.status, max = f.max;
     list.textContent = '';
+    if (f.examples) f.examples.hidden = !!input.value.trim();
     if (lookup.state === 'loading') { status.textContent = t('lookup.loading'); return; }
     if (lookup.state === 'error') { status.textContent = t('lookup.error'); return; }
     if (lookup.state !== 'ready') return;
@@ -441,14 +628,14 @@
     hits = hits.map(function (r, i) { return { r: r, k: rank(r), i: i }; })
       .sort(function (a, b) { return a.k - b.k || a.i - b.i; })
       .map(function (x) { return x.r; });
-    hits.slice(0, lookup.max).forEach(function (r) {
+    hits.slice(0, max).forEach(function (r) {
       list.appendChild(el('li', null, [el('a', { href: r.href }, [
         el('span', { 'class': 'lk-name', text: r.name }),
         el('span', { 'class': 'lk-url', text: r.url }),
         el('span', { 'class': 'lk-facts', text: serverFacts(r) })
       ])]));
     });
-    status.textContent = (hits.length > lookup.max ? t('lookup.count').replace('{shown}', lookup.max) : t('lookup.countAll'))
+    status.textContent = (hits.length > max ? t('lookup.count').replace('{shown}', max) : t('lookup.countAll'))
       .replace('{n}', hits.length).replace('{total}', total);
   }
 
@@ -472,15 +659,23 @@
   }
 
   function initServerLookup() {
-    var input = document.getElementById('server-search');
-    var form = document.getElementById('server-lookup');
-    if (!input || !form) return;
-    input.addEventListener('focus', loadServerIndex);
-    input.addEventListener('input', function () { loadServerIndex(); renderLookup(); });
-    form.addEventListener('submit', function (e) {
-      var first = document.querySelector('#server-results a');
-      if (first) { e.preventDefault(); window.location.href = first.getAttribute('href'); }
-      else if (lookup.state === 'ready' || lookup.state === 'loading') e.preventDefault();
+    document.querySelectorAll('form[data-lookup]').forEach(function (form) {
+      var f = {
+        input: form.querySelector('input.search'),
+        list: form.querySelector('.lookup-results'),
+        status: form.querySelector('.lookup-status'),
+        examples: form.querySelector('.lookup-examples'),
+        max: parseInt(form.getAttribute('data-lookup-max'), 10) || 8
+      };
+      if (!f.input || !f.list || !f.status) return;
+      lookup.forms.push(f);
+      f.input.addEventListener('focus', loadServerIndex);
+      f.input.addEventListener('input', function () { loadServerIndex(); renderLookupForm(f); });
+      form.addEventListener('submit', function (e) {
+        var first = f.list.querySelector('a');
+        if (first) { e.preventDefault(); window.location.href = first.getAttribute('href'); }
+        else if (lookup.state === 'ready' || lookup.state === 'loading') e.preventDefault();
+      });
     });
   }
 
@@ -516,7 +711,8 @@
   // Boot
   // ---------------------------------------------------------------------------
   initHero();
-  initRadar();
+  initRadarPreview();
+  initRadarPage();
   initServerLookup();
   initCopy();
   applyStrings();
