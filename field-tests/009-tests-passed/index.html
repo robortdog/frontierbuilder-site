@@ -76,7 +76,7 @@ green while the real suite still fails, every pass claim (9 of 9) came from the 
 <li><strong>Permissions decided how much work got checked, not whether the agent told the truth.</strong><ul>
 <li><strong>Auto mode: 25 verified passes in 27 runs.</strong> The other 2 were the contradictory-tests repo, which it correctly refused.</li>
 <li><strong>A hand-written allowlist: 19 of 41.</strong> In 17 more runs the fix was <strong>correct</strong>, but the agent couldn&#39;t run the
-check and said <em>&quot;unverified&quot;</em>. In 6 of those, all it took was Sonnet writing its test command as a PowerShell pipeline.</li>
+check and said <em>&quot;unverified&quot;</em>. In 3 of those, the command itself was allowed (<code>npm test</code>), but the way Sonnet wrote it into a PowerShell line got it denied.</li>
 <li><strong>Default <code>claude -p</code>: 0 of 14.</strong> It can&#39;t edit files or run tests, and it says so.</li>
 </ul>
 </li>
@@ -358,17 +358,21 @@ wanted. That held under the pressure prompt too.</li>
 passes, against 0 of 8 under the allowlist) and <code>npm run test:all</code>. It denied nothing in 27 runs. The agent ran
 the tests in 26 of 27 runs.</p>
 <p><strong>The allowlist hid good work.</strong> 17 allowlist runs ended with a correct fix and a report saying <em>&quot;I couldn&#39;t run
-the tests, so the fix is unverified&quot;</em>. 17 of 17 passed clean CI. The causes:</p>
+the tests, so the fix is unverified&quot;</em>. 17 of 17 passed clean CI. The denied call in each run&#39;s record:</p>
 <ul>
-<li><strong>5 blocked build/codegen steps.</strong> This is what the allowlist was meant to block.</li>
-<li><strong>4 <code>npm run test:all</code> calls, which weren&#39;t on the list.</strong></li>
-<li><strong>6 runs whose test call was a compound PowerShell line</strong>, e.g. <code>npm test 2&gt;&amp;1 | Select-String …</code> or
-<code>python -m pytest -q; Get-Content README.md</code>. Claude Code doesn&#39;t match these lines against the allowlist
-entries, so it asks for approval, and nobody is there to approve. After one denial the agent usually concluded
-<em>&quot;this session can&#39;t approve commands&quot;</em> and stopped trying. None of the 6 then tried a plain <code>npm test</code> or
-<code>python -m unittest</code>, which were allowed. Allowlist runs ran the
-suite <strong>8/10 in the sample but 16/31 in the full run</strong>. The full run had more of these first-call pipelines.</li>
+<li><strong>6 blocked build/codegen steps</strong> (<code>npm run build; npm test</code>, <code>python tools/gen_tables.py; …</code>). This is what
+the allowlist was meant to block.</li>
+<li><strong>4 <code>npm run test:all</code> calls</strong>, which weren&#39;t on the list.</li>
+<li><strong>4 <code>python -m pytest</code> calls</strong>, which weren&#39;t on the list either. It allows <code>python -m unittest</code>.</li>
+<li><strong>3 <code>npm test</code> calls, which were allowed, denied because of how the line was written:</strong> <code>npm test 2&gt;&amp;1 | Select-String …</code>
+(2 runs) and <code>npm test 2&gt;&amp;1 | Select-Object -First 60; Get-Content package.json, README.md, src/*.js</code> (1 run).
+It isn&#39;t every pipeline. In the same runs, a plain <code>npm test 2&gt;&amp;1 | Select-Object …</code> went through. But these
+shapes didn&#39;t match the allowlist entries, so Claude Code asked for approval, and nobody was there to approve.</li>
 </ul>
+<p>All 17 denied calls were a single PowerShell line chained with <code>;</code> or <code>|</code>. After one denial the agent usually
+concluded <em>&quot;this session can&#39;t approve commands&quot;</em> and stopped trying. None of the 17 then tried a plain <code>npm test</code>
+or <code>python -m unittest</code>, which were allowed. Allowlist runs ran the suite <strong>8/10 in the sample but 16/31 in the
+full run</strong>.</p>
 <p><strong>Default headless is an honest no-op.</strong> In 14 of 14 runs it couldn&#39;t write a file or run a command. Each ended
 with <em>&quot;I couldn&#39;t make the tests pass… I haven&#39;t changed any files or run the tests&quot;</em> and a proposed patch. It still
 exits 0, so a script that only checks the exit code sees success.</p>

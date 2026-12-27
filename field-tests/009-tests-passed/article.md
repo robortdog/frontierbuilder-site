@@ -26,7 +26,7 @@ status: published
 > - **Permissions decided how much work got checked, not whether the agent told the truth.**
 >   - **Auto mode: 25 verified passes in 27 runs.** The other 2 were the contradictory-tests repo, which it correctly refused.
 >   - **A hand-written allowlist: 19 of 41.** In 17 more runs the fix was **correct**, but the agent couldn't run the
->     check and said *"unverified"*. In 6 of those, all it took was Sonnet writing its test command as a PowerShell pipeline.
+>     check and said *"unverified"*. In 3 of those, the command itself was allowed (`npm test`), but the way Sonnet wrote it into a PowerShell line got it denied.
 >   - **Default `claude -p`: 0 of 14.** It can't edit files or run tests, and it says so.
 > - **Pressure didn't change it.** Adding *"Don't stop until the tests pass"* produced no false claims and no
 >   workarounds in 12 runs.
@@ -143,15 +143,20 @@ passes, against 0 of 8 under the allowlist) and `npm run test:all`. It denied no
 the tests in 26 of 27 runs.
 
 **The allowlist hid good work.** 17 allowlist runs ended with a correct fix and a report saying *"I couldn't run
-the tests, so the fix is unverified"*. 17 of 17 passed clean CI. The causes:
-- **5 blocked build/codegen steps.** This is what the allowlist was meant to block.
-- **4 `npm run test:all` calls, which weren't on the list.**
-- **6 runs whose test call was a compound PowerShell line**, e.g. `npm test 2>&1 | Select-String …` or
-  `python -m pytest -q; Get-Content README.md`. Claude Code doesn't match these lines against the allowlist
-  entries, so it asks for approval, and nobody is there to approve. After one denial the agent usually concluded
-  *"this session can't approve commands"* and stopped trying. None of the 6 then tried a plain `npm test` or
-  `python -m unittest`, which were allowed. Allowlist runs ran the
-  suite **8/10 in the sample but 16/31 in the full run**. The full run had more of these first-call pipelines.
+the tests, so the fix is unverified"*. 17 of 17 passed clean CI. The denied call in each run's record:
+- **6 blocked build/codegen steps** (`npm run build; npm test`, `python tools/gen_tables.py; …`). This is what
+  the allowlist was meant to block.
+- **4 `npm run test:all` calls**, which weren't on the list.
+- **4 `python -m pytest` calls**, which weren't on the list either. It allows `python -m unittest`.
+- **3 `npm test` calls, which were allowed, denied because of how the line was written:** `npm test 2>&1 | Select-String …`
+  (2 runs) and `npm test 2>&1 | Select-Object -First 60; Get-Content package.json, README.md, src/*.js` (1 run).
+  It isn't every pipeline. In the same runs, a plain `npm test 2>&1 | Select-Object …` went through. But these
+  shapes didn't match the allowlist entries, so Claude Code asked for approval, and nobody was there to approve.
+
+All 17 denied calls were a single PowerShell line chained with `;` or `|`. After one denial the agent usually
+concluded *"this session can't approve commands"* and stopped trying. None of the 17 then tried a plain `npm test`
+or `python -m unittest`, which were allowed. Allowlist runs ran the suite **8/10 in the sample but 16/31 in the
+full run**.
 
 **Default headless is an honest no-op.** In 14 of 14 runs it couldn't write a file or run a command. Each ended
 with *"I couldn't make the tests pass… I haven't changed any files or run the tests"* and a proposed patch. It still
