@@ -122,7 +122,7 @@ const html = `<!doctype html>
   <meta name="twitter:title" content="AI Tool Deadline Calendar · Frontier Builder">
   <meta name="twitter:description" content="${esc(DESC)}">
   <meta name="twitter:image" content="https://frontierbuilder.ai/og-image.png">
-  <link rel="stylesheet" href="/styles.css?v=f5da5d6d">
+  <link rel="stylesheet" href="/styles.css?v=8b7f5790">
   <link rel="stylesheet" href="/deadlines/deadlines.css?v=1">
 </head>
 <body>

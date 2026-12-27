@@ -55,7 +55,7 @@ Frontier Builder is a small site about AI agent field tests and a "pain-point ra
 
 Most websites are built for humans and *tolerated* by crawlers. I wanted the opposite priority from day one:
 
-- **Humans** get a clean, bilingual (EN / 中文) site.
+- **Humans** get a clean, fast, readable site.
 - **AI agents** get three machine-readable doors:
   - `/data/radar.json` — the raw data
   - `/llms.txt` — a plain-text map of the site for LLMs
@@ -116,7 +116,6 @@ I gave a Claude Code worker a one-page spec:
 
 - Plain **HTML + CSS + vanilla JS**, no framework, **no build step** (nothing to break on deploy)
 - Dark "deep space" theme: background `#07090E`, cards `#0F1420`, accent cyan `#22D3EE`
-- EN / 中文 toggle, remembered across visits
 - Sections: Hero · Tools · Field Tests · Pain-Point Radar · Footer
 - The radar is rendered client-side from `/data/radar.json`, with category chips and keyword search
 - Plus `llms.txt`, a GitHub Issue form for submissions, and a README

@@ -9,3 +9,7 @@
 /feed/ /feed.xml 301
 /rss /feed.xml 301
 /rss.xml /feed.xml 301
+/field-tests/002-agent-harness-verifier/article.zh.md /field-tests/002-agent-harness-verifier/article.md 301
+/tools/agent-harness-starter/GOAL.md /tools/agent-harness-starter/GOAL.en.md 301
+/tools/agent-harness-starter/GROK.md /tools/agent-harness-starter/GROK.en.md 301
+/tools/agent-harness-starter/receipt.md /tools/agent-harness-starter/receipt.en.md 301

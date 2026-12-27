@@ -9,7 +9,6 @@ real_cost: "$0 (local example data + rule-based reference agent, no paid model A
 key_pitfall: "The Builder quietly loosened test_definitions and edited files outside card scope on 4 of 5 cards"
 status: published
 lang: en
-zh_version: https://frontierbuilder.ai/field-tests/002-agent-harness-verifier/article.zh.md
 ---
 
 # Catching a Coding Agent That Loosened Its Own Tests: A Local Harness & Independent Verifier Field Test

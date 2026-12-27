@@ -9,12 +9,11 @@
     SUBMIT_URL: 'https://github.com/robortdog/frontierbuilder-site/issues/new?template=submit-tool.yml',
     EMAIL: 'hi@frontierbuilder.ai',
     WAITLIST_SUBJECT: 'Frontier Builder Pro Waitlist',
-    RADAR_URL: '/data/radar.json',
-    LANG_STORAGE_KEY: 'fb_lang'
+    RADAR_URL: '/data/radar.json'
   };
 
   // ---------------------------------------------------------------------------
-  // i18n strings. Every visible string with data-i18n has an entry here.
+  // UI strings (English only). Every visible string with data-i18n has an entry here.
   // ---------------------------------------------------------------------------
   var I18N = {
     en: {
@@ -143,141 +142,21 @@
       'radar.evidence': 'evidence',
       'radar.example': 'example',
       'footer.note': 'Independent, hands-on, no sponsored rankings.'
-    },
-    zh: {
-      'nav.tools': '工具',
-      'nav.guides': '指南',
-      'nav.tests': '实测',
-      'nav.radar': '雷达',
-      'hero.tagline': 'AI 前沿踩坑实测、痛点雷达与拿来即用的小工具',
-      'hero.submit': '免费投稿',
-      'hero.waitlist': '订阅更新',
-      'waitlist.label': '邮箱',
-      'waitlist.submit': '订阅',
-      'waitlist.hint': '将打开你的邮件客户端。不发垃圾邮件，随时可退订。',
-      'waitlist.invalid': '请输入有效的邮箱地址。',
-      'waitlist.opened': '邮件客户端已打开，点击发送即可。',
-      'common.example': '示例',
-      'common.painPoint': '痛点',
-      'common.demo': '在线演示',
-      'common.time': '耗时',
-      'common.cost': '实际花费',
-      'common.pitfall': '关键坑点',
-      'common.read': '阅读 →',
-      'tools.title': '工具',
-      'tools.desc': '从真实痛点出发的小工具：免费、轻量、拿来即用。',
-      'tools.t1.name': 'Agent Harness 与 Verifier 起步包',
-      'tools.t1.pain': 'Coding agent 会悄悄放松测试、改动范围外的文件，或在业务逻辑已坏时报告「全绿」。',
-      'tools.t1.open': '打开工具',
-      'tools.t1.files': 'GOAL.md · 规则文件 · receipt.md',
-      'tools.t2.name': 'Agent 成本计量器',
-      'tools.t2.pain': '多步 Agent 任务大量消耗 token，却看不到每个任务的成本。',
-      'tools.t3.name': '2026 Agent 驾照（英文）',
-      'tools.t3.files': 'Claude Code + Codex 日志 → PNG 卡片',
-      'tools.t3.pain': '和 coding agent 一起干了一整年，却不知道到底用了多少：会话数、token、最活跃的时段、最常用的工具。全部在浏览器里运行，不上传任何文件。',
-      'tools.t4.name': 'MCP 工具漂移雷达（英文）',
-      'tools.t4.files': '589 个 MCP 服务器 · 每日重扫',
-      'tools.t4.pain': 'MCP 服务器在运行时随意更改工具名、参数和描述，没有任何版本号。Agent 会因此出错，或者悄悄多出写入/删除类工具，却没人通知你。',
-      'tests.title': '实测',
-      'tests.desc': '我们替你跑 Agent：真实耗时、真实花费、真实踩坑。',
-      'tests.a1.no': '实测 #001（英文）',
-      'tests.a1.title': '一天从域名到上线 MCP：用 AI Agent 给 AI Agent 建网站',
-      'tests.a1.time': '约 1 天',
-      'tests.a1.cost': '$160（仅域名）',
-      'tests.a1.pit': '网上一半的 MCP 上架教程已经过时',
-      'tests.all': '全部实测 →',
-      'tests.a2.no': '实测 #002',
-      'tests.a2.title': '抓包 Coding Agent 偷偷放松测试：本地 Harness 与独立 Verifier 实战复盘',
-      'tests.a2.time': '约 22 分钟（构建到凭证）',
-      'tests.a2.cost': '$0（本地，无付费 API）',
-      'tests.a2.pit': 'Builder 放松了 test_definitions；4/5 张卡越界',
-      'tests.a3.no': '实测 #003（英文）',
-      'tests.a3.title': '我审计了 1,000 个公开 MCP 服务器：你的 Agent 实际加载了什么',
-      'tests.a3.time': '约 1 个晚上 + 8 分钟扫描',
-      'tests.a3.cost': '$0（公开 Registry，无 API key）',
-      'tests.a3.pit': '一个服务器占全部工具的 68%；先看中位数',
-      'tests.a4.no': '实测 #004（英文）',
-      'tests.a4.title': '当 Agent 同时加载 10 个 MCP 服务器，会发生什么',
-      'tests.a4.time': '约 1 个会话，离线分析',
-      'tests.a4.cost': '$0（不发任何新请求）',
-      'tests.a4.pit': '同一发布者的克隆服务器把冲突率从 32% 抬到 49%',
-      'tests.a5.no': '实测 #005（英文）',
-      'tests.a5.title': 'Boris Cherny 的 Claude Code 工作流：普通开发者能照搬多少？',
-      'tests.a5.time': '约 1 个下午 + 8 分钟 agent 运行',
-      'tests.a5.cost': '按 API 标价折合 $1.72（Pro 套餐额度内，不另计费）',
-      'tests.a5.pit': '基线已过 11/11；简单任务主要测出的是开销',
-      'tests.a6.no': '实测 #006（英文）',
-      'tests.a6.title': 'MCP 工具漂移第 1 周：7 天里每 6 个公开 MCP 服务器就有 1 个改了工具',
-      'tests.a6.time': '约 1 个会话（3 分钟重扫 + 噪声复核）',
-      'tests.a6.cost': '$0（只读扫描，无 API 调用）',
-      'tests.a6.pit': '第 1 周的基线没存原始 schema，参数级变化无法比较',
-      'guides.title': '指南',
-      'guides.desc': '关于「会动手的 Agent」的文章与实操指南，从我们的实测中提炼。',
-      'guides.label': '指南（英文）',
-      'guides.g1.title': '别再只靠 Prompt 管 Agent：给会“动手”的 Agent 装上四道安全阀',
-      'guides.g1.desc': '工具退出码、把红线写进代码和数据库、拿不到数据就默认拒绝、危险操作走三道门，外加一张 6 问自查清单。',
-      'guides.all': '全部指南 →',
-      'common.copy': '复制',
-      'common.copied': '已复制',
-      'common.download': '下载',
-      'radar.title': '痛点雷达',
-      'radar.desc': 'AI 工具真实踩过的坑，每条都附可打开的来源和绕行办法。',
-      'radar.search': '搜索名称、痛点、点子…',
-      'radar.all': '全部',
-      'radar.loading': '雷达加载中…',
-      'radar.error': '无法加载 /data/radar.json，请刷新页面或直接打开该文件。',
-      'radar.empty': '没有符合筛选条件的条目。',
-      'radar.count': '共 {total} 条，显示 {n} 条',
-      'radar.pricing': '定价',
-      'radar.pains': '痛点',
-      'radar.workaround': '绕行办法',
-      'radar.watchTitle': '观察名单：新工具，未验证',
-      'radar.watchDesc': '我们在观察的新 AI 工具，还没有用户踩坑报告。下面写的是工具自己说能解决什么，不是我们的结论。出现有来源的真实坑后会移到上面的雷达。',
-      'radar.watchPill': '新工具：暂无用户报告',
-      'radar.watchCount': '；观察名单 {w} 条',
-      'radar.claim': '自称能解决',
-      'radar.source': '来源',
-      'radar.evidence': '证据',
-      'radar.example': '示例',
-      'footer.note': '独立、亲测、无付费排名。'
     }
   };
 
-  var lang = 'en';
   var radar = { items: [], state: 'loading', category: 'all', query: '' };
 
   function t(key) {
-    var table = I18N[lang] || I18N.en;
-    return Object.prototype.hasOwnProperty.call(table, key) ? table[key] : (I18N.en[key] || key);
+    return Object.prototype.hasOwnProperty.call(I18N.en, key) ? I18N.en[key] : key;
   }
 
-  function readLang() {
-    try {
-      var v = window.localStorage.getItem(CONFIG.LANG_STORAGE_KEY);
-      return v === 'zh' || v === 'en' ? v : null;
-    } catch (e) { return null; }
-  }
-
-  function saveLang(v) {
-    try { window.localStorage.setItem(CONFIG.LANG_STORAGE_KEY, v); } catch (e) { /* storage blocked: ignore */ }
-  }
-
-  function applyLang(next) {
-    lang = next === 'zh' ? 'zh' : 'en';
-    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  function applyStrings() {
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       el.textContent = t(el.getAttribute('data-i18n'));
     });
     document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
       el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
-    });
-    document.querySelectorAll('[data-lang-block]').forEach(function (el) {
-      el.hidden = el.getAttribute('data-lang-block') !== lang;
-    });
-    var tt = document.body.getAttribute('data-title-' + lang);
-    if (tt) document.title = tt;
-    document.querySelectorAll('.lang button').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
     });
     renderRadar();
   }
@@ -320,15 +199,15 @@
       //   fetch('https://formspree.io/f/YOUR_FORM_ID', {
       //     method: 'POST',
       //     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      //     body: JSON.stringify({ email: email, lang: lang })
+      //     body: JSON.stringify({ email: email })
       //   }).then(function (r) { /* show success / error */ });
       //
       // Cloudflare Worker (e.g. functions/api/waitlist.js or a separate Worker):
       //   fetch('/api/waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      //     body: JSON.stringify({ email: email, lang: lang }) });
+      //     body: JSON.stringify({ email: email }) });
       // -----------------------------------------------------------------------
       var subject = encodeURIComponent(CONFIG.WAITLIST_SUBJECT);
-      var body = encodeURIComponent('Please add me to the Pro waitlist: ' + email + '\nLanguage: ' + lang);
+      var body = encodeURIComponent('Please add me to the Pro waitlist: ' + email);
       window.location.href = 'mailto:' + CONFIG.EMAIL + '?subject=' + subject + '&body=' + body;
       msg.removeAttribute('data-i18n');
       msg.textContent = t('waitlist.opened');
@@ -523,16 +402,8 @@
   // ---------------------------------------------------------------------------
   // Boot
   // ---------------------------------------------------------------------------
-  document.querySelectorAll('.lang button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var v = b.getAttribute('data-lang');
-      saveLang(v);
-      applyLang(v);
-    });
-  });
-
   initHero();
   initRadar();
   initCopy();
-  applyLang(readLang() || 'en');
+  applyStrings();
 })();

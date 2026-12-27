@@ -6,9 +6,9 @@ Live site: https://frontierbuilder.ai
 Pure static HTML + CSS + vanilla JS. No build step, no dependencies. The repo root is the site root.
 
 ```
-index.html          page markup (EN / 中文 strings are swapped by app.js)
+index.html          page markup (English only)
 styles.css          styles
-app.js              i18n, waitlist form, radar loader; CONFIG constant at the top
+app.js              UI strings, waitlist form, radar loader; CONFIG constant at the top
 data/radar.json     Pain-Point Radar data
 llms.txt            machine-readable site summary for LLMs
 favicon.svg
