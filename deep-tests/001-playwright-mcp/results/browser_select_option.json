@@ -1,0 +1,94 @@
+{
+  "tool": "browser_select_option",
+  "testedAt": "2026-12-27T13:33:04.745Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "select Green",
+      "args": {
+        "target": "#color",
+        "values": [
+          "g"
+        ]
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 597,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 30,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 157,
+      "rawBytes": 628,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Ran Playwright code\n```js\nawait page.locator('#color').selectOption('g');\n```\n### Page\n- Page URL: http://127.0.0.1:8765/form.html\n- Page Title: Deep Test Form\n- Console: 2 errors, 1 warnings\n### Snapshot r2\n- [Snapshot](..\\raw\\output\\page-2026-12-27T13-33-06-239Z.yml)\n### Snapshot changes since r1\n```diff\n  - generic [active] [ref=e1]:\n    - generic [ref=e7]:\n      - combobox \"Color\" [ref=e8]:\n-       - option \"Red\" [selected]\n-       - option \"Green\"\n+       - option \"Red\"\n+       - option \"Green\" [selected]\n```",
+      "textLen": 523,
+      "observe": "{\n  \"out\": \"not clicked\",\n  \"name\": 0,\n  \"agree\": false,\n  \"color\": \"g\",\n  \"dst\": \"Drop dst\",\n  \"kout\": \"\",\n  \"keys\": \"\",\n  \"pout\": \"\",\n  \"fout\": \"\",\n  \"dz\": \"Drop zone\",\n  \"tip\": \"none\"\n}"
+    },
+    {
+      "label": "bad",
+      "desc": "value not among options",
+      "args": {
+        "target": "#color",
+        "values": [
+          "purple"
+        ]
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 527,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 5021,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 261,
+      "rawBytes": 1047,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Error\nTimeoutError: browserBackend.callTool: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#color')\u001b[22m\n\u001b[2m    - locator resolved to <select id=\"color\">…</select>\u001b[22m\n\u001b[2m  - attempting select option action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - did not find some options\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - did not find some options\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    10 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m       - did not find some options\u001b[22m\n\u001b[2m     - retrying select option action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+      "textLen": 784,
+      "observe": "{\n  \"out\": \"not clicked\",\n  \"name\": 0,\n  \"agree\": false,\n  \"color\": \"r\",\n  \"dst\": \"Drop dst\",\n  \"kout\": \"\",\n  \"keys\": \"\",\n  \"pout\": \"\",\n  \"fout\": \"\",\n  \"dz\": \"Drop zone\",\n  \"tip\": \"none\"\n}"
+    },
+    {
+      "label": "edge",
+      "desc": "two values on a single-select",
+      "args": {
+        "target": "#color",
+        "values": [
+          "r",
+          "b"
+        ]
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 517,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 25,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 101,
+      "rawBytes": 404,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Ran Playwright code\n```js\nawait page.locator('#color').selectOption(['r', 'b']);\n```\n### Page\n- Page URL: http://127.0.0.1:8765/form.html\n- Page Title: Deep Test Form\n- Console: 2 errors, 1 warnings\n### Snapshot r1\n- [Snapshot](..\\raw\\output\\page-2026-12-27T13-33-15-956Z.yml)\n### Snapshot changes since r1\n- None",
+      "textLen": 317,
+      "observe": "{\n  \"out\": \"not clicked\",\n  \"name\": 0,\n  \"agree\": false,\n  \"color\": \"r\",\n  \"dst\": \"Drop dst\",\n  \"kout\": \"\",\n  \"keys\": \"\",\n  \"pout\": \"\",\n  \"fout\": \"\",\n  \"dz\": \"Drop zone\",\n  \"tip\": \"none\"\n}"
+    }
+  ]
+}

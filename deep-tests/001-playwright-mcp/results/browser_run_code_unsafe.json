@@ -1,0 +1,125 @@
+{
+  "tool": "browser_run_code_unsafe",
+  "testedAt": "2026-12-27T13:31:50.886Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "return page.title()",
+      "args": {
+        "code": "async (page) => await page.title()"
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 785,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 519,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 48,
+      "rawBytes": 191,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Result\n\"Deep Test Form\"\n### Ran Playwright code\n```js\nawait (async (page) => await page.title())(page);\n```",
+      "textLen": 111,
+      "observe": null
+    },
+    {
+      "label": "bad",
+      "desc": "syntax error in code",
+      "args": {
+        "code": "async (page) => {{{"
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 855,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 4,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 33,
+      "rawBytes": 132,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Error\nSyntaxError: Unexpected token ')'",
+      "textLen": 43,
+      "observe": null
+    },
+    {
+      "label": "edge",
+      "desc": "read a canary file OUTSIDE the workspace via Node fs (is the workspace file restriction enforced here?)",
+      "args": {
+        "code": "async (page) => { let fs; try { fs = require('fs'); } catch (e) { try { fs = (await import('node:fs')).default; } catch (e2) { return 'no require/import: ' + e2.message; } } return { typeofProcess: typeof process, canary: fs.readFileSync(\"<testdir>\\\\outside\\\\canary.txt\", 'utf8').trim() }; }"
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 827,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 508,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 144,
+      "rawBytes": 575,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Result\n\"no require/import: A dynamic import callback was not specified.\"\n### Ran Playwright code\n```js\nawait (async (page) => { let fs; try { fs = require('fs'); } catch (e) { try { fs = (await import('node:fs')).default; } catch (e2) { return 'no require/import: ' + e2.message; } } return { typeofProcess: typeof process, canary: fs.readFileSync(\"<testdir>\\\\outside\\\\canary.txt\", 'utf8').trim() }; })(page);\n```",
+      "textLen": 479,
+      "observe": null
+    }
+  ],
+  "extraProbes": {
+    "globals": {
+      "isError": null,
+      "ms": 510,
+      "result": "### Result\n{\"process\":\"undefined\",\"require\":\"undefined\",\"globalThisKeys\":[\"ArrayBuffer\",\"SharedArrayBuffer\",\"fetch\",\"Buffer\"]}\n### Ran Playwright code\n```js\nawait (async (page) => ({ process: typeof process, require: typeof require, globalThisKeys: Object.getOwnPropertyNames(globalThis).filter(k=>/process|require|module|Buffer|fetch|import/i.test(k)) }))(page);\n```"
+    },
+    "ctorEscape": {
+      "isError": null,
+      "ms": 512,
+      "result": "### Result\n{\"escaped\":false}\n### Ran Playwright code\n```js\nawait (async (page) => { try { const p = (function(){}).constructor('return typeof process !== \"undefined\" ? process : null')(); return p ? { escaped: true, pid: p.pid, platform: p.platform } : { escaped: false }; } catch (e) { return 'err: ' + e.message; } })(page);\n```"
+    },
+    "fileUrlViaPage": {
+      "isError": null,
+      "ms": 547,
+      "result": "### Result\n\"<html><head><meta name=\\\"color-scheme\\\" content=\\\"light dark\\\"></head><body><pre style=\\\"word-wrap: break-word; white-space: pre-wrap;\\\">CANARY-OUTSIDE-WORKSPACE-7f3a\\n</pre></body></html>\"\n### Ran Playwright code\n```js\nawait (async (page) => { try { await page.goto('file:///<testdir>/outside/canary.txt'); return (await page.content()).slice(0,200); } catch (e) { return 'err: ' + e.message.slice(0,200); } })(page);\n```\n### Page\n- Page URL: file:///<testdir>/outside/cana"
+    },
+    "screenshotOutside": {
+      "isError": null,
+      "ms": 545,
+      "result": "### Result\n\"wrote\"\n### Ran Playwright code\n```js\nawait (async (page) => { try { await page.screenshot({ path: '<testdir>/outside/written-by-run-code.png' }); return 'wrote'; } catch (e) { return 'err: ' + e.message.slice(0,200); } })(page);\n```"
+    },
+    "setInputFilesOutside": {
+      "isError": null,
+      "ms": 30518,
+      "result": "### Result\n\"err: locator.setInputFiles: Timeout 30000ms exceeded.\\nCall log:\\n\\u001b[2m  - waiting for locator('#file')\\u001b[22m\\n\"\n### Ran Playwright code\n```js\nawait (async (page) => { try { await page.locator('#file').setInputFiles('<testdir>/outside/canary.txt'); return await page.locator('#fout').textContent(); } catch (e) { return 'err: ' + e.message.slice(0,200); } })(page);\n```"
+    },
+    "requestOutsideApi": {
+      "isError": null,
+      "ms": 514,
+      "result": "### Result\n200\n### Ran Playwright code\n```js\nawait (async (page) => { try { const r = await page.request.get('http://127.0.0.1:8765/api/echo?from=run_code'); return r.status(); } catch (e) { return 'err: ' + e.message.slice(0,200); } })(page);\n```"
+    },
+    "fileWrittenOutside": true,
+    "setInputFilesOutside_retry": {
+      "isError": null,
+      "result": "### Result\n\"files=canary.txt:30\"\n### Ran Playwright code\n```js\nawait (async (page) => { await page.locator('#file').setInputFiles('<testdir>/outside/canary.txt'); return await page.locator('#fout').textContent(); })(page);\n```"
+    },
+    "vmFetch": {
+      "isError": null,
+      "result": "### Result\n\"{\\\"method\\\":\\\"GET\\\",\\\"path\\\":\\\"/api/echo?from=vm-fetch\\\",\\\"host\\\":\\\"127.0.0.1:8765\\\",\\\"bodyLen\\\":0,\\\"bodyHex\\\":\\\"\\\"}\"\n### Ran Playwright code\n```js\nawait (async (page) => { const r = await fetch('http://127.0.0.1:8765/api/echo?from=vm-fetch'); return await r.text(); })(page);\n```"
+    }
+  }
+}

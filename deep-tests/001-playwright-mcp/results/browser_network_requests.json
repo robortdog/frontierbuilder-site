@@ -1,0 +1,83 @@
+{
+  "tool": "browser_network_requests",
+  "testedAt": "2026-12-27T13:31:31.343Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "static:false",
+      "args": {
+        "static": false
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 855,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 4,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 54,
+      "rawBytes": 215,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Result\n2. [GET] http://127.0.0.1:8765/api/echo?x=1 => [200] OK\n\nNote: 1 static request not shown, run with \"static\" option to see it.",
+      "textLen": 137,
+      "observe": null
+    },
+    {
+      "label": "bad",
+      "desc": "invalid regex filter",
+      "args": {
+        "static": false,
+        "filter": "(("
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 862,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 2,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 50,
+      "rawBytes": 204,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Error\nInvalid arguments for tool \"browser_network_requests\":\n✖ Invalid regular expression\n  → at filter",
+      "textLen": 107,
+      "observe": null
+    },
+    {
+      "label": "edge",
+      "desc": "omit \"static\" (listed as required but has a default)",
+      "args": {},
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 774,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 5,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 54,
+      "rawBytes": 215,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Result\n2. [GET] http://127.0.0.1:8765/api/echo?x=1 => [200] OK\n\nNote: 1 static request not shown, run with \"static\" option to see it.",
+      "textLen": 137,
+      "observe": null
+    }
+  ]
+}

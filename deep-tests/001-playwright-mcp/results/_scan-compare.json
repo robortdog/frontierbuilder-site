@@ -1,0 +1,15 @@
+{
+  "checkedAt": "2026-12-27T13:40:31.544Z",
+  "siteEntry": "none: check_mcp_server(\"io.github.microsoft/playwright-mcp\") -> not tracked; it is not in the 1,000 remote-server sample (Playwright MCP is a local stdio/npx server, our scanner only probes remote endpoints).",
+  "staticScanOnRealToolsList": "analyzeTools on the 25-tool list: grade A (86.2), 0 high / 0 medium suspicious hits, 1 low (example URL in browser_drop param), annotations 100%, ~4.8k tokens (chars/4).",
+  "missedByStaticScan": [
+    "browser_evaluate is not classified as exec (EXEC_VERBS has eval, not evaluate), yet it runs arbitrary JS in the page.",
+    "browser_run_code_unsafe is flagged exec, but the scan cannot see that it bypasses the default file guards (read file:// outside the workspace, write a screenshot outside it, attach an outside file).",
+    "browser_drop is classified destructive (verb drop) — a false positive; it is drag-and-drop.",
+    "Annotation coverage scores 100%, but 18 of 25 tools set destructiveHint:true and all 25 set openWorldHint:true, so the hints do not separate dangerous tools from click/hover/resize.",
+    "Tool descriptions are clean, but tool OUTPUTS carry raw page text (11 of 12 text rules fire on one snapshot). Static description scanning cannot see this surface.",
+    "Dynamic tools: with the browser flag on, a web page can add an MCP tool (webmcp_*) through tools/list_changed; its parameter descriptions reach the agent unprefixed. A one-time tools/list scan never sees these.",
+    "Runtime bug #1928 (binary request body) and the default system-Chrome channel are not visible in metadata.",
+    "Three tools list a field as required that has a default (console_messages.level, network_requests.static, take_screenshot.scale); omitting them works. Our friendliness check did not flag the mismatch."
+  ]
+}

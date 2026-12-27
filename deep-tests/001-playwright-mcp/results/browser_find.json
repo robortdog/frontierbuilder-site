@@ -1,0 +1,85 @@
+{
+  "tool": "browser_find",
+  "testedAt": "2026-12-27T13:30:23.260Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "find text \"drop\"",
+      "args": {
+        "text": "drop"
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 785,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 9,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 93,
+      "rawBytes": 370,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Result\nFound 2 matches for \"drop\":\n\n- generic [active] [ref=e1]:\n  - button \"Prompt\" [ref=e14]\n  - paragraph\n  - generic [ref=e15]: Drag src\n  - generic [ref=e16]: Drop dst\n  - generic [ref=e17]: Drop zone\n  - button \"Choose File\" [ref=e18]\n  - paragraph\n  - textbox [ref=e19]",
+      "textLen": 280,
+      "observe": null
+    },
+    {
+      "label": "bad",
+      "desc": "invalid regex",
+      "args": {
+        "regex": "[unclosed"
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 760,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 3,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 47,
+      "rawBytes": 191,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Error\nInvalid arguments for tool \"browser_find\":\n✖ Invalid regular expression\n  → at regex",
+      "textLen": 94,
+      "observe": null
+    },
+    {
+      "label": "edge",
+      "desc": "both text and regex (doc: provide one)",
+      "args": {
+        "text": "drop",
+        "regex": "/Click/i"
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 782,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 5,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 38,
+      "rawBytes": 151,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Error\nProvide only one of \"text\" or \"regex\", not both.",
+      "textLen": 58,
+      "observe": null
+    }
+  ]
+}

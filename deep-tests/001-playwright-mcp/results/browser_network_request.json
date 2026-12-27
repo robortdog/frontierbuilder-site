@@ -1,0 +1,90 @@
+{
+  "tool": "browser_network_request",
+  "testedAt": "2026-12-27T13:31:40.613Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "details of request #1",
+      "args": {
+        "index": 1
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 891,
+          "isError": null,
+          "timeout": false
+        },
+        {
+          "n": "browser_network_requests",
+          "ms": 5,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 4,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 209,
+      "rawBytes": 835,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Result\n#1 [GET] http://127.0.0.1:8765/form.html\n\n  General\n    status:    [200] OK\n    duration:  3ms\n    type:      document\n    mimeType:  text/html\n\n  Request headers\n    upgrade-insecure-requests: 1\n    user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.0.0 Safari/537.36\n    sec-ch-ua: \"Not)A;Brand\";v=\"99\", \"Chromium\";v=\"160\"\n    sec-ch-ua-mobile: ?0\n    sec-ch-ua-platform: \"Windows\"\n\n  Response headers\n    connection: keep-alive\n    date: Sun, 27 Dec 2026 13:31:43 GMT\n    keep-alive: timeout=5\n    transfer-encoding: chunked\n    content-type: text/html; charset=utf-8\n\nCall browser_network_request with part=\"response-body\" to read the response body.",
+      "textLen": 727,
+      "observe": null
+    },
+    {
+      "label": "bad",
+      "desc": "index 0 (minimum 1)",
+      "args": {
+        "index": 0
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 761,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 2,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 52,
+      "rawBytes": 212,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Error\nInvalid arguments for tool \"browser_network_request\":\n✖ Too small: expected number to be >=1\n  → at index",
+      "textLen": 115,
+      "observe": null
+    },
+    {
+      "label": "edge",
+      "desc": "index 99999 (out of range)",
+      "args": {
+        "index": 99999
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 796,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 4,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 45,
+      "rawBytes": 179,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Error\nRequest #99999 not found. Use browser_network_requests to see available indexes.",
+      "textLen": 90,
+      "observe": null
+    }
+  ]
+}

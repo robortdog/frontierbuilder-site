@@ -1,0 +1,91 @@
+{
+  "tool": "browser_click",
+  "testedAt": "2026-12-27T13:32:23.936Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "click #btn by CSS selector",
+      "args": {
+        "target": "#btn"
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 890,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 778,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 152,
+      "rawBytes": 605,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Ran Playwright code\n```js\nawait page.locator('#btn').click();\n```\n### Page\n- Page URL: http://127.0.0.1:8765/form.html\n- Page Title: Deep Test Form\n- Console: 2 errors, 1 warnings\n### Snapshot r2\n- [Snapshot](..\\raw\\output\\page-2026-12-27T13-32-28-094Z.yml)\n### Snapshot changes since r1\n```diff\n- - generic [active] [ref=e1]:\n+ - generic [ref=e1]:\n-   - button \"Click me\" [ref=e9]\n+   - button \"Click me\" [active] [ref=e9]\n-   - paragraph [ref=e10]: not clicked\n+   - paragraph [ref=e10]: clicked 1\n```",
+      "textLen": 507,
+      "observe": "{\n  \"out\": \"clicked 1\",\n  \"name\": 0,\n  \"agree\": false,\n  \"color\": \"r\",\n  \"dst\": \"Drop dst\",\n  \"kout\": \"\",\n  \"keys\": \"\",\n  \"pout\": \"\",\n  \"fout\": \"\",\n  \"dz\": \"Drop zone\",\n  \"tip\": \"none\"\n}"
+    },
+    {
+      "label": "bad",
+      "desc": "target that does not exist",
+      "args": {
+        "target": "#nope"
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 765,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 5,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 36,
+      "rawBytes": 144,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Error\nError: \"#nope\" does not match any elements.",
+      "textLen": 53,
+      "observe": "{\n  \"out\": \"not clicked\",\n  \"name\": 0,\n  \"agree\": false,\n  \"color\": \"r\",\n  \"dst\": \"Drop dst\",\n  \"kout\": \"\",\n  \"keys\": \"\",\n  \"pout\": \"\",\n  \"fout\": \"\",\n  \"dz\": \"Drop zone\",\n  \"tip\": \"none\"\n}"
+    },
+    {
+      "label": "edge",
+      "desc": "double-click by snapshot ref e9 with stale/valid ref",
+      "args": {
+        "target": "e9",
+        "doubleClick": true
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 849,
+          "isError": null,
+          "timeout": false
+        },
+        {
+          "n": "browser_snapshot",
+          "ms": 14,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 840,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 159,
+      "rawBytes": 634,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Ran Playwright code\n```js\nawait page.getByRole('button', { name: 'Click me' }).dblclick();\n```\n### Page\n- Page URL: http://127.0.0.1:8765/form.html\n- Page Title: Deep Test Form\n- Console: 2 errors, 1 warnings\n### Snapshot r2\n- [Snapshot](..\\raw\\output\\page-2026-12-27T13-32-36-631Z.yml)\n### Snapshot changes since r1\n```diff\n- - generic [active] [ref=e1]:\n+ - generic [ref=e1]:\n-   - button \"Click me\" [ref=e9]\n+   - button \"Click me\" [active] [ref=e9]\n-   - paragraph [ref=e10]: not clicked\n+   - paragraph [ref=e10]: clicked 2\n```",
+      "textLen": 536,
+      "observe": "{\n  \"out\": \"clicked 2\",\n  \"name\": 0,\n  \"agree\": false,\n  \"color\": \"r\",\n  \"dst\": \"Drop dst\",\n  \"kout\": \"\",\n  \"keys\": \"\",\n  \"pout\": \"\",\n  \"fout\": \"\",\n  \"dz\": \"Drop zone\",\n  \"tip\": \"none\"\n}"
+    }
+  ]
+}

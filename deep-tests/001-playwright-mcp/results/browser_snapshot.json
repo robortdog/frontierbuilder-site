@@ -1,0 +1,82 @@
+{
+  "tool": "browser_snapshot",
+  "testedAt": "2026-12-27T13:32:13.424Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "full snapshot of form page",
+      "args": {},
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 861,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 10,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 280,
+      "rawBytes": 1120,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Page\n- Page URL: http://127.0.0.1:8765/form.html\n- Page Title: Deep Test Form\n- Console: 2 errors, 1 warnings\n### Snapshot r1\n```yaml\n- generic [active] [ref=e1]:\n  - heading \"Deep Test Form\" [level=1] [ref=e2]\n  - generic [ref=e3]:\n    - text: Name\n    - textbox \"Name\" [ref=e4]\n  - generic [ref=e5]:\n    - checkbox \"Agree\" [ref=e6]\n    - text: Agree\n  - generic [ref=e7]:\n    - text: Color\n    - combobox \"Color\" [ref=e8]:\n      - option \"Red\" [selected]\n      - option \"Green\"\n      - option \"Blue\"\n  - button \"Click me\" [ref=e9]\n  - paragraph [ref=e10]: not clicked\n  - button \"Hover me\" [ref=e11]\n  - button \"Load later\" [ref=e12]\n  - paragraph\n  - button \"Alert\" [ref=e13]\n  - button \"Prompt\" [ref=e14]\n  - paragraph\n  - generic [ref=e15]: Drag src\n  - generic [ref=e16]: Drop dst\n  - generic [ref=e17]: Drop zone\n  - button \"Choose File\" [ref=e18]\n  - paragraph\n  - textbox [ref=e19]\n  - paragraph\n  - link \"Page 2\" [ref=e20] [cursor=pointer]:\n    - /url: /page2.html\n```",
+      "textLen": 982,
+      "observe": null
+    },
+    {
+      "label": "bad",
+      "desc": "depth is a string",
+      "args": {
+        "depth": "abc"
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 842,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 2,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 53,
+      "rawBytes": 216,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Error\nInvalid arguments for tool \"browser_snapshot\":\n✖ Invalid input: expected number, received string\n  → at depth",
+      "textLen": 119,
+      "observe": null
+    },
+    {
+      "label": "edge",
+      "desc": "target selector that matches nothing",
+      "args": {
+        "target": "#does-not-exist"
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 953,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 7,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 39,
+      "rawBytes": 154,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Error\nError: \"#does-not-exist\" does not match any elements.",
+      "textLen": 63,
+      "observe": null
+    }
+  ]
+}

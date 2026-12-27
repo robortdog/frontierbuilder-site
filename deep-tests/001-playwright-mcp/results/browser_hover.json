@@ -1,0 +1,84 @@
+{
+  "tool": "browser_hover",
+  "testedAt": "2026-12-27T13:32:51.091Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "hover #hov (shows tooltip)",
+      "args": {
+        "target": "#hov"
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 804,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 288,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 115,
+      "rawBytes": 459,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Ran Playwright code\n```js\nawait page.locator('#hov').hover();\n```\n### Page\n- Page URL: http://127.0.0.1:8765/form.html\n- Page Title: Deep Test Form\n- Console: 2 errors, 1 warnings\n### Snapshot r2\n- [Snapshot](..\\raw\\output\\page-2026-12-27T13-32-54-430Z.yml)\n### Snapshot changes since r1\n```diff\n  - generic [active] [ref=e1]:\n    ...\n+   - text: Tooltip shown\n```",
+      "textLen": 368,
+      "observe": "{\n  \"out\": \"not clicked\",\n  \"name\": 0,\n  \"agree\": false,\n  \"color\": \"r\",\n  \"dst\": \"Drop dst\",\n  \"kout\": \"\",\n  \"keys\": \"\",\n  \"pout\": \"\",\n  \"fout\": \"\",\n  \"dz\": \"Drop zone\",\n  \"tip\": \"inline\"\n}"
+    },
+    {
+      "label": "bad",
+      "desc": "empty target string",
+      "args": {
+        "target": ""
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 500,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 2,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 66,
+      "rawBytes": 262,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Error\nError: \"\" is not a valid target. Use a ref from the page snapshot (e.g. \"e5\"), a CSS selector, or a locator (e.g. \"getByRole('button', { name: 'Submit' })\").",
+      "textLen": 167,
+      "observe": "{\n  \"out\": \"not clicked\",\n  \"name\": 0,\n  \"agree\": false,\n  \"color\": \"r\",\n  \"dst\": \"Drop dst\",\n  \"kout\": \"\",\n  \"keys\": \"\",\n  \"pout\": \"\",\n  \"fout\": \"\",\n  \"dz\": \"Drop zone\",\n  \"tip\": \"none\"\n}"
+    },
+    {
+      "label": "edge",
+      "desc": "hover a display:none element",
+      "args": {
+        "target": "#hidden"
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 550,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 5011,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 251,
+      "rawBytes": 1004,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Error\nTimeoutError: browserBackend.callTool: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#hidden')\u001b[22m\n\u001b[2m    - locator resolved to <button id=\"hidden\">Hidden</button>\u001b[22m\n\u001b[2m  - attempting hover action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying hover action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying hover action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    9 × waiting for element to be visible and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying hover action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n",
+      "textLen": 743,
+      "observe": "{\n  \"out\": \"not clicked\",\n  \"name\": 0,\n  \"agree\": false,\n  \"color\": \"r\",\n  \"dst\": \"Drop dst\",\n  \"kout\": \"\",\n  \"keys\": \"\",\n  \"pout\": \"\",\n  \"fout\": \"\",\n  \"dz\": \"Drop zone\",\n  \"tip\": \"none\"\n}"
+    }
+  ]
+}

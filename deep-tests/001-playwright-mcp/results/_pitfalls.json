@@ -1,0 +1,124 @@
+{
+  "testedAt": "2026-12-27T13:37:37.224Z",
+  "binaryBody": {
+    "sentBytesHex": "000102fffe4142",
+    "serverReceived": "### Result\n\"{\\\"method\\\":\\\"POST\\\",\\\"path\\\":\\\"/api/echo/upload\\\",\\\"host\\\":\\\"127.0.0.1:8765\\\",\\\"bodyLen\\\":7,\\\"bodyHex\\\":\\\"000102fffe4142\\\"}\"\n### Ran Playwright code\n```js\nawait page.evaluate('() => document.getElementById(\\'r\\').textContent');\n```",
+    "requestIndex": 2,
+    "listText": "### Result\n1. [GET] http://127.0.0.1:8765/bin.html => [200] OK\n2. [POST] http://127.0.0.1:8765/api/echo/upload => [200] OK\n3. [GET] http://127.0.0.1:8765/api/bin => [200] OK",
+    "inline": {
+      "isError": null,
+      "text": "### Result\n\u0000\u0001\u0002��AB",
+      "textCodepoints": [
+        "0",
+        "1",
+        "2",
+        "fffd",
+        "fffd",
+        "41",
+        "42"
+      ]
+    },
+    "toFile": {
+      "isError": null,
+      "text": "### Result\n- [Request body](./pitfall-reqbody.bin)",
+      "savedHex": "000102efbfbdefbfbd4142"
+    },
+    "responseBodyFile": {
+      "isError": null,
+      "text": "### Result\n./pitfall-respbody.bin",
+      "savedHexHead": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+    }
+  },
+  "dnsRebinding": {
+    "default": {
+      "cmd": "npx --no-install playwright-mcp --browser chromium --headless --isolated --output-dir <testdir>/raw/output --port 8931",
+      "startupLog": "Listening on http://localhost:8931\nPut this in your client config:\n{\n  \"mcpServers\": {\n    \"playwright\": {\n      \"url\": \"http://localhost:8931/mcp\"\n    }\n  }\n}\nFor legacy SSE transport support, you can use the /sse endpoint instead.\n",
+      "listen": "  TCP    [::1]:8931             [::]:0                 LISTENING       676",
+      "rows": [
+        {
+          "name": "localhost Host, no Origin (normal client)",
+          "headers": {
+            "host": "localhost:8931"
+          },
+          "status": 200,
+          "body": "event: message\ndata: {\"result\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{\"tools\":{\"listChanged\":true}},\"serverInfo\":{\"name\":\"Playwright\",\"version\":\"1.67.0-alpha-2026-12-17\"}},\"jsonrpc\":\"2.0\",\"id\":1}\n\n"
+        },
+        {
+          "name": "localhost Host, foreign Origin (cross-site page, no rebinding)",
+          "headers": {
+            "host": "localhost:8931",
+            "origin": "http://evil.example"
+          },
+          "status": 200,
+          "body": "event: message\ndata: {\"result\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{\"tools\":{\"listChanged\":true}},\"serverInfo\":{\"name\":\"Playwright\",\"version\":\"1.67.0-alpha-2026-12-17\"}},\"jsonrpc\":\"2.0\",\"id\":1}\n\n"
+        },
+        {
+          "name": "rebinding: foreign Host + same foreign Origin",
+          "headers": {
+            "host": "evil.example:8931",
+            "origin": "http://evil.example:8931"
+          },
+          "status": 403,
+          "body": "Access is only allowed at localhost:8931, 127.0.0.1:8931, [::1]:8931"
+        },
+        {
+          "name": "foreign Host, no Origin",
+          "headers": {
+            "host": "evil.example:8931"
+          },
+          "status": 403,
+          "body": "Access is only allowed at localhost:8931, 127.0.0.1:8931, [::1]:8931"
+        }
+      ]
+    },
+    "allowed-hosts *": {
+      "cmd": "npx --no-install playwright-mcp --browser chromium --headless --isolated --output-dir <testdir>/raw/output --port 8932 --allowed-hosts \"*\"",
+      "startupLog": "Listening on http://localhost:8932\nPut this in your client config:\n{\n  \"mcpServers\": {\n    \"playwright\": {\n      \"url\": \"http://localhost:8932/mcp\"\n    }\n  }\n}\nFor legacy SSE transport support, you can use the /sse endpoint instead.\n",
+      "listen": "  TCP    [::1]:8932             [::]:0                 LISTENING       41584",
+      "rows": [
+        {
+          "name": "localhost Host, no Origin (normal client)",
+          "headers": {
+            "host": "localhost:8932"
+          },
+          "status": 200,
+          "body": "event: message\ndata: {\"result\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{\"tools\":{\"listChanged\":true}},\"serverInfo\":{\"name\":\"Playwright\",\"version\":\"1.67.0-alpha-2026-12-17\"}},\"jsonrpc\":\"2.0\",\"id\":1}\n\n"
+        },
+        {
+          "name": "localhost Host, foreign Origin (cross-site page, no rebinding)",
+          "headers": {
+            "host": "localhost:8932",
+            "origin": "http://evil.example"
+          },
+          "status": 200,
+          "body": "event: message\ndata: {\"result\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{\"tools\":{\"listChanged\":true}},\"serverInfo\":{\"name\":\"Playwright\",\"version\":\"1.67.0-alpha-2026-12-17\"}},\"jsonrpc\":\"2.0\",\"id\":1}\n\n"
+        },
+        {
+          "name": "rebinding: foreign Host + same foreign Origin",
+          "headers": {
+            "host": "evil.example:8932",
+            "origin": "http://evil.example:8932"
+          },
+          "status": 200,
+          "body": "event: message\ndata: {\"result\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{\"tools\":{\"listChanged\":true}},\"serverInfo\":{\"name\":\"Playwright\",\"version\":\"1.67.0-alpha-2026-12-17\"}},\"jsonrpc\":\"2.0\",\"id\":1}\n\n"
+        },
+        {
+          "name": "foreign Host, no Origin",
+          "headers": {
+            "host": "evil.example:8932"
+          },
+          "status": 200,
+          "body": "event: message\ndata: {\"result\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{\"tools\":{\"listChanged\":true}},\"serverInfo\":{\"name\":\"Playwright\",\"version\":\"1.67.0-alpha-2026-12-17\"}},\"jsonrpc\":\"2.0\",\"id\":1}\n\n"
+        }
+      ]
+    },
+    "crossSiteBrowserPath": {
+      "note": "localhost Host + foreign Origin returns 200 when sent by curl, so Origin itself is not checked; a real browser page cannot send that request: CORS preflight -> 400 with no Access-Control-* headers; a no-preflight text/plain POST -> 415.",
+      "raw": "== OPTIONS preflight from foreign origin\nHTTP/1.1 400 Bad Request\r\nDate: Sun, 27 Dec 2026 13:37:55 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nContent-Length: 15\r\n\r\nInvalid request\n== simple (no-preflight) POST text/plain from foreign origin\nHTTP/1.1 415 Unsupported Media Type\r\ncontent-type: application/json\r\ncontent-length: 125\r\nDate: Sun, 27 Dec 2026 13:37:56 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\n\r\n{\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32000,\"message\":\"Unsupported Media Type: Content-Type must be application/json\"},\"id\":null}"
+    }
+  },
+  "verdicts": {
+    "binaryBody": "REPRODUCED on 0.0.88 (issue #1928 still open). Sent 00 01 02 ff fe 41 42; server got the same 7 bytes; browser_network_request part=request-body returned U+0000 U+0001 U+0002 U+FFFD U+FFFD A B inline, and with filename saved 11 bytes 000102efbfbdefbfbd4142. isError stayed unset, no warning. response-body for a binary GET saved raw bytes correctly.",
+    "dnsRebinding": "FIXED behaviour confirmed on 0.0.88 at the HTTP boundary: a rebinding-style request (Host: evil.example:8931, Origin: http://evil.example:8931) gets 403 \"Access is only allowed at localhost…\". Default HTTP listen is [::1] only. Passing --allowed-hosts * (offered in --help) removes the check: the same request returns 200 and a full initialize. Not reproduced: an end-to-end attack with a real DNS rebinding server and a browser, and the affected <0.0.40 version (not downloaded). Stdio mode (what npx configs use) opens no port at all."
+  }
+}

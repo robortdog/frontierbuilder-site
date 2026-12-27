@@ -1,0 +1,82 @@
+{
+  "tool": "browser_console_messages",
+  "testedAt": "2026-12-27T13:29:13.382Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "level info",
+      "args": {
+        "level": "info"
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 914,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 7,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 107,
+      "rawBytes": 426,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Result\nTotal messages: 4 (Errors: 2, Warnings: 1)\n\n[LOG] form loaded @ http://127.0.0.1:8765/form.html:20\n[WARNING] form warn @ http://127.0.0.1:8765/form.html:20\n[ERROR] form error @ http://127.0.0.1:8765/form.html:20\n[ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:8765/favicon.ico:1",
+      "textLen": 347,
+      "observe": null
+    },
+    {
+      "label": "bad",
+      "desc": "level not in enum",
+      "args": {
+        "level": "verbose"
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 838,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 3,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 62,
+      "rawBytes": 249,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Error\nInvalid arguments for tool \"browser_console_messages\":\n✖ Invalid option: expected one of \"error\"|\"warning\"|\"info\"|\"debug\"\n  → at level",
+      "textLen": 144,
+      "observe": null
+    },
+    {
+      "label": "edge",
+      "desc": "omit \"level\" (listed as required but has a default)",
+      "args": {},
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 872,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 5,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 107,
+      "rawBytes": 426,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Result\nTotal messages: 4 (Errors: 2, Warnings: 1)\n\n[LOG] form loaded @ http://127.0.0.1:8765/form.html:20\n[WARNING] form warn @ http://127.0.0.1:8765/form.html:20\n[ERROR] form error @ http://127.0.0.1:8765/form.html:20\n[ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:8765/favicon.ico:1",
+      "textLen": 347,
+      "observe": null
+    }
+  ]
+}

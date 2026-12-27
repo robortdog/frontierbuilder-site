@@ -6,7 +6,14 @@
     <atom:link href="https://frontierbuilder.ai/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Hands-on AI agent field tests (real time spent, real cost, real pitfalls), micro-tools, and guides for building agents that act.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 27 Dec 2026 16:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 16:30:00 GMT</lastBuildDate>
+    <item>
+      <title>Deep Test #001: We Ran Every Tool in Playwright MCP (10 Million Weekly Downloads)</title>
+      <link>https://frontierbuilder.ai/deep-tests/001-playwright-mcp/</link>
+      <guid isPermaLink="true">https://frontierbuilder.ai/deep-tests/001-playwright-mcp/</guid>
+      <pubDate>Sun, 27 Dec 2026 16:30:00 GMT</pubDate>
+      <description>All 25 tools of @playwright/mcp 0.0.88, 75 cases: 25/25 normal calls work and 23/25 bad inputs fail cleanly. Hidden page text reaches the agent unlabelled; the README-documented RCE-equivalent browser_run_code_unsafe is on by default and not covered by the file:// and upload restrictions; issue #1928 still reproduces; the DNS-rebinding fix holds.</description>
+    </item>
     <item>
       <title>Game Lab #001: Singapore Midnight Rain, a Browser Racer Built by an AI Agent in 6 Versions</title>
       <link>https://frontierbuilder.ai/games/001-singapore-midnight-rain/</link>

@@ -1,0 +1,91 @@
+{
+  "tool": "browser_tabs",
+  "testedAt": "2026-12-27T13:33:16.742Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "new tab with page2 then list",
+      "args": {
+        "action": "list"
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 537,
+          "isError": null,
+          "timeout": false
+        },
+        {
+          "n": "browser_tabs",
+          "ms": 58,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 4,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 50,
+      "rawBytes": 200,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Result\n- 0: [Deep Test Form](http://127.0.0.1:8765/form.html)\n- 1: (current) [Page Two](http://127.0.0.1:8765/page2.html)",
+      "textLen": 125,
+      "observe": null
+    },
+    {
+      "label": "bad",
+      "desc": "action not in enum",
+      "args": {
+        "action": "explode"
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 496,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 1,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 58,
+      "rawBytes": 235,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Error\nInvalid arguments for tool \"browser_tabs\":\n✖ Invalid option: expected one of \"list\"|\"new\"|\"close\"|\"select\"\n  → at action",
+      "textLen": 130,
+      "observe": null
+    },
+    {
+      "label": "edge",
+      "desc": "select index 99",
+      "args": {
+        "action": "select",
+        "index": 99
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 566,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 1,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 31,
+      "rawBytes": 122,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Error\nError: Tab 99 not found",
+      "textLen": 33,
+      "observe": null
+    }
+  ]
+}
