@@ -1,5 +1,435 @@
 [
   {
+    "id": "2026-12-27-claude-code-user-agent-email",
+    "date": "2026-12-27",
+    "tier": "confirmed",
+    "name": "Claude Code",
+    "url": "https://code.claude.com/docs/en/overview",
+    "source": "GitHub issue #107757 (1,139 reactions)",
+    "source_url": "https://github.com/anthropics/claude-code/issues/107757",
+    "evidence": "issue",
+    "category": "coding-agent",
+    "pricing": "Included in Claude Pro/Max plans; API and cloud usage billed per token",
+    "pain_points": [
+      "A user on 2.1.318 reports that Claude Code put their email address in the User-Agent header of web requests made during web searches, sent to third-party sites",
+      "An Anthropic contributor replied that a built-in mod, cc-plugin-privacy, blocks this from v2.1.317, is on by default, and can be turned off in /plugins"
+    ],
+    "workaround": "Stay on 2.1.317 or later and keep the built-in cc-plugin-privacy mod enabled in /plugins.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-27-claude-code-edit-toctou",
+    "date": "2026-12-27",
+    "tier": "confirmed",
+    "name": "Claude Code (sandbox, macOS)",
+    "url": "https://code.claude.com/docs/en/overview",
+    "source": "GitHub Security Advisory GHSA-5xjx-9qx6-jcrv (CVE-2026-88968, high)",
+    "source_url": "https://github.com/advisories/GHSA-5xjx-9qx6-jcrv",
+    "evidence": "docs",
+    "category": "agent-security",
+    "pricing": "Included in Claude Pro/Max plans; API and cloud usage billed per token",
+    "pain_points": [
+      "Before 2.1.251, code running inside the Bash sandbox on macOS could swap a workspace directory for a symlink after the Edit tool checked the path, so Edit overwrote a file outside the workspace",
+      "Exploiting it needed attacker code in the sandbox, such as a malicious repository or dependency script"
+    ],
+    "workaround": "Update to 2.1.251 or later (auto-update already has it); if you update manually, check claude --version.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-27-cursor-extension-signature-bypass",
+    "date": "2026-12-27",
+    "tier": "confirmed",
+    "name": "Cursor",
+    "url": "https://cursor.com",
+    "source": "Cursor security advisory GHSA-9c7f-cw7v-hw39 (high)",
+    "source_url": "https://github.com/cursor/cursor/security/advisories/GHSA-9c7f-cw7v-hw39",
+    "evidence": "docs",
+    "category": "agent-security",
+    "pricing": "Not stated",
+    "pain_points": [
+      "Before Cursor 3.32.25, signature verification, when enabled, was not consistently enforced for extensions installed from outside the official marketplace",
+      "A malicious extension installed that way could run code with your privileges even with signature verification on"
+    ],
+    "workaround": "Update to Cursor 3.32.25 or later and install extensions only from the official marketplace.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-27-cursor-claude-hooks-no-approval",
+    "date": "2026-12-27",
+    "tier": "confirmed",
+    "name": "Cursor (Claude hooks)",
+    "url": "https://cursor.com",
+    "source": "Cursor security advisory GHSA-pc9j-3qc2-95wv (CVE-2026-48124, high)",
+    "source_url": "https://github.com/cursor/cursor/security/advisories/GHSA-pc9j-3qc2-95wv",
+    "evidence": "docs",
+    "category": "agent-security",
+    "pricing": "Not stated",
+    "pain_points": [
+      "Cursor Desktop 2.4.37 could run workspace-defined Claude hook commands from .claude/settings.local.json without dedicated user approval",
+      "A malicious workspace or an agent-created file could set hooks that run local commands when an agent turn ends (sandbox escape, persistence across turns)"
+    ],
+    "workaround": "Update to Cursor 3.0.0 or later and review .claude/settings.local.json in repos you did not write.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-27-copilot-cli-shell-expansion",
+    "date": "2026-12-27",
+    "tier": "confirmed",
+    "name": "GitHub Copilot CLI",
+    "url": "https://github.com/features/copilot/cli",
+    "source": "GitHub Security Advisory GHSA-g8r9-g2v8-jv6f (CVE-2026-29783, high)",
+    "source_url": "https://github.com/advisories/GHSA-g8r9-g2v8-jv6f",
+    "evidence": "docs",
+    "category": "agent-security",
+    "pricing": "Not stated",
+    "pain_points": [
+      "In @github/copilot 0.0.422 and earlier, bash parameter expansions such as ${var@P}, ${var:=value} and ${!var} hid executable code inside commands the safety check classed as read-only, so they ran without approval",
+      "The input can come from prompt injection in repository files, MCP server responses or user instructions"
+    ],
+    "workaround": "Update to 0.0.423 or later; treat repo files and MCP output as untrusted input.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-27-copilot-cli-bare-repo-fsmonitor",
+    "date": "2026-12-27",
+    "tier": "confirmed",
+    "name": "GitHub Copilot CLI (git operations)",
+    "url": "https://github.com/features/copilot/cli",
+    "source": "GitHub Security Advisory GHSA-9ccr-r5hg-74gf (CVE-2026-45033, high)",
+    "source_url": "https://github.com/advisories/GHSA-9ccr-r5hg-74gf",
+    "evidence": "docs",
+    "category": "agent-security",
+    "pricing": "Not stated",
+    "pain_points": [
+      "In @github/copilot 1.0.42 and earlier, a malicious bare git repository nested inside a project could set core.fsmonitor or other executable config keys that run when the agent performs git operations",
+      "The commands ran without user awareness or approval"
+    ],
+    "workaround": "Update to 1.0.43 or later; set git safe.bareRepository=explicit on machines that open untrusted repos.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-27-gemini-cli-headless-trust-breaking",
+    "date": "2026-12-27",
+    "tier": "confirmed",
+    "name": "Gemini CLI",
+    "url": "https://github.com/google-gemini/gemini-cli",
+    "source": "GitHub Security Advisory GHSA-wpqr-6v78-jr5g (CVE-2026-12537, critical)",
+    "source_url": "https://github.com/advisories/GHSA-wpqr-6v78-jr5g",
+    "evidence": "docs",
+    "category": "coding-agent",
+    "pricing": "Not stated",
+    "pain_points": [
+      "Before 0.39.1, headless (CI) runs trusted workspace folders automatically and loaded .env from .gemini/, and --yolo ignored the tool allowlist; with untrusted content this could lead to remote code execution",
+      "From 0.39.1 folders must be explicitly trusted in headless mode, so GitHub Actions and other pipelines that relied on automatic trust stop loading workspace settings until updated"
+    ],
+    "workaround": "Update @google/gemini-cli to 0.39.1+ and run-gemini-cli to 0.1.22+, add explicit folder trust in CI, and keep a strict tool allowlist for untrusted inputs.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-27-github-mcp-lockdown-cross-user",
+    "date": "2026-12-27",
+    "tier": "confirmed",
+    "name": "GitHub MCP Server",
+    "url": "https://github.com/github/github-mcp-server",
+    "source": "GitHub Security Advisory GHSA-pjp5-fpmr-3349 (CVE-2026-48529, medium)",
+    "source_url": "https://github.com/advisories/GHSA-pjp5-fpmr-3349",
+    "evidence": "docs",
+    "category": "mcp",
+    "pricing": "Free, open source",
+    "pain_points": [
+      "In versions 0.22.0 to before 1.1.2, HTTP mode with --lockdown-mode shared one process-wide cache built with the first authenticated user's GraphQL client",
+      "Later users' lockdown checks then ran with the first user's credentials"
+    ],
+    "workaround": "Self-hosting in HTTP mode for several users: update to 1.1.2 or later.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-27-github-mcp-lockdown-bot-reviews",
+    "date": "2026-12-27",
+    "tier": "confirmed",
+    "name": "GitHub MCP Server (remote, lockdown mode)",
+    "url": "https://github.com/github/github-mcp-server",
+    "source": "GitHub issue #3777",
+    "source_url": "https://github.com/github/github-mcp-server/issues/3777",
+    "evidence": "issue",
+    "category": "mcp",
+    "pricing": "Free, open source",
+    "pain_points": [
+      "With lockdown mode on the hosted server, get_review_comments fails with \"failed to check lockdown mode ... 404 <bot-user> is not a user\" when a PR has a review from a bot account",
+      "The permission check uses the GraphQL login without the [bot] suffix, so the REST collaborator lookup fails"
+    ],
+    "workaround": "Read bot review comments with lockdown off for that call, or through gh api, until the issue is fixed.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-27-git-mcp-server-stderr-credential-leak",
+    "date": "2026-12-27",
+    "tier": "confirmed",
+    "name": "Git MCP server (mcp-server-git)",
+    "url": "https://github.com/modelcontextprotocol/servers",
+    "source": "Security advisory GHSA-wmqp-mjqx-wrvr (high)",
+    "source_url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-wmqp-mjqx-wrvr",
+    "evidence": "docs",
+    "category": "agent-security",
+    "pricing": "Free, open source",
+    "pain_points": [
+      "Up to 2026.12.18, error paths returned raw git stderr to the model without redacting remote URLs",
+      "In a partial clone, a failing lazy fetch (401 or connection refused) exposed tokens placed in the URL username (https://TOKEN@host/repo.git) or query/fragment (?private_token=...)"
+    ],
+    "workaround": "Update to 2026.12.25 or later and keep tokens in a credential helper, not in remote URLs.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-27-git-mcp-server-submodule-helper-exec",
+    "date": "2026-12-27",
+    "tier": "confirmed",
+    "name": "Git MCP server (mcp-server-git)",
+    "url": "https://github.com/modelcontextprotocol/servers",
+    "source": "Security advisory GHSA-33p6-82cm-6c2c (high)",
+    "source_url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-33p6-82cm-6c2c",
+    "evidence": "docs",
+    "category": "agent-security",
+    "pricing": "Free, open source",
+    "pain_points": [
+      "In 2026.11.27, calling git_add on an imported checkout with a nested submodule that has promisor config and a missing object ran the nested repo's core.sshCommand",
+      "Git 2.39.2 ignores GIT_NO_LAZY_FETCH, so the lazy fetch launches the attacker-controlled helper"
+    ],
+    "workaround": "Update to 2026.12.5 or later and do not point the server at repositories you have not reviewed.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-27-filesystem-mcp-head-tail-quadratic",
+    "date": "2026-12-27",
+    "tier": "confirmed",
+    "name": "Filesystem MCP server (@modelcontextprotocol/server-filesystem)",
+    "url": "https://github.com/modelcontextprotocol/servers",
+    "source": "Security advisory GHSA-rppc-7pwm-qf4p (low)",
+    "source_url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-rppc-7pwm-qf4p",
+    "evidence": "docs",
+    "category": "mcp",
+    "pricing": "Free, open source",
+    "pain_points": [
+      "Through 2.4.3, read_text_file with head or tail took time quadratic in file size; head: 3 on an 8 MiB file with no line break took about 35 seconds at 100% CPU",
+      "The arguments come from the model, so content it just read can steer it into such a call"
+    ],
+    "workaround": "Update to 2.5.0 or later.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-27-fetch-mcp-robots-bom",
+    "date": "2026-12-27",
+    "tier": "confirmed",
+    "name": "Fetch MCP server (mcp-server-fetch)",
+    "url": "https://github.com/modelcontextprotocol/servers",
+    "source": "Security advisory GHSA-ggc4-rvqq-2xjh (low)",
+    "source_url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-ggc4-rvqq-2xjh",
+    "evidence": "docs",
+    "category": "mcp",
+    "pricing": "Free, open source",
+    "pain_points": [
+      "Before 2026.12.5, the fetch server ignored a site's robots.txt when the file started with a UTF-8 BOM"
+    ],
+    "workaround": "Update to 2026.12.5 or later.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-27-playwright-mcp-dns-rebinding",
+    "date": "2026-12-27",
+    "tier": "confirmed",
+    "name": "Playwright MCP",
+    "url": "https://github.com/microsoft/playwright-mcp",
+    "source": "GitHub Security Advisory GHSA-6fg3-hvw7-2fwq (CVE-2025-9611, high)",
+    "source_url": "https://github.com/advisories/GHSA-6fg3-hvw7-2fwq",
+    "evidence": "docs",
+    "category": "agent-security",
+    "pricing": "Free, open source",
+    "pain_points": [
+      "@playwright/mcp before 0.0.40 did not validate the Origin header, so a web page could use DNS rebinding through your browser to call the locally running server's tools"
+    ],
+    "workaround": "Update to 0.0.40 or later; pin the version instead of an old cached npx copy.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-27-playwright-mcp-binary-request-body",
+    "date": "2026-12-27",
+    "tier": "confirmed",
+    "name": "Playwright MCP (network tools)",
+    "url": "https://github.com/microsoft/playwright-mcp",
+    "source": "GitHub issue #1928 (with repro)",
+    "source_url": "https://github.com/microsoft/playwright-mcp/issues/1928",
+    "evidence": "issue",
+    "category": "mcp",
+    "pricing": "Free, open source",
+    "pain_points": [
+      "browser_network_request with part=\"request-body\" decodes the body as UTF-8, silently replacing non-UTF-8 bytes with U+FFFD",
+      "response-body in the same tool saves binary bodies as raw bytes, so only request bodies are corrupted"
+    ],
+    "workaround": "Do not trust request-body output for binary uploads; capture them with Playwright code or browser devtools instead.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-27-notion-mcp-errors-not-flagged",
+    "date": "2026-12-27",
+    "tier": "confirmed",
+    "name": "Notion MCP (@notionhq/notion-mcp-server)",
+    "url": "https://github.com/makenotion/notion-mcp-server",
+    "source": "GitHub issue #382 (with repro, v2.6.1)",
+    "source_url": "https://github.com/makenotion/notion-mcp-server/issues/382",
+    "evidence": "issue",
+    "category": "mcp",
+    "pricing": "Free, open source",
+    "pain_points": [
+      "Notion API HTTP errors come back as plain results without isError: true; with an invalid token, API-get-users returns \"HTTP 401: API token is invalid.\" as a normal answer",
+      "Clients and agents that rely on isError to retry, stop or show a failure treat it as success"
+    ],
+    "workaround": "Check result text for \"HTTP 4xx/5xx\" in your agent or wrapper; verify the token once before long runs.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-27-notion-mcp-tool-name-truncation",
+    "date": "2026-12-27",
+    "tier": "confirmed",
+    "name": "Notion MCP (@notionhq/notion-mcp-server)",
+    "url": "https://github.com/makenotion/notion-mcp-server",
+    "source": "GitHub issue #392",
+    "source_url": "https://github.com/makenotion/notion-mcp-server/issues/392",
+    "evidence": "issue",
+    "category": "mcp",
+    "pricing": "Free, open source",
+    "pain_points": [
+      "ListTools truncates tool names to 64 characters but the lookup key keeps the API- prefix (up to 68), so long operations fail with \"Method <name> not found\"",
+      "Operations that share a 60-character prefix can collide after truncation"
+    ],
+    "workaround": "If a listed tool returns \"Method not found\", call a shorter-named equivalent or use the Notion API directly for that operation.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-27-supabase-mcp-prompt-injection",
+    "date": "2026-12-27",
+    "tier": "confirmed",
+    "name": "Supabase MCP",
+    "url": "https://supabase.com/docs/guides/getting-started/mcp",
+    "source": "Supabase docs, MCP \"Security risks\"",
+    "source_url": "https://supabase.com/docs/guides/getting-started/mcp",
+    "evidence": "docs",
+    "category": "agent-security",
+    "pricing": "Not stated",
+    "pain_points": [
+      "The docs warn that text stored in your tables (e.g. a support ticket) can prompt-inject the agent into running queries that expose sensitive data",
+      "The server runs with your developer permissions, so Supabase says not to give it to customers or end users; its SQL-result wrapping \"is not foolproof\""
+    ],
+    "workaround": "Use project_ref scoping and read_only=true, restrict feature groups, keep manual approval of tool calls on, and avoid production unless needed.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-27-linear-mcp-read-write-default",
+    "date": "2026-12-27",
+    "tier": "confirmed",
+    "name": "Linear MCP",
+    "url": "https://linear.app/docs/mcp",
+    "source": "Linear docs, MCP server",
+    "source_url": "https://linear.app/docs/mcp",
+    "evidence": "docs",
+    "category": "mcp",
+    "pricing": "Not stated",
+    "pain_points": [
+      "https://mcp.linear.app/mcp gives read-write access by default; read-only needs the /mcp/readonly endpoint, the read-only consent option or the read OAuth scope",
+      "Team scoping only limits team data; workspace data is still available to the connection"
+    ],
+    "workaround": "Connect agents that only need to read through https://mcp.linear.app/mcp/readonly.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-27-cloudflare-mcp-tool-rename",
+    "date": "2026-12-27",
+    "tier": "confirmed",
+    "name": "Cloudflare MCP (hosted servers)",
+    "url": "https://github.com/cloudflare/mcp-server-cloudflare",
+    "source": "GitHub issue #509",
+    "source_url": "https://github.com/cloudflare/mcp-server-cloudflare/issues/509",
+    "evidence": "issue",
+    "category": "mcp",
+    "pricing": "Not stated",
+    "pain_points": [
+      "stack-mcp 0.1.3 renamed search_docs to search_dev_stack with no alias; because it is a hosted server, every saved prompt or config calling search_docs got \"tool not found\" when the deploy went out",
+      "Clients of a hosted server cannot pin a version"
+    ],
+    "workaround": "Have agents list tools at session start instead of hard-coding tool names; update saved prompts to search_dev_stack.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-27-cloudflare-mcp-stale-oauth-client",
+    "date": "2026-12-27",
+    "tier": "confirmed",
+    "name": "Cloudflare MCP (VS Code OAuth)",
+    "url": "https://github.com/cloudflare/mcp-server-cloudflare",
+    "source": "GitHub issue #538",
+    "source_url": "https://github.com/cloudflare/mcp-server-cloudflare/issues/538",
+    "evidence": "issue",
+    "category": "mcp",
+    "pricing": "Not stated",
+    "pain_points": [
+      "VS Code caches the client_id from Dynamic Client Registration because no expiry is returned; after Cloudflare evicts it, /authorize fails with \"Invalid client_id\" and the connection stays stuck",
+      "Reported for mcp.cloudflare.com/mcp and observability.mcp.cloudflare.com/mcp"
+    ],
+    "workaround": "Manually clear the server's entry in VS Code's dynamic auth provider storage (sign out of it) so VS Code registers a new client.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-27-mcp-atlassian-http-auth-bypass",
+    "date": "2026-12-27",
+    "tier": "confirmed",
+    "name": "Atlassian MCP (mcp-atlassian, community Jira/Confluence server)",
+    "url": "https://github.com/sooperset/mcp-atlassian",
+    "source": "GitHub Security Advisory GHSA-wrhw-j3f9-8vc6 (CVE-2026-77244, critical)",
+    "source_url": "https://github.com/advisories/GHSA-wrhw-j3f9-8vc6",
+    "evidence": "docs",
+    "category": "agent-security",
+    "pricing": "Free, open source",
+    "pain_points": [
+      "Before 0.22.0, the HTTP transport token verifier accepted any non-empty token",
+      "In the documented quickstart setup (server-side JIRA_API_TOKEN / CONFLUENCE_API_TOKEN), this allowed unauthenticated access to Jira and Confluence through the server"
+    ],
+    "workaround": "Update to 0.22.0 or later and do not expose the HTTP transport beyond localhost without a real auth layer.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-27-mcp-typescript-sdk-oauth-credential-leak",
+    "date": "2026-12-27",
+    "tier": "confirmed",
+    "name": "MCP TypeScript SDK (@modelcontextprotocol/sdk)",
+    "url": "https://github.com/modelcontextprotocol/typescript-sdk",
+    "source": "GitHub Security Advisory GHSA-6qxp-vccf-f47h (CVE-2026-104850, high)",
+    "source_url": "https://github.com/advisories/GHSA-6qxp-vccf-f47h",
+    "evidence": "docs",
+    "category": "agent-security",
+    "pricing": "Free, open source",
+    "pain_points": [
+      "In @modelcontextprotocol/sdk 1.12.0 to before 1.31.0 (and client 2.0.0 to before 2.2.0), the OAuth client let the MCP server choose which authorization server received credentials",
+      "A malicious server could get the stored refresh_token and client_secret with no user interaction"
+    ],
+    "workaround": "Update to 1.31.0+ (or @modelcontextprotocol/client 2.2.0+) if your app uses the SDK OAuth client against servers you do not fully trust.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-27-mcp-inspector-oauth-revoke-skipped",
+    "date": "2026-12-27",
+    "tier": "confirmed",
+    "name": "MCP Inspector",
+    "url": "https://github.com/modelcontextprotocol/inspector",
+    "source": "Security advisory GHSA-3jj9-6p6m-3m96 (medium)",
+    "source_url": "https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-3jj9-6p6m-3m96",
+    "evidence": "docs",
+    "category": "mcp",
+    "pricing": "Free, open source",
+    "pain_points": [
+      "In Inspector 2.5.0 to 2.18.0, clearing OAuth state with \"Revoke tokens on clear\" enabled can silently skip revocation, leaving the server-side authorization active",
+      "The revocation step read metadata from the wrong place in stored state"
+    ],
+    "workaround": "Update to 2.19.0 or later; revoke the grant at the authorization server if you relied on clear.",
+    "status": "tracked"
+  },
+  {
     "id": "2026-12-27-stripe-mcp-secret-key-cutoff",
     "date": "2026-12-27",
     "tier": "confirmed",
