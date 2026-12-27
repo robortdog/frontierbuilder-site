@@ -1,0 +1,101 @@
+# Daily refresh of the generated pages, after the MCP drift scan in robortdog/frontierbuilder-mcp
+# (02:00 UTC) has published drift-data/latest/servers.json:
+#   - mcp/servers/** and the sitemap block, rebuilt from servers.json (scripts/build-mcp-servers.mjs)
+#   - deadlines/index.html, rebuilt with today's date so "in N days" and "next 30 days" stay right
+#   - sitemap.xml <lastmod> for other pages whose output changed
+# Commits to main only if something changed; Cloudflare Pages deploys on that push.
+# servers.json 404 (not published yet) = skip the run, no commit. Bad or much smaller servers.json = fail, no commit.
+name: Daily refresh
+
+on:
+  schedule:
+    - cron: '7 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-refresh
+  cancel-in-progress: false
+
+env:
+  SERVERS_URL: https://raw.githubusercontent.com/robortdog/frontierbuilder-mcp/drift-data/latest/servers.json
+  # Refuse to rebuild if servers.json lists fewer than this share of the server pages we have now.
+  MIN_SERVER_RATIO: '0.8'
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fetch servers.json
+        id: fetch
+        run: |
+          code=$(curl -sS -L --retry 3 --retry-all-errors -o "$RUNNER_TEMP/servers.json" -w '%{http_code}' "$SERVERS_URL" || echo 000)
+          echo "HTTP $code"
+          if [ "$code" = "404" ]; then
+            echo "::warning::servers.json not published yet (404); skipping today's refresh, nothing committed."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "$code" != "200" ]; then
+            echo "::error::Could not fetch servers.json (HTTP $code)"
+            exit 1
+          fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+
+      - name: Guard against wiping pages
+        if: steps.fetch.outputs.skip != 'true'
+        run: |
+          node -e '
+            const fs = require("fs");
+            const idx = JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP + "/servers.json", "utf8"));
+            const next = Array.isArray(idx.servers) ? idx.servers.length : 0;
+            const dir = "mcp/servers";
+            const now = fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory()).length : 0;
+            const min = Math.ceil(now * Number(process.env.MIN_SERVER_RATIO));
+            console.log(`servers.json: ${next} servers, latestScan ${idx.latestScan}; current pages: ${now}; minimum: ${min}`);
+            if (!next) { console.error("::error::servers.json has no servers array or it is empty"); process.exit(1); }
+            if (next < min) { console.error(`::error::servers.json has ${next} servers, fewer than ${min} (${process.env.MIN_SERVER_RATIO} x ${now} current pages); not rebuilding`); process.exit(1); }
+          '
+
+      - name: Rebuild MCP server pages
+        if: steps.fetch.outputs.skip != 'true'
+        run: node scripts/build-mcp-servers.mjs "$RUNNER_TEMP/servers.json"
+
+      - name: Rebuild deadlines for today
+        if: steps.fetch.outputs.skip != 'true'
+        run: node scripts/build-deadlines.mjs --as-of="$(date -u +%F)"
+
+      - name: Update sitemap lastmod for changed pages
+        if: steps.fetch.outputs.skip != 'true'
+        run: node scripts/update-sitemap-lastmod.mjs "$(date -u +%F)" $(git diff --name-only -- '*.html')
+
+      - name: Check the output
+        if: steps.fetch.outputs.skip != 'true'
+        run: |
+          node --test scripts/build-mcp-servers.test.mjs
+          node scripts/build-deadlines.mjs --check
+
+      - name: Commit and push if changed
+        if: steps.fetch.outputs.skip != 'true'
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No changes; nothing to commit."
+            exit 0
+          fi
+          git status --short | head -20
+          echo "$(git status --porcelain | wc -l) files changed"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "data: daily refresh $(date -u +%F)"
+          git pull --rebase -q origin main
+          git push origin HEAD:main

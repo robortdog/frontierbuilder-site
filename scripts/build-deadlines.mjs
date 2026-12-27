@@ -4,6 +4,9 @@
 //                                             "Upcoming deadlines" block (next 5) in index.html
 //   node scripts/build-deadlines.mjs --check  validate + fail if either output is out of date
 // Exit code 0 = ok, 1 = problems (listed on stderr).
+// Option:
+//   --as-of=YYYY-MM-DD  count "in N days" / "next 30 days" from this day instead of data.updated
+//                       (the daily refresh passes today). --check reuses the day the page was built for.
 //
 // Data rules: only dated, announced changes to AI agent tools, MCP servers, model APIs and agent
 // platforms (shutdowns, deprecations, auth/key changes, pricing changes, API/endpoint and model
@@ -16,6 +19,7 @@ const OUT = 'deadlines/index.html';
 const HOME = 'index.html';
 const HOME_COUNT = 5;
 const CHECK = process.argv.includes('--check');
+const AS_OF_ARG = (process.argv.find((a) => a.startsWith('--as-of=')) || '').slice('--as-of='.length);
 
 const CHANGE_TYPES = {
   'model-retirement': 'Model retirement',
@@ -69,7 +73,16 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const human = (d) => `${MONTHS[+d.slice(5, 7) - 1]} ${+d.slice(8, 10)}, ${d.slice(0, 4)}`;
 const daysBetween = (a, b) => Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 86400000);
-const asOf = doc.updated;
+// Day the countdowns are computed from. Default: the day the data was last checked.
+let builtAsOf = '';
+if (CHECK && !AS_OF_ARG) {
+  try { builtAsOf = (readFileSync(OUT, 'utf8').match(/data-as-of="(\d{4}-\d{2}-\d{2})"/) || [])[1] || ''; } catch {}
+}
+const asOf = AS_OF_ARG || (builtAsOf >= doc.updated ? builtAsOf : '') || doc.updated;
+if (!realDay(asOf) || asOf < doc.updated) {
+  console.error(`--as-of must be a real YYYY-MM-DD day on or after "updated" (${doc.updated}), got ${JSON.stringify(asOf)}`);
+  process.exit(1);
+}
 const host = (u) => new URL(u).hostname.replace(/^www\./, '');
 
 function item(e) {
@@ -178,7 +191,7 @@ const html = `<!doctype html>
         <p class="eyebrow">frontierbuilder.ai/deadlines</p>
         <h1>AI Tool Deadline Calendar</h1>
         <p>What will break or change for an AI agent tool in the next 30 or 90 days. Only dated changes the vendor has announced on its own docs, changelog or blog: shutdowns, model retirements, endpoint retirements, auth or key changes and pricing changes. Each entry links the official page and gives the date exactly as the vendor states it. No rumors, no inferred dates.</p>
-        <p>Machine-readable: <a href="/data/deadlines.json">/data/deadlines.json</a> (CORS open). Checked ${esc(asOf)}; covers dates through ${esc(human(last))}.</p>
+        <p>Machine-readable: <a href="/data/deadlines.json">/data/deadlines.json</a> (CORS open). Checked ${esc(doc.updated)}; covers dates through ${esc(human(last))}.</p>
         <ul class="tags">
           <li>Upcoming: <b>${upcoming.length}</b></li>
           <li class="warn">Next 30 days: <b class="dl-count-30">${soonCount}</b></li>
@@ -186,7 +199,7 @@ const html = `<!doctype html>
         </ul>
       </div>
       <p class="radar-status dl-status" role="status">Days are counted from ${esc(asOf)}. Highlighted: within 30 days.</p>
-      <ol class="radar-list dl-list">
+      <ol class="radar-list dl-list" data-as-of="${esc(asOf)}">
 ${sorted.map(item).join('\n')}
       </ol>
       <p class="dl-note">Missed a deadline, or a date changed? Email <a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a> with the official link. Vendors move dates; always re-check the source before acting.</p>
