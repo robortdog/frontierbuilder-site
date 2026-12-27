@@ -20,7 +20,7 @@ export const SITE = "https://frontierbuilder.ai";
 export const BASE_PATH = "/mcp/servers/";
 export const MCP_ENDPOINT = "https://mcp.frontierbuilder.ai/mcp";
 export const METHOD_PATH = `${BASE_PATH}#method`;
-const CSS_VERSION = "f5da5d6d";
+const CSS_VERSION = "8b7f5790";
 
 export const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -112,7 +112,7 @@ ${noindex ? '  <meta name="robots" content="noindex">\n' : ""}  <meta name="them
   <link rel="stylesheet" href="/styles.css?v=${CSS_VERSION}">
   <link rel="stylesheet" href="/tools/mcp-drift/drift.css?v=1">
 </head>
-<body data-title-en="${esc(title)}" data-title-zh="${esc(title)}">
+<body>
 <!--email_off-->
   <header class="topbar">
     <div class="wrap topbar-inner">
@@ -128,10 +128,6 @@ ${noindex ? '  <meta name="robots" content="noindex">\n' : ""}  <meta name="them
         <a href="/weekly/" data-i18n="nav.weekly">Weekly</a>
         <a href="/#radar" data-i18n="nav.radar">Radar</a>
       </nav>
-      <div class="lang" role="group" aria-label="Language">
-        <button type="button" data-lang="en" aria-pressed="true">EN</button>
-        <button type="button" data-lang="zh" aria-pressed="false">中文</button>
-      </div>
     </div>
   </header>
 
