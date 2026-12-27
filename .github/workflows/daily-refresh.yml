@@ -78,6 +78,10 @@ jobs:
         if: steps.fetch.outputs.skip != 'true'
         run: node scripts/build-deep-tests.mjs
 
+      - name: Rebuild homepage entry row from the data files
+        if: steps.fetch.outputs.skip != 'true'
+        run: node scripts/build-home-entry.mjs --as-of="$(date -u +%F)"
+
       - name: Update sitemap lastmod for changed pages
         if: steps.fetch.outputs.skip != 'true'
         run: node scripts/update-sitemap-lastmod.mjs "$(date -u +%F)" $(git diff --name-only -- '*.html')

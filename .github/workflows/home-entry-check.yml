@@ -1,0 +1,24 @@
+# Checks that the homepage entry row (index.html, home-entry markers) can be built from the data files
+# (node scripts/build-home-entry.mjs --check). Fails only on a script or data error, never because the
+# committed numbers are behind the data; the daily refresh rewrites them. No secrets needed.
+name: Home entry check
+
+on:
+  pull_request:
+    paths: ['data/**', 'mcp/servers/**', 'scripts/build-home-entry.mjs', 'index.html']
+  push:
+    branches: [main]
+    paths: ['data/**', 'mcp/servers/**', 'scripts/build-home-entry.mjs', 'index.html']
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/build-home-entry.mjs --check
