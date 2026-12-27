@@ -18,6 +18,7 @@ Frontier Builder is an independent site. Field tests report real time spent, rea
 ## Key pages
 
 - [Pain-Point Radar](https://frontierbuilder.ai/#radar): reported pitfalls of AI tools, with source and evidence type per entry; data in [radar.json](https://frontierbuilder.ai/data/radar.json)
+- [AI Tool Deadline Calendar](https://frontierbuilder.ai/deadlines/): what will break or change for an AI agent tool in the next 30/90 days; dated, officially announced shutdowns, model and endpoint retirements, auth/key changes and pricing changes (30 entries, 2026-12-30 to 2027-06-01, checked 2026-12-27), each with the vendor source URL and the date as the vendor states it; data in [deadlines.json](https://frontierbuilder.ai/data/deadlines.json)
 - [MCP Schema Drift Radar](https://frontierbuilder.ai/tools/mcp-drift/): daily read-only re-scan of 589 public MCP servers showing tools added/removed, breaking parameter changes and new write/delete-type tools
 - [MCP Schema Drift, Week 1](https://frontierbuilder.ai/field-tests/006-mcp-drift-week-1/): write-up of the first week of drift scans (2026-12-19 to 2026-12-26); no recurring weekly report yet, use the drift radar for current changes
 - [Field Tests](https://frontierbuilder.ai/field-tests/): hands-on agent tests tagged with time spent, real cost, and key pitfall ([index.json](https://frontierbuilder.ai/field-tests/index.json))
@@ -67,6 +68,7 @@ Frontier Builder is an independent site. Field tests report real time spent, rea
 
 ## Data
 
+- [deadlines.json](https://frontierbuilder.ai/data/deadlines.json): object with `updated`, `window`, `fields` and `entries`, sorted by date. Each entry: `id`, `tool`, `vendor`, `change_type` (`model-retirement`, `api-retirement`, `shutdown`, `deprecation`, `auth-change`, `pricing-change`), `date` (YYYY-MM-DD as the vendor states it), `summary`, `agent_impact` (one line), `source_url` (official vendor page), `evidence` (`docs`, `changelog`, `official-blog`), `checked_on`.
 - [radar.json](https://frontierbuilder.ai/data/radar.json): JSON array of radar entries in two tiers. `tier` is `confirmed` (a reported pitfall with a source; the default if absent) or `watch` (a new AI tool with no user reports yet: `claim` is only what the tool says it solves, not a finding). Confirmed entries have exactly these fields:
   - `id` (string): stable unique identifier
   - `date` (string, YYYY-MM-DD): date the entry was added or last reviewed

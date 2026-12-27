@@ -105,6 +105,17 @@ A **new AI tool with no reported pitfall yet**. The site labels it "New - no use
 
 The owner's Grok "鬼点子" bot writes `YYYY-MM-DD 每日鬼点子.md` (about 06:05 SGT) into Google Drive. Its products and `## radar.json 条目` block are leads, not radar data. A daily Orca automation (prompt: `scripts/radar-automation-prompt.md`) reads new files. Leads with a verifiable reported pitfall become confirmed entries, and other genuine new AI tools go on the watchlist. It opens one PR for the owner to approve. Merging to `main` redeploys Cloudflare Pages, and the MCP at `mcp.frontierbuilder.ai` picks the new file up within 5 minutes.
 
+## AI tool deadline calendar
+
+`data/deadlines.json` is the source; `/deadlines/index.html` is generated from it. After editing the JSON run:
+
+```bash
+node scripts/build-deadlines.mjs          # validate + regenerate deadlines/index.html
+node scripts/build-deadlines.mjs --check  # what CI runs (.github/workflows/deadlines-check.yml)
+```
+
+Rules: only dated, officially announced changes to AI agent tools, MCP servers, model APIs and agent platforms (shutdowns, deprecations, auth/key changes, pricing changes, API/endpoint and model retirements). Each entry needs the vendor's own page as `source_url` (docs, changelog or official blog, recorded in `evidence`), the date exactly as the vendor states it, and `checked_on`. No rumors, third-party-only claims or inferred dates; a month without a day (e.g. "February 2027") does not qualify. Keep entries sorted by date, then vendor, then tool. Past entries stay in the file (the page dims them); prune them when they are a month old. `deadlines/deadlines.js` recounts "in N days" and the 30-day highlight in the visitor's browser.
+
 ## Tool: 2026 Agent Driver's License
 
 `tools/agent-license/` turns local Claude Code / Codex session logs into a PNG card, entirely client-side.
