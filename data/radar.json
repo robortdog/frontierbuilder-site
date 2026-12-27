@@ -1,5 +1,61 @@
 [
   {
+    "id": "2026-12-28-t3-code-cross-project-delegate",
+    "date": "2026-12-28",
+    "tier": "confirmed",
+    "name": "T3 Code",
+    "url": "https://t3.codes",
+    "source": "GitHub issue pingdotgg/t3code#30329 (open since 2026-11-03, 25 reactions, 20+ users reporting the same)",
+    "source_url": "https://github.com/pingdotgg/t3code/issues/30329",
+    "evidence": "issue",
+    "category": "coding-agent",
+    "pricing": "Free, open source (MIT)",
+    "pain_points": [
+      "delegate_task cannot start a child in another local project: passing target.projectId fails with invalid_request (\"A local task runs in this thread's project\")",
+      "If target.projectId is left out, isolation \"worktree\" succeeds but the child gets a worktree of the calling thread's project, not the one the task is about, with no warning",
+      "The workaround, t3_thread_launch with delegatedFrom, creates a top-level thread (parentThreadId null) and the caller gets no notice when it finishes, asks a question or stops"
+    ],
+    "workaround": "Start cross-project work in a thread opened in the owning project, or name the other repo's path in the task explicitly and have workers report back with t3_thread_send; watch launched threads yourself, since an unreported stop does not wake the launcher.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-28-reverse-api-engineer-har-unredacted",
+    "date": "2026-12-28",
+    "tier": "confirmed",
+    "name": "Reverse API Engineer (rae-playwright-mcp)",
+    "url": "https://github.com/kalil0321/reverse-api-engineer",
+    "source": "GitHub issue kalil0321/reverse-api-engineer#302 (repro with a canary key; fix PRs open, rae-playwright-mcp still 0.0.9)",
+    "source_url": "https://github.com/kalil0321/reverse-api-engineer/issues/302",
+    "evidence": "issue",
+    "category": "mcp",
+    "pricing": "Free, open source (MIT)",
+    "pain_points": [
+      "In rae-playwright-mcp 0.0.9, --redact-url-params replaces matching query values with <redacted> in MCP tool responses, but the HAR recorded at the same time keeps them in cleartext",
+      "The HAR is written on every run to ~/.reverse-api/runs/har/<uuid>/recording.har by default, including request URLs and queryString values such as api_key"
+    ],
+    "workaround": "Treat recording.har as containing secrets: do not pass real keys in URLs during capture, scrub or delete the HAR files after each run, and never share or commit them.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-28-blood-browser-no-security-audit",
+    "date": "2026-12-28",
+    "tier": "confirmed",
+    "name": "Blood Browser",
+    "url": "https://bloodbrowser.context.dev/",
+    "source": "Blood Browser README, \"Not there yet\" section (v0.1.10)",
+    "source_url": "https://github.com/context-dot-dev/blood-browser#readme",
+    "evidence": "docs",
+    "category": "agent-infra",
+    "pricing": "Free, open source (MIT)",
+    "pain_points": [
+      "The maker states it has not had a security audit and says not to open untrusted pages on a machine with secrets",
+      "Sites that block bots block it too: it gives its own name and does not hide",
+      "Audio and video do not play, and very heavy web apps can be slow"
+    ],
+    "workaround": "Run it in Docker or a throwaway VM with no credentials for public, stateless fetches; keep logged-in or untrusted pages on an audited browser, and bind the control/MCP port to 127.0.0.1 with a token.",
+    "status": "tracked"
+  },
+  {
     "id": "2026-12-28-codex-cloud-executor-502-workspace",
     "date": "2026-12-28",
     "tier": "confirmed",
