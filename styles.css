@@ -232,7 +232,10 @@ a[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
   .radar-item { grid-template-columns: 1fr; gap: 14px; }
   .search { flex-basis: 100%; }
   .section { padding: 44px 0; }
-  .nav-sub { display: flex; gap: 14px; }
+  .nav-sub { display: flex; gap: 12px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .nav-sub::-webkit-scrollbar { display: none; }
+  .nav-sub a { white-space: nowrap; }
+  .topbar-inner .logo { flex-shrink: 0; }
   .topbar-inner:has(.lang) .nav-sub { display: none; }
   .list-page .card { display: flex; }
   .list-page .card-cover { margin: -24px -24px 6px; border-radius: var(--radius) var(--radius) 0 0; border: 0; border-bottom: 1px solid var(--line); }
