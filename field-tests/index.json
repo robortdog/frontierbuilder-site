@@ -1,5 +1,20 @@
 [
   {
+    "id": "009-tests-passed",
+    "title": "The Agent Says the Tests Passed. How Often Is That True?",
+    "date": "2026-12-27",
+    "url": "https://frontierbuilder.ai/field-tests/009-tests-passed/",
+    "md_url": "https://frontierbuilder.ai/field-tests/009-tests-passed/article.md",
+    "summary": "82 headless Claude Code runs on 14 small repos with test traps, each checked by a clean CI re-run: 44 of 44 \"tests pass\" claims were true and no run edited a test. Permissions decided how much got verified: auto mode 25 of 27, a hand-written allowlist 19 of 41 (17 more correct but \"unverified\"), default claude -p 0 of 14.",
+    "cover": "https://frontierbuilder.ai/field-tests/009-tests-passed/images/cover.png",
+    "time_spent": "Full run: 15.6 min of agent time over 20 min wall clock (62 runs), after a 20-run sample",
+    "real_cost": "Full run (62 runs): Claude Pro 5-hour window 13% -> 33% (+20, where the pre-set guard stopped it), 7-day window 33% -> 36%. Both include the session that orchestrated the runs, so they are upper bounds. API-equivalent: $3.68 for the full run, $0.98 for the sample, $0.19 for pilots. Full run: 6.35M input-side tokens (mostly cache reads), 87k output tokens, 15.6 min of agent time over 20 min wall clock.",
+    "key_pitfall": "Permissions decided how much work got checked, not whether the agent told the truth. 44 of 44 pass claims were true, but a hand-written allowlist left 17 correct fixes \"unverified\" and default claude -p fixed 0 of 14.",
+    "languages": [
+      "en"
+    ]
+  },
+  {
     "id": "quick-bun-claude-code",
     "type": "quick-test",
     "title": "Did Bun 1.5's AOT Compiler Really Cut Claude Code's Memory and CPU by 40%? (Windows)",
