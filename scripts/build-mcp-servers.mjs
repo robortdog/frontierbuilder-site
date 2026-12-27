@@ -127,9 +127,10 @@ ${noindex ? '  <meta name="robots" content="noindex">\n' : ""}  <meta name="them
         <a href="/mcp/servers/">Servers</a>
         <a href="/deadlines/">Deadlines</a>
         <a href="/radar/">Radar</a>
-        <a href="/#tools">Tools</a>
+        <a href="/deep-tests/">Deep Tests</a>
         <a href="/field-tests/">Field Tests</a>
         <a href="/weekly/">Weekly</a>
+        <a href="/tools/">Tools</a>
       </nav>
     </div>
   </header>
@@ -215,7 +216,7 @@ export function indexPage(idx) {
     return `          <tr><td><a href="${BASE_PATH}${s.slug}/">${esc(s.name)}</a><br><code class="md-url">${esc(s.url)}</code></td><td>${esc(s.lastScanned)}</td><td>${esc(STATUS_TEXT[s.lastStatus]?.split(" (")[0] ?? s.lastStatus)}</td><td>${esc(AUTH_TEXT[s.auth] ?? s.auth)}</td><td>${tools}</td><td>${wr}</td><td>${recentShort(s)}</td></tr>`;
   }).join("\n");
   const body = `    <header class="article-head">
-      <p class="eyebrow"><a href="/#tools">Tools</a> · MCP servers · data updated daily · English only</p>
+      <p class="eyebrow"><a href="/tools/">Tools</a> · MCP servers · data updated daily · English only</p>
       <h1>MCP servers: scan facts</h1>
       <p class="article-meta">One page per remote MCP server that Frontier Builder's read-only scanner has looked at: ${idx.servers.length} servers from a fixed random sample of the official MCP Registry (2026-12-19), ${daily} of them re-scanned daily. Each page lists what we observed: last scan, auth seen, tool count, write- and delete-type tools, suspicious-text rule hits and recent tool changes. Facts only, no scores or ratings. Agents can query the same data over MCP: <code>check_mcp_server</code> at <code>${MCP_ENDPOINT}</code>.</p>
     </header>

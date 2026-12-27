@@ -116,7 +116,9 @@ node scripts/build-deadlines.mjs --check  # what CI runs (.github/workflows/dead
 
 Rules: only dated, officially announced changes to AI agent tools, MCP servers, model APIs and agent platforms (shutdowns, deprecations, auth/key changes, pricing changes, API/endpoint and model retirements). Each entry needs the vendor's own page as `source_url` (docs, changelog or official blog, recorded in `evidence`), the date exactly as the vendor states it, and `checked_on`. No rumors, third-party-only claims or inferred dates; a month without a day (e.g. "February 2027") does not qualify. Keep entries sorted by date, then vendor, then tool. Past entries stay in the file (the page dims them); prune them when they are a month old. `deadlines/deadlines.js` recounts "in N days" and the 30-day highlight in the visitor's browser.
 
-## Tool: 2026 Agent Driver's License
+## Tool: 2026 Agent Driver's License (unlisted)
+
+Owner decision 2026-12-27: not linked from the nav, homepage or /tools/; the page stays online by direct link and in the sitemap.
 
 `tools/agent-license/` turns local Claude Code / Codex session logs into a PNG card, entirely client-side.
 
@@ -152,3 +154,7 @@ Rules: only dated, officially announced changes to AI agent tools, MCP servers, 
 2. Repeat for `www.frontierbuilder.ai`.
 3. Optional: redirect `www` to the apex. Cloudflare dashboard → the `frontierbuilder.ai` zone → **Rules** → **Redirect Rules** → create a rule: hostname equals `www.frontierbuilder.ai` → dynamic redirect to `concat("https://frontierbuilder.ai", http.request.uri.path)`, status 301, preserve query string.
 4. SSL/TLS is issued automatically; wait until both domains show **Active**.
+
+## Deep Tests
+
+`deep-tests/index.html` and the homepage "Deep Tests" section are generated from `data/deep-tests/*.json` (newest first, homepage shows the latest 3). Each JSON needs `id` (`NNN-slug`, same as the file name), `title`, `url`, `date` and `card.summary`, `card.target`, `card.key_pitfall`. After adding one, run `node scripts/build-deep-tests.mjs`; CI (`--check`) fails until you do, and the daily refresh also runs it.

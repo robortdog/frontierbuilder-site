@@ -7,6 +7,9 @@
 /games /field-tests/ 301
 /games/ /field-tests/ 301
 /games/* /field-tests/ 301
+/weekly/001 /weekly/ 301
+/weekly/001/ /weekly/ 301
+/weekly/001/* /weekly/ 301
 /apple-touch-icon-precomposed.png /apple-touch-icon.png 301
 /feed /feed.xml 301
 /feed/ /feed.xml 301

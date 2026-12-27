@@ -74,6 +74,10 @@ jobs:
         if: steps.fetch.outputs.skip != 'true'
         run: node scripts/build-deadlines.mjs --as-of="$(date -u +%F)"
 
+      - name: Rebuild Deep Tests lists from data/deep-tests
+        if: steps.fetch.outputs.skip != 'true'
+        run: node scripts/build-deep-tests.mjs
+
       - name: Update sitemap lastmod for changed pages
         if: steps.fetch.outputs.skip != 'true'
         run: node scripts/update-sitemap-lastmod.mjs "$(date -u +%F)" $(git diff --name-only -- '*.html')
@@ -83,6 +87,7 @@ jobs:
         run: |
           node --test scripts/build-mcp-servers.test.mjs
           node scripts/build-deadlines.mjs --check
+          node scripts/build-deep-tests.mjs --check
 
       - name: Commit and push if changed
         if: steps.fetch.outputs.skip != 'true'

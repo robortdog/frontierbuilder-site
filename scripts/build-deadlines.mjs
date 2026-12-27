@@ -177,9 +177,10 @@ const html = `<!doctype html>
         <a href="/mcp/servers/">Servers</a>
         <a href="/deadlines/">Deadlines</a>
         <a href="/radar/">Radar</a>
-        <a href="/#tools">Tools</a>
+        <a href="/deep-tests/">Deep Tests</a>
         <a href="/field-tests/">Field Tests</a>
         <a href="/weekly/">Weekly</a>
+        <a href="/tools/">Tools</a>
       </nav>
     </div>
   </header>

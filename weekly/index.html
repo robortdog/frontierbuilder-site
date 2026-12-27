@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI Product Weekly · Frontier Builder</title>
-  <meta name="description" content="AI Product Weekly: each week&#x27;s AI launches sorted by whether a builder can use them today, with availability checked on official pages, region limits and one pitfall per item.">
+  <title>Weekly MCP Change Report · Frontier Builder</title>
+  <meta name="description" content="Weekly MCP Change Report: from daily read-only scans of MCP servers listed in the official MCP Registry, what changed this week (tools added or removed, breaking parameter changes, new write/delete-type tools).">
   <meta name="theme-color" content="#07090E">
   <link rel="canonical" href="https://frontierbuilder.ai/weekly/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Frontier Builder">
   <meta property="og:site_name" content="Frontier Builder">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="AI Product Weekly · Frontier Builder">
-  <meta property="og:description" content="AI Product Weekly: each week&#x27;s AI launches sorted by whether a builder can use them today, with availability checked on official pages, region limits and one pitfall per item.">
+  <meta property="og:title" content="Weekly MCP Change Report · Frontier Builder">
+  <meta property="og:description" content="Weekly MCP Change Report: from daily read-only scans of MCP servers listed in the official MCP Registry, what changed this week (tools added or removed, breaking parameter changes, new write/delete-type tools).">
   <meta property="og:url" content="https://frontierbuilder.ai/weekly/">
   <meta property="og:image" content="https://frontierbuilder.ai/og-image.png">
   <meta property="og:image:width" content="1600">
@@ -21,11 +21,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@fbuilder_ai">
   <meta name="twitter:creator" content="@robortdog">
-  <meta name="twitter:title" content="AI Product Weekly · Frontier Builder">
-  <meta name="twitter:description" content="AI Product Weekly: each week&#x27;s AI launches sorted by whether a builder can use them today, with availability checked on official pages, region limits and one pitfall per item.">
+  <meta name="twitter:title" content="Weekly MCP Change Report · Frontier Builder">
+  <meta name="twitter:description" content="Weekly MCP Change Report: from daily read-only scans of MCP servers listed in the official MCP Registry, what changed this week (tools added or removed, breaking parameter changes, new write/delete-type tools).">
   <meta name="twitter:image" content="https://frontierbuilder.ai/og-image.png">
   <link rel="stylesheet" href="/styles.css?v=d4f4678c">
-  <link rel="stylesheet" href="/weekly/weekly.css?v=1">
 </head>
 <body>
 <!--email_off-->
@@ -39,9 +38,10 @@
         <a href="/mcp/servers/">Servers</a>
         <a href="/deadlines/">Deadlines</a>
         <a href="/radar/">Radar</a>
-        <a href="/#tools">Tools</a>
+        <a href="/deep-tests/">Deep Tests</a>
         <a href="/field-tests/">Field Tests</a>
         <a href="/weekly/">Weekly</a>
+        <a href="/tools/">Tools</a>
       </nav>
     </div>
   </header>
@@ -50,22 +50,17 @@
     <section class="section wrap list-page">
       <div class="section-head">
         <p class="eyebrow">frontierbuilder.ai/weekly</p>
-        <h1>AI Product Weekly</h1>
-        <p>Every week's AI launches, sorted by one question: can a builder use it today? Each item gets an availability badge checked on the official page, its region and plan limits, and one pitfall. <a href="/feed.xml">RSS</a></p>
-        <p><span class="wk-badge wk-ga">GA</span><span class="wk-badge wk-beta">Public beta</span><span class="wk-badge wk-gated">Approved only</span><span class="wk-badge wk-announced">Announced</span></p>
+        <h1>Weekly MCP Change Report</h1>
+        <p>We scan MCP servers listed in the <a href="https://registry.modelcontextprotocol.io" target="_blank" rel="noopener">official MCP Registry</a> read-only every day; each issue reports what changed that week: tools added or removed, breaking parameter changes and new write/delete-type tools. Daily data: <a href="/tools/mcp-drift/">MCP Schema Drift Radar</a>. <a href="/feed.xml">RSS</a></p>
+        <p class="muted small">Next issue: <time datetime="2027-01-02">2027-01-02</time></p>
       </div>
       <div class="grid">
         <article class="card">
-          <a class="card-cover" href="/weekly/001/" tabindex="-1" aria-hidden="true"><img src="/weekly/001/images/cover.png" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
-          <p class="label">Weekly #001 · <time datetime="2026-12-27">2026-12-27</time> · covers Dec 20 to 26</p>
-          <h3><a href="/weekly/001/">AI Product Weekly #001: What You Can Actually Use From Dec 20 to 26, 2026</a></h3>
-          <p>Claude Opus 5.6 and Sonnet 5.6 go GA, Voxtral 3.1 and Things MCP open as public betas, three open-weight models land, and four of the week's strongest models are approved-customers-only. Plus 3 things worth trying today.</p>
-          <ul class="tags">
-            <li>Items: <b>18</b></li>
-            <li>Checked: <b>official pages, 2026-12-26</b></li>
-            <li class="warn">Pitfall example: <b>Proton Translate's API isn't free ($5 per 1M chars)</b></li>
-          </ul>
-          <a class="more" href="/weekly/001/">Read →</a>
+          <a class="card-cover" href="/field-tests/006-mcp-drift-week-1/" tabindex="-1" aria-hidden="true"><img src="/field-tests/006-mcp-drift-week-1/images/cover.png" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
+          <p class="label">Week 1 · <time datetime="2026-12-26">2026-12-26</time> · covers Dec 19 to 26 · Field Test #006</p>
+          <h3><a href="/field-tests/006-mcp-drift-week-1/">MCP Schema Drift, Week 1: 1 in 6 Open MCP Servers Changed Their Tools in 7 Days</a></h3>
+          <p>589 open MCP servers re-scanned read-only 7 days apart: 581 still answer, 100 changed their tools, 265 tools added and 149 removed (on 3 servers), 61 new write/delete-type tools, 0 new suspicious hits, and 62 servers changed tools without bumping serverInfo.version.</p>
+          <a class="more" href="/field-tests/006-mcp-drift-week-1/">Read →</a>
         </article>
       </div>
     </section>

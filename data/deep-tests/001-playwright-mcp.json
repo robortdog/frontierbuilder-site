@@ -5,6 +5,11 @@
   "url": "https://frontierbuilder.ai/deep-tests/001-playwright-mcp/",
   "md_url": "https://frontierbuilder.ai/deep-tests/001-playwright-mcp/article.md",
   "date": "2026-12-27",
+  "card": {
+    "summary": "@playwright/mcp 0.0.88, all 25 tools, 75 cases: 25/25 normal calls work and 23/25 bad inputs fail cleanly. Hidden page text reaches the agent unlabelled; the documented RCE-equivalent browser_run_code_unsafe is on by default and not covered by the file restrictions; issue #1928 still reproduces.",
+    "target": "@playwright/mcp 0.0.88, Chromium, headless, Windows 11",
+    "key_pitfall": "browser_run_code_unsafe is on by default and not covered by the file restrictions"
+  },
   "tested_at": "2026-12-27T21:24/21:47+08:00",
   "package": {
     "name": "@playwright/mcp",

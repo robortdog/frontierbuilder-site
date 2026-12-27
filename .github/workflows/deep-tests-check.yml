@@ -1,0 +1,23 @@
+# Checks that the Deep Tests lists (deep-tests/index.html and the homepage "Deep Tests" section)
+# were regenerated from data/deep-tests/*.json (node scripts/build-deep-tests.mjs). No secrets needed.
+name: Deep tests check
+
+on:
+  pull_request:
+    paths: ['data/deep-tests/**', 'deep-tests/**', 'scripts/build-deep-tests.mjs', 'index.html']
+  push:
+    branches: [main]
+    paths: ['data/deep-tests/**', 'deep-tests/**', 'scripts/build-deep-tests.mjs', 'index.html']
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/build-deep-tests.mjs --check
