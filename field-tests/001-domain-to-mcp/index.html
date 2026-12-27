@@ -120,7 +120,7 @@
 <p>Frontier Builder is a small site about AI agent field tests and a &quot;pain-point radar&quot; — a running list of AI tools, what they cost, and where users get burned.</p>
 <p>Most websites are built for humans and <em>tolerated</em> by crawlers. I wanted the opposite priority from day one:</p>
 <ul>
-<li><strong>Humans</strong> get a clean, bilingual (EN / 中文) site.</li>
+<li><strong>Humans</strong> get a clean, fast, readable site.</li>
 <li><strong>AI agents</strong> get three machine-readable doors:<ul>
 <li><code>/data/radar.json</code> — the raw data</li>
 <li><code>/llms.txt</code> — a plain-text map of the site for LLMs</li>
@@ -184,7 +184,6 @@
 <ul>
 <li>Plain <strong>HTML + CSS + vanilla JS</strong>, no framework, <strong>no build step</strong> (nothing to break on deploy)</li>
 <li>Dark &quot;deep space&quot; theme: background <code>#07090E</code>, cards <code>#0F1420</code>, accent cyan <code>#22D3EE</code></li>
-<li>EN / 中文 toggle, remembered across visits</li>
 <li>Sections: Hero · Tools · Field Tests · Pain-Point Radar · Footer</li>
 <li>The radar is rendered client-side from <code>/data/radar.json</code>, with category chips and keyword search</li>
 <li>Plus <code>llms.txt</code>, a GitHub Issue form for submissions, and a README</li>
