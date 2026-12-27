@@ -4,3 +4,8 @@
 /teardowns /field-tests/ 301
 /teardowns/ /field-tests/ 301
 /teardowns/* /field-tests/ 301
+/apple-touch-icon-precomposed.png /apple-touch-icon.png 301
+/feed /feed.xml 301
+/feed/ /feed.xml 301
+/rss /feed.xml 301
+/rss.xml /feed.xml 301
