@@ -20,8 +20,8 @@
     "ai.frontierbuilder/radar": {
       "auth": "none",
       "readOnly": true,
-      "tools": ["check_tool", "search_radar", "list_categories"],
-      "note": "Advisory. The live tools/list is authoritative; all three tools are annotated readOnlyHint: true, destructiveHint: false, idempotentHint: true."
+      "tools": ["check_tool", "search_radar", "list_categories", "check_mcp_server"],
+      "note": "Advisory. The live tools/list is authoritative; all four tools are annotated readOnlyHint: true, destructiveHint: false, idempotentHint: true."
     }
   }
 }
