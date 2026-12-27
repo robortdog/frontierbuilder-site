@@ -2,9 +2,10 @@
 // Validate data/deadlines.json and regenerate the static page deadlines/index.html from it.
 //   node scripts/build-deadlines.mjs          validate + write deadlines/index.html
 //   node scripts/build-deadlines.mjs --check  validate + fail if deadlines/index.html is out of date
+// Exit code 0 = ok, 1 = problems (listed on stderr).
+// Option:
 //   --as-of=YYYY-MM-DD  count "in N days" / "next 30 days" from this day instead of data.updated
 //                       (the daily refresh passes today). --check reuses the day the page was built for.
-// Exit code 0 = ok, 1 = problems (listed on stderr).
 //
 // Data rules: only dated, announced changes to AI agent tools, MCP servers, model APIs and agent
 // platforms (shutdowns, deprecations, auth/key changes, pricing changes, API/endpoint and model
