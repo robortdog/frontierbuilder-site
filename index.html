@@ -3,29 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Frontier Builder</title>
-  <meta name="description" content="Hands-on AI Agent field tests, pain-point radar, and micro-tools you can actually use.">
+  <title>Frontier Builder: independent risk data for AI agent tools</title>
+  <meta name="description" content="Check any MCP server&#39;s auth, write tools and recent changes before your agent calls it. Agents can query it directly over MCP.">
   <meta name="theme-color" content="#07090E">
   <link rel="canonical" href="https://frontierbuilder.ai/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Frontier Builder">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
   <link rel="ai-catalog" href="/.well-known/ai-catalog.json" type="application/ai-catalog+json">
   <meta property="og:site_name" content="Frontier Builder">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Frontier Builder">
-  <meta property="og:description" content="Hands-on AI Agent field tests, pain-point radar, and micro-tools you can actually use.">
+  <meta property="og:title" content="Frontier Builder: independent risk data for AI agent tools">
+  <meta property="og:description" content="Check any MCP server&#39;s auth, write tools and recent changes before your agent calls it. Agents can query it directly over MCP.">
   <meta property="og:url" content="https://frontierbuilder.ai/">
   <meta property="og:image" content="https://frontierbuilder.ai/og-image.png">
   <meta property="og:image:width" content="1600">
   <meta property="og:image:height" content="900">
-  <meta property="og:image:alt" content="Frontier Builder: hands-on AI agent field tests, pain-point radar and micro-tools">
+  <meta property="og:image:alt" content="Frontier Builder: independent risk data for AI agent tools and MCP servers">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@fbuilder_ai">
-  <meta name="twitter:creator" content="@fbuilder_ai">
-  <meta name="twitter:title" content="Frontier Builder">
-  <meta name="twitter:description" content="Hands-on AI Agent field tests, pain-point radar, and micro-tools you can actually use.">
+  <meta name="twitter:creator" content="@robortdog">
+  <meta name="twitter:title" content="Frontier Builder: independent risk data for AI agent tools">
+  <meta name="twitter:description" content="Check any MCP server&#39;s auth, write tools and recent changes before your agent calls it. Agents can query it directly over MCP.">
   <meta name="twitter:image" content="https://frontierbuilder.ai/og-image.png">
-  <link rel="stylesheet" href="/styles.css?v=8b7f5790">
+  <link rel="stylesheet" href="/styles.css?v=d4f4678c">
+  <link rel="stylesheet" href="/deadlines/deadlines.css?v=1">
 </head>
 <body>
 <!--email_off-->
@@ -36,12 +38,13 @@
         <span>Frontier Builder</span>
       </a>
       <nav class="nav" aria-label="Sections">
-        <a href="/games/" data-i18n="nav.games">Games</a>
-        <a href="#tools" data-i18n="nav.tools">Tools</a>
-        <a href="#field-tests" data-i18n="nav.tests">Field Tests</a>
-        <a href="#guides" data-i18n="nav.guides">Guides</a>
-        <a href="/weekly/" data-i18n="nav.weekly">Weekly</a>
-        <a href="#radar" data-i18n="nav.radar">Radar</a>
+        <a href="/mcp/servers/">Servers</a>
+        <a href="/deadlines/">Deadlines</a>
+        <a href="#radar">Radar</a>
+        <a href="#tools">Tools</a>
+        <a href="/field-tests/">Field Tests</a>
+        <a href="/weekly/">Weekly</a>
+        <a href="/games/">Games</a>
       </nav>
     </div>
   </header>
@@ -49,10 +52,22 @@
   <main>
     <section class="hero wrap">
       <p class="eyebrow">frontierbuilder.ai</p>
-      <h1>Frontier Builder</h1>
-      <p class="tagline" data-i18n="hero.tagline">Hands-on AI Agent field tests, pain-point radar, and micro-tools you can actually use.</p>
+      <h1>Independent risk data for AI agent tools.</h1>
+      <p class="tagline">Check any MCP server's auth, write tools and recent changes before your agent calls it. Agents can query it directly over MCP.</p>
+      <div class="install">
+        <code id="install-cmd">claude mcp add --transport http frontierbuilder https://mcp.frontierbuilder.ai/mcp</code>
+        <button type="button" class="btn btn-primary btn-sm" data-copy-target="install-cmd" data-i18n="common.copy" aria-label="Copy install command">Copy</button>
+      </div>
+      <form class="lookup" id="server-lookup" action="/mcp/servers/" method="get" role="search">
+        <label for="server-search">Check an MCP server</label>
+        <div class="lookup-row">
+          <input class="search" id="server-search" type="search" autocomplete="off" spellcheck="false" placeholder="Name, domain or URL, e.g. github or mcp.example.com" aria-describedby="server-status" aria-controls="server-results">
+        </div>
+        <p class="lookup-status" id="server-status" aria-live="polite"></p>
+        <ul class="lookup-results" id="server-results"></ul>
+      </form>
       <div class="cta">
-        <a class="btn btn-primary" id="submit-link" href="#" target="_blank" rel="noopener" data-i18n="hero.submit">Submit Tool / Pain Point</a>
+        <a class="btn btn-ghost" id="submit-link" href="#" target="_blank" rel="noopener" data-i18n="hero.submit">Submit Tool / Pain Point</a>
         <button class="btn btn-ghost" id="waitlist-toggle" type="button" aria-expanded="false" aria-controls="waitlist-form" data-i18n="hero.waitlist">Join Pro Waitlist</button>
       </div>
       <form class="waitlist" id="waitlist-form" hidden novalidate>
@@ -63,27 +78,101 @@
       </form>
     </section>
 
-    <section class="section wrap" id="games" aria-labelledby="games-h">
+    <section class="section wrap" id="deadlines" aria-labelledby="deadlines-h">
       <div class="section-head">
-        <h2 id="games-h" data-i18n="games.title">Game Lab</h2>
-        <p data-i18n="games.desc">Games built by AI agents, playable in your browser, each with an honest build log: time spent, versions, and what did not work.</p>
+        <h2 id="deadlines-h">Upcoming deadlines</h2>
+        <p>Dated, officially announced changes to AI agent tools, MCP servers and model APIs: shutdowns, model retirements, auth and pricing changes. Each one links the vendor's own page.</p>
       </div>
-      <div class="grid">
-        <article class="card card-link">
-          <a class="card-cover" href="/games/001-singapore-midnight-rain/" tabindex="-1" aria-hidden="true"><img src="/games/001-singapore-midnight-rain/images/cover.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
-          <p class="label"><span data-i18n="games.label">Game Lab #001</span> · 2026-12-27</p>
-          <h3><a href="/games/001-singapore-midnight-rain/" data-i18n="games.g1.title">Singapore Midnight Rain: a Browser Racer Built by an AI Agent in 6 Versions</a></h3>
-          <p data-i18n="games.g1.desc">Built by an OpenAI Codex agent: about 5h14m wall clock, about 49 min of active build and test, 21 CC0 assets. Desktop and keyboard only.</p>
-          <a class="more" href="/games/001-singapore-midnight-rain/" data-i18n="games.play">Play →</a>
-        </article>
-      </div>
-      <p class="section-more"><a href="/games/" data-i18n="games.all">All games →</a></p>
+      <!-- deadlines:start (generated by scripts/build-deadlines.mjs) -->
+      <ol class="radar-list dl-list">
+        <li class="radar-item dl-item dl-soon" data-date="2026-12-30">
+          <div>
+            <p class="dl-date"><time datetime="2026-12-30">December 30, 2026</time> <span class="dl-when">in 3 days</span></p>
+            <h3><a href="/deadlines/#github-copilot-code-review-org-billing">GitHub Copilot code review</a></h3>
+            <div class="radar-meta"><span class="pill cat">Pricing change</span><span class="pill">GitHub</span></div>
+          </div>
+          <div>
+            <p class="label">What changes</p>
+            <p class="dl-text">For Copilot Business and Enterprise, Copilot code reviews by members with a paid license are billed to the organization starting December 30, 2026, unless a billing choice is already saved; organization billing requires AI Credits paid usage.</p>
+          </div>
+          <div>
+            <p class="label">Impact on agents</p>
+            <p class="dl-text">Agent-triggered code reviews start drawing on organization spend instead of each member's entitlement; select &quot;Member&quot; in the Copilot policy settings before the date to keep the old behavior.</p>
+            <p class="price">Source: <a href="https://blog.github.com/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/" target="_blank" rel="noopener">blog.github.com</a></p>
+          </div>
+        </li>
+        <li class="radar-item dl-item dl-soon" data-date="2026-12-31">
+          <div>
+            <p class="dl-date"><time datetime="2026-12-31">December 31, 2026</time> <span class="dl-when">in 4 days</span></p>
+            <h3><a href="/deadlines/#mistral-codestral-2508-retirement">Codestral 25.08 (codestral-2508, codestral-latest)</a></h3>
+            <div class="radar-meta"><span class="pill cat">Model retirement</span><span class="pill">Mistral</span></div>
+          </div>
+          <div>
+            <p class="label">What changes</p>
+            <p class="dl-text">Codestral 25.08, including the codestral-latest alias, is retired on Dec 31, 2026 (deprecated Nov 30, 2026); the table lists no alternative.</p>
+          </div>
+          <div>
+            <p class="label">Impact on agents</p>
+            <p class="dl-text">Coding agents and autocomplete setups that call codestral-2508 or codestral-latest stop working; there is no named drop-in replacement to switch to.</p>
+            <p class="price">Source: <a href="https://docs.mistral.ai/models" target="_blank" rel="noopener">docs.mistral.ai</a></p>
+          </div>
+        </li>
+        <li class="radar-item dl-item dl-soon" data-date="2027-01-06">
+          <div>
+            <p class="dl-date"><time datetime="2027-01-06">January 6, 2027</time> <span class="dl-when">in 10 days</span></p>
+            <h3><a href="/deadlines/#openai-tts-models-shutdown">OpenAI TTS models (tts-1, tts-1-hd, gpt-4o-mini-tts)</a></h3>
+            <div class="radar-meta"><span class="pill cat">Model retirement</span><span class="pill">OpenAI</span></div>
+          </div>
+          <div>
+            <p class="label">What changes</p>
+            <p class="dl-text">tts-1, tts-1-hd and gpt-4o-mini-tts (including the 2025-03-20 and 2025-12-15 snapshots) shut down on Jan 6, 2027; recommended replacement is gpt-realtime-2.1-mini, which the page says can't run on /v1/audio/speech.</p>
+          </div>
+          <div>
+            <p class="label">Impact on agents</p>
+            <p class="dl-text">Voice agents calling /v1/audio/speech with these models break, and the replacement needs a move to the Realtime API, not just a model-name swap.</p>
+            <p class="price">Source: <a href="https://developers.openai.com/api/docs/deprecations#2026-10-01-text-to-speech-models" target="_blank" rel="noopener">developers.openai.com</a></p>
+          </div>
+        </li>
+        <li class="radar-item dl-item dl-soon" data-date="2027-01-08">
+          <div>
+            <p class="dl-date"><time datetime="2027-01-08">January 8, 2027</time> <span class="dl-when">in 12 days</span></p>
+            <h3><a href="/deadlines/#bedrock-claude-opus-4-1-eol">Claude Opus 4.1 on Amazon Bedrock (anthropic.claude-opus-4-1-20250805-v1:0)</a></h3>
+            <div class="radar-meta"><span class="pill cat">Model retirement</span><span class="pill">Amazon Web Services</span></div>
+          </div>
+          <div>
+            <p class="label">What changes</p>
+            <p class="dl-text">Amazon Bedrock lists an EOL date of January 8, 2027 for Claude Opus 4.1 (us-east-1, us-east-2, us-west-2); AWS says to migrate to an Active model.</p>
+          </div>
+          <div>
+            <p class="label">Impact on agents</p>
+            <p class="dl-text">Agents invoking this Bedrock model ID fail after EOL; update the model ID and re-test prompts and tool use on the newer Claude model.</p>
+            <p class="price">Source: <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html" target="_blank" rel="noopener">docs.aws.amazon.com</a></p>
+          </div>
+        </li>
+        <li class="radar-item dl-item dl-soon" data-date="2027-01-11">
+          <div>
+            <p class="dl-date"><time datetime="2027-01-11">January 11, 2027</time> <span class="dl-when">in 15 days</span></p>
+            <h3><a href="/deadlines/#openai-eu-residency-fast-priority-tier">OpenAI EU data residency with service_tier fast or priority (GPT-5.2, GPT-5.4, GPT-5.4 mini)</a></h3>
+            <div class="radar-meta"><span class="pill cat">Deprecation</span><span class="pill">OpenAI</span></div>
+          </div>
+          <div>
+            <p class="label">What changes</p>
+            <p class="dl-text">GPT-5.2, GPT-5.4 and GPT-5.4 mini with EU data residency and service_tier fast or priority shut down on Jan 11, 2027; use service_tier default on those models, or the GPT-6.2 family.</p>
+          </div>
+          <div>
+            <p class="label">Impact on agents</p>
+            <p class="dl-text">EU-resident agents that request fast or priority processing on these models must change service_tier or model, or the requests fail.</p>
+            <p class="price">Source: <a href="https://developers.openai.com/api/docs/deprecations#feature-and-endpoint-deprecations" target="_blank" rel="noopener">developers.openai.com</a></p>
+          </div>
+        </li>
+      </ol>
+      <!-- deadlines:end -->
+      <p class="section-more"><a href="/deadlines/">Full deadline calendar →</a> · <a href="/data/deadlines.json">JSON</a></p>
     </section>
-
-    <section class="section wrap" id="tools" aria-labelledby="tools-h">
+    <section class="section wrap" id="drift" aria-labelledby="drift-h">
       <div class="section-head">
-        <h2 id="tools-h" data-i18n="tools.title">Tools</h2>
-        <p data-i18n="tools.desc">Micro-tools built from real pain points. Free, small, and ready to use.</p>
+        <h2 id="drift-h">MCP Drift Radar</h2>
+        <p>Every day at 02:00 UTC we re-scan the same remote MCP servers read-only and diff their tool lists: tools added or removed, new write/delete-type tools, version changes. Each server's latest facts are on its own page.</p>
       </div>
       <div class="grid">
         <article class="card">
@@ -98,40 +187,33 @@
           </div>
         </article>
         <article class="card">
-          <a class="card-cover" href="/tools/agent-license/" tabindex="-1" aria-hidden="true"><img src="/tools/agent-license/og.png" alt="" width="1200" height="675" loading="lazy" decoding="async"></a>
-          <p class="label"><span>Tool #002</span> · <span data-i18n="tools.t3.files">Claude Code + Codex logs → PNG card</span></p>
-          <h3><a href="/tools/agent-license/" data-i18n="tools.t3.name">2026 Agent Driver's License</a></h3>
-          <p class="label" data-i18n="common.painPoint">Pain point</p>
-          <p data-i18n="tools.t3.pain">You spent the year with coding agents and have no idea how much: sessions, tokens, peak hour, favorite tools. Runs in your browser; nothing is uploaded.</p>
+          <p class="label"><span>Data</span> · <span>one page per server</span></p>
+          <h3><a href="/mcp/servers/">MCP servers: scan facts</a></h3>
+          <p>Last scan, auth seen, tool count, write- and delete-type tools, suspicious-text rule hits and recent tool changes for every server we scan. Facts only, no scores.</p>
           <div class="card-actions">
-            <a class="btn btn-primary btn-sm" href="/tools/agent-license/" data-i18n="tools.t1.open">Open tool</a>
-            <a class="btn btn-ghost btn-sm" href="https://github.com/robortdog/frontierbuilder-site/blob/main/tools/agent-license/parser.js">Parser source</a>
-          </div>
-        </article>
-        <article class="card">
-          <a class="card-cover" href="/tools/agent-harness-starter/" tabindex="-1" aria-hidden="true"><img src="/field-tests/002-agent-harness-verifier/images/cover.png" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
-          <p class="label"><span>Tool #001</span> · <span data-i18n="tools.t1.files">GOAL.md · rules · receipt.md</span></p>
-          <h3><a href="/tools/agent-harness-starter/" data-i18n="tools.t1.name">Agent Harness &amp; Verifier Starter</a></h3>
-          <p class="label" data-i18n="common.painPoint">Pain point</p>
-          <p data-i18n="tools.t1.pain">Coding agents quietly loosen tests, edit out-of-scope files, or report “all green” when business logic silently breaks.</p>
-          <div class="card-actions">
-            <a class="btn btn-primary btn-sm" href="/tools/agent-harness-starter/" data-i18n="tools.t1.open">Open tool</a>
-            <a class="btn btn-ghost btn-sm" href="/field-tests/002-agent-harness-verifier/" data-i18n="tests.a2.no">Field Test #002</a>
-          </div>
-        </article>
-        <article class="card">
-          <span class="badge" data-i18n="common.example">Example</span>
-          <h3 data-i18n="tools.t2.name">Agent Cost Meter</h3>
-          <p class="label" data-i18n="common.painPoint">Pain point</p>
-          <p data-i18n="tools.t2.pain">Multi-step agent runs burn tokens with no per-task cost visibility.</p>
-          <div class="card-actions">
-            <a class="btn btn-primary btn-sm" href="#" aria-disabled="true" data-i18n="common.demo">Live Demo</a>
-            <a class="btn btn-ghost btn-sm" href="#" aria-disabled="true">GitHub</a>
+            <a class="btn btn-primary btn-sm" href="/mcp/servers/">Browse servers</a>
+            <a class="btn btn-ghost btn-sm" href="/mcp/servers/#method">Method</a>
           </div>
         </article>
       </div>
     </section>
-
+    <section class="section wrap" id="radar" aria-labelledby="radar-h">
+      <div class="section-head">
+        <h2 id="radar-h" data-i18n="radar.title">Pain-Point Radar</h2>
+        <p data-i18n="radar.desc">Reported pitfalls of AI tools, each with a source you can open, and a workaround.</p>
+      </div>
+      <div class="radar-controls">
+        <div class="chips" id="radar-chips" role="group" aria-label="Category filter"></div>
+        <input class="search" id="radar-search" type="search" placeholder="Search…" data-i18n-placeholder="radar.search" aria-label="Search radar">
+      </div>
+      <p class="radar-status" id="radar-status" aria-live="polite"></p>
+      <ul class="radar-list" id="radar-list"></ul>
+      <div class="radar-watch" id="radar-watch" hidden>
+        <h3 class="radar-watch-h" data-i18n="radar.watchTitle">Watchlist - new, unverified</h3>
+        <p class="radar-watch-desc" data-i18n="radar.watchDesc">New AI tools we are watching. No user reports yet: the text below is what each tool says it does, not a finding.</p>
+        <ul class="radar-list" id="radar-watch-list"></ul>
+      </div>
+    </section>
     <section class="section wrap" id="field-tests" aria-labelledby="tests-h">
       <div class="section-head">
         <h2 id="tests-h" data-i18n="tests.title">Field Tests</h2>
@@ -174,24 +256,6 @@
       </div>
       <p class="section-more"><a href="/field-tests/" data-i18n="tests.all">All field tests →</a></p>
     </section>
-
-    <section class="section wrap" id="guides" aria-labelledby="guides-h">
-      <div class="section-head">
-        <h2 id="guides-h" data-i18n="guides.title">Guides</h2>
-        <p data-i18n="guides.desc">Essays and how-tos on building agents that act, distilled from our field tests.</p>
-      </div>
-      <div class="grid">
-        <article class="card card-link">
-          <a class="card-cover" href="/guides/agent-guardrails/" tabindex="-1" aria-hidden="true"><img src="/guides/agent-guardrails/images/cover.png" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
-          <p class="label"><span data-i18n="guides.label">Guide</span> · 2026-12-20</p>
-          <h3><a href="/guides/agent-guardrails/" data-i18n="guides.g1.title">Stop Guarding Agents with Prompts: Four Safety Valves for Agents That Act</a></h3>
-          <p data-i18n="guides.g1.desc">Tool exit codes, red lines in code and the database, fail-closed checks, and three gates before dangerous actions. Plus a six-question checklist.</p>
-          <a class="more" href="/guides/agent-guardrails/" data-i18n="common.read">Read →</a>
-        </article>
-      </div>
-      <p class="section-more"><a href="/guides/" data-i18n="guides.all">All guides →</a></p>
-    </section>
-
     <section class="section wrap" id="weekly" aria-labelledby="weekly-h">
       <div class="section-head">
         <h2 id="weekly-h" data-i18n="weekly.title">AI Product Weekly</h2>
@@ -208,23 +272,77 @@
       </div>
       <p class="section-more"><a href="/weekly/" data-i18n="weekly.all">All issues →</a></p>
     </section>
-
-    <section class="section wrap" id="radar" aria-labelledby="radar-h">
+    <section class="section wrap" id="tools" aria-labelledby="tools-h">
       <div class="section-head">
-        <h2 id="radar-h" data-i18n="radar.title">Pain-Point Radar</h2>
-        <p data-i18n="radar.desc">Reported pitfalls of AI tools, each with a source you can open, and a workaround.</p>
+        <h2 id="tools-h" data-i18n="tools.title">Tools</h2>
+        <p data-i18n="tools.desc">Micro-tools built from real pain points. Free, small, and ready to use.</p>
       </div>
-      <div class="radar-controls">
-        <div class="chips" id="radar-chips" role="group" aria-label="Category filter"></div>
-        <input class="search" id="radar-search" type="search" placeholder="Search…" data-i18n-placeholder="radar.search" aria-label="Search radar">
+      <div class="grid">
+        <article class="card">
+          <a class="card-cover" href="/tools/agent-license/" tabindex="-1" aria-hidden="true"><img src="/tools/agent-license/og.png" alt="" width="1200" height="675" loading="lazy" decoding="async"></a>
+          <p class="label"><span>Tool #002</span> · <span data-i18n="tools.t3.files">Claude Code + Codex logs → PNG card</span></p>
+          <h3><a href="/tools/agent-license/" data-i18n="tools.t3.name">2026 Agent Driver's License</a></h3>
+          <p class="label" data-i18n="common.painPoint">Pain point</p>
+          <p data-i18n="tools.t3.pain">You spent the year with coding agents and have no idea how much: sessions, tokens, peak hour, favorite tools. Runs in your browser; nothing is uploaded.</p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="/tools/agent-license/" data-i18n="tools.t1.open">Open tool</a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/robortdog/frontierbuilder-site/blob/main/tools/agent-license/parser.js">Parser source</a>
+          </div>
+        </article>
+        <article class="card">
+          <a class="card-cover" href="/tools/agent-harness-starter/" tabindex="-1" aria-hidden="true"><img src="/field-tests/002-agent-harness-verifier/images/cover.png" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
+          <p class="label"><span>Tool #001</span> · <span data-i18n="tools.t1.files">GOAL.md · rules · receipt.md</span></p>
+          <h3><a href="/tools/agent-harness-starter/" data-i18n="tools.t1.name">Agent Harness &amp; Verifier Starter</a></h3>
+          <p class="label" data-i18n="common.painPoint">Pain point</p>
+          <p data-i18n="tools.t1.pain">Coding agents quietly loosen tests, edit out-of-scope files, or report “all green” when business logic silently breaks.</p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="/tools/agent-harness-starter/" data-i18n="tools.t1.open">Open tool</a>
+            <a class="btn btn-ghost btn-sm" href="/field-tests/002-agent-harness-verifier/" data-i18n="tests.a2.no">Field Test #002</a>
+          </div>
+        </article>
+        <article class="card">
+          <span class="badge" data-i18n="common.example">Example</span>
+          <h3 data-i18n="tools.t2.name">Agent Cost Meter</h3>
+          <p class="label" data-i18n="common.painPoint">Pain point</p>
+          <p data-i18n="tools.t2.pain">Multi-step agent runs burn tokens with no per-task cost visibility.</p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="#" aria-disabled="true" data-i18n="common.demo">Live Demo</a>
+            <a class="btn btn-ghost btn-sm" href="#" aria-disabled="true">GitHub</a>
+          </div>
+        </article>
       </div>
-      <p class="radar-status" id="radar-status" aria-live="polite"></p>
-      <ul class="radar-list" id="radar-list"></ul>
-      <div class="radar-watch" id="radar-watch" hidden>
-        <h3 class="radar-watch-h" data-i18n="radar.watchTitle">Watchlist - new, unverified</h3>
-        <p class="radar-watch-desc" data-i18n="radar.watchDesc">New AI tools we are watching. No user reports yet: the text below is what each tool says it does, not a finding.</p>
-        <ul class="radar-list" id="radar-watch-list"></ul>
+    </section>
+    <section class="section wrap" id="guides" aria-labelledby="guides-h">
+      <div class="section-head">
+        <h2 id="guides-h" data-i18n="guides.title">Guides</h2>
+        <p data-i18n="guides.desc">Essays and how-tos on building agents that act, distilled from our field tests.</p>
       </div>
+      <div class="grid">
+        <article class="card card-link">
+          <a class="card-cover" href="/guides/agent-guardrails/" tabindex="-1" aria-hidden="true"><img src="/guides/agent-guardrails/images/cover.png" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
+          <p class="label"><span data-i18n="guides.label">Guide</span> · 2026-12-20</p>
+          <h3><a href="/guides/agent-guardrails/" data-i18n="guides.g1.title">Stop Guarding Agents with Prompts: Four Safety Valves for Agents That Act</a></h3>
+          <p data-i18n="guides.g1.desc">Tool exit codes, red lines in code and the database, fail-closed checks, and three gates before dangerous actions. Plus a six-question checklist.</p>
+          <a class="more" href="/guides/agent-guardrails/" data-i18n="common.read">Read →</a>
+        </article>
+      </div>
+      <p class="section-more"><a href="/guides/" data-i18n="guides.all">All guides →</a></p>
+    </section>
+    <section class="section wrap" id="games" aria-labelledby="games-h">
+      <div class="section-head">
+        <h2 id="games-h" data-i18n="games.title">Game Lab</h2>
+        <p data-i18n="games.desc">Games built by AI agents, playable in your browser, each with an honest build log: time spent, versions, and what did not work.</p>
+      </div>
+      <div class="grid">
+        <article class="card card-link">
+          <a class="card-cover" href="/games/001-singapore-midnight-rain/" tabindex="-1" aria-hidden="true"><img src="/games/001-singapore-midnight-rain/images/cover.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
+          <p class="label"><span data-i18n="games.label">Game Lab #001</span> · 2026-12-27</p>
+          <h3><a href="/games/001-singapore-midnight-rain/" data-i18n="games.g1.title">Singapore Midnight Rain: a Browser Racer Built by an AI Agent in 6 Versions</a></h3>
+          <p data-i18n="games.g1.desc">Built by an OpenAI Codex agent: about 5h14m wall clock, about 49 min of active build and test, 21 CC0 assets. Desktop and keyboard only.</p>
+          <a class="more" href="/games/001-singapore-midnight-rain/" data-i18n="games.play">Play →</a>
+        </article>
+      </div>
+      <p class="section-more"><a href="/games/" data-i18n="games.all">All games →</a></p>
     </section>
   </main>
 
@@ -238,13 +356,16 @@
         <li><a href="https://frontierbuilder.ai">frontierbuilder.ai</a></li>
         <li><a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a></li>
         <li><a href="/llms.txt">/llms.txt</a></li>
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="https://x.com/robortdog" target="_blank" rel="noopener">X @robortdog</a></li>
         <li><a href="https://x.com/fbuilder_ai" target="_blank" rel="noopener">X @fbuilder_ai</a></li>
         <li><a href="/data/radar.json">/data/radar.json</a></li>
       </ul>
     </div>
   </footer>
 
-  <script src="/app.js?v=8b7f5790" defer></script>
+  <script src="/app.js?v=d4f4678c" defer></script>
+  <script src="/deadlines/deadlines.js?v=1" defer></script>
 <!--/email_off-->
 </body>
 </html>

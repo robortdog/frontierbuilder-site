@@ -20,7 +20,7 @@ export const SITE = "https://frontierbuilder.ai";
 export const BASE_PATH = "/mcp/servers/";
 export const MCP_ENDPOINT = "https://mcp.frontierbuilder.ai/mcp";
 export const METHOD_PATH = `${BASE_PATH}#method`;
-const CSS_VERSION = "8b7f5790";
+const CSS_VERSION = "d4f4678c";
 
 export const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -104,6 +104,7 @@ function layout({ title, description, path, noindex, body }) {
 ${noindex ? '  <meta name="robots" content="noindex">\n' : ""}  <meta name="theme-color" content="#07090E">
   <link rel="canonical" href="${SITE}${path}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Frontier Builder">
   <meta property="og:site_name" content="Frontier Builder">
   <meta property="og:type" content="website">
   <meta property="og:title" content="${esc(title)}">
@@ -121,12 +122,13 @@ ${noindex ? '  <meta name="robots" content="noindex">\n' : ""}  <meta name="them
         <span>Frontier Builder</span>
       </a>
       <nav class="nav nav-sub" aria-label="Sections">
-        <a href="/games/" data-i18n="nav.games">Games</a>
-        <a href="/#tools" data-i18n="nav.tools">Tools</a>
-        <a href="/field-tests/" data-i18n="nav.tests">Field Tests</a>
-        <a href="/guides/" data-i18n="nav.guides">Guides</a>
-        <a href="/weekly/" data-i18n="nav.weekly">Weekly</a>
-        <a href="/#radar" data-i18n="nav.radar">Radar</a>
+        <a href="/mcp/servers/">Servers</a>
+        <a href="/deadlines/">Deadlines</a>
+        <a href="/#radar">Radar</a>
+        <a href="/#tools">Tools</a>
+        <a href="/field-tests/">Field Tests</a>
+        <a href="/weekly/">Weekly</a>
+        <a href="/games/">Games</a>
       </nav>
     </div>
   </header>
@@ -146,6 +148,8 @@ ${body}
         <li><a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a></li>
         <li><a href="/feed.xml">RSS</a></li>
         <li><a href="/llms.txt">/llms.txt</a></li>
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="https://x.com/robortdog" target="_blank" rel="noopener">X @robortdog</a></li>
         <li><a href="https://x.com/fbuilder_ai" target="_blank" rel="noopener">X @fbuilder_ai</a></li>
       </ul>
     </div>

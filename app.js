@@ -9,7 +9,8 @@
     SUBMIT_URL: 'https://github.com/robortdog/frontierbuilder-site/issues/new?template=submit-tool.yml',
     EMAIL: 'hi@frontierbuilder.ai',
     WAITLIST_SUBJECT: 'Frontier Builder Pro Waitlist',
-    RADAR_URL: '/data/radar.json'
+    RADAR_URL: '/data/radar.json',
+    SERVERS_URL: '/mcp/servers/'
   };
 
   // ---------------------------------------------------------------------------
@@ -17,13 +18,6 @@
   // ---------------------------------------------------------------------------
   var I18N = {
     en: {
-      'nav.tools': 'Tools',
-      'nav.tests': 'Field Tests',
-      'nav.guides': 'Guides',
-      'nav.weekly': 'Weekly',
-      'nav.games': 'Games',
-      'nav.radar': 'Radar',
-      'hero.tagline': 'Hands-on AI Agent field tests, pain-point radar, and micro-tools you can actually use.',
       'hero.submit': 'Submit Tool / Pain Point',
       'hero.waitlist': 'Join Pro Waitlist',
       'waitlist.label': 'Email',
@@ -141,6 +135,12 @@
       'radar.source': 'Source',
       'radar.evidence': 'evidence',
       'radar.example': 'example',
+      'lookup.loading': 'Loading the server index…',
+      'lookup.error': 'Could not load the server index. Open /mcp/servers/ to browse it.',
+      'lookup.hint': '{total} scanned servers. Type a name, domain or URL.',
+      'lookup.count': '{n} of {total} servers match. Showing the first {shown}.',
+      'lookup.countAll': '{n} of {total} servers match.',
+      'lookup.empty': 'No scanned server matches. Not listed is not a signal either way: browse /mcp/servers/ or ask for it to be added.',
       'footer.note': 'Independent, hands-on, no sponsored rankings.'
     }
   };
@@ -372,6 +372,106 @@
   }
 
   // ---------------------------------------------------------------------------
+  // MCP server lookup: filters the static /mcp/servers/ index table client-side.
+  // The index is fetched once, on first focus or input. No backend.
+  // ---------------------------------------------------------------------------
+  var lookup = { rows: null, state: 'idle', max: 8 };
+
+  function cellText(td) { return td ? td.textContent.trim() : ''; }
+
+  function parseServerIndex(html) {
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    var rows = [];
+    doc.querySelectorAll('.md-panel table tbody tr').forEach(function (tr) {
+      var td = tr.querySelectorAll('td');
+      var a = td[0] && td[0].querySelector('a');
+      var href = a && a.getAttribute('href');
+      if (!href || href.indexOf('/mcp/servers/') !== 0) return;
+      var url = td[0].querySelector('code');
+      var row = {
+        href: href, name: cellText(a), url: url ? cellText(url) : '',
+        scanned: cellText(td[1]), result: cellText(td[2]), auth: cellText(td[3]),
+        tools: cellText(td[4]), write: cellText(td[5])
+      };
+      row.hay = (row.name + ' ' + row.url + ' ' + href).toLowerCase();
+      rows.push(row);
+    });
+    return rows;
+  }
+
+  function serverFacts(r) {
+    var parts = ['auth seen: ' + (r.auth || '\u2014')];
+    if (r.tools && r.tools !== '\u2014') {
+      parts.push(r.tools + ' tools');
+      var m = /^(\d+) \((\d+)\)$/.exec(r.write);
+      parts.push(m ? m[1] + ' write-type (' + m[2] + ' delete-type)' : 'write-type: ' + r.write);
+    } else {
+      parts.push(r.result || 'tools not seen');
+    }
+    parts.push('scanned ' + r.scanned);
+    return parts.join(' \u00b7 ');
+  }
+
+  function renderLookup() {
+    var input = document.getElementById('server-search');
+    var list = document.getElementById('server-results');
+    var status = document.getElementById('server-status');
+    if (!input || !list) return;
+    list.textContent = '';
+    if (lookup.state === 'loading') { status.textContent = t('lookup.loading'); return; }
+    if (lookup.state === 'error') { status.textContent = t('lookup.error'); return; }
+    if (lookup.state !== 'ready') return;
+    var total = lookup.rows.length;
+    var words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    if (!words.length) { status.textContent = t('lookup.hint').replace('{total}', total); return; }
+    var hits = lookup.rows.filter(function (r) {
+      return words.every(function (w) { return r.hay.indexOf(w) !== -1; });
+    });
+    if (!hits.length) { status.textContent = t('lookup.empty'); return; }
+    hits.slice(0, lookup.max).forEach(function (r) {
+      list.appendChild(el('li', null, [el('a', { href: r.href }, [
+        el('span', { 'class': 'lk-name', text: r.name }),
+        el('span', { 'class': 'lk-url', text: r.url }),
+        el('span', { 'class': 'lk-facts', text: serverFacts(r) })
+      ])]));
+    });
+    status.textContent = (hits.length > lookup.max ? t('lookup.count').replace('{shown}', lookup.max) : t('lookup.countAll'))
+      .replace('{n}', hits.length).replace('{total}', total);
+  }
+
+  function loadServerIndex() {
+    if (lookup.state !== 'idle') return;
+    lookup.state = 'loading';
+    renderLookup();
+    fetch(CONFIG.SERVERS_URL, { headers: { 'Accept': 'text/html' } })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+      .then(function (html) {
+        lookup.rows = parseServerIndex(html);
+        if (!lookup.rows.length) throw new Error('no rows in server index');
+        lookup.state = 'ready';
+        renderLookup();
+      })
+      .catch(function (err) {
+        lookup.state = 'error';
+        renderLookup();
+        if (window.console && console.warn) console.warn('[lookup] load failed:', err && err.message);
+      });
+  }
+
+  function initServerLookup() {
+    var input = document.getElementById('server-search');
+    var form = document.getElementById('server-lookup');
+    if (!input || !form) return;
+    input.addEventListener('focus', loadServerIndex);
+    input.addEventListener('input', function () { loadServerIndex(); renderLookup(); });
+    form.addEventListener('submit', function (e) {
+      var first = document.querySelector('#server-results a');
+      if (first) { e.preventDefault(); window.location.href = first.getAttribute('href'); }
+      else if (lookup.state === 'ready' || lookup.state === 'loading') e.preventDefault();
+    });
+  }
+
+  // ---------------------------------------------------------------------------
   // Copy buttons: <button data-copy-target="id">
   // ---------------------------------------------------------------------------
   function initCopy() {
@@ -404,6 +504,7 @@
   // ---------------------------------------------------------------------------
   initHero();
   initRadar();
+  initServerLookup();
   initCopy();
   applyStrings();
 })();

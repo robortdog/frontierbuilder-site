@@ -68,7 +68,7 @@ a[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
 .hint { flex-basis: 100%; margin: 0; font-size: 13px; color: var(--muted); }
 
 /* Sections */
-.section { padding: 56px 0; border-top: 1px solid var(--line); }
+.section { padding: 56px 0; border-top: 1px solid var(--line); scroll-margin-top: 64px; }
 .section-head { margin-bottom: 28px; }
 .section-head h2 { font-size: 28px; }
 .section-head p { color: var(--muted); margin: 8px 0 0; max-width: 620px; }
@@ -214,6 +214,22 @@ a[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
 .file-panel pre code { font: 13.5px/1.6 var(--mono); color: #D6DEE6; white-space: pre-wrap; overflow-wrap: anywhere; }
 .files-alt { margin-top: 16px; }
 
+/* Home: install line + MCP server lookup */
+.install { display: flex; align-items: center; gap: 10px; max-width: 760px; margin: 0 0 28px; background: #0B0F18; border: 1px solid var(--line); border-radius: 12px; padding: 10px 10px 10px 16px; }
+.install code { flex: 1 1 auto; min-width: 0; font: 13.5px/1.5 var(--mono); color: #D6DEE6; overflow-x: auto; white-space: nowrap; scrollbar-width: thin; }
+.install .btn { flex-shrink: 0; }
+.lookup { max-width: 760px; margin: 0 0 32px; }
+.lookup label { display: block; font-weight: 700; margin: 0 0 8px; }
+.lookup-row { display: flex; gap: 10px; }
+.lookup .search { flex: 1 1 auto; font-size: 15px; padding: 11px 14px; }
+.lookup-status { color: var(--muted); font-size: 13px; margin: 8px 0 0; min-height: 1em; }
+.lookup-results { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.lookup-results li a { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; color: var(--text); }
+.lookup-results li a:hover, .lookup-results li a:focus-visible { border-color: var(--accent); text-decoration: none; }
+.lookup-results .lk-name { font-weight: 600; }
+.lookup-results .lk-url { display: block; font: 12px var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+.lookup-results .lk-facts { display: block; font-size: 13px; color: #C7CFDC; margin-top: 2px; }
+
 /* Footer */
 .footer { border-top: 1px solid var(--line); padding: 36px 0 48px; margin-top: 24px; }
 .footer-inner { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
@@ -221,21 +237,22 @@ a[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
 
 /* Mobile */
 @media (max-width: 760px) {
-  .nav { display: none; }
+  .topbar-inner { flex-wrap: wrap; height: auto; padding: 10px 0; row-gap: 6px; column-gap: 16px; }
+  .nav, .nav-sub { display: flex; flex-wrap: wrap; width: 100%; margin-left: 0; gap: 4px 14px; overflow: visible; }
   .hero { padding: 56px 0 48px; }
   .cta .btn { flex: 1 1 100%; }
   .grid { grid-template-columns: 1fr; }
   .radar-item { grid-template-columns: 1fr; gap: 14px; }
   .search { flex-basis: 100%; }
-  .section { padding: 44px 0; }
-  .nav-sub { display: flex; gap: 12px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
-  .nav-sub::-webkit-scrollbar { display: none; }
-  .nav-sub a { white-space: nowrap; }
+  .install { padding: 8px 8px 8px 12px; }
+  .install code { font-size: 12.5px; }
+  .section { padding: 44px 0; scroll-margin-top: 100px; }
+  .prose h2, .prose h3 { scroll-margin-top: 108px; }
+  .nav a { white-space: nowrap; font-size: 13px; }
   .topbar-inner .logo { flex-shrink: 0; }
   .list-page .card { display: flex; }
   .list-page .card-cover { margin: -24px -24px 6px; border-radius: var(--radius) var(--radius) 0 0; border: 0; border-bottom: 1px solid var(--line); }
   .list-page .card h3 { font-size: 19px; }
-  .nav-sub a { font-size: 13px; }
   .article-wrap { padding-top: 40px; }
   .prose { font-size: 17px; }
   .prose > h2 { font-size: 1.35em; margin-top: 2.2em; }
