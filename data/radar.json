@@ -1,5 +1,62 @@
 [
   {
+    "id": "2026-12-28-codex-cloud-executor-502-workspace",
+    "date": "2026-12-28",
+    "tier": "confirmed",
+    "name": "OpenAI Codex Cloud",
+    "url": "https://developers.openai.com/codex",
+    "source": "GitHub issue openai/codex#71248 (16 comments, 10+ independent reproductions on 2026-12-27)",
+    "source_url": "https://github.com/openai/codex/issues/71248",
+    "evidence": "issue",
+    "category": "coding-agent",
+    "pricing": "Included in ChatGPT plans; usage limits per plan",
+    "pain_points": [
+      "From about 19:15 UTC on 2026-12-27, existing Cloud workspaces lost their executor: even read-only commands failed with HTTP 502 and reopening failed with \"failed to query executor configuration capabilities\"",
+      "The environment status tool kept reporting running, connected and failure=null while no shell command could start",
+      "Some workspaces recovered and then disconnected again; one user reports the filesystem came back reverted to a much earlier state, losing about two days of uncommitted work"
+    ],
+    "workaround": "Commit and push work from Cloud tasks often (or export backups); do not treat the status tool's \"connected\" as proof the shell works, and keep uncommitted work out of long-lived Cloud workspaces.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-28-gemini-api-safety-block-clears-content",
+    "date": "2026-12-28",
+    "tier": "confirmed",
+    "name": "Gemini API (Vertex AI)",
+    "url": "https://cloud.google.com/vertex-ai/generative-ai/docs",
+    "source": "Google Cloud docs: Safety and content filters",
+    "source_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/multimodal/configure-safety-filters",
+    "evidence": "docs",
+    "category": "llm-api",
+    "pricing": "Pay per token",
+    "pain_points": [
+      "If a filter blocks the response, it clears the candidate's content and sets finishReason to SAFETY; the Python sample shows response.text is None",
+      "Filters for CSAM and PII (finish reasons PROHIBITED_CONTENT and SPII) are non-configurable and cannot be turned off",
+      "The page lists different defaults in different sections (OFF for gemini-3.5-flash and later, BLOCK_MEDIUM_AND_ABOVE in the REST section)"
+    ],
+    "workaround": "Check finishReason and safetyRatings before reading the text, handle SAFETY/SPII/PROHIBITED_CONTENT explicitly, and set per-category thresholds yourself instead of relying on the default.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-28-refineicl-2-no-claude-license",
+    "date": "2026-12-28",
+    "tier": "confirmed",
+    "name": "RefineICL-2 (inclusionAI)",
+    "url": "https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2",
+    "source": "Hugging Face repo LICENSE (MIT + NO CLAUDE License, MITNC-1.0)",
+    "source_url": "https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2/blob/main/LICENSE",
+    "evidence": "docs",
+    "category": "ai-research",
+    "pricing": "Free (open weights under MITNC-1.0)",
+    "pain_points": [
+      "The repo is not plain MIT: MITNC-1.0 reserves all rights against Anthropic, its affiliates and systems it operates, naming Claude, Claude Code and ClaudeBot",
+      "Excluded parties may not access, crawl, train on, distill from, evaluate or benchmark on the code, checkpoints or technical report, for any purpose",
+      "Licensees may not provide the work, derivatives, datasets or weights to an excluded party; a breach automatically terminates the license"
+    ],
+    "workaround": "Read the LICENSE before adopting the model and check that no derivative, dataset or eval result is passed to an excluded party; only the integrations/tabarena/ adapter is separately MIT.",
+    "status": "tracked"
+  },
+  {
     "id": "2026-12-27-claude-code-user-agent-email",
     "date": "2026-12-27",
     "tier": "confirmed",
