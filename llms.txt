@@ -1,8 +1,26 @@
 # Frontier Builder
 
-> Frontier Builder (https://frontierbuilder.ai) publishes hands-on AI Agent field tests, a pain-point radar of AI products, and small micro-tools built from those pain points. Content is bilingual (English / 中文). Contact: hi@frontierbuilder.ai, X: [@fbuilder_ai](https://x.com/fbuilder_ai).
+> Frontier Builder (https://frontierbuilder.ai) publishes independent risk data on AI agent tools: a pain-point radar of reported pitfalls of AI tools (each entry links its source), read-only scans of public MCP servers, and hands-on AI agent field tests. Agents can query the radar through a public, read-only MCP server at https://mcp.frontierbuilder.ai/mcp. Content is bilingual (English / 中文). Contact: hi@frontierbuilder.ai, X: [@fbuilder_ai](https://x.com/fbuilder_ai).
 
 Frontier Builder is an independent site. Field tests report real time spent, real cost, and the key pitfall hit while using an AI agent or product. The Pain-Point Radar is a machine-readable JSON list of reported pitfalls of existing AI tools; every entry links the source that shows the pitfall and names the evidence type.
+
+## MCP server (for AI agents)
+
+- [Frontier Builder Radar MCP](https://mcp.frontierbuilder.ai/mcp): public, read-only remote MCP server (Streamable HTTP, no auth) over the same data as radar.json. Use it before recommending or adopting an AI tool.
+  - `check_tool(name)`: look up one AI tool by name (fuzzy match) and get its reported pitfalls, pricing, source, URL, a suggested workaround and a one-line verdict; says clearly when the tool is not tracked yet
+  - `search_radar(query?, category?, limit?)`: search tracked AI tools by keyword and/or category (limit 1-50, default 10); no query returns the newest entries
+  - `list_categories()`: list the valid categories with the number of tracked tools in each
+  - All three tools are annotated read-only and idempotent.
+  - Claude Code: `claude mcp add --transport http frontierbuilder https://mcp.frontierbuilder.ai/mcp`
+  - Official MCP Registry name: `io.github.robortdog/frontierbuilder-radar` ([registry entry](https://registry.modelcontextprotocol.io/v0.1/servers?search=frontierbuilder))
+  - [Source code](https://github.com/robortdog/frontierbuilder-mcp)
+
+## Key pages
+
+- [Pain-Point Radar](https://frontierbuilder.ai/#radar): reported pitfalls of AI tools, with source and evidence type per entry; data in [radar.json](https://frontierbuilder.ai/data/radar.json)
+- [MCP Schema Drift Radar](https://frontierbuilder.ai/tools/mcp-drift/): daily read-only re-scan of 589 public MCP servers showing tools added/removed, breaking parameter changes and new write/delete-type tools
+- [MCP Schema Drift, Week 1](https://frontierbuilder.ai/field-tests/006-mcp-drift-week-1/): write-up of the first week of drift scans (2026-12-19 to 2026-12-26); no recurring weekly report yet, use the drift radar for current changes
+- [Field Tests](https://frontierbuilder.ai/field-tests/): hands-on agent tests tagged with time spent, real cost, and key pitfall ([index.json](https://frontierbuilder.ai/field-tests/index.json))
 
 ## Site
 
@@ -64,16 +82,6 @@ Frontier Builder is an independent site. Field tests report real time spent, rea
   - `status` (string): `new`, `tracked`, `tracking`, `building`, or `shipped`
   - `tier` (string): `confirmed`
   - Watch entries have `id`, `date`, `tier` (`watch`), `name`, `url`, `source`, `source_url`, `category`, `pricing`, `claim` (string: what the tool claims to solve) and `status` (`new`). They have no pain points; treat them as unverified.
-
-## MCP server (for AI agents)
-
-- [Frontier Builder Radar MCP](https://mcp.frontierbuilder.ai/mcp): public, read-only remote MCP server (Streamable HTTP, no auth) over the same radar data. Use it before recommending or adopting an AI tool.
-  - `search_radar(query?, category?, limit?)`: search tracked AI tools by keyword and/or category
-  - `check_tool(name)`: look up one AI tool by name and get reported pitfalls, pricing, source and a verdict
-  - `list_categories()`: list categories with record counts
-  - Claude Code: `claude mcp add --transport http frontierbuilder https://mcp.frontierbuilder.ai/mcp`
-  - Official MCP Registry name: `io.github.robortdog/frontierbuilder-radar`
-  - [Source code](https://github.com/robortdog/frontierbuilder-mcp)
 
 ## Contribute
 
