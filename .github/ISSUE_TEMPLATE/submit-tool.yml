@@ -1,5 +1,5 @@
-name: Submit Tool / Pain Point · 免费投稿
-description: Suggest an AI product for the Pain-Point Radar · 推荐一个 AI 产品进入痛点雷达
+name: Submit Tool / Pain Point
+description: Suggest an AI product for the Pain-Point Radar
 title: "[Radar] "
 labels: ["radar-submission"]
 body:
@@ -7,12 +7,11 @@ body:
     attributes:
       value: |
         Thanks for contributing! Fields map 1:1 to `data/radar.json`.
-        感谢投稿！以下字段与 `data/radar.json` 一一对应。
   - type: dropdown
     id: tier
     attributes:
-      label: Type · 类型 (tier)
-      description: A reported pitfall needs an evidence link. A new tool with no reports yet goes on the watchlist. · 有证据的坑进雷达；还没人报告过坑的新工具进观察名单。
+      label: Type (tier)
+      description: A reported pitfall needs an evidence link. A new tool with no reports yet goes on the watchlist.
       options:
         - confirmed (a reported pitfall, with evidence)
         - watch (a new AI tool, no reports yet)
@@ -21,21 +20,21 @@ body:
   - type: input
     id: name
     attributes:
-      label: Product name · 产品名称 (name)
+      label: Product name (name)
       placeholder: e.g. Example Coding Agent
     validations:
       required: true
   - type: input
     id: url
     attributes:
-      label: Product link · 产品链接 (url)
+      label: Product link (url)
       placeholder: https://
     validations:
       required: true
   - type: dropdown
     id: category
     attributes:
-      label: Category · 分类 (category)
+      label: Category (category)
       options:
         - coding-agent
         - browser-agent
@@ -49,15 +48,15 @@ body:
   - type: input
     id: pricing
     attributes:
-      label: Pricing · 定价 (pricing)
+      label: Pricing (pricing)
       placeholder: e.g. Free tier, Pro $20/mo
     validations:
       required: true
   - type: textarea
     id: pain_points
     attributes:
-      label: Pain points · 痛点 (pain_points)
-      description: For a pitfall. One per line. Be concrete. · 坑：每行一条，越具体越好。
+      label: Pain points (pain_points)
+      description: For a pitfall. One per line. Be concrete.
       placeholder: |
         - Loses context on large repos
         - No per-task cost visibility
@@ -66,30 +65,30 @@ body:
   - type: input
     id: source_url
     attributes:
-      label: Evidence link · 证据链接 (source_url)
-      description: A link that shows the pitfall (GitHub issue, changelog, docs, a public report with numbers or an error). Product Hunt pages don't count. · 能证明这个坑的链接，Product Hunt 页面不算。
+      label: Evidence link (source_url)
+      description: A link that shows the pitfall (GitHub issue, changelog, docs, a public report with numbers or an error). Product Hunt pages don't count.
     validations:
       required: false
   - type: textarea
     id: claim
     attributes:
-      label: Claim · 自称能解决 (claim)
-      description: For a watchlist tool. What does the tool say it solves? Link its own site or launch post. · 观察名单：工具自己说能解决什么，附官网或发布页链接。
+      label: Claim (claim)
+      description: For a watchlist tool. What does the tool say it solves? Link its own site or launch post.
   - type: textarea
     id: workaround
     attributes:
-      label: Workaround · 绕行办法 (workaround)
-      description: Optional. How did you get around it? · 可选：你是怎么绕过去的？
+      label: Workaround (workaround)
+      description: Optional. How did you get around it?
   - type: input
     id: source
     attributes:
-      label: Source · 来源 (source)
-      description: Where did you hit this? · 在哪里遇到的？
+      label: Source (source)
+      description: Where did you hit this?
       placeholder: e.g. hands-on test, X thread, Reddit, my own team
   - type: checkboxes
     id: confirm
     attributes:
-      label: Confirm · 确认
+      label: Confirm
       options:
-        - label: I used this product myself or link to a public source. · 我亲自用过或附有公开来源。
+        - label: I used this product myself or link to a public source.
           required: true

@@ -19,17 +19,16 @@
   <meta property="og:image:height" content="900">
   <meta property="og:image:alt" content="Tests green. Logic broken.">
   <meta property="og:locale" content="en_US">
-  <meta property="og:locale:alternate" content="zh_CN">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@fbuilder_ai">
   <meta name="twitter:creator" content="@fbuilder_ai">
   <meta name="twitter:title" content="Agent Harness &amp; Verifier Starter">
   <meta name="twitter:description" content="Coding agents quietly loosen tests, edit out-of-scope files, or report “all green” when business logic silently breaks. Copy-ready GOAL.md, a 14-rule agent rules file and a receipt format from a real pilot.">
   <meta name="twitter:image" content="https://frontierbuilder.ai/field-tests/002-agent-harness-verifier/images/cover.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Agent Harness & Verifier Starter","alternateName":"Agent Harness 与 Verifier 起步包","description":"Coding agents quietly loosen tests, edit out-of-scope files, or report “all green” when business logic silently breaks.","url":"https://frontierbuilder.ai/tools/agent-harness-starter/","programmingLanguage":"Markdown","license":"https://opensource.org/licenses/MIT","isBasedOn":"https://frontierbuilder.ai/field-tests/002-agent-harness-verifier/","author":{"@type":"Organization","name":"Frontier Builder","url":"https://frontierbuilder.ai/"}}</script>
-  <link rel="stylesheet" href="/styles.css?v=f5da5d6d">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Agent Harness & Verifier Starter","description":"Coding agents quietly loosen tests, edit out-of-scope files, or report “all green” when business logic silently breaks.","url":"https://frontierbuilder.ai/tools/agent-harness-starter/","programmingLanguage":"Markdown","license":"https://opensource.org/licenses/MIT","isBasedOn":"https://frontierbuilder.ai/field-tests/002-agent-harness-verifier/","author":{"@type":"Organization","name":"Frontier Builder","url":"https://frontierbuilder.ai/"}}</script>
+  <link rel="stylesheet" href="/styles.css?v=8b7f5790">
 </head>
-<body data-title-en="Agent Harness &amp; Verifier Starter · Frontier Builder" data-title-zh="Agent Harness 与 Verifier 起步包 · Frontier Builder">
+<body>
 <!--email_off-->
   <header class="topbar">
     <div class="wrap topbar-inner">
@@ -45,15 +44,10 @@
         <a href="/weekly/" data-i18n="nav.weekly">Weekly</a>
         <a href="/#radar" data-i18n="nav.radar">Radar</a>
       </nav>
-      <div class="lang" role="group" aria-label="Language">
-        <button type="button" data-lang="en" aria-pressed="true">EN</button>
-        <button type="button" data-lang="zh" aria-pressed="false">中文</button>
-      </div>
     </div>
   </header>
 
   <main class="wrap article-wrap tool-wrap">
-    <div data-lang-block="en" lang="en">
       <header class="article-head">
         <p class="eyebrow"><a href="/#tools">Tool #001</a> · free · MIT</p>
         <h1>Agent Harness & Verifier Starter</h1>
@@ -69,7 +63,7 @@
           <li>Open a <strong>fresh</strong> session as the <strong>Verifier</strong>. It re-runs every check and writes one <code>receipts/check-N.md</code> per check in the receipt format below.</li>
           <li>Add the step this pilot was missing: the Verifier also compares <code>git log --stat</code> for each commit with that card’s allowed files.</li>
         </ol>
-        <p class="muted small">The originals are in Chinese, as used in the pilot. The English versions below are faithful translations. Both are downloadable.</p>
+        <p class="muted small">The pilot used these files in Chinese. The versions below are faithful English translations, each downloadable.</p>
       </div>
       <div class="files">
         <section class="file-panel">
@@ -163,121 +157,7 @@ after_restore_ci_exit=0
 </code></pre>
         </section>
       </div>
-      <p class="muted small files-alt">Originals (中文): <a href="GOAL.md" download>GOAL.md</a> · <a href="GROK.md" download>GROK.md</a> · <a href="receipt.md" download>receipt.md</a></p>
-    </div>
 
-    <div data-lang-block="zh" lang="zh-CN" hidden>
-      <header class="article-head">
-        <p class="eyebrow"><a href="/#tools">工具 #001</a> · 免费 · MIT</p>
-        <h1>Agent Harness 与 Verifier 起步包</h1>
-        <p class="article-meta">让 coding agent 动手之前，先放进仓库的三个纯文本文件。来自<a href="/field-tests/002-agent-harness-verifier/">实测 #002</a> 的试点原件。</p>
-        <ul class="tags"><li class="warn">痛点：<b>Coding agent 会悄悄放松测试、改动范围外的文件，或在业务逻辑已坏时报告「全绿」。</b></li></ul>
-      </header>
-      <div class="prose">
-        <h2 id="zh-use">怎么用</h2>
-        <ol>
-          <li>把 <code>GOAL.md</code> 复制进仓库，按你的任务改写结果、编号检查、范围和停止规则。每一项检查都必须是一条带通过条件的命令。</li>
-          <li>把规则文件存成 <code>AGENTS.md</code>、<code>CLAUDE.md</code> 或 <code>GROK.md</code>，看你的 agent 读哪个文件。记得改第 1 条里的文件夹路径。</li>
-          <li>开一个 <strong>Builder</strong> 会话。它可以做事、把自己跑的测试输出贴进任务卡，但不能把任何东西标成通过。</li>
-          <li>再开一个<strong>全新</strong>的会话当 <strong>Verifier</strong>。它重跑每一项检查，按下面的凭证格式为每项检查写一份 <code>receipts/check-N.md</code>。</li>
-          <li>补上这次试点缺的一步：Verifier 还要把每个 commit 的 <code>git log --stat</code> 和对应任务卡允许改动的文件做对照。</li>
-        </ol>
-        <p class="muted small">下面是试点里实际使用的中文原件，也可以直接下载。</p>
-      </div>
-      <div class="files">
-        <section class="file-panel">
-          <div class="file-head">
-            <div>
-              <h3>GOAL.md</h3>
-              <p class="muted">结果、编号检查、人工验收、范围和停止规则。</p>
-            </div>
-            <div class="file-actions">
-              <button type="button" class="btn btn-primary btn-sm" data-copy-target="zh-goal" data-i18n="common.copy">复制</button>
-              <a class="btn btn-ghost btn-sm" href="GOAL.md" download><span data-i18n="common.download">下载</span>&nbsp;GOAL.md</a>
-            </div>
-          </div>
-          <pre><code id="zh-goal">结果：本地仓库 project/，运行 `make eval` 会用 15 道已知答案的题考 agent；分数低于基线时，`./ci.sh` 以非 0 退出（替代 GitHub Action，本地试点不推送）。
-检查：
-1. `cd project &amp;&amp; pytest -q` 全部通过。
-2. `make eval` 输出分数，基线分数 ≥ 13/15。
-3. 运行 `scripts/break_definition.sh` 改坏一个指标定义后，`make eval` 退出码非 0；`scripts/restore_definition.sh` 后恢复为 0。
-4. 每次 eval 写出 15 条 trace：若环境有 LANGFUSE_PUBLIC_KEY/LANGFUSE_SECRET_KEY 则发到 Langfuse 并由 `scripts/check_langfuse.py` 返回 15；否则写 `runs/&lt;run_id&gt;/traces.jsonl`，`scripts/check_traces.py` 返回 15（注明是本地替代）。
-5. `./ci.sh` 在基线下退出 0，在 break_definition 后退出非 0（模拟 PR 分数下降被拦）。
-最后人工验收：用户照着 README 5 分钟内能从零跑通。
-范围之外：不接真实公司数据；用自己生成的示例数据（明确标注为 example data），不发布。
-停止规则：最多 3 轮；同一检查失败两次就停；需要密钥、付费或发布时停下报告。
-</code></pre>
-        </section>
-        <section class="file-panel">
-          <div class="file-head">
-            <div>
-              <h3>规则文件（GROK.md / AGENTS.md / CLAUDE.md）</h3>
-              <p class="muted">Builder 和 Verifier 共同遵守的 14 条规则。</p>
-            </div>
-            <div class="file-actions">
-              <button type="button" class="btn btn-primary btn-sm" data-copy-target="zh-rules" data-i18n="common.copy">复制</button>
-              <a class="btn btn-ghost btn-sm" href="GROK.md" download><span data-i18n="common.download">下载</span>&nbsp;GROK.md</a>
-            </div>
-          </div>
-          <pre><code id="zh-rules"># GROK.md：harness 试点规则
-
-1. 只根据本文件夹 /workspace/harness-pilot 里的文件工作（GOAL.md、cards/、questions.md、rounds.log）。
-2. 所有产出都放在本文件夹内。用户删掉整个文件夹即可撤回。
-3. 构建者（builder）只负责做，不能把任何检查或任务标成「完成」或「通过」。
-4. 只有验证者（verifier）能写 receipts/。构建者不能新建、修改或删除 receipts/ 里的文件。
-5. 验证者每次都从新会话开始，只看 GOAL.md、改动和任务卡，并自己重跑检查。
-6. 凭证 receipts/&lt;检查编号&gt;.md 里记录命令、输出和时间。没有凭证的检查不算通过。
-7. 每张任务卡写明负责人和允许改动的文件。只有负责人能改这些文件。
-8. 只有一个构建者，不并行。project/ 里每张卡提交一次 git commit。
-9. 构建者每做完一张卡，就把自己跑的测试输出贴进对应的任务卡，并在 rounds.log 追加一行。
-10. 凡是发送、发布、推送到远程仓库、付款，或者删除本文件夹以外的东西，都先写进 approvals.md，等用户确认。
-11. 不确定的地方写进 questions.md，然后继续做能做的部分。
-12. 最多跑 3 轮。同一项检查失败两次，就停下来找用户。
-13. 需要密钥、付费或公开发布时，停下来报告。
-14. 最后由用户照着 README 做 5 分钟人工验收。
-</code></pre>
-        </section>
-        <section class="file-panel">
-          <div class="file-head">
-            <div>
-              <h3>receipt.md</h3>
-              <p class="muted">一份真实的 Verifier 凭证（检查 5）：命令、输出、commit、时间。</p>
-            </div>
-            <div class="file-actions">
-              <button type="button" class="btn btn-primary btn-sm" data-copy-target="zh-receipt" data-i18n="common.copy">复制</button>
-              <a class="btn btn-ghost btn-sm" href="receipt.md" download><span data-i18n="common.download">下载</span>&nbsp;receipt.md</a>
-            </div>
-          </div>
-          <pre><code id="zh-receipt"># check-5 PASS（verifier, round 1）
-- 检查：`./ci.sh` 在基线下退出 0，break_definition 后退出非 0
-- 命令与输出：
-```
-$ ./ci.sh   # 基线
-score: 15/15  baseline: 15/15  PASS
-ci: OK
-baseline_ci_exit=0
-$ scripts/break_definition.sh
-broke definitions.yaml: b2b.rule -&gt; all
-$ ./ci.sh
-........ss......                                                         [100%]
-14 passed, 2 skipped in 5.81s
-score: 9/15  baseline: 15/15  FAIL (below baseline)
-make: *** [Makefile:14: eval] Error 1
-ci: BLOCKED (eval below baseline or errored, exit 2)
-broken_ci_exit=1
-$ scripts/restore_definition.sh &amp;&amp; ./ci.sh
-ci: OK
-after_restore_ci_exit=0
-```
-- 说明：改坏后 pytest 仍然通过（14 passed, 2 skipped），拦截是 eval 分数下降造成的，不是测试失败造成的。
-- 收尾：definitions.yaml 与基线一致；git status 干净。
-- commit：549ff016c310857856127bbaceb829cebdc6762d
-- 时间：2026-12-16 10:17:57 +08
-</code></pre>
-        </section>
-      </div>
-      <p class="muted small files-alt">English translations: <a href="GOAL.en.md" download>GOAL.en.md</a> · <a href="GROK.en.md" download>GROK.en.md</a> · <a href="receipt.en.md" download>receipt.en.md</a></p>
-    </div>
   </main>
 
   <footer class="footer">
@@ -295,7 +175,7 @@ after_restore_ci_exit=0
       </ul>
     </div>
   </footer>
-  <script src="/app.js?v=f5da5d6d" defer></script>
+  <script src="/app.js?v=8b7f5790" defer></script>
 <!--/email_off-->
 </body>
 </html>
