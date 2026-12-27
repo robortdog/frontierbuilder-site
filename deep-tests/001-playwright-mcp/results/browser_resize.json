@@ -1,0 +1,87 @@
+{
+  "tool": "browser_resize",
+  "testedAt": "2026-12-27T13:29:03.760Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "800x600",
+      "args": {
+        "width": 800,
+        "height": 600
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 984,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 13,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 42,
+      "rawBytes": 166,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Ran Playwright code\n```js\nawait page.setViewportSize({ width: 800, height: 600 });\n```",
+      "textLen": 90,
+      "observe": null
+    },
+    {
+      "label": "bad",
+      "desc": "width is a string",
+      "args": {
+        "width": "wide",
+        "height": 600
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 833,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 3,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 53,
+      "rawBytes": 214,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Error\nInvalid arguments for tool \"browser_resize\":\n✖ Invalid input: expected number, received string\n  → at width",
+      "textLen": 117,
+      "observe": null
+    },
+    {
+      "label": "edge",
+      "desc": "0x0",
+      "args": {
+        "width": 0,
+        "height": 0
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 775,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 10,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 41,
+      "rawBytes": 162,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Ran Playwright code\n```js\nawait page.setViewportSize({ width: 0, height: 0 });\n```",
+      "textLen": 86,
+      "observe": null
+    }
+  ]
+}

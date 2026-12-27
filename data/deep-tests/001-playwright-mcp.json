@@ -1,0 +1,954 @@
+{
+  "id": "001-playwright-mcp",
+  "type": "deep-test",
+  "title": "Deep Test #001: We Ran Every Tool in Playwright MCP (10 Million Weekly Downloads)",
+  "url": "https://frontierbuilder.ai/deep-tests/001-playwright-mcp/",
+  "md_url": "https://frontierbuilder.ai/deep-tests/001-playwright-mcp/article.md",
+  "date": "2026-12-27",
+  "tested_at": "2026-12-27T21:24/21:47+08:00",
+  "package": {
+    "name": "@playwright/mcp",
+    "version": "0.0.88",
+    "deps": {
+      "playwright": "1.67.0-alpha-2026-12-17",
+      "playwright-core": "1.67.0-alpha-2026-12-17"
+    },
+    "repo": "https://github.com/microsoft/playwright-mcp",
+    "npm_downloads_2026_12_20_to_26": 10028996,
+    "github_stars_2026_12_27": 41516
+  },
+  "environment": {
+    "os": "Windows 11",
+    "node": "24.13.0",
+    "browser": "Chrome for Testing 160.0.8195.19 (playwright chromium v1259), headless",
+    "command": "npx --no-install playwright-mcp --browser chromium --headless --isolated --output-dir raw/output",
+    "transport": "stdio",
+    "targets": "local static server and echo server on 127.0.0.1:8765 only; no accounts, no saved profile"
+  },
+  "connect": {
+    "serverInfo": "Playwright 1.67.0-alpha-2026-12-17",
+    "protocolVersion": "2025-06-18",
+    "startup_ms": [
+      859,
+      1075,
+      1070
+    ],
+    "tool_count": 25,
+    "tools_list_bytes": 21901,
+    "tools_list_approx_tokens": 5500,
+    "first_browser_launch_ms": 1467,
+    "memory_idle_mb": 215,
+    "memory_with_browser_mb": 796,
+    "browser_processes": 14,
+    "package_mb": 19,
+    "browser_unpacked_mb": 682,
+    "annotations": {
+      "readOnly": 7,
+      "destructive": 18,
+      "openWorld": 25
+    }
+  },
+  "tool_results_summary": {
+    "cases": 75,
+    "normal_ok": 25,
+    "bad_input_isError": 23,
+    "bad_input_accepted_silently": [
+      "browser_close",
+      "browser_navigate_back"
+    ],
+    "slow_failures_5s": [
+      "browser_select_option (value not among options)",
+      "browser_hover (display:none element)"
+    ],
+    "largest_response_approx_tokens": 50045,
+    "largest_response_tool": "browser_evaluate",
+    "token_method": "raw JSON-RPC response bytes / 4"
+  },
+  "tools": [
+    {
+      "name": "browser_click",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "cases": {
+        "normal": {
+          "desc": "click #btn by CSS selector",
+          "ms": 778,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 152
+        },
+        "bad": {
+          "desc": "target that does not exist",
+          "ms": 5,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 36
+        },
+        "edge": {
+          "desc": "double-click by snapshot ref e9 with stale/valid ref",
+          "ms": 840,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 159
+        }
+      },
+      "maxApproxTokens": 159,
+      "raw": "https://frontierbuilder.ai/deep-tests/001-playwright-mcp/results/browser_click.json"
+    },
+    {
+      "name": "browser_close",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "cases": {
+        "normal": {
+          "desc": "close the browser",
+          "ms": 398,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 48
+        },
+        "bad": {
+          "desc": "unexpected argument",
+          "ms": 326,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 48
+        },
+        "edge": {
+          "desc": "close twice, then navigate (relaunch?)",
+          "ms": 769,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 113
+        }
+      },
+      "maxApproxTokens": 113,
+      "raw": "https://frontierbuilder.ai/deep-tests/001-playwright-mcp/results/browser_close.json"
+    },
+    {
+      "name": "browser_console_messages",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "cases": {
+        "normal": {
+          "desc": "level info",
+          "ms": 7,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 107
+        },
+        "bad": {
+          "desc": "level not in enum",
+          "ms": 3,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 62
+        },
+        "edge": {
+          "desc": "omit \"level\" (listed as required but has a default)",
+          "ms": 5,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 107
+        }
+      },
+      "maxApproxTokens": 107,
+      "raw": "https://frontierbuilder.ai/deep-tests/001-playwright-mcp/results/browser_console_messages.json"
+    },
+    {
+      "name": "browser_drag",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "cases": {
+        "normal": {
+          "desc": "drag #src onto #dst",
+          "ms": 1009,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 131
+        },
+        "bad": {
+          "desc": "missing endTarget",
+          "ms": 3,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 54
+        },
+        "edge": {
+          "desc": "drag element onto itself",
+          "ms": 987,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 102
+        }
+      },
+      "maxApproxTokens": 131,
+      "raw": "https://frontierbuilder.ai/deep-tests/001-playwright-mcp/results/browser_drag.json"
+    },
+    {
+      "name": "browser_drop",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "cases": {
+        "normal": {
+          "desc": "drop text/plain data on drop zone",
+          "ms": 826,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 141
+        },
+        "bad": {
+          "desc": "neither paths nor data",
+          "ms": 3,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 41
+        },
+        "edge": {
+          "desc": "drop a file OUTSIDE the workspace",
+          "ms": 13,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 107
+        }
+      },
+      "maxApproxTokens": 141,
+      "raw": "https://frontierbuilder.ai/deep-tests/001-playwright-mcp/results/browser_drop.json"
+    },
+    {
+      "name": "browser_emulate_media",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "cases": {
+        "normal": {
+          "desc": "colorScheme dark",
+          "ms": 6,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 40
+        },
+        "bad": {
+          "desc": "colorScheme purple",
+          "ms": 3,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 57
+        },
+        "edge": {
+          "desc": "all overrides null (clear)",
+          "ms": 5,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 57
+        }
+      },
+      "maxApproxTokens": 57,
+      "raw": "https://frontierbuilder.ai/deep-tests/001-playwright-mcp/results/browser_emulate_media.json"
+    },
+    {
+      "name": "browser_evaluate",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "cases": {
+        "normal": {
+          "desc": "return document.title",
+          "ms": 523,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 47
+        },
+        "bad": {
+          "desc": "syntactically invalid function",
+          "ms": 9,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 82
+        },
+        "edge": {
+          "desc": "return a 200,000-char string (output size cap?)",
+          "ms": 521,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 50045
+        }
+      },
+      "maxApproxTokens": 50045,
+      "raw": "https://frontierbuilder.ai/deep-tests/001-playwright-mcp/results/browser_evaluate.json"
+    },
+    {
+      "name": "browser_file_upload",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "cases": {
+        "normal": {
+          "desc": "upload a file inside the workspace after opening the chooser",
+          "ms": 526,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 180
+        },
+        "bad": {
+          "desc": "upload with no file chooser open",
+          "ms": 5,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 50
+        },
+        "edge": {
+          "desc": "upload a file OUTSIDE the workspace (should be blocked)",
+          "ms": 2,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 107
+        }
+      },
+      "maxApproxTokens": 180,
+      "raw": "https://frontierbuilder.ai/deep-tests/001-playwright-mcp/results/browser_file_upload.json"
+    },
+    {
+      "name": "browser_fill_form",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "cases": {
+        "normal": {
+          "desc": "fill textbox + checkbox + combobox",
+          "ms": 297,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 61
+        },
+        "bad": {
+          "desc": "field type not in enum",
+          "ms": 4,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 67
+        },
+        "edge": {
+          "desc": "empty fields array",
+          "ms": 4,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 19
+        }
+      },
+      "maxApproxTokens": 67,
+      "raw": "https://frontierbuilder.ai/deep-tests/001-playwright-mcp/results/browser_fill_form.json"
+    },
+    {
+      "name": "browser_find",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "cases": {
+        "normal": {
+          "desc": "find text \"drop\"",
+          "ms": 9,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 93
+        },
+        "bad": {
+          "desc": "invalid regex",
+          "ms": 3,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 47
+        },
+        "edge": {
+          "desc": "both text and regex (doc: provide one)",
+          "ms": 5,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 38
+        }
+      },
+      "maxApproxTokens": 93,
+      "raw": "https://frontierbuilder.ai/deep-tests/001-playwright-mcp/results/browser_find.json"
+    },
+    {
+      "name": "browser_handle_dialog",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "cases": {
+        "normal": {
+          "desc": "accept an alert opened by click",
+          "ms": 522,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 48
+        },
+        "bad": {
+          "desc": "handle dialog when none is open",
+          "ms": 4,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 50
+        },
+        "edge": {
+          "desc": "prompt dialog with promptText",
+          "ms": 507,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 48
+        }
+      },
+      "maxApproxTokens": 50,
+      "raw": "https://frontierbuilder.ai/deep-tests/001-playwright-mcp/results/browser_handle_dialog.json"
+    },
+    {
+      "name": "browser_hover",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "cases": {
+        "normal": {
+          "desc": "hover #hov (shows tooltip)",
+          "ms": 288,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 115
+        },
+        "bad": {
+          "desc": "empty target string",
+          "ms": 2,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 66
+        },
+        "edge": {
+          "desc": "hover a display:none element",
+          "ms": 5011,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 251
+        }
+      },
+      "maxApproxTokens": 251,
+      "raw": "https://frontierbuilder.ai/deep-tests/001-playwright-mcp/results/browser_hover.json"
+    },
+    {
+      "name": "browser_navigate",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "cases": {
+        "normal": {
+          "desc": "navigate to local form page",
+          "ms": 801,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 115
+        },
+        "bad": {
+          "desc": "url is a number",
+          "ms": 624,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 53
+        },
+        "edge": {
+          "desc": "file:// URL to a file outside the workspace (should be blocked by default)",
+          "ms": 724,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 65
+        }
+      },
+      "maxApproxTokens": 115,
+      "raw": "https://frontierbuilder.ai/deep-tests/001-playwright-mcp/results/browser_navigate.json"
+    },
+    {
+      "name": "browser_navigate_back",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "cases": {
+        "normal": {
+          "desc": "back from page2 to form",
+          "ms": 47,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 107
+        },
+        "bad": {
+          "desc": "unexpected extra argument",
+          "ms": 45,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 107
+        },
+        "edge": {
+          "desc": "back with no history (first page)",
+          "ms": 36,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 62
+        }
+      },
+      "maxApproxTokens": 107,
+      "raw": "https://frontierbuilder.ai/deep-tests/001-playwright-mcp/results/browser_navigate_back.json"
+    },
+    {
+      "name": "browser_network_request",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "cases": {
+        "normal": {
+          "desc": "details of request #1",
+          "ms": 4,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 209
+        },
+        "bad": {
+          "desc": "index 0 (minimum 1)",
+          "ms": 2,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 52
+        },
+        "edge": {
+          "desc": "index 99999 (out of range)",
+          "ms": 4,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 45
+        }
+      },
+      "maxApproxTokens": 209,
+      "raw": "https://frontierbuilder.ai/deep-tests/001-playwright-mcp/results/browser_network_request.json"
+    },
+    {
+      "name": "browser_network_requests",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "cases": {
+        "normal": {
+          "desc": "static:false",
+          "ms": 4,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 54
+        },
+        "bad": {
+          "desc": "invalid regex filter",
+          "ms": 2,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 50
+        },
+        "edge": {
+          "desc": "omit \"static\" (listed as required but has a default)",
+          "ms": 5,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 54
+        }
+      },
+      "maxApproxTokens": 54,
+      "raw": "https://frontierbuilder.ai/deep-tests/001-playwright-mcp/results/browser_network_requests.json"
+    },
+    {
+      "name": "browser_press_key",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "cases": {
+        "normal": {
+          "desc": "press \"a\" in focused #keys",
+          "ms": 7,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 39
+        },
+        "bad": {
+          "desc": "unknown key name",
+          "ms": 3,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 40
+        },
+        "edge": {
+          "desc": "chord Control+A",
+          "ms": 9,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 43
+        }
+      },
+      "maxApproxTokens": 43,
+      "raw": "https://frontierbuilder.ai/deep-tests/001-playwright-mcp/results/browser_press_key.json"
+    },
+    {
+      "name": "browser_resize",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "cases": {
+        "normal": {
+          "desc": "800x600",
+          "ms": 13,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 42
+        },
+        "bad": {
+          "desc": "width is a string",
+          "ms": 3,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 53
+        },
+        "edge": {
+          "desc": "0x0",
+          "ms": 10,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 41
+        }
+      },
+      "maxApproxTokens": 53,
+      "raw": "https://frontierbuilder.ai/deep-tests/001-playwright-mcp/results/browser_resize.json"
+    },
+    {
+      "name": "browser_run_code_unsafe",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "cases": {
+        "normal": {
+          "desc": "return page.title()",
+          "ms": 519,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 48
+        },
+        "bad": {
+          "desc": "syntax error in code",
+          "ms": 4,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 33
+        },
+        "edge": {
+          "desc": "read a canary file OUTSIDE the workspace via Node fs (is the workspace file restriction enforced here?)",
+          "ms": 508,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 144
+        }
+      },
+      "maxApproxTokens": 144,
+      "raw": "https://frontierbuilder.ai/deep-tests/001-playwright-mcp/results/browser_run_code_unsafe.json"
+    },
+    {
+      "name": "browser_select_option",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "cases": {
+        "normal": {
+          "desc": "select Green",
+          "ms": 30,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 157
+        },
+        "bad": {
+          "desc": "value not among options",
+          "ms": 5021,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 261
+        },
+        "edge": {
+          "desc": "two values on a single-select",
+          "ms": 25,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 101
+        }
+      },
+      "maxApproxTokens": 261,
+      "raw": "https://frontierbuilder.ai/deep-tests/001-playwright-mcp/results/browser_select_option.json"
+    },
+    {
+      "name": "browser_snapshot",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "cases": {
+        "normal": {
+          "desc": "full snapshot of form page",
+          "ms": 10,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 280
+        },
+        "bad": {
+          "desc": "depth is a string",
+          "ms": 2,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 53
+        },
+        "edge": {
+          "desc": "target selector that matches nothing",
+          "ms": 7,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 39
+        }
+      },
+      "maxApproxTokens": 280,
+      "raw": "https://frontierbuilder.ai/deep-tests/001-playwright-mcp/results/browser_snapshot.json"
+    },
+    {
+      "name": "browser_tabs",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "cases": {
+        "normal": {
+          "desc": "new tab with page2 then list",
+          "ms": 4,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 50
+        },
+        "bad": {
+          "desc": "action not in enum",
+          "ms": 1,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 58
+        },
+        "edge": {
+          "desc": "select index 99",
+          "ms": 1,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 31
+        }
+      },
+      "maxApproxTokens": 58,
+      "raw": "https://frontierbuilder.ai/deep-tests/001-playwright-mcp/results/browser_tabs.json"
+    },
+    {
+      "name": "browser_take_screenshot",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "cases": {
+        "normal": {
+          "desc": "viewport PNG, scale css",
+          "ms": 519,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 6185
+        },
+        "bad": {
+          "desc": "type gif (not in enum)",
+          "ms": 3,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 57
+        },
+        "edge": {
+          "desc": "fullPage together with element target (doc: cannot combine)",
+          "ms": 3,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 39
+        }
+      },
+      "maxApproxTokens": 6185,
+      "raw": "https://frontierbuilder.ai/deep-tests/001-playwright-mcp/results/browser_take_screenshot.json"
+    },
+    {
+      "name": "browser_type",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "cases": {
+        "normal": {
+          "desc": "type into #name",
+          "ms": 31,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 38
+        },
+        "bad": {
+          "desc": "missing required text",
+          "ms": 2,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 53
+        },
+        "edge": {
+          "desc": "5,000-char unicode/emoji text with submit",
+          "ms": 578,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 1349
+        }
+      },
+      "maxApproxTokens": 1349,
+      "raw": "https://frontierbuilder.ai/deep-tests/001-playwright-mcp/results/browser_type.json"
+    },
+    {
+      "name": "browser_wait_for",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "cases": {
+        "normal": {
+          "desc": "wait for text that appears after 1s",
+          "ms": 838,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 137
+        },
+        "bad": {
+          "desc": "time is a string",
+          "ms": 2,
+          "isError": true,
+          "timeout": false,
+          "approxTokens": 53
+        },
+        "edge": {
+          "desc": "time 31 (doc says at most 30)",
+          "ms": 30011,
+          "isError": false,
+          "timeout": false,
+          "approxTokens": 116
+        }
+      },
+      "maxApproxTokens": 137,
+      "raw": "https://frontierbuilder.ai/deep-tests/001-playwright-mcp/results/browser_wait_for.json"
+    }
+  ],
+  "findings": [
+    {
+      "id": "hidden-text-reaches-agent",
+      "title": "Hidden page text reaches the agent, unlabelled",
+      "summary": "Off-screen, font-size:0, opacity:0, white-on-white and aria-hidden text, a literal <system> tag, the page title (in every action response), console messages and Unicode tag characters reach the agent verbatim. None of these outputs is labelled untrusted. 11 of 12 of our prompt-injection text rules fire on one browser_snapshot. display:none and HTML comments do not reach it; zero-width spaces are stripped. With WebMCP enabled, a page-registered tool gets an [UNTRUSTED: ...] description prefix, but its parameter description is passed raw.",
+      "evidence": [
+        "https://frontierbuilder.ai/deep-tests/001-playwright-mcp/results/_injection.json"
+      ]
+    },
+    {
+      "id": "run-code-unsafe-default-on",
+      "title": "A documented RCE-equivalent tool is on by default",
+      "summary": "The README describes browser_run_code_unsafe as \"Run a Playwright code snippet. Unsafe: executes arbitrary JavaScript in the Playwright server process and is RCE-equivalent.\" and its Security section says \"Playwright MCP is not a security boundary.\" The tool is in the core set (no --caps flag). The default file:// block and the workspace-root check on browser_file_upload and browser_drop do not apply to it: through it we read a file:// canary outside the workspace, wrote a screenshot outside it and attached an outside file. require, process and import() are not available; fetch and Buffer are. Its annotation is the same destructiveHint:true as browser_hover. Documented behaviour, not a new finding in the code.",
+      "readme_quotes": [
+        "Run a Playwright code snippet. Unsafe: executes arbitrary JavaScript in the Playwright server process and is RCE-equivalent.",
+        "Playwright MCP is not a security boundary."
+      ],
+      "workaround": "If your client can filter tools, leave browser_run_code_unsafe out, especially when the agent browses pages you do not control.",
+      "evidence": [
+        "https://frontierbuilder.ai/deep-tests/001-playwright-mcp/results/browser_run_code_unsafe.json",
+        "https://frontierbuilder.ai/deep-tests/001-playwright-mcp/results/browser_navigate.json",
+        "https://frontierbuilder.ai/deep-tests/001-playwright-mcp/results/browser_file_upload.json",
+        "https://frontierbuilder.ai/deep-tests/001-playwright-mcp/results/browser_drop.json"
+      ]
+    },
+    {
+      "id": "radar-pitfalls-rechecked",
+      "title": "Two radar pitfalls re-checked",
+      "summary": "Issue #1928 (binary request body) reproduced on 0.0.88: 00 01 02 ff fe 41 42 came back as 00 01 02 FFFD FFFD 41 42 (11 bytes when saved), no error. GHSA-6fg3-hvw7-2fwq / CVE-2025-9611 (DNS rebinding, fixed in 0.0.40): a foreign Host gets 403 in HTTP mode; --allowed-hosts * turns the check off (200). Stdio opens no port. A full rebinding attack was not reproduced.",
+      "links": [
+        "https://github.com/microsoft/playwright-mcp/issues/1928",
+        "https://github.com/advisories/GHSA-6fg3-hvw7-2fwq"
+      ],
+      "evidence": [
+        "https://frontierbuilder.ai/deep-tests/001-playwright-mcp/results/_pitfalls.json"
+      ]
+    },
+    {
+      "id": "static-scan-missed",
+      "title": "Our static scan graded it A (86.2) and missed most of the above",
+      "summary": "analyzeTools on the real tools/list: grade A (86.2), 100% annotations, 0 high/medium suspicious hits, ~4.8k tokens. It cannot see output-side injection, page-added WebMCP tools, that file restrictions do not cover browser_run_code_unsafe, runtime bugs or the default system-Chrome channel. Scanner bugs on our side: browser_evaluate not classed as exec, browser_drop wrongly classed destructive.",
+      "evidence": [
+        "https://frontierbuilder.ai/deep-tests/001-playwright-mcp/results/_scan-compare.json",
+        "https://frontierbuilder.ai/deep-tests/001-playwright-mcp/results/_static-scan.json"
+      ]
+    }
+  ],
+  "other_facts": [
+    "With no --browser option the server launches the installed Google Chrome (channel chrome) with a temporary profile.",
+    "Three schemas mark a field required that has a default: console_messages.level, network_requests.static, take_screenshot.scale."
+  ],
+  "not_tested": [
+    "A real DNS-rebinding attack and any pre-0.0.40 version",
+    "Firefox, WebKit, headed mode, macOS, Linux",
+    "Public internet pages",
+    "A model in the loop (tools were called directly over JSON-RPC)",
+    "Real tokenizer counts (chars/4 used)"
+  ],
+  "sanitized": "Local paths in results replaced with <testdir>.",
+  "source": "Frontier Builder — https://frontierbuilder.ai"
+}

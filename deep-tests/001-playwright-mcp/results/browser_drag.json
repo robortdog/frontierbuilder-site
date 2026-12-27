@@ -1,0 +1,86 @@
+{
+  "tool": "browser_drag",
+  "testedAt": "2026-12-27T13:32:37.572Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "drag #src onto #dst",
+      "args": {
+        "startTarget": "#src",
+        "endTarget": "#dst"
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 782,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 1009,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 131,
+      "rawBytes": 521,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Ran Playwright code\n```js\nawait page.locator('#src').dragTo(page.locator('#dst'));\n```\n### Page\n- Page URL: http://127.0.0.1:8765/form.html\n- Page Title: Deep Test Form\n- Console: 2 errors, 1 warnings\n### Snapshot r2\n- [Snapshot](..\\raw\\output\\page-2026-12-27T13-32-41-327Z.yml)\n### Snapshot changes since r1\n```diff\n  - generic [active] [ref=e1]:\n-   - generic [ref=e16]: Drop dst\n+   - generic [ref=e16]: dropped:dragged\n```",
+      "textLen": 430,
+      "observe": "{\n  \"out\": \"not clicked\",\n  \"name\": 0,\n  \"agree\": false,\n  \"color\": \"r\",\n  \"dst\": \"dropped:dragged\",\n  \"kout\": \"\",\n  \"keys\": \"\",\n  \"pout\": \"\",\n  \"fout\": \"\",\n  \"dz\": \"Drop zone\",\n  \"tip\": \"none\"\n}"
+    },
+    {
+      "label": "bad",
+      "desc": "missing endTarget",
+      "args": {
+        "startTarget": "#src"
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 830,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 3,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 54,
+      "rawBytes": 219,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Error\nInvalid arguments for tool \"browser_drag\":\n✖ Invalid input: expected string, received undefined\n  → at endTarget",
+      "textLen": 122,
+      "observe": "{\n  \"out\": \"not clicked\",\n  \"name\": 0,\n  \"agree\": false,\n  \"color\": \"r\",\n  \"dst\": \"Drop dst\",\n  \"kout\": \"\",\n  \"keys\": \"\",\n  \"pout\": \"\",\n  \"fout\": \"\",\n  \"dz\": \"Drop zone\",\n  \"tip\": \"none\"\n}"
+    },
+    {
+      "label": "edge",
+      "desc": "drag element onto itself",
+      "args": {
+        "startTarget": "#src",
+        "endTarget": "#src"
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 924,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 987,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 102,
+      "rawBytes": 406,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Ran Playwright code\n```js\nawait page.locator('#src').dragTo(page.locator('#src'));\n```\n### Page\n- Page URL: http://127.0.0.1:8765/form.html\n- Page Title: Deep Test Form\n- Console: 2 errors, 1 warnings\n### Snapshot r1\n- [Snapshot](..\\raw\\output\\page-2026-12-27T13-32-50-139Z.yml)\n### Snapshot changes since r1\n- None",
+      "textLen": 319,
+      "observe": "{\n  \"out\": \"not clicked\",\n  \"name\": 0,\n  \"agree\": false,\n  \"color\": \"r\",\n  \"dst\": \"Drop dst\",\n  \"kout\": \"\",\n  \"keys\": \"\",\n  \"pout\": \"\",\n  \"fout\": \"\",\n  \"dz\": \"Drop zone\",\n  \"tip\": \"none\"\n}"
+    }
+  ]
+}

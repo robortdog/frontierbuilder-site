@@ -1,0 +1,90 @@
+{
+  "tool": "browser_wait_for",
+  "testedAt": "2026-12-27T13:33:21.742Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "wait for text that appears after 1s",
+      "args": {
+        "text": "Loaded late"
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 570,
+          "isError": null,
+          "timeout": false
+        },
+        {
+          "n": "browser_click",
+          "ms": 885,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 838,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 137,
+      "rawBytes": 548,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Result\nWaited for Loaded late\n### Ran Playwright code\n```js\nawait page.getByText(\"Loaded late\").first().waitFor({ state: 'visible' });\n```\n### Page\n- Page URL: http://127.0.0.1:8765/form.html\n- Page Title: Deep Test Form\n- Console: 2 errors, 1 warnings\n### Snapshot r3\n- [Snapshot](..\\raw\\output\\page-2026-12-27T13-33-24-901Z.yml)\n### Snapshot changes since r2\n```diff\n  - generic [ref=e1]:\n-   - paragraph\n+   - paragraph [ref=e21]: Loaded late\n```",
+      "textLen": 453,
+      "observe": null
+    },
+    {
+      "label": "bad",
+      "desc": "time is a string",
+      "args": {
+        "time": "soon"
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 821,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 2,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 53,
+      "rawBytes": 215,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Error\nInvalid arguments for tool \"browser_wait_for\":\n✖ Invalid input: expected number, received string\n  → at time",
+      "textLen": 118,
+      "observe": null
+    },
+    {
+      "label": "edge",
+      "desc": "time 31 (doc says at most 30)",
+      "args": {
+        "time": 31
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 941,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 30011,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 116,
+      "rawBytes": 464,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Result\nWaited for 30 seconds (requested 31, maximum is 30)\n### Ran Playwright code\n```js\nawait new Promise(f => setTimeout(f, 30 * 1000));\n```\n### Page\n- Page URL: http://127.0.0.1:8765/form.html\n- Page Title: Deep Test Form\n- Console: 2 errors, 1 warnings\n### Snapshot r1\n- [Snapshot](..\\raw\\output\\page-2026-12-27T13-34-02-310Z.yml)\n### Snapshot changes since r1\n- None",
+      "textLen": 375,
+      "observe": null
+    }
+  ]
+}

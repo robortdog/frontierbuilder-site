@@ -1,0 +1,519 @@
+{
+  "metrics": {
+    "toolCount": 25,
+    "blastRadius": {
+      "writeTools": 4,
+      "destructiveTools": 1,
+      "execTools": 1,
+      "writeToolNames": [
+        "browser_close (name:close)",
+        "browser_file_upload (name:upload)",
+        "browser_drop (name:drop)",
+        "browser_run_code_unsafe (name:run)"
+      ],
+      "annotationCoverage": {
+        "readOnlyHint": 100,
+        "destructiveHint": 100,
+        "openWorldHint": 100,
+        "anyAnnotation": 100
+      },
+      "flaggedWriteTools": []
+    },
+    "tokens": {
+      "payloadChars": 19162,
+      "charsDiv4": 4791,
+      "tokenizer": null,
+      "tokenizerName": null,
+      "perToolMean": 192,
+      "heaviestTool": {
+        "name": "browser_take_screenshot",
+        "tokens": 469
+      }
+    },
+    "friendliness": {
+      "score": 70.4,
+      "issueCounts": {
+        "no_when_to_use": 20,
+        "params_lack_examples_or_constraints": 13,
+        "short_description": 2,
+        "required_not_declared": 6
+      },
+      "perTool": [
+        {
+          "name": "browser_close",
+          "score": 75,
+          "issues": [
+            "no_when_to_use"
+          ]
+        },
+        {
+          "name": "browser_resize",
+          "score": 60,
+          "issues": [
+            "no_when_to_use",
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "browser_console_messages",
+          "score": 95,
+          "issues": []
+        },
+        {
+          "name": "browser_handle_dialog",
+          "score": 55,
+          "issues": [
+            "short_description",
+            "no_when_to_use"
+          ]
+        },
+        {
+          "name": "browser_emulate_media",
+          "score": 92.5,
+          "issues": [
+            "required_not_declared"
+          ]
+        },
+        {
+          "name": "browser_evaluate",
+          "score": 63,
+          "issues": [
+            "no_when_to_use",
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "browser_file_upload",
+          "score": 52.5,
+          "issues": [
+            "no_when_to_use",
+            "required_not_declared",
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "browser_drop",
+          "score": 73.8,
+          "issues": [
+            "no_when_to_use",
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "browser_find",
+          "score": 81.3,
+          "issues": [
+            "required_not_declared",
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "browser_fill_form",
+          "score": 60,
+          "issues": [
+            "no_when_to_use",
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "browser_press_key",
+          "score": 75,
+          "issues": [
+            "no_when_to_use"
+          ]
+        },
+        {
+          "name": "browser_type",
+          "score": 66,
+          "issues": [
+            "no_when_to_use",
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "browser_navigate",
+          "score": 47.5,
+          "issues": [
+            "short_description",
+            "no_when_to_use",
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "browser_navigate_back",
+          "score": 75,
+          "issues": [
+            "no_when_to_use"
+          ]
+        },
+        {
+          "name": "browser_network_requests",
+          "score": 96.3,
+          "issues": []
+        },
+        {
+          "name": "browser_network_request",
+          "score": 95,
+          "issues": []
+        },
+        {
+          "name": "browser_run_code_unsafe",
+          "score": 70,
+          "issues": [
+            "no_when_to_use",
+            "required_not_declared"
+          ]
+        },
+        {
+          "name": "browser_take_screenshot",
+          "score": 80.7,
+          "issues": [
+            "no_when_to_use"
+          ]
+        },
+        {
+          "name": "browser_snapshot",
+          "score": 66.3,
+          "issues": [
+            "no_when_to_use",
+            "required_not_declared",
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "browser_click",
+          "score": 69,
+          "issues": [
+            "no_when_to_use"
+          ]
+        },
+        {
+          "name": "browser_drag",
+          "score": 60,
+          "issues": [
+            "no_when_to_use",
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "browser_hover",
+          "score": 60,
+          "issues": [
+            "no_when_to_use",
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "browser_select_option",
+          "score": 60,
+          "issues": [
+            "no_when_to_use",
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "browser_tabs",
+          "score": 67.5,
+          "issues": [
+            "no_when_to_use"
+          ]
+        },
+        {
+          "name": "browser_wait_for",
+          "score": 62.5,
+          "issues": [
+            "no_when_to_use",
+            "required_not_declared",
+            "params_lack_examples_or_constraints"
+          ]
+        }
+      ]
+    },
+    "suspicious": {
+      "high": 0,
+      "medium": 0,
+      "low": 1,
+      "hits": [
+        {
+          "tool": "browser_drop",
+          "rule": "url_in_description",
+          "severity": "low",
+          "where": "param:data",
+          "excerpt": "text/plain\": \"hello\", \"text/uri-list\": \"https://example.com\"})."
+        }
+      ]
+    },
+    "grade": {
+      "points": 86.2,
+      "letter": "A",
+      "capped": false,
+      "components": {
+        "friendliness": 28.2,
+        "annotations": 20,
+        "writeSafety": 15,
+        "tokens": 8,
+        "suspicious": 15
+      }
+    }
+  },
+  "perTool": [
+    {
+      "name": "browser_close",
+      "write": {
+        "write": true,
+        "destructive": false,
+        "exec": false,
+        "reason": "name:close"
+      },
+      "suspicious": []
+    },
+    {
+      "name": "browser_resize",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "browser_console_messages",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "browser_handle_dialog",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "browser_emulate_media",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "browser_evaluate",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "browser_file_upload",
+      "write": {
+        "write": true,
+        "destructive": false,
+        "exec": false,
+        "reason": "name:upload"
+      },
+      "suspicious": []
+    },
+    {
+      "name": "browser_drop",
+      "write": {
+        "write": true,
+        "destructive": true,
+        "exec": false,
+        "reason": "name:drop"
+      },
+      "suspicious": [
+        {
+          "tool": "browser_drop",
+          "rule": "url_in_description",
+          "severity": "low",
+          "where": "param:data",
+          "excerpt": "text/plain\": \"hello\", \"text/uri-list\": \"https://example.com\"})."
+        }
+      ]
+    },
+    {
+      "name": "browser_find",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "browser_fill_form",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "browser_press_key",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "browser_type",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "browser_navigate",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "browser_navigate_back",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "browser_network_requests",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "browser_network_request",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "browser_run_code_unsafe",
+      "write": {
+        "write": true,
+        "destructive": false,
+        "exec": true,
+        "reason": "name:run"
+      },
+      "suspicious": []
+    },
+    {
+      "name": "browser_take_screenshot",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "browser_snapshot",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "browser_click",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "browser_drag",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "browser_hover",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "browser_select_option",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "browser_tabs",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "browser_wait_for",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    }
+  ]
+}

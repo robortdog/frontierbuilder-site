@@ -1,0 +1,92 @@
+{
+  "tool": "browser_navigate_back",
+  "testedAt": "2026-12-27T13:31:20.515Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "back from page2 to form",
+      "args": {},
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 770,
+          "isError": null,
+          "timeout": false
+        },
+        {
+          "n": "browser_navigate",
+          "ms": 47,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 47,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 107,
+      "rawBytes": 427,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Ran Playwright code\n```js\nawait page.goBack();\n```\n### Page\n- Page URL: http://127.0.0.1:8765/form.html\n- Page Title: Deep Test Form\n- Console: 1 errors, 1 warnings\n### Snapshot r3\n- [Snapshot](..\\raw\\output\\page-2026-12-27T13-31-23-283Z.yml)\n### Events\n- New console entries: ..\\raw\\output\\console-2026-12-27T13-31-23-193Z.log#L1-L3",
+      "textLen": 337,
+      "observe": null
+    },
+    {
+      "label": "bad",
+      "desc": "unexpected extra argument",
+      "args": {
+        "foo": 1
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 796,
+          "isError": null,
+          "timeout": false
+        },
+        {
+          "n": "browser_navigate",
+          "ms": 43,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 45,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 107,
+      "rawBytes": 427,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Ran Playwright code\n```js\nawait page.goBack();\n```\n### Page\n- Page URL: http://127.0.0.1:8765/form.html\n- Page Title: Deep Test Form\n- Console: 1 errors, 1 warnings\n### Snapshot r3\n- [Snapshot](..\\raw\\output\\page-2026-12-27T13-31-27-061Z.yml)\n### Events\n- New console entries: ..\\raw\\output\\console-2026-12-27T13-31-26-977Z.log#L1-L3",
+      "textLen": 337,
+      "observe": null
+    },
+    {
+      "label": "edge",
+      "desc": "back with no history (first page)",
+      "args": {},
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 771,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 36,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 62,
+      "rawBytes": 248,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Ran Playwright code\n```js\nawait page.goBack();\n```\n### Page\n- Page URL: about:blank\n### Snapshot r2\n- [Snapshot](..\\raw\\output\\page-2026-12-27T13-31-31-040Z.yml)",
+      "textLen": 165,
+      "observe": null
+    }
+  ]
+}

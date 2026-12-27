@@ -1,0 +1,94 @@
+{
+  "tool": "browser_close",
+  "testedAt": "2026-12-27T13:28:51.529Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "close the browser",
+      "args": {},
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 1050,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 398,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 48,
+      "rawBytes": 192,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Result\nNo open tabs. Navigate to a URL to create one.\n### Ran Playwright code\n```js\nawait browser.close();\n```",
+      "textLen": 114,
+      "observe": null
+    },
+    {
+      "label": "bad",
+      "desc": "unexpected argument",
+      "args": {
+        "force": "yes"
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 872,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 326,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 48,
+      "rawBytes": 192,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Result\nNo open tabs. Navigate to a URL to create one.\n### Ran Playwright code\n```js\nawait browser.close();\n```",
+      "textLen": 114,
+      "observe": null
+    },
+    {
+      "label": "edge",
+      "desc": "close twice, then navigate (relaunch?)",
+      "args": {
+        "url": "http://127.0.0.1:8765/page2.html"
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 897,
+          "isError": null,
+          "timeout": false
+        },
+        {
+          "n": "browser_close",
+          "ms": 366,
+          "isError": null,
+          "timeout": false
+        },
+        {
+          "n": "browser_close",
+          "ms": 976,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 769,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 113,
+      "rawBytes": 451,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Ran Playwright code\n```js\nawait page.goto('http://127.0.0.1:8765/page2.html');\n```\n### Page\n- Page URL: http://127.0.0.1:8765/page2.html\n- Page Title: Page Two\n- Console: 1 errors, 0 warnings\n### Snapshot r1\n- [Snapshot](..\\raw\\output\\page-2026-12-27T13-29-03-378Z.yml)\n### Events\n- New console entries: ..\\raw\\output\\console-2026-12-27T13-29-03-321Z.log#L1",
+      "textLen": 361,
+      "observe": null
+    }
+  ]
+}

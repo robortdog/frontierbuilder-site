@@ -1,0 +1,84 @@
+{
+  "tool": "browser_evaluate",
+  "testedAt": "2026-12-27T13:29:47.931Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "return document.title",
+      "args": {
+        "function": "() => document.title"
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 782,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 523,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 47,
+      "rawBytes": 186,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Result\n\"Deep Test Form\"\n### Ran Playwright code\n```js\nawait page.evaluate('() => document.title');\n```",
+      "textLen": 106,
+      "observe": null
+    },
+    {
+      "label": "bad",
+      "desc": "syntactically invalid function",
+      "args": {
+        "function": "this is (( not js"
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 861,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 9,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 82,
+      "rawBytes": 328,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Error\nbrowserBackend.callTool: SyntaxError: Unexpected identifier 'is'\n    at eval (eval at evaluate (:377:30), <anonymous>:2:38)\n    at UtilityScript.evaluate (<anonymous>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)",
+      "textLen": 236,
+      "observe": null
+    },
+    {
+      "label": "edge",
+      "desc": "return a 200,000-char string (output size cap?)",
+      "args": {
+        "function": "() => 'x'.repeat(200000)"
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 1022,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 521,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 50045,
+      "rawBytes": 200180,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Result\n\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "textLen": 200098,
+      "observe": null
+    }
+  ]
+}

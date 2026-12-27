@@ -29,10 +29,15 @@ Frontier Builder is an independent site. Field tests report real time spent, rea
 - [Home](https://frontierbuilder.ai/): overview with Tools, Field Tests, Guides, and Pain-Point Radar sections
 - [Tools](https://frontierbuilder.ai/#tools): micro-tools, each with the pain point it solves, a live demo, and source on GitHub
 - [Field Tests](https://frontierbuilder.ai/field-tests/): hands-on agent tests tagged with time spent, real cost, and key pitfall
+- [Deep Tests](https://frontierbuilder.ai/deep-tests/): one popular agent tool at a time, every tool call run, raw results published
 - [Guides](https://frontierbuilder.ai/guides/): essays and how-tos on building agents that act, distilled from the field tests
 - [AI Product Weekly](https://frontierbuilder.ai/weekly/): weekly roundup of AI launches sorted by whether a builder can use them today, with availability badges checked on official pages (GA / public beta / approved only / announced), region limits and one pitfall per item
 - [Game Lab](https://frontierbuilder.ai/games/): games built by AI agents, playable in the browser, each with a build log (time spent, versions, limits) and an asset license register
 - [Pain-Point Radar](https://frontierbuilder.ai/#radar): browsable, filterable view of the radar data
+
+## Deep tests
+
+- [Deep Test #001: We Ran Every Tool in Playwright MCP](https://frontierbuilder.ai/deep-tests/001-playwright-mcp/) (2026-12-27): @playwright/mcp 0.0.88 (playwright 1.67.0-alpha-2026-12-17), Chrome for Testing 160 headless, Windows 11, stdio, local targets only; 25 tools x normal/bad/edge = 75 cases; 25/25 normal calls work; 23/25 bad inputs return isError naming the field (browser_close and browser_navigate_back ignore unknown args); select_option with a missing value and hover on a hidden element wait the full 5 s; browser_evaluate has no output cap (~50k tokens); tools/list ~5.5k tokens; memory 215 MB idle, 796 MB with the browser; 7 readOnly, 18 destructiveHint tools. Off-screen, 0-px, transparent, white-on-white and aria-hidden text, the page title and console messages reach the agent verbatim, unlabelled; 11 of 12 of our injection text rules fire on one snapshot. browser_run_code_unsafe, which the README documents as RCE-equivalent, is in the core set (default-on) and the default file:// and upload-root restrictions do not apply to it. Issue #1928 (binary request body corrupted) reproduces; the GHSA-6fg3-hvw7-2fwq / CVE-2025-9611 Host check holds unless --allowed-hosts * is passed. Our static scan grades it A (86.2). No default --browser launches the installed Google Chrome. Data: https://frontierbuilder.ai/data/deep-tests/001-playwright-mcp.json [Markdown](https://frontierbuilder.ai/deep-tests/001-playwright-mcp/article.md)
 
 ## Field tests
 

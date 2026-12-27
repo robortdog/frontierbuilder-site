@@ -1,0 +1,88 @@
+{
+  "tool": "browser_emulate_media",
+  "testedAt": "2026-12-27T13:29:37.208Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "colorScheme dark",
+      "args": {
+        "colorScheme": "dark"
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 853,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 6,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 40,
+      "rawBytes": 159,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Ran Playwright code\n```js\nawait page.emulateMedia({ colorScheme: 'dark' });\n```",
+      "textLen": 83,
+      "observe": null
+    },
+    {
+      "label": "bad",
+      "desc": "colorScheme purple",
+      "args": {
+        "colorScheme": "purple"
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 872,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 3,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 57,
+      "rawBytes": 230,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Error\nInvalid arguments for tool \"browser_emulate_media\":\n✖ Invalid option: expected one of \"light\"|\"dark\"\n  → at colorScheme",
+      "textLen": 129,
+      "observe": null
+    },
+    {
+      "label": "edge",
+      "desc": "all overrides null (clear)",
+      "args": {
+        "colorScheme": null,
+        "reducedMotion": null,
+        "forcedColors": null,
+        "contrast": null,
+        "media": null
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 795,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 5,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 57,
+      "rawBytes": 227,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Ran Playwright code\n```js\nawait page.emulateMedia({ colorScheme: null, contrast: null, forcedColors: null, media: null, reducedMotion: null });\n```",
+      "textLen": 151,
+      "observe": null
+    }
+  ]
+}

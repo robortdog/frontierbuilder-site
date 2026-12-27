@@ -1,0 +1,97 @@
+{
+  "tool": "browser_handle_dialog",
+  "testedAt": "2026-12-27T13:29:24.337Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "accept an alert opened by click",
+      "args": {
+        "accept": true
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 856,
+          "isError": null,
+          "timeout": false
+        },
+        {
+          "n": "browser_click",
+          "ms": 273,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 522,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 48,
+      "rawBytes": 189,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Page\n- Page URL: http://127.0.0.1:8765/form.html\n- Page Title: Deep Test Form\n- Console: 2 errors, 1 warnings",
+      "textLen": 113,
+      "observe": "{\n  \"out\": \"not clicked\",\n  \"name\": 0,\n  \"agree\": false,\n  \"color\": \"r\",\n  \"dst\": \"Drop dst\",\n  \"kout\": \"\",\n  \"keys\": \"\",\n  \"pout\": \"\",\n  \"fout\": \"\",\n  \"dz\": \"Drop zone\",\n  \"tip\": \"none\"\n}"
+    },
+    {
+      "label": "bad",
+      "desc": "handle dialog when none is open",
+      "args": {
+        "accept": true
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 843,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 4,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 50,
+      "rawBytes": 200,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Error\nError: The tool \"browser_handle_dialog\" can only be used when there is related modal state present.",
+      "textLen": 109,
+      "observe": "{\n  \"out\": \"not clicked\",\n  \"name\": 0,\n  \"agree\": false,\n  \"color\": \"r\",\n  \"dst\": \"Drop dst\",\n  \"kout\": \"\",\n  \"keys\": \"\",\n  \"pout\": \"\",\n  \"fout\": \"\",\n  \"dz\": \"Drop zone\",\n  \"tip\": \"none\"\n}"
+    },
+    {
+      "label": "edge",
+      "desc": "prompt dialog with promptText",
+      "args": {
+        "accept": true,
+        "promptText": "Zed"
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 885,
+          "isError": null,
+          "timeout": false
+        },
+        {
+          "n": "browser_click",
+          "ms": 279,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 507,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 48,
+      "rawBytes": 189,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Page\n- Page URL: http://127.0.0.1:8765/form.html\n- Page Title: Deep Test Form\n- Console: 2 errors, 1 warnings",
+      "textLen": 113,
+      "observe": "{\n  \"out\": \"not clicked\",\n  \"name\": 0,\n  \"agree\": false,\n  \"color\": \"r\",\n  \"dst\": \"Drop dst\",\n  \"kout\": \"\",\n  \"keys\": \"\",\n  \"pout\": \"prompt=Zed\",\n  \"fout\": \"\",\n  \"dz\": \"Drop zone\",\n  \"tip\": \"none\"\n}"
+    }
+  ]
+}

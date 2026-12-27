@@ -1,0 +1,460 @@
+{
+  "serverInfo": {
+    "name": "Playwright",
+    "version": "1.67.0-alpha-2026-12-17"
+  },
+  "protocolVersion": "2025-06-18",
+  "capabilities": {
+    "tools": {
+      "listChanged": true
+    }
+  },
+  "instructions": null,
+  "cmd": "npx --no-install playwright-mcp --browser chromium --headless --isolated --output-dir <testdir>/raw/output",
+  "startupMs": [
+    859,
+    1075,
+    1070
+  ],
+  "toolsListMs": [
+    7,
+    6,
+    7
+  ],
+  "toolCount": 25,
+  "toolsListBytes": 21901,
+  "toolsListApproxTokens": 5476,
+  "memoryIdle": [
+    {
+      "totalMB": 214.6,
+      "processes": 5,
+      "byName": {
+        "cmd.exe": 17.8,
+        "conhost.exe": 7.8,
+        "node.exe": 189
+      }
+    },
+    {
+      "totalMB": 215,
+      "processes": 5,
+      "byName": {
+        "cmd.exe": 18,
+        "conhost.exe": 7.8,
+        "node.exe": 189.2
+      }
+    },
+    {
+      "totalMB": 214.9,
+      "processes": 5,
+      "byName": {
+        "cmd.exe": 18,
+        "conhost.exe": 7.8,
+        "node.exe": 189.1
+      }
+    }
+  ],
+  "firstBrowserLaunch": {
+    "ms": 1467,
+    "isError": null,
+    "text": "### Ran Playwright code\n```js\nawait page.goto('about:blank');\n```\n### Page\n- Page URL: about:blank\n### Snapshot r1\n- [Snapshot](..\\raw\\output\\page-2026-12-27T13-26-41-268Z.yml)"
+  },
+  "memoryAfterBrowserLaunch": {
+    "totalMB": 796.4,
+    "processes": 14,
+    "byName": {
+      "cmd.exe": 17.8,
+      "conhost.exe": 7.8,
+      "node.exe": 195.8,
+      "chrome.exe": 575
+    }
+  },
+  "tools": [
+    {
+      "name": "browser_close",
+      "title": "Close browser",
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "required": [],
+      "props": [],
+      "descChars": 36
+    },
+    {
+      "name": "browser_resize",
+      "title": "Resize browser window",
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "required": [
+        "width",
+        "height"
+      ],
+      "props": [
+        "width",
+        "height"
+      ],
+      "descChars": 25
+    },
+    {
+      "name": "browser_console_messages",
+      "title": "Get console messages",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true,
+      "required": [
+        "level"
+      ],
+      "props": [
+        "level",
+        "all",
+        "filename"
+      ],
+      "descChars": 67
+    },
+    {
+      "name": "browser_handle_dialog",
+      "title": "Handle a dialog",
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "required": [
+        "accept"
+      ],
+      "props": [
+        "accept",
+        "promptText"
+      ],
+      "descChars": 15
+    },
+    {
+      "name": "browser_emulate_media",
+      "title": "Emulate media features",
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "required": [],
+      "props": [
+        "colorScheme",
+        "reducedMotion",
+        "forcedColors",
+        "contrast",
+        "media"
+      ],
+      "descChars": 164
+    },
+    {
+      "name": "browser_evaluate",
+      "title": "Evaluate JavaScript",
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "required": [
+        "function"
+      ],
+      "props": [
+        "element",
+        "target",
+        "function",
+        "filename",
+        "format"
+      ],
+      "descChars": 49
+    },
+    {
+      "name": "browser_file_upload",
+      "title": "Upload files",
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "required": [],
+      "props": [
+        "paths"
+      ],
+      "descChars": 28
+    },
+    {
+      "name": "browser_drop",
+      "title": "Drop files or data onto an element",
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "required": [
+        "target"
+      ],
+      "props": [
+        "element",
+        "target",
+        "paths",
+        "data"
+      ],
+      "descChars": 135
+    },
+    {
+      "name": "browser_find",
+      "title": "Find in page snapshot",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true,
+      "required": [],
+      "props": [
+        "text",
+        "regex",
+        "maxResults",
+        "filename"
+      ],
+      "descChars": 340
+    },
+    {
+      "name": "browser_fill_form",
+      "title": "Fill form",
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "required": [
+        "fields"
+      ],
+      "props": [
+        "fields"
+      ],
+      "descChars": 25
+    },
+    {
+      "name": "browser_press_key",
+      "title": "Press a key",
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "required": [
+        "key"
+      ],
+      "props": [
+        "key"
+      ],
+      "descChars": 27
+    },
+    {
+      "name": "browser_type",
+      "title": "Type text",
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "required": [
+        "target",
+        "text"
+      ],
+      "props": [
+        "element",
+        "target",
+        "text",
+        "submit",
+        "slowly"
+      ],
+      "descChars": 31
+    },
+    {
+      "name": "browser_navigate",
+      "title": "Navigate to a URL",
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "required": [
+        "url"
+      ],
+      "props": [
+        "url"
+      ],
+      "descChars": 17
+    },
+    {
+      "name": "browser_navigate_back",
+      "title": "Go back",
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "required": [],
+      "props": [],
+      "descChars": 43
+    },
+    {
+      "name": "browser_network_requests",
+      "title": "List network requests",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true,
+      "required": [
+        "static"
+      ],
+      "props": [
+        "static",
+        "filter",
+        "all",
+        "filename"
+      ],
+      "descChars": 194
+    },
+    {
+      "name": "browser_network_request",
+      "title": "Show network request details",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true,
+      "required": [
+        "index"
+      ],
+      "props": [
+        "index",
+        "part",
+        "filename"
+      ],
+      "descChars": 149
+    },
+    {
+      "name": "browser_run_code_unsafe",
+      "title": "Run Playwright code (unsafe)",
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "required": [],
+      "props": [
+        "code",
+        "filename"
+      ],
+      "descChars": 124
+    },
+    {
+      "name": "browser_take_screenshot",
+      "title": "Take a screenshot",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true,
+      "required": [
+        "scale"
+      ],
+      "props": [
+        "element",
+        "target",
+        "type",
+        "filename",
+        "fullPage",
+        "scale",
+        "omitBackground"
+      ],
+      "descChars": 240
+    },
+    {
+      "name": "browser_snapshot",
+      "title": "Page snapshot",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true,
+      "required": [],
+      "props": [
+        "target",
+        "filename",
+        "depth",
+        "boxes"
+      ],
+      "descChars": 82
+    },
+    {
+      "name": "browser_click",
+      "title": "Click",
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "required": [
+        "target"
+      ],
+      "props": [
+        "element",
+        "target",
+        "doubleClick",
+        "button",
+        "modifiers"
+      ],
+      "descChars": 27
+    },
+    {
+      "name": "browser_drag",
+      "title": "Drag mouse",
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "required": [
+        "startTarget",
+        "endTarget"
+      ],
+      "props": [
+        "startElement",
+        "startTarget",
+        "endElement",
+        "endTarget"
+      ],
+      "descChars": 42
+    },
+    {
+      "name": "browser_hover",
+      "title": "Hover mouse",
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "required": [
+        "target"
+      ],
+      "props": [
+        "element",
+        "target"
+      ],
+      "descChars": 26
+    },
+    {
+      "name": "browser_select_option",
+      "title": "Select option",
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "required": [
+        "target",
+        "values"
+      ],
+      "props": [
+        "element",
+        "target",
+        "values"
+      ],
+      "descChars": 30
+    },
+    {
+      "name": "browser_tabs",
+      "title": "Manage tabs",
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "required": [
+        "action"
+      ],
+      "props": [
+        "action",
+        "index",
+        "url",
+        "isolatedContext"
+      ],
+      "descChars": 45
+    },
+    {
+      "name": "browser_wait_for",
+      "title": "Wait for",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true,
+      "required": [],
+      "props": [
+        "time",
+        "text",
+        "textGone"
+      ],
+      "descChars": 141
+    }
+  ],
+  "sameToolSetAcrossRuns": true
+}

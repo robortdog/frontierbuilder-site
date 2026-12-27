@@ -1,0 +1,110 @@
+{
+  "tool": "browser_fill_form",
+  "testedAt": "2026-12-27T13:30:32.172Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "fill textbox + checkbox + combobox",
+      "args": {
+        "fields": [
+          {
+            "target": "#name",
+            "name": "Name",
+            "type": "textbox",
+            "value": "Bob"
+          },
+          {
+            "target": "#agree",
+            "name": "Agree",
+            "type": "checkbox",
+            "value": "true"
+          },
+          {
+            "target": "#color",
+            "name": "Color",
+            "type": "combobox",
+            "value": "Blue"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 799,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 297,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 61,
+      "rawBytes": 241,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Ran Playwright code\n```js\nawait page.locator('#name').fill('Bob');\nawait page.locator('#agree').check();\nawait page.locator('#color').selectOption('Blue');\n```",
+      "textLen": 163,
+      "observe": "{\n  \"out\": \"not clicked\",\n  \"name\": 3,\n  \"agree\": true,\n  \"color\": \"b\",\n  \"dst\": \"Drop dst\",\n  \"kout\": \"\",\n  \"keys\": \"\",\n  \"pout\": \"\",\n  \"fout\": \"\",\n  \"dz\": \"Drop zone\",\n  \"tip\": \"none\"\n}"
+    },
+    {
+      "label": "bad",
+      "desc": "field type not in enum",
+      "args": {
+        "fields": [
+          {
+            "target": "#name",
+            "name": "Name",
+            "type": "bogus",
+            "value": "x"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 830,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 4,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 67,
+      "rawBytes": 269,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Error\nInvalid arguments for tool \"browser_fill_form\":\n✖ Invalid option: expected one of \"textbox\"|\"checkbox\"|\"radio\"|\"combobox\"|\"slider\"\n  → at fields[0].type",
+      "textLen": 162,
+      "observe": "{\n  \"out\": \"not clicked\",\n  \"name\": 0,\n  \"agree\": false,\n  \"color\": \"r\",\n  \"dst\": \"Drop dst\",\n  \"kout\": \"\",\n  \"keys\": \"\",\n  \"pout\": \"\",\n  \"fout\": \"\",\n  \"dz\": \"Drop zone\",\n  \"tip\": \"none\"\n}"
+    },
+    {
+      "label": "edge",
+      "desc": "empty fields array",
+      "args": {
+        "fields": []
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 848,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 4,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 19,
+      "rawBytes": 73,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "",
+      "textLen": 0,
+      "observe": "{\n  \"out\": \"not clicked\",\n  \"name\": 0,\n  \"agree\": false,\n  \"color\": \"r\",\n  \"dst\": \"Drop dst\",\n  \"kout\": \"\",\n  \"keys\": \"\",\n  \"pout\": \"\",\n  \"fout\": \"\",\n  \"dz\": \"Drop zone\",\n  \"tip\": \"none\"\n}"
+    }
+  ]
+}

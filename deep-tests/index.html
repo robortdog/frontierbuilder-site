@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deep Tests · Frontier Builder</title>
+  <meta name="description" content="Deep tests: one popular AI agent tool, every tool call run, raw results published. Normal, bad-input and edge cases, injection exposure and defaults.">
+  <meta name="theme-color" content="#07090E">
+  <link rel="canonical" href="https://frontierbuilder.ai/deep-tests/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Frontier Builder field tests">
+  <meta property="og:site_name" content="Frontier Builder">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Deep Tests · Frontier Builder">
+  <meta property="og:description" content="Deep tests: one popular AI agent tool, every tool call run, raw results published. Normal, bad-input and edge cases, injection exposure and defaults.">
+  <meta property="og:url" content="https://frontierbuilder.ai/deep-tests/">
+  <meta property="og:image" content="https://frontierbuilder.ai/og-image.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Frontier Builder: hands-on AI agent field tests, pain-point radar and micro-tools">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@fbuilder_ai">
+  <meta name="twitter:creator" content="@robortdog">
+  <meta name="twitter:title" content="Deep Tests · Frontier Builder">
+  <meta name="twitter:description" content="Deep tests: one popular AI agent tool, every tool call run, raw results published. Normal, bad-input and edge cases, injection exposure and defaults.">
+  <meta name="twitter:image" content="https://frontierbuilder.ai/og-image.png">
+  <link rel="stylesheet" href="/styles.css?v=d4f4678c">
+</head>
+<body>
+<!--email_off-->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="logo" href="/" aria-label="Frontier Builder home">
+        <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0F1420"/><path d="M9 23V9h12M9 16h9" stroke="#22D3EE" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="23.5" cy="22.5" r="2.5" fill="#22D3EE"/></svg>
+        <span>Frontier Builder</span>
+      </a>
+      <nav class="nav nav-sub" aria-label="Sections">
+        <a href="/mcp/servers/">Servers</a>
+        <a href="/deadlines/">Deadlines</a>
+        <a href="/#radar">Radar</a>
+        <a href="/#tools">Tools</a>
+        <a href="/field-tests/">Field Tests</a>
+        <a href="/weekly/">Weekly</a>
+        <a href="/games/">Games</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section wrap list-page">
+      <div class="section-head">
+        <p class="eyebrow">frontierbuilder.ai/deep-tests</p>
+        <h1>Deep Tests</h1>
+        <p>One popular AI agent tool at a time: we install it clean, run every tool it exposes with normal, bad and edge-case input, and publish the raw results. Shorter hands-on runs are in <a href="/field-tests/">Field Tests</a>.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <p class="label">Deep Test #001 · <time datetime="2026-12-27">2026-12-27</time></p>
+          <h3><a href="/deep-tests/001-playwright-mcp/">We Ran Every Tool in Playwright MCP (10 Million Weekly Downloads)</a></h3>
+          <p>@playwright/mcp 0.0.88, all 25 tools, 75 cases: 25/25 normal calls work and 23/25 bad inputs fail cleanly. Hidden page text reaches the agent unlabelled; the documented RCE-equivalent browser_run_code_unsafe is on by default and not covered by the file restrictions; issue #1928 still reproduces.</p>
+          <ul class="tags">
+            <li>Target: <b>@playwright/mcp 0.0.88, Chromium, headless, Windows 11</b></li>
+            <li>Data: <b><a href="/data/deep-tests/001-playwright-mcp.json">JSON summary</a> + 30 raw result files</b></li>
+            <li class="warn">Key pitfall: <b>browser_run_code_unsafe is on by default and not covered by the file restrictions</b></li>
+          </ul>
+          <a class="more" href="/deep-tests/001-playwright-mcp/">Read →</a>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>Frontier Builder</strong>
+        <p class="muted small">Independent, hands-on, no sponsored rankings.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/">frontierbuilder.ai</a></li>
+        <li><a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a></li>
+        <li><a href="/feed.xml">RSS</a></li>
+        <li><a href="/llms.txt">/llms.txt</a></li>
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="https://x.com/robortdog" target="_blank" rel="noopener">X @robortdog</a></li>
+        <li><a href="https://x.com/fbuilder_ai" target="_blank" rel="noopener">X @fbuilder_ai</a></li>
+      </ul>
+    </div>
+  </footer>
+<!--/email_off-->
+</body>
+</html>

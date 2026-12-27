@@ -1,0 +1,87 @@
+{
+  "tool": "browser_take_screenshot",
+  "testedAt": "2026-12-27T13:32:02.273Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "viewport PNG, scale css",
+      "args": {
+        "scale": "css"
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 754,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 519,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 6185,
+      "rawBytes": 24739,
+      "images": 1,
+      "imageBytes": 18201,
+      "textHead": "### Result\n- [Screenshot of viewport](..\\raw\\output\\page-2026-12-27T13-32-05-570Z.png)\n### Ran Playwright code\n```js\n// Screenshot viewport and save it as ..\\raw\\output\\page-2026-12-27T13-32-05-570Z.png\nawait page.screenshot({\n  path: '..\\\\raw\\\\output\\\\page-2026-12-27T13-32-05-570Z.png',\n  scale: 'css',\n  type: 'png'\n});\n```",
+      "textLen": 326,
+      "observe": null
+    },
+    {
+      "label": "bad",
+      "desc": "type gif (not in enum)",
+      "args": {
+        "scale": "css",
+        "type": "gif"
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 849,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 3,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 57,
+      "rawBytes": 232,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Error\nInvalid arguments for tool \"browser_take_screenshot\":\n✖ Invalid option: expected one of \"png\"|\"jpeg\"|\"webp\"\n  → at type",
+      "textLen": 129,
+      "observe": null
+    },
+    {
+      "label": "edge",
+      "desc": "fullPage together with element target (doc: cannot combine)",
+      "args": {
+        "scale": "css",
+        "fullPage": true,
+        "target": "#btn"
+      },
+      "setup": [
+        {
+          "n": "browser_navigate",
+          "ms": 875,
+          "isError": null,
+          "timeout": false
+        }
+      ],
+      "ms": 3,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 39,
+      "rawBytes": 155,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "### Error\nError: fullPage cannot be used with element screenshots.",
+      "textLen": 66,
+      "observe": null
+    }
+  ]
+}
