@@ -6,7 +6,15 @@
     <atom:link href="https://frontierbuilder.ai/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Hands-on AI agent field tests (real time spent, real cost, real pitfalls), micro-tools, and guides for building agents that act.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 27 Dec 2026 14:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 16:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Game Lab #001: Singapore Midnight Rain, a Browser Racer Built by an AI Agent in 6 Versions</title>
+      <link>https://frontierbuilder.ai/games/001-singapore-midnight-rain/</link>
+      <guid isPermaLink="true">https://frontierbuilder.ai/games/001-singapore-midnight-rain/</guid>
+      <pubDate>Sun, 27 Dec 2026 16:00:00 GMT</pubDate>
+      <description>A playable browser racer built by an OpenAI Codex agent in 6 versions: about 5h14m wall clock, about 49 minutes of active build and test, every round directed by owner feedback. 21 CC0 assets. Limits: low-poly models, arcade textures, post-processing costs frames on integrated graphics. Desktop and keyboard only.</description>
+      <enclosure url="https://frontierbuilder.ai/games/001-singapore-midnight-rain/images/cover.jpg" length="219770" type="image/jpeg"/>
+    </item>
     <item>
       <title>The Agent Says the Tests Passed. How Often Is That True?</title>
       <link>https://frontierbuilder.ai/field-tests/009-tests-passed/</link>

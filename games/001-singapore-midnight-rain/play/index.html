@@ -1,0 +1,13 @@
+﻿<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Singapore: Midnight Rain</title>
+<style>
+body{margin:0;background:#060d1d;color:white;overflow:hidden;font:12px Arial,"Microsoft YaHei";text-shadow:0 1px 6px #001}
+canvas{display:block}aside,footer,section{position:absolute;z-index:1;left:3vw;letter-spacing:2px}aside{top:5%;border-left:3px solid #ff334b;padding-left:14px}b{font:italic 900 21px Arial;letter-spacing:1px}small{display:block;margin-top:5px;color:#b8eaff;letter-spacing:3px}footer{bottom:5%;line-height:2}section{bottom:5%;left:auto;right:4%;text-align:right}strong{font:italic 900 clamp(40px,5vw,86px)/1 Arial;letter-spacing:-3px}i{display:block;height:4px;background:linear-gradient(90deg,#7bfaff 72%,#ff3554 72%);transform:skew(-24deg);margin-top:7px}em{color:#86ffff;font-style:normal}body:after{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse,transparent 52%,#00071c66)}
+@media(max-width:700px){footer{font-size:9px;max-width:52%;letter-spacing:0}}
+body.grading:after{display:none}button{position:absolute;z-index:3;right:3vw;top:5%;cursor:pointer;background:#081321b0;color:#b0bac8;border:1px solid #6c819666;border-radius:5px;padding:8px 12px;letter-spacing:1px}button[aria-pressed=true]{color:#9ff4ee;border-color:#8fffe766}footer{letter-spacing:1px;max-width:65vw}#loading{position:fixed;inset:48% 0 auto;text-align:center;color:#c1dceb;letter-spacing:3px;pointer-events:none}
+@media(max-width:700px){footer{font-size:10px;line-height:1.7;letter-spacing:.1px;max-width:54vw}button{font-size:11px;padding:7px 9px}aside{padding-left:8px}small{letter-spacing:1.5px}b{font-size:17px}section{font-size:9px;letter-spacing:1px}strong{font-size:36px}}
+@media(max-width:360px){footer{font-size:9px}button{font-size:10px}section{right:3vw}}
+</style><body class="grading"><div id="loading" role="status">Loading Singapore…</div><button aria-label="Post-processing" aria-keyshortcuts="P" id="grade" aria-pressed="true">P · Effects On</button><aside><b>SINGAPORE</b><small>MIDNIGHT RAIN</small></aside>
+<footer><em id="mode"></em><br>WASD or arrows · Drive　 Space · Drift　 R · Reset　 C · Auto</footer>
+<section aria-label="Speed in kilometres per hour"><strong id="speed"></strong>　KM/H<i id="bar"></i></section>
+<script type="importmap">{"imports":{"three":"./three.module.js"}}</script><script type=module src="game.js"></script>
+

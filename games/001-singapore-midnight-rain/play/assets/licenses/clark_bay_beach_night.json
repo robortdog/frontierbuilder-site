@@ -1,0 +1,86 @@
+{
+  "hdri": {
+    "16k": {
+      "exr": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/exr/16k%2B/clark_bay_beach_night_16k.exr",
+        "md5": "d70dd89f706667ea3feba64e21934054",
+        "size": 1001996836
+      },
+      "hdr": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/16k%2B/clark_bay_beach_night_16k.hdr",
+        "md5": "57be072110227382ee1536e8d3d61184",
+        "size": 410210040
+      }
+    },
+    "24k": {
+      "exr": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/exr/16k%2B/clark_bay_beach_night_24k.exr",
+        "md5": "06d4aeb4e3e6f32e56ae5d07e37724e6",
+        "size": 1970403066
+      },
+      "hdr": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/16k%2B/clark_bay_beach_night_24k.hdr",
+        "md5": "eab57f960b5933d375899d5363306bd0",
+        "size": 917770528
+      }
+    },
+    "1k": {
+      "exr": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/exr/1k/clark_bay_beach_night_1k.exr",
+        "md5": "b7c881c7244d6f1fc8c0334b93dec04c",
+        "size": 5287317
+      },
+      "hdr": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/clark_bay_beach_night_1k.hdr",
+        "md5": "8d4871c5f7e2bc4ede8f00c0422f4c84",
+        "size": 1707460
+      }
+    },
+    "2k": {
+      "exr": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/exr/2k/clark_bay_beach_night_2k.exr",
+        "md5": "7cae1a15a29b6a058bccdad1656e971a",
+        "size": 18588386
+      },
+      "hdr": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/clark_bay_beach_night_2k.hdr",
+        "md5": "e8ae0af613fa292cfba1133196e6dafe",
+        "size": 6717756
+      }
+    },
+    "4k": {
+      "exr": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/exr/4k/clark_bay_beach_night_4k.exr",
+        "md5": "897219f0b088829066de690f01eb9f71",
+        "size": 70421061
+      },
+      "hdr": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/clark_bay_beach_night_4k.hdr",
+        "md5": "77718b36d10122fe380175fa55bd9a1a",
+        "size": 26519513
+      }
+    },
+    "8k": {
+      "exr": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/exr/8k/clark_bay_beach_night_8k.exr",
+        "md5": "0d2fbd54eedb3130133c8bc15b7d299e",
+        "size": 273000856
+      },
+      "hdr": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/8k/clark_bay_beach_night_8k.hdr",
+        "md5": "c3cbcbfe95a8b1b067e286ff134c6665",
+        "size": 105153111
+      }
+    }
+  },
+  "colorchart": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Color%20Charts/clark_bay_beach_night.zip",
+    "md5": "e361619969935c9fdb582d55296abed1",
+    "size": 810367715
+  },
+  "tonemapped": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/clark_bay_beach_night.jpg",
+    "md5": "0d115d54b1487ca224e5cb0c6cd5299f",
+    "size": 46945485
+  }
+}
