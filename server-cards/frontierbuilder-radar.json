@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
   "name": "io.github.robortdog/frontierbuilder-radar",
   "title": "Frontier Builder Radar",
-  "description": "Check AI tools before choosing one: reported pitfalls, pricing, sources and workaround ideas.",
-  "version": "0.1.1",
+  "description": "Check AI tools and MCP servers before use: pitfalls, scan facts, tool-list drift, deadlines.",
+  "version": "0.2.0",
   "websiteUrl": "https://frontierbuilder.ai",
   "repository": {
     "url": "https://github.com/robortdog/frontierbuilder-mcp",
@@ -20,8 +20,8 @@
     "ai.frontierbuilder/radar": {
       "auth": "none",
       "readOnly": true,
-      "tools": ["check_tool", "search_radar", "list_categories", "check_mcp_server"],
-      "note": "Advisory. The live tools/list is authoritative; all four tools are annotated readOnlyHint: true, destructiveHint: false, idempotentHint: true."
+      "tools": ["check_tool", "search_radar", "list_categories", "check_mcp_server", "upcoming_deadlines", "check_tool_description", "verify_tool_list", "alternatives"],
+      "note": "Advisory. The live tools/list is authoritative; all eight tools are annotated readOnlyHint: true, destructiveHint: false, idempotentHint: true, and return structuredContent with a published outputSchema."
     }
   }
 }
