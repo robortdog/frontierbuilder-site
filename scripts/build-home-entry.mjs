@@ -5,9 +5,12 @@
 //   - confirmed radar count entries in data/radar.json with tier "confirmed"
 //   - next deadline         first entry in data/deadlines.json dated on/after the as-of day
 //   node scripts/build-home-entry.mjs [--as-of=YYYY-MM-DD]          write the block
-//   node scripts/build-home-entry.mjs --check [--as-of=YYYY-MM-DD]  fail if the block is out of date
-// As-of defaults to window.from in data/deadlines.json (moved forward by the daily refresh), so --check
-// gives the same result on any day. No numbers are typed by hand.
+//   node scripts/build-home-entry.mjs --check [--as-of=YYYY-MM-DD]  build the block in memory, write nothing
+// --check fails only on a script or data error (missing markers, unreadable data, no servers or deep tests).
+// It does not fail when the committed block is behind the data: other PRs (radar, deep tests) do not need
+// to re-run this script; the daily refresh rewrites the block from the data files.
+// As-of defaults to window.from in data/deadlines.json (moved forward by the daily refresh).
+// No numbers are typed by hand.
 import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 
 const HOME = 'index.html';
@@ -80,8 +83,9 @@ const j = html.indexOf(END);
 if (i < 0 || j < i) fail(`${HOME}: home-entry markers not found`);
 const out = html.slice(0, i) + block + html.slice(j + END.length);
 if (CHECK) {
-  if (out !== html) fail(`${HOME} home-entry block is out of date; run node scripts/build-home-entry.mjs`);
-  console.log('home-entry block is up to date');
+  console.log(out === html
+    ? 'ok: home-entry block builds and is up to date'
+    : 'ok: home-entry block builds; committed block is behind the data (the daily refresh rewrites it)');
 } else {
   writeFileSync(HOME, out);
   console.log(`home-entry: ${servers} servers, deep test ${dt.id}, ${confirmed} confirmed, next deadline ${next ? next.date : 'none'} (as of ${asOf})`);
