@@ -33,7 +33,7 @@ if (!tests.length) fail('no deep tests in data/deep-tests/');
 tests.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.id || '').localeCompare(a.id || ''));
 const dt = tests[0];
 if (!DAY.test(dt.date || '') || !dt.id) fail(`deep test ${dt.id} needs id and date`);
-const dtName = (dt.card && dt.card.target && dt.card.target.split(',')[0].trim()) || String(dt.title || '').replace(/^Deep Test #\d+:\s*/, '');
+const dtName = (dt.card && dt.card.target && dt.card.target.split(',')[0].trim().replace(/^@[^/]+\//, '')) || String(dt.title || '').replace(/^Deep Test #\d+:\s*/, '');
 const dtNum = (/^(\d{3})-/.exec(dt.id) || [])[1];
 
 // Radar confirmed count
