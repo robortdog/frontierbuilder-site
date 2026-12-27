@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Tool Deadline Calendar · Frontier Builder</title>
+  <meta name="description" content="Dated, officially announced changes to AI agent tools, MCP servers and model APIs: shutdowns, model retirements, auth and pricing changes. 30 upcoming deadlines, each with its vendor source.">
+  <meta name="theme-color" content="#07090E">
+  <link rel="canonical" href="https://frontierbuilder.ai/deadlines/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/json" href="/data/deadlines.json" title="AI tool deadlines (JSON)">
+  <meta property="og:site_name" content="Frontier Builder">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI Tool Deadline Calendar · Frontier Builder">
+  <meta property="og:description" content="Dated, officially announced changes to AI agent tools, MCP servers and model APIs: shutdowns, model retirements, auth and pricing changes. 30 upcoming deadlines, each with its vendor source.">
+  <meta property="og:url" content="https://frontierbuilder.ai/deadlines/">
+  <meta property="og:image" content="https://frontierbuilder.ai/og-image.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Frontier Builder: hands-on AI agent field tests, pain-point radar and micro-tools">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@fbuilder_ai">
+  <meta name="twitter:title" content="AI Tool Deadline Calendar · Frontier Builder">
+  <meta name="twitter:description" content="Dated, officially announced changes to AI agent tools, MCP servers and model APIs: shutdowns, model retirements, auth and pricing changes. 30 upcoming deadlines, each with its vendor source.">
+  <meta name="twitter:image" content="https://frontierbuilder.ai/og-image.png">
+  <link rel="stylesheet" href="/styles.css?v=f5da5d6d">
+  <link rel="stylesheet" href="/deadlines/deadlines.css?v=1">
+</head>
+<body>
+<!--email_off-->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="logo" href="/" aria-label="Frontier Builder home">
+        <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0F1420"/><path d="M9 23V9h12M9 16h9" stroke="#22D3EE" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="23.5" cy="22.5" r="2.5" fill="#22D3EE"/></svg>
+        <span>Frontier Builder</span>
+      </a>
+      <nav class="nav nav-sub" aria-label="Sections">
+        <a href="/games/">Games</a>
+        <a href="/#tools">Tools</a>
+        <a href="/field-tests/">Field Tests</a>
+        <a href="/guides/">Guides</a>
+        <a href="/weekly/">Weekly</a>
+        <a href="/#radar">Radar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section wrap list-page">
+      <div class="section-head">
+        <p class="eyebrow">frontierbuilder.ai/deadlines</p>
+        <h1>AI Tool Deadline Calendar</h1>
+        <p>What will break or change for an AI agent tool in the next 30 or 90 days. Only dated changes the vendor has announced on its own docs, changelog or blog: shutdowns, model retirements, endpoint retirements, auth or key changes and pricing changes. Each entry links the official page and gives the date exactly as the vendor states it. No rumors, no inferred dates.</p>
+        <p>Machine-readable: <a href="/data/deadlines.json">/data/deadlines.json</a> (CORS open). Checked 2026-12-27; covers dates through June 1, 2027.</p>
+        <ul class="tags">
+          <li>Upcoming: <b>30</b></li>
+          <li class="warn">Next 30 days: <b class="dl-count-30">11</b></li>
+          <li>Next 90 days: <b class="dl-count-90">19</b></li>
+        </ul>
+      </div>
+      <p class="radar-status dl-status" role="status">Days are counted from 2026-12-27. Highlighted: within 30 days.</p>
+      <ol class="radar-list dl-list">
+        <li class="radar-item dl-item dl-soon" id="github-copilot-code-review-org-billing" data-date="2026-12-30">
+          <div>
+            <p class="dl-date"><time datetime="2026-12-30">December 30, 2026</time> <span class="dl-when">in 3 days</span></p>
+            <h3>GitHub Copilot code review</h3>
+            <div class="radar-meta"><span class="pill cat">Pricing change</span><span class="pill">GitHub</span></div>
+          </div>
+          <div>
+            <p class="label">What changes</p>
+            <p class="dl-text">For Copilot Business and Enterprise, Copilot code reviews by members with a paid license are billed to the organization starting December 30, 2026, unless a billing choice is already saved; organization billing requires AI Credits paid usage.</p>
+          </div>
+          <div>
+            <p class="label">Impact on agents</p>
+            <p class="dl-text">Agent-triggered code reviews start drawing on organization spend instead of each member's entitlement; select &quot;Member&quot; in the Copilot policy settings before the date to keep the old behavior.</p>
+            <p class="price">Source: <a href="https://blog.github.com/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/" target="_blank" rel="noopener">blog.github.com</a> (changelog, checked 2026-12-27)</p>
+          </div>
+        </li>
+        <li class="radar-item dl-item dl-soon" id="mistral-codestral-2508-retirement" data-date="2026-12-31">
+          <div>
+            <p class="dl-date"><time datetime="2026-12-31">December 31, 2026</time> <span class="dl-when">in 4 days</span></p>
+            <h3>Codestral 25.08 (codestral-2508, codestral-latest)</h3>
+            <div class="radar-meta"><span class="pill cat">Model retirement</span><span class="pill">Mistral</span></div>
+          </div>
+          <div>
+            <p class="label">What changes</p>
+            <p class="dl-text">Codestral 25.08, including the codestral-latest alias, is retired on Dec 31, 2026 (deprecated Nov 30, 2026); the table lists no alternative.</p>
+          </div>
+          <div>
+            <p class="label">Impact on agents</p>
+            <p class="dl-text">Coding agents and autocomplete setups that call codestral-2508 or codestral-latest stop working; there is no named drop-in replacement to switch to.</p>
+            <p class="price">Source: <a href="https://docs.mistral.ai/models" target="_blank" rel="noopener">docs.mistral.ai</a> (docs, checked 2026-12-27)</p>
+          </div>
+        </li>
+        <li class="radar-item dl-item dl-soon" id="openai-tts-models-shutdown" data-date="2027-01-06">
+          <div>
+            <p class="dl-date"><time datetime="2027-01-06">January 6, 2027</time> <span class="dl-when">in 10 days</span></p>
+            <h3>OpenAI TTS models (tts-1, tts-1-hd, gpt-4o-mini-tts)</h3>
+            <div class="radar-meta"><span class="pill cat">Model retirement</span><span class="pill">OpenAI</span></div>
+          </div>
+          <div>
+            <p class="label">What changes</p>
+            <p class="dl-text">tts-1, tts-1-hd and gpt-4o-mini-tts (including the 2025-03-20 and 2025-12-15 snapshots) shut down on Jan 6, 2027; recommended replacement is gpt-realtime-2.1-mini, which the page says can't run on /v1/audio/speech.</p>
+          </div>
+          <div>
+            <p class="label">Impact on agents</p>
+            <p class="dl-text">Voice agents calling /v1/audio/speech with these models break, and the replacement needs a move to the Realtime API, not just a model-name swap.</p>
+            <p class="price">Source: <a href="https://developers.openai.com/api/docs/deprecations#2026-10-01-text-to-speech-models" target="_blank" rel="noopener">developers.openai.com</a> (docs, checked 2026-12-27)</p>
+          </div>
+        </li>
+        <li class="radar-item dl-item dl-soon" id="bedrock-claude-opus-4-1-eol" data-date="2027-01-08">
+          <div>
+            <p class="dl-date"><time datetime="2027-01-08">January 8, 2027</time> <span class="dl-when">in 12 days</span></p>
+            <h3>Claude Opus 4.1 on Amazon Bedrock (anthropic.claude-opus-4-1-20250805-v1:0)</h3>
+            <div class="radar-meta"><span class="pill cat">Model retirement</span><span class="pill">Amazon Web Services</span></div>
+          </div>
+          <div>
+            <p class="label">What changes</p>
+            <p class="dl-text">Amazon Bedrock lists an EOL date of January 8, 2027 for Claude Opus 4.1 (us-east-1, us-east-2, us-west-2); AWS says to migrate to an Active model.</p>
+          </div>
+          <div>
+            <p class="label">Impact on agents</p>
+            <p class="dl-text">Agents invoking this Bedrock model ID fail after EOL; update the model ID and re-test prompts and tool use on the newer Claude model.</p>
+            <p class="price">Source: <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html" target="_blank" rel="noopener">docs.aws.amazon.com</a> (docs, checked 2026-12-27)</p>
+          </div>
+        </li>
+        <li class="radar-item dl-item dl-soon" id="openai-eu-residency-fast-priority-tier" data-date="2027-01-11">
+          <div>
+            <p class="dl-date"><time datetime="2027-01-11">January 11, 2027</time> <span class="dl-when">in 15 days</span></p>
+            <h3>OpenAI EU data residency with service_tier fast or priority (GPT-5.2, GPT-5.4, GPT-5.4 mini)</h3>
+            <div class="radar-meta"><span class="pill cat">Deprecation</span><span class="pill">OpenAI</span></div>
+          </div>
+          <div>
+            <p class="label">What changes</p>
+            <p class="dl-text">GPT-5.2, GPT-5.4 and GPT-5.4 mini with EU data residency and service_tier fast or priority shut down on Jan 11, 2027; use service_tier default on those models, or the GPT-6.2 family.</p>
+          </div>
+          <div>
+            <p class="label">Impact on agents</p>
+            <p class="dl-text">EU-resident agents that request fast or priority processing on these models must change service_tier or model, or the requests fail.</p>
+            <p class="price">Source: <a href="https://developers.openai.com/api/docs/deprecations#feature-and-endpoint-deprecations" target="_blank" rel="noopener">developers.openai.com</a> (docs, checked 2026-12-27)</p>
+          </div>
+        </li>
+        <li class="radar-item dl-item dl-soon" id="stripe-mcp-secret-key-cutoff" data-date="2027-01-11">
+          <div>
+            <p class="dl-date"><time datetime="2027-01-11">January 11, 2027</time> <span class="dl-when">in 15 days</span></p>
+            <h3>Stripe MCP</h3>
+            <div class="radar-meta"><span class="pill cat">Auth / key change</span><span class="pill">Stripe</span></div>
+          </div>
+          <div>
+            <p class="label">What changes</p>
+            <p class="dl-text">Starting 11 January 2027, Stripe MCP no longer accepts full-access secret keys or non-agent restricted API keys; requests with them get a 401 with an OAuth discovery challenge.</p>
+          </div>
+          <div>
+            <p class="label">Impact on agents</p>
+            <p class="dl-text">Autonomous MCP clients configured with an sk_ secret key or a normal restricted key lose access; switch to an agent API key with minimal permissions or OAuth before the date.</p>
+            <p class="price">Source: <a href="https://docs.stripe.com/mcp" target="_blank" rel="noopener">docs.stripe.com</a> (docs, checked 2026-12-27)</p>
+          </div>
+        </li>
+        <li class="radar-item dl-item dl-soon" id="gemini-4-cache-write-pricing" data-date="2027-01-12">
+          <div>
+            <p class="dl-date"><time datetime="2027-01-12">January 12, 2027</time> <span class="dl-when">in 16 days</span></p>
+            <h3>Gemini API prompt caching (Gemini 4 models)</h3>
+            <div class="radar-meta"><span class="pill cat">Pricing change</span><span class="pill">Google</span></div>
+          </div>
+          <div>
+            <p class="label">What changes</p>
+            <p class="dl-text">Starting January 12, 2027, cache writes on all Gemini 4 models cost 1.25x the service tier's base input rate; the changelog entry (December 11, 2026) also moves the default minimum cache TTL to 5 minutes.</p>
+          </div>
+          <div>
+            <p class="label">Impact on agents</p>
+            <p class="dl-text">Agents that lean on context caching for long tool loops pay more per cache write; recheck cost estimates and caching strategy for Gemini 4.</p>
+            <p class="price">Source: <a href="https://aistudio.google.com/docs/changelog" target="_blank" rel="noopener">aistudio.google.com</a> (changelog, checked 2026-12-27)</p>
+          </div>
+        </li>
+        <li class="radar-item dl-item dl-soon" id="azure-openai-gpt-4o-2024-05-13-retirement" data-date="2027-01-14">
+          <div>
+            <p class="dl-date"><time datetime="2027-01-14">January 14, 2027</time> <span class="dl-when">in 18 days</span></p>
+            <h3>Azure OpenAI gpt-4o (version 2024-05-13)</h3>
+            <div class="radar-meta"><span class="pill cat">Model retirement</span><span class="pill">Microsoft</span></div>
+          </div>
+          <div>
+            <p class="label">What changes</p>
+            <p class="dl-text">gpt-4o version 2024-05-13 retires on January 14, 2027 in Microsoft Foundry; Global Standard and Data Zone Standard deployments are auto-upgraded to gpt-5.1 (2025-11-13), Provisioned deployments are not.</p>
+          </div>
+          <div>
+            <p class="label">Impact on agents</p>
+            <p class="dl-text">Agents on auto-upgraded deployments silently move to a different model, while Provisioned deployments need a manual migration or they stop serving.</p>
+            <p class="price">Source: <a href="https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirements" target="_blank" rel="noopener">learn.microsoft.com</a> (docs, checked 2026-12-27)</p>
+          </div>
+        </li>
+        <li class="radar-item dl-item dl-soon" id="openai-gpt-4o-gpt-4-1-shutdown" data-date="2027-01-14">
+          <div>
+            <p class="dl-date"><time datetime="2027-01-14">January 14, 2027</time> <span class="dl-when">in 18 days</span></p>
+            <h3>OpenAI gpt-4o, gpt-4o-mini, gpt-4.1, gpt-4.1-mini</h3>
+            <div class="radar-meta"><span class="pill cat">Model retirement</span><span class="pill">OpenAI</span></div>
+          </div>
+          <div>
+            <p class="label">What changes</p>
+            <p class="dl-text">gpt-4o (2024-08-06, 2024-11-20), gpt-4o-mini (2024-07-18), gpt-4.1 (2025-04-14) and gpt-4.1-mini (2025-04-14) shut down on Jan 14, 2027 (notice Oct 14, 2026); recommended replacement is gpt-6-luna.</p>
+          </div>
+          <div>
+            <p class="label">Impact on agents</p>
+            <p class="dl-text">Many agent frameworks still default to gpt-4o or gpt-4o-mini; any agent pinned to these IDs starts failing and must be re-tested on gpt-6-luna.</p>
+            <p class="price">Source: <a href="https://developers.openai.com/api/docs/deprecations#2026-10-14-gpt-4-series-model-deprecations" target="_blank" rel="noopener">developers.openai.com</a> (docs, checked 2026-12-27)</p>
+          </div>
+        </li>
+        <li class="radar-item dl-item dl-soon" id="openai-legacy-audio-realtime-shutdown" data-date="2027-01-20">
+          <div>
+            <p class="dl-date"><time datetime="2027-01-20">January 20, 2027</time> <span class="dl-when">in 24 days</span></p>
+            <h3>OpenAI legacy realtime and audio models (gpt-realtime, gpt-audio, gpt-4o-realtime, gpt-4o-audio and mini variants)</h3>
+            <div class="radar-meta"><span class="pill cat">Model retirement</span><span class="pill">OpenAI</span></div>
+          </div>
+          <div>
+            <p class="label">What changes</p>
+            <p class="dl-text">gpt-realtime, gpt-audio, gpt-4o-audio, gpt-4o-realtime, gpt-realtime-mini, gpt-audio-mini, gpt-4o-mini-realtime, gpt-4o-mini-audio and gpt-4o-mini-transcribe-2025-03-20 shut down on Jan 20, 2027 (notice Jul 20, 2026); replacements are gpt-realtime-2.1, gpt-realtime-2.1-mini and gpt-audio-1.5.</p>
+          </div>
+          <div>
+            <p class="label">Impact on agents</p>
+            <p class="dl-text">Voice and phone agents on these realtime/audio model IDs disconnect or error; update the session model and re-test turn-taking and tool calls.</p>
+            <p class="price">Source: <a href="https://developers.openai.com/api/docs/deprecations#2026-07-20-legacy-audio-realtime-and-transcription-models" target="_blank" rel="noopener">developers.openai.com</a> (docs, checked 2026-12-27)</p>
+          </div>
+        </li>
+        <li class="radar-item dl-item dl-soon" id="anthropic-claude-opus-4-5-retirement" data-date="2027-01-22">
+          <div>
+            <p class="dl-date"><time datetime="2027-01-22">January 22, 2027</time> <span class="dl-when">in 26 days</span></p>
+            <h3>Claude Opus 4.5 (claude-opus-4-5-20251101, claude-opus-4-5)</h3>
+            <div class="radar-meta"><span class="pill cat">Model retirement</span><span class="pill">Anthropic</span></div>
+          </div>
+          <div>
+            <p class="label">What changes</p>
+            <p class="dl-text">Claude Opus 4.5 retires on the Claude API on January 22, 2027 (developers notified November 23, 2026); the undated claude-opus-4-5 alias is included; replacement is claude-opus-5-6, or claude-opus-5-5 if data retention rules block 5.6.</p>
+          </div>
+          <div>
+            <p class="label">Impact on agents</p>
+            <p class="dl-text">Agents pinned to Opus 4.5 or its alias get errors after retirement; migrate to Opus 5.6 and re-run evals, since the page notes behavior differences between versions.</p>
+            <p class="price">Source: <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations" target="_blank" rel="noopener">platform.claude.com</a> (docs, checked 2026-12-27)</p>
+          </div>
+        </li>
+        <li class="radar-item dl-item" id="vertex-gemini-3-6-3-7-flash-retirement" data-date="2027-01-28">
+          <div>
+            <p class="dl-date"><time datetime="2027-01-28">January 28, 2027</time> <span class="dl-when">in 32 days</span></p>
+            <h3>Vertex AI gemini-3.6-flash and gemini-3.7-flash</h3>
+            <div class="radar-meta"><span class="pill cat">Model retirement</span><span class="pill">Google Cloud</span></div>
+          </div>
+          <div>
+            <p class="label">What changes</p>
+            <p class="dl-text">On Vertex AI, gemini-3.6-flash and gemini-3.7-flash are listed with a retirement date of January 28, 2027 (shorter-availability table); recommended replacement gemini-4-hydrogen. The Gemini API (AI Studio) gives no shutdown date for them.</p>
+          </div>
+          <div>
+            <p class="label">Impact on agents</p>
+            <p class="dl-text">Agents on Vertex AI using these Flash models must switch before the date; the same model IDs keep working longer on the Gemini API, so behavior differs by platform.</p>
+            <p class="price">Source: <a href="https://docs.cloud.google.com/gemini/platform/models/model-versions" target="_blank" rel="noopener">docs.cloud.google.com</a> (docs, checked 2026-12-27)</p>
+          </div>
+        </li>
+        <li class="radar-item dl-item" id="gemini-api-tts-preview-shutdown" data-date="2027-01-30">
+          <div>
+            <p class="dl-date"><time datetime="2027-01-30">January 30, 2027</time> <span class="dl-when">in 34 days</span></p>
+            <h3>Gemini API TTS previews (gemini-3.1-flash-tts-preview, gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts)</h3>
+            <div class="radar-meta"><span class="pill cat">Model retirement</span><span class="pill">Google</span></div>
+          </div>
+          <div>
+            <p class="label">What changes</p>
+            <p class="dl-text">gemini-3.1-flash-tts-preview, gemini-2.5-flash-preview-tts and gemini-2.5-pro-preview-tts have a shutdown date of January 30, 2027; replacements are gemini-3.8-flash-tts or gemini-3.8-flash-lite-tts. Google says listed dates are the earliest possible retirement dates.</p>
+          </div>
+          <div>
+            <p class="label">Impact on agents</p>
+            <p class="dl-text">Voice output in agents built on these preview TTS models stops; switch to the 3.8 TTS models and re-check voices and latency.</p>
+            <p class="price">Source: <a href="https://aistudio.google.com/docs/deprecations" target="_blank" rel="noopener">aistudio.google.com</a> (docs, checked 2026-12-27)</p>
+          </div>
+        </li>
+        <li class="radar-item dl-item" id="openai-gpt-5-5-cyber-preview-shutdown" data-date="2027-02-01">
+          <div>
+            <p class="dl-date"><time datetime="2027-02-01">February 1, 2027</time> <span class="dl-when">in 36 days</span></p>
+            <h3>OpenAI gpt-5.5-cyber-preview</h3>
+            <div class="radar-meta"><span class="pill cat">Model retirement</span><span class="pill">OpenAI</span></div>
+          </div>
+          <div>
+            <p class="label">What changes</p>
+            <p class="dl-text">gpt-5.5-cyber-preview shuts down on Feb 1, 2027 (notice Nov 5, 2026); the page recommends &quot;the most capable cyber model available to you.&quot;</p>
+          </div>
+          <div>
+            <p class="label">Impact on agents</p>
+            <p class="dl-text">Security agents on the cyber preview need to move to another approved cyber model; access to the replacement depends on your approval tier.</p>
+            <p class="price">Source: <a href="https://developers.openai.com/api/docs/deprecations#2026-11-05-gpt-55-cyber" target="_blank" rel="noopener">developers.openai.com</a> (docs, checked 2026-12-27)</p>
+          </div>
+        </li>
+        <li class="radar-item dl-item" id="openai-gpt-image-2-shutdown" data-date="2027-02-10">
+          <div>
+            <p class="dl-date"><time datetime="2027-02-10">February 10, 2027</time> <span class="dl-when">in 45 days</span></p>
+            <h3>OpenAI gpt-image-2</h3>
+            <div class="radar-meta"><span class="pill cat">Model retirement</span><span class="pill">OpenAI</span></div>
+          </div>
+          <div>
+            <p class="label">What changes</p>
+            <p class="dl-text">gpt-image-2 and gpt-image-2-2026-04-21 shut down on Feb 10, 2027 (notice Nov 10, 2026); replacements are gpt-image-2.6-sunburst or gpt-image-2.6-flare.</p>
+          </div>
+          <div>
+            <p class="label">Impact on agents</p>
+            <p class="dl-text">Agents that generate or edit images with gpt-image-2 fail after the date; update the model ID and re-check output style and cost.</p>
+            <p class="price">Source: <a href="https://developers.openai.com/api/docs/deprecations#2026-11-10-gpt-image-2" target="_blank" rel="noopener">developers.openai.com</a> (docs, checked 2026-12-27)</p>
+          </div>
+        </li>
+        <li class="radar-item dl-item" id="openai-audio-translations-endpoint-shutdown" data-date="2027-02-26">
+          <div>
+            <p class="dl-date"><time datetime="2027-02-26">February 26, 2027</time> <span class="dl-when">in 61 days</span></p>
+            <h3>OpenAI /v1/audio/translations endpoint</h3>
+            <div class="radar-meta"><span class="pill cat">API retirement</span><span class="pill">OpenAI</span></div>
+          </div>
+          <div>
+            <p class="label">What changes</p>
+            <p class="dl-text">The /v1/audio/translations endpoint shuts down on Feb 26, 2027 (notice Aug 26, 2026); replacement is /v1/realtime/translations.</p>
+          </div>
+          <div>
+            <p class="label">Impact on agents</p>
+            <p class="dl-text">Agents and pipelines that post audio files to /v1/audio/translations must be rewritten for the realtime translations endpoint.</p>
+            <p class="price">Source: <a href="https://developers.openai.com/api/docs/deprecations#feature-and-endpoint-deprecations" target="_blank" rel="noopener">developers.openai.com</a> (docs, checked 2026-12-27)</p>
+          </div>
+        </li>
+        <li class="radar-item dl-item" id="openai-whisper-transcribe-shutdown" data-date="2027-02-26">
+          <div>
+            <p class="dl-date"><time datetime="2027-02-26">February 26, 2027</time> <span class="dl-when">in 61 days</span></p>
+            <h3>OpenAI whisper-1 and gpt-4o transcription models</h3>
+            <div class="radar-meta"><span class="pill cat">Model retirement</span><span class="pill">OpenAI</span></div>
+          </div>
+          <div>
+            <p class="label">What changes</p>
+            <p class="dl-text">whisper-1, gpt-4o-transcribe, gpt-4o-mini-transcribe (including 2025-12-15) and gpt-4o-transcribe-diarize shut down on Feb 26, 2027 (notice Aug 26, 2026); replacements are gpt-live-transcribe or gpt-transcribe.</p>
+          </div>
+          <div>
+            <p class="label">Impact on agents</p>
+            <p class="dl-text">Meeting, voice and speech-to-text agents on whisper-1 or the gpt-4o transcribe models break; switch models and re-check accuracy and diarization.</p>
+            <p class="price">Source: <a href="https://developers.openai.com/api/docs/deprecations#2026-08-26-transcription-models" target="_blank" rel="noopener">developers.openai.com</a> (docs, checked 2026-12-27)</p>
+          </div>
+        </li>
+        <li class="radar-item dl-item" id="vertex-gemini-2-5-flash-image-retirement" data-date="2027-03-15">
+          <div>
+            <p class="dl-date"><time datetime="2027-03-15">March 15, 2027</time> <span class="dl-when">in 78 days</span></p>
+            <h3>Vertex AI gemini-2.5-flash-image</h3>
+            <div class="radar-meta"><span class="pill cat">Model retirement</span><span class="pill">Google Cloud</span></div>
+          </div>
+          <div>
+            <p class="label">What changes</p>
+            <p class="dl-text">On Vertex AI, gemini-2.5-flash-image (released October 2, 2025) retires March 15, 2027; replacement gemini-3.1-flash-lite-image.</p>
+          </div>
+          <div>
+            <p class="label">Impact on agents</p>
+            <p class="dl-text">Same change as on the Gemini API: Vertex image agents need the new model ID before the date.</p>
+            <p class="price">Source: <a href="https://docs.cloud.google.com/gemini/platform/models/model-versions" target="_blank" rel="noopener">docs.cloud.google.com</a> (docs, checked 2026-12-27)</p>
+          </div>
+        </li>
+        <li class="radar-item dl-item" id="gemini-api-2-5-flash-image-shutdown" data-date="2027-03-15">
+          <div>
+            <p class="dl-date"><time datetime="2027-03-15">March 15, 2027</time> <span class="dl-when">in 78 days</span></p>
+            <h3>Gemini API gemini-2.5-flash-image (Nano Banana)</h3>
+            <div class="radar-meta"><span class="pill cat">Model retirement</span><span class="pill">Google</span></div>
+          </div>
+          <div>
+            <p class="label">What changes</p>
+            <p class="dl-text">gemini-2.5-flash-image has a shutdown date of March 15, 2027 on the Gemini API; replacement is gemini-3.1-flash-lite-image. Google says listed dates are the earliest possible retirement dates.</p>
+          </div>
+          <div>
+            <p class="label">Impact on agents</p>
+            <p class="dl-text">Image generation and editing agents on Nano Banana must switch model IDs and re-check outputs.</p>
+            <p class="price">Source: <a href="https://aistudio.google.com/docs/deprecations" target="_blank" rel="noopener">aistudio.google.com</a> (docs, checked 2026-12-27)</p>
+          </div>
+        </li>
+        <li class="radar-item dl-item" id="bedrock-open-models-eol-2027-03-30" data-date="2027-03-30">
+          <div>
+            <p class="dl-date"><time datetime="2027-03-30">March 30, 2027</time> <span class="dl-when">in 93 days</span></p>
+            <h3>Amazon Bedrock open-weight models (Llama 4 Maverick and Scout, Llama 3.3 70B, DeepSeek-R1, Devstral 2 123B)</h3>
+            <div class="radar-meta"><span class="pill cat">Model retirement</span><span class="pill">Amazon Web Services</span></div>
+          </div>
+          <div>
+            <p class="label">What changes</p>
+            <p class="dl-text">Amazon Bedrock lists an EOL date of March 30, 2027 for meta.llama4-maverick-17b-instruct-v1:0, meta.llama4-scout-17b-instruct-v1:0, meta.llama3-3-70b-instruct-v1:0, deepseek.r1-v1:0 and mistral.devstral-2-123b, among other legacy models.</p>
+          </div>
+          <div>
+            <p class="label">Impact on agents</p>
+            <p class="dl-text">Agents running on these Bedrock model IDs stop working after EOL; pick an Active model and re-test tool calling, which varies a lot between open models.</p>
+            <p class="price">Source: <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html" target="_blank" rel="noopener">docs.aws.amazon.com</a> (docs, checked 2026-12-27)</p>
+          </div>
+        </li>
+        <li class="radar-item dl-item" id="vertex-gemini-live-2-5-flash-native-audio-retirement" data-date="2027-03-31">
+          <div>
+            <p class="dl-date"><time datetime="2027-03-31">March 31, 2027</time> <span class="dl-when">in 94 days</span></p>
+            <h3>Vertex AI gemini-live-2.5-flash-native-audio</h3>
+            <div class="radar-meta"><span class="pill cat">Model retirement</span><span class="pill">Google Cloud</span></div>
+          </div>
+          <div>
+            <p class="label">What changes</p>
+            <p class="dl-text">On Vertex AI, gemini-live-2.5-flash-native-audio (released December 12, 2025) retires March 31, 2027; replacement gemini-3.8-live.</p>
+          </div>
+          <div>
+            <p class="label">Impact on agents</p>
+            <p class="dl-text">Vertex Live API voice agents need the new model before the date.</p>
+            <p class="price">Source: <a href="https://docs.cloud.google.com/gemini/platform/models/model-versions" target="_blank" rel="noopener">docs.cloud.google.com</a> (docs, checked 2026-12-27)</p>
+          </div>
+        </li>
+        <li class="radar-item dl-item" id="gemini-api-2-5-flash-native-audio-shutdown" data-date="2027-03-31">
+          <div>
+            <p class="dl-date"><time datetime="2027-03-31">March 31, 2027</time> <span class="dl-when">in 94 days</span></p>
+            <h3>Gemini API gemini-2.5-flash-native-audio-preview-12-2025 (Live API)</h3>
+            <div class="radar-meta"><span class="pill cat">Model retirement</span><span class="pill">Google</span></div>
+          </div>
+          <div>
+            <p class="label">What changes</p>
+            <p class="dl-text">The Live API preview model gemini-2.5-flash-native-audio-preview-12-2025 has a shutdown date of March 31, 2027; replacement is gemini-live-1. Google says listed dates are the earliest possible retirement dates.</p>
+          </div>
+          <div>
+            <p class="label">Impact on agents</p>
+            <p class="dl-text">Real-time voice agents on the Live API must change the session model; re-test interruption handling and function calling.</p>
+            <p class="price">Source: <a href="https://aistudio.google.com/docs/deprecations" target="_blank" rel="noopener">aistudio.google.com</a> (docs, checked 2026-12-27)</p>
+          </div>
+        </li>
+        <li class="radar-item dl-item" id="vertex-embedding-models-retirement" data-date="2027-04-01">
+          <div>
+            <p class="dl-date"><time datetime="2027-04-01">April 1, 2027</time> <span class="dl-when">in 95 days</span></p>
+            <h3>Vertex AI embedding models (text-embedding-004, text-embedding-005, text-multilingual-embedding-002, multimodalembedding@001)</h3>
+            <div class="radar-meta"><span class="pill cat">Model retirement</span><span class="pill">Google Cloud</span></div>
+          </div>
+          <div>
+            <p class="label">What changes</p>
+            <p class="dl-text">On Vertex AI, text-embedding-005, text-embedding-004, text-multilingual-embedding-002 and multimodalembedding@001 retire April 1, 2027; the table lists no replacement.</p>
+          </div>
+          <div>
+            <p class="label">Impact on agents</p>
+            <p class="dl-text">Retrieval (RAG) agents lose the model their vector index was built with; plan a re-embedding of stored vectors, because embeddings from a new model are not compatible.</p>
+            <p class="price">Source: <a href="https://docs.cloud.google.com/gemini/platform/models/model-versions" target="_blank" rel="noopener">docs.cloud.google.com</a> (docs, checked 2026-12-27)</p>
+          </div>
+        </li>
+        <li class="radar-item dl-item" id="openai-gpt-5-3-codex-5-1-5-4-nano-shutdown" data-date="2027-04-01">
+          <div>
+            <p class="dl-date"><time datetime="2027-04-01">April 1, 2027</time> <span class="dl-when">in 95 days</span></p>
+            <h3>OpenAI gpt-5.3-codex, gpt-5.1, gpt-5.4-nano</h3>
+            <div class="radar-meta"><span class="pill cat">Model retirement</span><span class="pill">OpenAI</span></div>
+          </div>
+          <div>
+            <p class="label">What changes</p>
+            <p class="dl-text">gpt-5.3-codex, gpt-5.1 (2025-11-13) and gpt-5.4-nano (2026-03-17) shut down on Apr 1, 2027 (notice Oct 1, 2026); replacements are gpt-6.2-sol for gpt-5.3-codex and gpt-5.1, and gpt-6-luna for gpt-5.4-nano.</p>
+          </div>
+          <div>
+            <p class="label">Impact on agents</p>
+            <p class="dl-text">Coding agents and cheap router/classifier steps pinned to these IDs fail; migrate and re-check cost, since the replacements are different model tiers.</p>
+            <p class="price">Source: <a href="https://developers.openai.com/api/docs/deprecations#2026-10-01-gpt-53-codex-gpt-51-gpt-54-nano" target="_blank" rel="noopener">developers.openai.com</a> (docs, checked 2026-12-27)</p>
+          </div>
+        </li>
+        <li class="radar-item dl-item" id="bedrock-claude-sonnet-4-5-eol" data-date="2027-04-08">
+          <div>
+            <p class="dl-date"><time datetime="2027-04-08">April 8, 2027</time> <span class="dl-when">in 102 days</span></p>
+            <h3>Claude Sonnet 4.5 on Amazon Bedrock (anthropic.claude-sonnet-4-5-20250929-v1:0)</h3>
+            <div class="radar-meta"><span class="pill cat">Model retirement</span><span class="pill">Amazon Web Services</span></div>
+          </div>
+          <div>
+            <p class="label">What changes</p>
+            <p class="dl-text">Amazon Bedrock lists an EOL date of April 8, 2027 for Claude Sonnet 4.5 in most regions (April 27, 2027 in us-gov-east-1 and us-gov-west-1).</p>
+          </div>
+          <div>
+            <p class="label">Impact on agents</p>
+            <p class="dl-text">Bedrock agents still on Sonnet 4.5 (already retired on Anthropic's own API) must move to an Active Claude model.</p>
+            <p class="price">Source: <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html" target="_blank" rel="noopener">docs.aws.amazon.com</a> (docs, checked 2026-12-27)</p>
+          </div>
+        </li>
+        <li class="radar-item dl-item" id="mistral-large-3-medium-3-5-retirement" data-date="2027-04-30">
+          <div>
+            <p class="dl-date"><time datetime="2027-04-30">April 30, 2027</time> <span class="dl-when">in 124 days</span></p>
+            <h3>Mistral Large 3 25.12 and Mistral Medium 3.5 (mistral-large-2512, mistral-medium-3-5, mistral-medium-latest)</h3>
+            <div class="radar-meta"><span class="pill cat">Model retirement</span><span class="pill">Mistral</span></div>
+          </div>
+          <div>
+            <p class="label">What changes</p>
+            <p class="dl-text">Mistral Large 3 25.12 and Mistral Medium 3.5 26.04 (including the mistral-medium-latest alias) retire on Apr 30, 2027 (deprecated Oct 31, 2026); alternative is Mistral Large 4.</p>
+          </div>
+          <div>
+            <p class="label">Impact on agents</p>
+            <p class="dl-text">Agents on these models or on mistral-medium-latest must move to Mistral Large 4; check cost, since Medium users move up a tier.</p>
+            <p class="price">Source: <a href="https://docs.mistral.ai/models" target="_blank" rel="noopener">docs.mistral.ai</a> (docs, checked 2026-12-27)</p>
+          </div>
+        </li>
+        <li class="radar-item dl-item" id="mistral-voxtral-2602-2603-retirement" data-date="2027-04-30">
+          <div>
+            <p class="dl-date"><time datetime="2027-04-30">April 30, 2027</time> <span class="dl-when">in 124 days</span></p>
+            <h3>Mistral Voxtral Mini Transcribe 2, Transcribe Realtime 26.02 and Voxtral TTS 26.03</h3>
+            <div class="radar-meta"><span class="pill cat">Model retirement</span><span class="pill">Mistral</span></div>
+          </div>
+          <div>
+            <p class="label">What changes</p>
+            <p class="dl-text">voxtral-mini-2602 (and voxtral-mini-latest), voxtral-mini-transcribe-realtime-2602 and voxtral-mini-tts-2603 retire on Apr 30, 2027; alternatives are the Voxtral Mini Transcribe 3, Transcribe Realtime 3 and Mini TTS 3 models.</p>
+          </div>
+          <div>
+            <p class="label">Impact on agents</p>
+            <p class="dl-text">Speech agents on these Voxtral versions must switch to the version 3 models.</p>
+            <p class="price">Source: <a href="https://docs.mistral.ai/models" target="_blank" rel="noopener">docs.mistral.ai</a> (docs, checked 2026-12-27)</p>
+          </div>
+        </li>
+        <li class="radar-item dl-item" id="gemini-api-3-1-flash-lite-shutdown" data-date="2027-05-07">
+          <div>
+            <p class="dl-date"><time datetime="2027-05-07">May 7, 2027</time> <span class="dl-when">in 131 days</span></p>
+            <h3>Gemini API gemini-3.1-flash-lite</h3>
+            <div class="radar-meta"><span class="pill cat">Model retirement</span><span class="pill">Google</span></div>
+          </div>
+          <div>
+            <p class="label">What changes</p>
+            <p class="dl-text">gemini-3.1-flash-lite (GA) has a shutdown date of May 7, 2027 on the Gemini API; replacement is gemini-3.5-flash-lite. Google says listed dates are the earliest possible retirement dates.</p>
+          </div>
+          <div>
+            <p class="label">Impact on agents</p>
+            <p class="dl-text">Agents using Flash-Lite as a cheap routing or sub-agent model must switch IDs and re-check cost and latency.</p>
+            <p class="price">Source: <a href="https://aistudio.google.com/docs/deprecations" target="_blank" rel="noopener">aistudio.google.com</a> (docs, checked 2026-12-27)</p>
+          </div>
+        </li>
+        <li class="radar-item dl-item" id="bedrock-claude-opus-4-5-eol" data-date="2027-05-23">
+          <div>
+            <p class="dl-date"><time datetime="2027-05-23">May 23, 2027</time> <span class="dl-when">in 147 days</span></p>
+            <h3>Claude Opus 4.5 on Amazon Bedrock (anthropic.claude-opus-4-5-20251101-v1:0)</h3>
+            <div class="radar-meta"><span class="pill cat">Model retirement</span><span class="pill">Amazon Web Services</span></div>
+          </div>
+          <div>
+            <p class="label">What changes</p>
+            <p class="dl-text">Amazon Bedrock lists an EOL date of May 23, 2027 for Claude Opus 4.5, four months after it retires on Anthropic's own API (January 22, 2027).</p>
+          </div>
+          <div>
+            <p class="label">Impact on agents</p>
+            <p class="dl-text">Agents on Bedrock keep Opus 4.5 longer than on the Claude API; migrate before May 23, 2027 and do not assume the two platforms share retirement dates.</p>
+            <p class="price">Source: <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html" target="_blank" rel="noopener">docs.aws.amazon.com</a> (docs, checked 2026-12-27)</p>
+          </div>
+        </li>
+        <li class="radar-item dl-item" id="openai-gpt-realtime-2-gpt-live-1-shutdown" data-date="2027-06-01">
+          <div>
+            <p class="dl-date"><time datetime="2027-06-01">June 1, 2027</time> <span class="dl-when">in 156 days</span></p>
+            <h3>OpenAI gpt-realtime-2 and gpt-live-1</h3>
+            <div class="radar-meta"><span class="pill cat">Model retirement</span><span class="pill">OpenAI</span></div>
+          </div>
+          <div>
+            <p class="label">What changes</p>
+            <p class="dl-text">gpt-realtime-2 and gpt-live-1 shut down on Jun 1, 2027 (notice Dec 1, 2026); replacements are gpt-realtime-2.1 and gpt-live-1.1.</p>
+          </div>
+          <div>
+            <p class="label">Impact on agents</p>
+            <p class="dl-text">Realtime voice agents on these models must update the session model before the date.</p>
+            <p class="price">Source: <a href="https://developers.openai.com/api/docs/deprecations#2026-12-01-gpt-realtime-2" target="_blank" rel="noopener">developers.openai.com</a> (docs, checked 2026-12-27)</p>
+          </div>
+        </li>
+      </ol>
+      <p class="dl-note">Missed a deadline, or a date changed? Email <a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a> with the official link. Vendors move dates; always re-check the source before acting.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>Frontier Builder</strong>
+        <p class="muted small">Independent, hands-on, no sponsored rankings.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/">frontierbuilder.ai</a></li>
+        <li><a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a></li>
+        <li><a href="/feed.xml">RSS</a></li>
+        <li><a href="/llms.txt">/llms.txt</a></li>
+        <li><a href="https://x.com/fbuilder_ai" target="_blank" rel="noopener">X @fbuilder_ai</a></li>
+      </ul>
+    </div>
+  </footer>
+<!--/email_off-->
+  <script src="/deadlines/deadlines.js?v=1" defer></script>
+</body>
+</html>

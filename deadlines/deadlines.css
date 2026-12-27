@@ -1,0 +1,16 @@
+/* AI Tool Deadline Calendar. Loaded only on /deadlines/. Reuses .radar-list / .radar-item from styles.css. */
+.dl-list { max-width: 1100px; }
+.dl-item { scroll-margin-top: 84px; }
+.dl-item h3 { margin-top: 4px; }
+.dl-date { margin: 0; font: 600 13px var(--mono); color: var(--text); letter-spacing: .02em; }
+.dl-when { font-weight: 400; color: var(--muted); margin-left: 6px; }
+.dl-text { margin: 0; font-size: 14px; color: #C7CFDC; }
+.dl-item .price a { word-break: break-all; }
+.dl-soon { border-color: rgba(251, 191, 36, .55); background: linear-gradient(0deg, rgba(251, 191, 36, .05), rgba(251, 191, 36, .05)), var(--card); }
+.dl-soon .dl-date, .dl-soon .dl-when { color: var(--warn); }
+.dl-past { opacity: .55; }
+.dl-past .dl-when { text-decoration: line-through; }
+.dl-note { color: var(--muted); font-size: 14px; margin: 24px 0 0; max-width: 760px; }
+@media (max-width: 760px) {
+  .dl-item { grid-template-columns: 1fr; gap: 10px; }
+}

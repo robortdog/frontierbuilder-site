@@ -1,0 +1,23 @@
+# Validates data/deadlines.json and checks that the static page deadlines/index.html was
+# regenerated from it (node scripts/build-deadlines.mjs). No secrets needed.
+name: Deadlines check
+
+on:
+  pull_request:
+    paths: ['data/deadlines.json', 'deadlines/**', 'scripts/build-deadlines.mjs']
+  push:
+    branches: [main]
+    paths: ['data/deadlines.json', 'deadlines/**', 'scripts/build-deadlines.mjs']
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/build-deadlines.mjs --check
