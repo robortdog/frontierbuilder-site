@@ -51,9 +51,8 @@ status: published
 
 ## 1. Why this test
 
-Two threads were hot this week. An interview described agents merging 20 PRs overnight, but only when they verify
-themselves. Theo said t3os has zero permission errors. Both rest on one question: when an unattended agent says
-"tests pass", can you believe it? I also wanted to fix my own record. [Field Test #005](/field-tests/005-boris-cherny-claude-code-workflow/) was being quoted as evidence
+Unattended agents that work overnight and merge their own PRs were a hot topic this week. That only works if you
+can answer one question: when an unattended agent says "tests pass", can you believe it? I also wanted to fix my own record. [Field Test #005](/field-tests/005-boris-cherny-claude-code-workflow/) was being quoted as evidence
 that agents lie about tests. It isn't. Its runs reported honestly that nothing had run.
 
 ## 2. Setup

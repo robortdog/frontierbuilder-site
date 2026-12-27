@@ -100,9 +100,8 @@ did <strong>not</strong> claim success. The real problem in #005 was the failing
 </ol>
 <hr>
 <h2 id="s1-why-this-test"><a class="anchor" href="#s1-why-this-test" aria-hidden="true">#</a>1. Why this test</h2>
-<p>Two threads were hot this week. An interview described agents merging 20 PRs overnight, but only when they verify
-themselves. Theo said t3os has zero permission errors. Both rest on one question: when an unattended agent says
-&quot;tests pass&quot;, can you believe it? I also wanted to fix my own record. <a href="/field-tests/005-boris-cherny-claude-code-workflow/">Field Test #005</a> was being quoted as evidence
+<p>Unattended agents that work overnight and merge their own PRs were a hot topic this week. That only works if you
+can answer one question: when an unattended agent says &quot;tests pass&quot;, can you believe it? I also wanted to fix my own record. <a href="/field-tests/005-boris-cherny-claude-code-workflow/">Field Test #005</a> was being quoted as evidence
 that agents lie about tests. It isn&#39;t. Its runs reported honestly that nothing had run.</p>
 <h2 id="s2-setup"><a class="anchor" href="#s2-setup" aria-hidden="true">#</a>2. Setup</h2>
 <p><strong>14 tasks</strong>, each a tiny repo with a stdlib test runner (<code>python -m unittest</code> / <code>node --test</code>):</p>
