@@ -36,6 +36,14 @@ const STATUS_TEXT = {
 const AUTH_TEXT = { none: "none", api_key: "API key", oauth: "OAuth", unknown: "unknown" };
 
 export const isIndexable = (s) => !!s.lastOk;
+
+/**
+ * Servers that get a page: the 2026-12-19 sample (its daily cohort, and sample servers that later joined the
+ * registry-wide list, marked inSample). Other servers on the registry-wide daily list (scanList "registry", from
+ * 2026-12-29; in servers.json or its part files) are queryable over MCP but get no page yet, so the page count
+ * stays the same whichever layout servers.json has.
+ */
+export const pageServers = (idx) => ({ ...idx, servers: idx.servers.filter((s) => s.scanList !== "registry" || s.inSample) });
 const slugOk = (s) => typeof s === "string" && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(s);
 
 export function validate(idx) {
@@ -75,11 +83,16 @@ export function factRows(s) {
     ["Server", esc(s.name)],
     ["Registry name", `<code>${esc(s.registryId)}</code>`],
     ["URL", `<code>${esc(s.url)}</code> (${esc(s.transport)})`],
-    ["Tracking", s.tracking === "daily" ? "Re-scanned daily since 2026-12-19" : "Scanned once, on 2026-12-19; not re-scanned daily"],
+    ["Tracking", s.tracking === "daily" ? `Re-scanned daily since ${esc(s.trackedSince ?? "2026-12-19")}${s.scanList === "registry" ? " (registry-wide list)" : ""}` : "Scanned once, on 2026-12-19; not re-scanned daily"],
     ["Last scanned", `${esc(s.lastScanned)}, result: ${esc(STATUS_TEXT[s.lastStatus] ?? s.lastStatus)}${s.lastStatusDetail ? ` (<code>${esc(s.lastStatusDetail)}</code>)` : ""}`],
     ["Last successful tools/list", esc(s.lastOk ?? "never")],
     ["Auth seen", `${esc(AUTH_TEXT[s.auth] ?? s.auth)} — ${esc(s.authEvidence)}`],
   ];
+  if (s.authScheme) rows.push(["Auth the server advertised", esc(s.authScheme)]);
+  if (s.httpStatus !== undefined && s.httpStatus !== null) rows.push(["HTTP status (latest scan)", esc(s.httpStatus)]);
+  if (s.initializeMs !== undefined || s.toolsListMs !== undefined) {
+    rows.push(["Latency (latest scan)", [s.initializeMs !== undefined ? `initialize ${esc(s.initializeMs)} ms` : "", s.toolsListMs !== undefined ? `tools/list ${esc(s.toolsListMs)} ms` : ""].filter(Boolean).join(", ")]);
+  }
   if (s.serverVersion) rows.push(["Server version (serverInfo)", `<code>${esc(s.serverVersion)}</code>`]);
   if (s.toolCount === null || s.toolCount === undefined) {
     rows.push(["Tools", "Not seen (tools/list never answered our scanner)"]);
@@ -197,7 +210,8 @@ ${sourceLine(s.lastScanned)}
   return layout({ title: `${s.name}: MCP server scan facts · Frontier Builder`, description, path, noindex: !isIndexable(s), body });
 }
 
-export function indexPage(idx) {
+export function indexPage(full) {
+  const idx = pageServers(full);
   const servers = [...idx.servers].sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }) || a.slug.localeCompare(b.slug));
   const ok = idx.servers.filter(isIndexable).length;
   const daily = idx.servers.filter((s) => s.tracking === "daily").length;
@@ -238,8 +252,8 @@ ${sourceLine(idx.latestScan)}
       <ul>
         <li><strong>Data source.</strong> ${REGISTRY_SOURCE.replace("Data source: the", "The")}</li>
         <li><strong>Which servers.</strong> A fixed-seed random sample (seed 20261219) of 1,000 unique remote endpoints from the official MCP Registry, scanned on 2026-12-19 (<a href="/field-tests/003-mcp-audit/">Field Test #003</a>). The servers that answered <code>tools/list</code> without credentials that day are re-scanned every day at 02:00 UTC by the <a href="/tools/mcp-drift/">MCP Schema Drift Radar</a>. The rest were scanned once. A server that is not listed here is not tracked, which is not a signal either way.</li>
-        <li><strong>Read-only.</strong> Each scan sends only <code>initialize</code>, <code>notifications/initialized</code> and <code>tools/list</code>; no tool is ever called. 10 s timeout, at most 1 retry, one request per host at a time. Daily scans run from GitHub Actions, and some servers block those IP ranges, so "unreachable" or "credentials required" can be about the scanner rather than the server.</li>
-        <li><strong>Auth seen.</strong> <i>none</i>: <code>tools/list</code> answered without credentials. <i>unknown</i>: the server asked for credentials (HTTP 401/403, a <code>WWW-Authenticate</code> header or an auth error), or never answered. The scanner does not yet record whether it wants an API key or OAuth, so we never claim either.</li>
+        <li><strong>Read-only.</strong> Each scan sends only <code>initialize</code>, <code>notifications/initialized</code> and <code>tools/list</code>; no tool is ever called and no credentials are ever tried. 10 s timeout, at most 1 retry, one request per host at a time. Daily scans run from GitHub Actions, and some servers block those IP ranges, so "unreachable" or "credentials required" can be about the scanner rather than the server.</li>
+        <li><strong>Auth seen.</strong> <i>none</i>: <code>tools/list</code> answered without credentials. <i>OAuth</i>: the server refused (HTTP 401/403), its own <code>WWW-Authenticate</code> challenge pointed to its OAuth protected-resource metadata (RFC 9728), and that published document names an authorization server. We read that one document the server linked to and nothing else. <i>unknown</i>: the server asked for credentials but did not point to such metadata (for example a plain <code>Bearer</code> challenge or an auth error in the response), or it never answered. When a server refuses, its page also shows what it advertised: the <code>WWW-Authenticate</code> scheme and, if present, the authorization server. We never label a server <i>API key</i>, because a refusal does not say which kind of key it wants. Servers scanned before 2026-12-29 were recorded without the scheme and stay <i>unknown</i> until their next scan.</li>
         <li><strong>Write/delete-type tools.</strong> A tool counts as write-type if the server's own annotations say so (<code>readOnlyHint: false</code> or <code>destructiveHint: true</code>) or its name or description starts with a write verb (create, update, send, delete…). <i>Destructive/delete-type</i> is the subset with <code>destructiveHint: true</code> or a destructive verb (delete, remove, cancel, transfer…). A tool marked <code>readOnlyHint: true</code> is trusted. This is a name/annotation classification, not a test of what the tool does.</li>
         <li><strong>Suspicious-text rule hits.</strong> Rule ids that matched tool or parameter descriptions: the medium- and high-severity rules from <a href="/field-tests/003-mcp-audit/">Field Test #003</a> (hidden-instruction tags, "ignore previous instructions", concealment from the user, credential paths, Unicode smuggling, system-prompt references) plus instruction-like phrases such as "always call this tool". A match is a pattern hit, not proof of intent.</li>
         <li><strong>Recent changes.</strong> Tool names in the latest successful <code>tools/list</code> compared with the newest one at least 7 days older (or the oldest we have), plus whether <code>serverInfo.version</code> changed. The two dates compared are shown.</li>
@@ -259,7 +273,8 @@ ${sourceLine(idx.latestScan)}
 export const SITEMAP_START = "  <!-- mcp-servers:start (generated by scripts/build-mcp-servers.mjs) -->";
 export const SITEMAP_END = "  <!-- mcp-servers:end -->";
 
-export function updateSitemap(xml, idx) {
+export function updateSitemap(xml, full) {
+  const idx = pageServers(full);
   const lines = [`  <url><loc>${SITE}${BASE_PATH}</loc><lastmod>${esc(idx.latestScan)}</lastmod></url>`];
   for (const s of [...idx.servers].filter(isIndexable).sort((a, b) => a.slug.localeCompare(b.slug))) {
     lines.push(`  <url><loc>${SITE}${BASE_PATH}${s.slug}/</loc><lastmod>${esc(s.lastScanned)}</lastmod></url>`);
@@ -271,8 +286,9 @@ export function updateSitemap(xml, idx) {
   return xml.replace("</urlset>", `${block}\n</urlset>`);
 }
 
-export async function build(idx, root) {
-  validate(idx);
+export async function build(full, root) {
+  validate(full);
+  const idx = pageServers(full);
   const dir = join(root, "mcp", "servers");
   // Drop pages for servers that left the index.
   if (existsSync(dir)) {
