@@ -1,5 +1,43 @@
 [
   {
+    "id": "2026-12-29-claude-desktop-device-check-module",
+    "date": "2026-12-29",
+    "tier": "confirmed",
+    "name": "Claude Desktop",
+    "url": "https://claude.ai/download",
+    "source": "Public user reverse-engineering report on X (3.9M views); Anthropic's Addy Osmani replied on 2026-12-28 that it was a test on some Claude Desktop accounts to catch account farms and resellers, now turned off",
+    "source_url": "https://x.com/WildVariable01/status/2137028909870858703",
+    "evidence": "user-report",
+    "category": "agent-security",
+    "pricing": "Free app; Claude Pro/Max plans",
+    "pain_points": [
+      "Claude Desktop shipped a device-check module named Umber Finch; in an offline test of the Windows build it ran 153 system queries and produced a 136-field report",
+      "Reported fields include Windows MachineGuid, TPM endorsement and storage root public keys, listening local TCP ports, proxy and hosts-file settings, Defender and third-party antivirus status, local and administrator usernames, and keyboard and mouse event counts over 5 seconds",
+      "The report says the module was undisclosed to users; the same post lists a separate data-collection set in Claude Code CLI (git branch, git user name, changed files, recent commits, working directory path)"
+    ],
+    "workaround": "Anthropic says the test is turned off; keep Claude Desktop updated, and on machines where device fingerprinting is not acceptable use claude.ai in a browser or run the desktop app in a separate VM or user account.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-29-mcp-no-stable-agent-identity",
+    "date": "2026-12-29",
+    "tier": "confirmed",
+    "name": "Model Context Protocol (auth extensions)",
+    "url": "https://modelcontextprotocol.io",
+    "source": "MCP ext-auth repo README and specs (checked 2026-12-29); analysis by Mike Moore, \"MCP Agent Identity Gap\" (webofmike.com)",
+    "source_url": "https://github.com/modelcontextprotocol/ext-auth",
+    "evidence": "docs",
+    "category": "agent-security",
+    "pricing": "Free, open specification",
+    "pain_points": [
+      "The only stable MCP auth extensions are Enterprise-Managed Authorization, where a user logs in through the enterprise IdP, and OAuth Client Credentials; neither gives an unattended agent an identity of its own",
+      "OAuth Client Credentials requires pre-registered client credentials, typically established out-of-band through administrative channels, so the agent process has to hold a stored credential",
+      "DPoP Profile for MCP and Workload Identity Federation are experimental extensions that may change or be withdrawn at any time, without notice; their core SEPs (#1932, #1933) are still open"
+    ],
+    "workaround": "Until a stable agent-identity extension ships, issue unattended agents short-lived tokens from a gateway or workload identity (for example SPIFFE), bind each token to one MCP server (RFC 8707 audience), prefer JWT client authentication over shared secrets, and rotate any stored client credential.",
+    "status": "tracked"
+  },
+  {
     "id": "2026-12-28-t3-code-cross-project-delegate",
     "date": "2026-12-28",
     "tier": "confirmed",
