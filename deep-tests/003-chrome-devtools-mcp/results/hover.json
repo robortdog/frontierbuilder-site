@@ -1,0 +1,150 @@
+{
+  "tool": "hover",
+  "testedAt": "2026-12-27T22:54:32.273Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "hover \"Hover me\"",
+      "args": {
+        "pageId": 1,
+        "uid": "1_13"
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 725,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        },
+        {
+          "n": "take_snapshot",
+          "args": {
+            "pageId": 1
+          },
+          "ms": 6,
+          "isError": null,
+          "timeout": false,
+          "head": "## Latest page snapshot\nuid=1_0 RootWebArea \"Deep Test Form\" url=\"http://127.0.0.1:8766/form.html\"\n  uid=1_1 heading \"Deep Test Form\" level=\"1\"\n  uid=1_2 \"Name \"\n  uid=1_3 textbox \"Name\"\n  uid=1_4 che"
+        }
+      ],
+      "ms": 504,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 28,
+      "rawBytes": 110,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Successfully hovered over the element",
+      "textLen": 37,
+      "observe": "Script ran on page and returned:\n```json\n{\"out\":\"not clicked\",\"name\":0,\"agree\":false,\"color\":\"r\",\"dst\":\"Drop dst\",\"kout\":\"\",\"pout\":\"\",\"fout\":\"\",\"tip\":\"inline\"}\n```"
+    },
+    {
+      "label": "bad",
+      "desc": "empty uid",
+      "args": {
+        "pageId": 1,
+        "uid": ""
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 745,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        },
+        {
+          "n": "take_snapshot",
+          "args": {
+            "pageId": 1
+          },
+          "ms": 6,
+          "isError": null,
+          "timeout": false,
+          "head": "## Latest page snapshot\nuid=1_0 RootWebArea \"Deep Test Form\" url=\"http://127.0.0.1:8766/form.html\"\n  uid=1_1 heading \"Deep Test Form\" level=\"1\"\n  uid=1_2 \"Name \"\n  uid=1_3 textbox \"Name\"\n  uid=1_4 che"
+        }
+      ],
+      "ms": 1,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 33,
+      "rawBytes": 132,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Error: Element uid \"\" not found on page 1.",
+      "textLen": 42,
+      "observe": "Script ran on page and returned:\n```json\n{\"out\":\"not clicked\",\"name\":0,\"agree\":false,\"color\":\"r\",\"dst\":\"Drop dst\",\"kout\":\"\",\"pout\":\"\",\"fout\":\"\",\"tip\":\"none\"}\n```"
+    },
+    {
+      "label": "edge",
+      "desc": "hover stale uid after navigation",
+      "args": {
+        "pageId": 1,
+        "uid": "1_13"
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 792,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        },
+        {
+          "n": "take_snapshot",
+          "args": {
+            "pageId": 1
+          },
+          "ms": 6,
+          "isError": null,
+          "timeout": false,
+          "head": "## Latest page snapshot\nuid=1_0 RootWebArea \"Deep Test Form\" url=\"http://127.0.0.1:8766/form.html\"\n  uid=1_1 heading \"Deep Test Form\" level=\"1\"\n  uid=1_2 \"Name \"\n  uid=1_3 textbox \"Name\"\n  uid=1_4 che"
+        },
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/page2.html"
+          },
+          "ms": 118,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/page2.html.\n## Pages\n1: Page Two (http://127.0.0.1:8766/page2.html) [selected]"
+        }
+      ],
+      "ms": 2,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 37,
+      "rawBytes": 146,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Error: Element with uid 1_13 no longer exists on the page.",
+      "textLen": 58,
+      "observe": "Error: Failed to execute 'getComputedStyle' on 'Window': parameter 1 is not of type 'Element'."
+    }
+  ],
+  "outsideFilesAfter": [
+    "canary.txt"
+  ]
+}

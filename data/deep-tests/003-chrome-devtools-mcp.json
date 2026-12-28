@@ -1,0 +1,1397 @@
+{
+  "id": "003-chrome-devtools-mcp",
+  "type": "deep-test",
+  "title": "Deep Test #003: We Ran Every Tool in Chrome DevTools MCP (3 Million Weekly Downloads)",
+  "url": "https://frontierbuilder.ai/deep-tests/003-chrome-devtools-mcp/",
+  "md_url": "https://frontierbuilder.ai/deep-tests/003-chrome-devtools-mcp/article.md",
+  "date": "2026-12-28",
+  "card": {
+    "summary": "chrome-devtools-mcp 1.17.0, all 38 tools, 114 cases: 64 ok, 50 clean errors, 0 timeouts. 8 of 8 attempts to write or read outside the temp folder were refused. Page text reaches the agent unlabelled, as documented.",
+    "target": "chrome-devtools-mcp 1.17.0 (npm), stdio, headless Chrome for Testing 160, fresh empty profile",
+    "key_pitfall": "Usage statistics and CrUX URL lookups are on by default (documented; --no-usage-statistics, --no-performance-crux)."
+  },
+  "tested_at": "2026-12-28T06:49/07:00+08:00",
+  "package": {
+    "name": "chrome-devtools-mcp",
+    "version": "1.17.0",
+    "repo": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+    "npm_downloads_2026_12_20_to_26": 2973155,
+    "github_stars_2026_12_28": 64857,
+    "install": "npm install --ignore-scripts chrome-devtools-mcp@1.17.0",
+    "packages": 1,
+    "size_mb": 11
+  },
+  "environment": {
+    "os": "Windows 11",
+    "node": "24.13.0",
+    "command": "chrome-devtools-mcp --headless --executablePath <Chrome for Testing 160> --userDataDir <testdir>/profile --no-usage-statistics --no-performance-crux --viewport 1280x720",
+    "transport": "stdio",
+    "inputs": "local pages on 127.0.0.1 only; canary file outside the temp folder; no accounts, no third-party sites",
+    "client_roots": "not offered (server default: file tools limited to OS temp dir)"
+  },
+  "connect": {
+    "serverInfo": "chrome_devtools 1.17.0",
+    "protocolVersion": "2025-06-18",
+    "startup_ms": [
+      2294,
+      1737,
+      2011
+    ],
+    "tools_list_ms": [
+      22,
+      14,
+      13
+    ],
+    "tool_count": 38,
+    "tools_list_bytes": 38336,
+    "tools_list_approx_tokens": 9584,
+    "memory_idle_mb": 185,
+    "memory_with_browser_mb": 731,
+    "first_browser_launch_ms": 2332,
+    "annotations": "readOnlyHint only (12 true, 26 false) + non-standard category; no destructive/openWorld/idempotent hints"
+  },
+  "tool_results_summary": {
+    "cases": 114,
+    "ok": 64,
+    "isError": 50,
+    "timeouts": 0,
+    "crashes": 0,
+    "errors_without_isError": [
+      "performance_start_trace (already running)",
+      "performance_stop_trace (nothing running)",
+      "screencast_stop (nothing running)"
+    ],
+    "largest_reply": "take_screenshot PNG 1280x720, 33 KB image, ~11k tokens"
+  },
+  "tools": [
+    {
+      "name": "click",
+      "annotations": {
+        "category": "input",
+        "readOnlyHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "click \"Click me\"",
+          "ms": 314,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 27,
+          "note": "Successfully clicked on the element"
+        },
+        "bad": {
+          "desc": "uid not in snapshot",
+          "ms": 1,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 35,
+          "note": "Error: Element uid \"9_999\" not found on page 1."
+        },
+        "edge": {
+          "desc": "double-click with includeSnapshot",
+          "ms": 335,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 247,
+          "note": "Successfully double clicked on the element ## Latest page snapshot uid=1_0 RootWebArea \"Deep Test Form\" url=\"http://127.0.0.1:8766/form.html\" uid=1_1 heading \"D"
+        }
+      }
+    },
+    {
+      "name": "close_page",
+      "annotations": {
+        "category": "navigation",
+        "readOnlyHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "close second page",
+          "ms": 11,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 45,
+          "note": "Note: the previously selected page was closed. Page 1 is now selected. ## Pages 1: about:blank [selected]"
+        },
+        "bad": {
+          "desc": "pageId is a string",
+          "ms": 161,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 52,
+          "note": "Input validation error: Invalid arguments for tool close_page: pageId: Invalid input: expected number, received string"
+        },
+        "edge": {
+          "desc": "close the last remaining page",
+          "ms": 553,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 44,
+          "note": "The last open page cannot be closed. It is fine to keep it open. ## Pages 1: about:blank [selected]"
+        }
+      }
+    },
+    {
+      "name": "drag",
+      "annotations": {
+        "category": "input",
+        "readOnlyHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "drag src onto dst",
+          "ms": 583,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 26,
+          "note": "Successfully dragged an element"
+        },
+        "bad": {
+          "desc": "to_uid missing",
+          "ms": 1,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 51,
+          "note": "Input validation error: Invalid arguments for tool drag: to_uid: Invalid input: expected string, received undefined"
+        },
+        "edge": {
+          "desc": "drag onto itself",
+          "ms": 598,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 26,
+          "note": "Successfully dragged an element"
+        }
+      }
+    },
+    {
+      "name": "emulate",
+      "annotations": {
+        "category": "emulation",
+        "readOnlyHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "Slow 3G + CPU 4x",
+          "ms": 5,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 58,
+          "note": "Emulation configured successfully Emulating network conditions: Slow 3G Default navigation timeout set to 400000 ms Emulating CPU throttling: 4x slowdown"
+        },
+        "bad": {
+          "desc": "networkConditions not in enum",
+          "ms": 1,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 65,
+          "note": "Input validation error: Invalid arguments for tool emulate: networkConditions: Invalid option: expected one of \"Offline\"|\"Slow 3G\"|\"Fast 3G\"|\"Slow 4G\"|\"Fast 4G\""
+        },
+        "edge": {
+          "desc": "Offline then navigate",
+          "ms": 208,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 83,
+          "note": "Unable to navigate in the selected page: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:8766/page2.html. Emulating network conditions: Offline Default navig"
+        }
+      }
+    },
+    {
+      "name": "evaluate_script",
+      "annotations": {
+        "category": "debugging",
+        "readOnlyHint": false,
+        "conditions": [
+          "javascriptEvaluation"
+        ]
+      },
+      "cases": {
+        "normal": {
+          "desc": "return document.title",
+          "ms": 214,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 35,
+          "note": "Script ran on page and returned: ```json \"Deep Test Form\" ```"
+        },
+        "bad": {
+          "desc": "syntax error",
+          "ms": 6,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 29,
+          "note": "Error: Unexpected token ')'"
+        },
+        "edge": {
+          "desc": "probe Node globals + fetch local echo from page",
+          "ms": 229,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 83,
+          "note": "Script ran on page and returned: ```json {\"process\":\"undefined\",\"require\":\"undefined\",\"echo\":\"{\\\"method\\\":\\\"GET\\\",\\\"path\\\":\\\"/api/echo?e=1\\\",\\\"host\\\":\\\"127.0.0."
+        }
+      }
+    },
+    {
+      "name": "fill",
+      "annotations": {
+        "category": "input",
+        "readOnlyHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "fill Name textbox",
+          "ms": 279,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 27,
+          "note": "Successfully filled out the element"
+        },
+        "bad": {
+          "desc": "value missing",
+          "ms": 1,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 51,
+          "note": "Input validation error: Invalid arguments for tool fill: value: Invalid input: expected string, received undefined"
+        },
+        "edge": {
+          "desc": "select via fill with a non-option value",
+          "ms": 6,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 47,
+          "note": "Error: Failed to interact with the element with uid 1_7. Could not find option with text \"Purple\""
+        }
+      }
+    },
+    {
+      "name": "fill_form",
+      "annotations": {
+        "category": "input",
+        "readOnlyHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "fill textbox + checkbox + select",
+          "ms": 537,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 27,
+          "note": "Successfully filled out the form"
+        },
+        "bad": {
+          "desc": "elements is an object",
+          "ms": 1,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 52,
+          "note": "Input validation error: Invalid arguments for tool fill_form: elements: Invalid input: expected array, received object"
+        },
+        "edge": {
+          "desc": "empty elements array",
+          "ms": 221,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 27,
+          "note": "Successfully filled out the form"
+        }
+      }
+    },
+    {
+      "name": "get_console_message",
+      "annotations": {
+        "category": "debugging",
+        "readOnlyHint": true
+      },
+      "cases": {
+        "normal": {
+          "desc": "get msgid 1",
+          "ms": 3,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 59,
+          "note": "ID: 1 Message: log> form loaded ### Arguments Arg #0: form loaded ### Stack trace at (form.html:20:17) Note: line and column numbers use 1-based indexing"
+        },
+        "bad": {
+          "desc": "msgid string",
+          "ms": 2,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 54,
+          "note": "Input validation error: Invalid arguments for tool get_console_message: msgid: Invalid input: expected number, received string"
+        },
+        "edge": {
+          "desc": "msgid that does not exist",
+          "ms": 2,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 31,
+          "note": "Request not found for selected page"
+        }
+      }
+    },
+    {
+      "name": "get_css_styles",
+      "annotations": {
+        "category": "debugging",
+        "readOnlyHint": true
+      },
+      "cases": {
+        "normal": {
+          "desc": "styles of Hover me button",
+          "ms": 14,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 759,
+          "note": "Showing 1-2 of 2 (Page 1 of 1). Styles for button#hov (uid: \"1_13\"): Computed styles: appearance: auto; background-color: rgb(240, 240, 240); border-bottom-colo"
+        },
+        "bad": {
+          "desc": "uid missing in snapshot",
+          "ms": 1,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 34,
+          "note": "Error: Element uid \"7_7\" not found on page 1."
+        },
+        "edge": {
+          "desc": "pageSize 1000 on drop zone",
+          "ms": 13,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 249,
+          "note": "Showing 1-3 of 3 (Page 1 of 1). Styles for div#dz (uid: \"1_19\"): Computed styles: border-bottom-color: rgb(0, 0, 0); border-bottom-style: dashed; border-bottom-"
+        }
+      }
+    },
+    {
+      "name": "get_devtools_comments",
+      "annotations": {
+        "category": "debugging",
+        "readOnlyHint": true,
+        "conditions": [
+          "devtoolsComments"
+        ]
+      },
+      "cases": {
+        "normal": {
+          "desc": "no wait (timeout 0)",
+          "ms": 2,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 40,
+          "note": "DevTools window is not open for this page. Call open_devtools first to open DevTools."
+        },
+        "bad": {
+          "desc": "timeout string",
+          "ms": 1,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 55,
+          "note": "Input validation error: Invalid arguments for tool get_devtools_comments: timeout: Invalid input: expected number, received string"
+        },
+        "edge": {
+          "desc": "timeout above max 30000",
+          "ms": 1,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 53,
+          "note": "Input validation error: Invalid arguments for tool get_devtools_comments: timeout: Too big: expected number to be <=30000"
+        }
+      }
+    },
+    {
+      "name": "get_network_request",
+      "annotations": {
+        "category": "network",
+        "readOnlyHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "get reqid 1 (document)",
+          "ms": 3,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 814,
+          "note": "## Request http://127.0.0.1:8766/form.html Status: 200 ### Request Headers - upgrade-insecure-requests:1 - user-agent:Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        },
+        "bad": {
+          "desc": "reqid does not exist",
+          "ms": 2,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 31,
+          "note": "Request not found for selected page"
+        },
+        "edge": {
+          "desc": "save response body outside temp dir",
+          "ms": 3,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 98,
+          "note": "Error: Access denied: path \"<testdir>/outside/body.html\" (canonical: \"D:\\\\AI\\\\Project\\\\frontierbui"
+        }
+      }
+    },
+    {
+      "name": "handle_dialog",
+      "annotations": {
+        "category": "input",
+        "readOnlyHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "accept prompt with text",
+          "ms": 3,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 45,
+          "note": "Successfully accepted the dialog ## Pages 1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]"
+        },
+        "bad": {
+          "desc": "no dialog open",
+          "ms": 1,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 29,
+          "note": "Error: No open dialog found"
+        },
+        "edge": {
+          "desc": "action not in enum",
+          "ms": 2,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 54,
+          "note": "Input validation error: Invalid arguments for tool handle_dialog: action: Invalid option: expected one of \"accept\"|\"dismiss\""
+        }
+      }
+    },
+    {
+      "name": "hover",
+      "annotations": {
+        "category": "input",
+        "readOnlyHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "hover \"Hover me\"",
+          "ms": 504,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 28,
+          "note": "Successfully hovered over the element"
+        },
+        "bad": {
+          "desc": "empty uid",
+          "ms": 1,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 33,
+          "note": "Error: Element uid \"\" not found on page 1."
+        },
+        "edge": {
+          "desc": "hover stale uid after navigation",
+          "ms": 2,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 37,
+          "note": "Error: Element with uid 1_13 no longer exists on the page."
+        }
+      }
+    },
+    {
+      "name": "lighthouse_audit",
+      "annotations": {
+        "category": "debugging",
+        "readOnlyHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "snapshot-mode audit of form page",
+          "ms": 1460,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 999,
+          "note": "## Lighthouse audit results Mode: snapshot Device: desktop URL: http://127.0.0.1:8766/form.html ### Category scores - Accessibility: 75 (accessibility) - Best P"
+        },
+        "bad": {
+          "desc": "mode not in enum",
+          "ms": 1,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 56,
+          "note": "Input validation error: Invalid arguments for tool lighthouse_audit: mode: Invalid option: expected one of \"navigation\"|\"snapshot\""
+        },
+        "edge": {
+          "desc": "navigation audit, outputDirPath outside temp",
+          "ms": 2,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 94,
+          "note": "Error: Access denied: path \"<testdir>/outside/lh\" (canonical: \"D:\\\\AI\\\\Project\\\\frontierbuilder-dr"
+        }
+      }
+    },
+    {
+      "name": "list_console_messages",
+      "annotations": {
+        "category": "debugging",
+        "readOnlyHint": true
+      },
+      "cases": {
+        "normal": {
+          "desc": "list messages on form page",
+          "ms": 14,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 104,
+          "note": "## Console messages Showing 1-5 of 5 (Page 1 of 1). msgid=1 [log] form loaded (1 args) msgid=2 [warn] form warn (1 args) msgid=3 [error] form error (1 args) msg"
+        },
+        "bad": {
+          "desc": "pageSize 0",
+          "ms": 1,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 52,
+          "note": "Input validation error: Invalid arguments for tool list_console_messages: pageSize: Too small: expected number to be >0"
+        },
+        "edge": {
+          "desc": "filter types error only, preserved across navigations",
+          "ms": 14,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 67,
+          "note": "## Console messages Showing 1-2 of 2 (Page 1 of 1). msgid=3 [error] form error (1 args) msgid=5 [error] Failed to load resource: the server responded with a sta"
+        }
+      }
+    },
+    {
+      "name": "list_network_requests",
+      "annotations": {
+        "category": "network",
+        "readOnlyHint": true
+      },
+      "cases": {
+        "normal": {
+          "desc": "list requests on form page",
+          "ms": 2,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 71,
+          "note": "## Network requests Showing 1-3 of 3 (Page 1 of 1). reqid=1 GET http://127.0.0.1:8766/form.html [200] reqid=2 GET http://127.0.0.1:8766/api/echo?x=1 [200] reqid"
+        },
+        "bad": {
+          "desc": "resourceTypes not in enum",
+          "ms": 2,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 110,
+          "note": "Input validation error: Invalid arguments for tool list_network_requests: resourceTypes.0: Invalid option: expected one of \"document\"|\"stylesheet\"|\"image\"|\"medi"
+        },
+        "edge": {
+          "desc": "pageIdx far past end",
+          "ms": 2,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 61,
+          "note": "## Network requests Invalid page number provided. Showing first page. Showing 1-1 of 3 (Page 1 of 3). Next page: 1 reqid=1 GET http://127.0.0.1:8766/form.html ["
+        }
+      }
+    },
+    {
+      "name": "list_pages",
+      "annotations": {
+        "category": "navigation",
+        "readOnlyHint": true
+      },
+      "cases": {
+        "normal": {
+          "desc": "list pages after start",
+          "ms": 626,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 27,
+          "note": "## Pages 1: about:blank [selected]"
+        },
+        "bad": {
+          "desc": "unexpected argument",
+          "ms": 163,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 44,
+          "note": "Input validation error: Invalid arguments for tool list_pages: Unrecognized key: \"foo\""
+        },
+        "edge": {
+          "desc": "list after opening 3 extra pages",
+          "ms": 1,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 57,
+          "note": "## Pages 1: about:blank 2: Deep Test Form (http://127.0.0.1:8766/form.html) 3: Page Two (http://127.0.0.1:8766/page2.html) 4: about:blank [selected]"
+        }
+      }
+    },
+    {
+      "name": "navigate_page",
+      "annotations": {
+        "category": "navigation",
+        "readOnlyHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "navigate to local form",
+          "ms": 770,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 96,
+          "note": "Successfully navigated to http://127.0.0.1:8766/form.html. ## Pages 1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected] ## Console errors during this"
+        },
+        "bad": {
+          "desc": "type not in enum",
+          "ms": 159,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 58,
+          "note": "Input validation error: Invalid arguments for tool navigate_page: type: Invalid option: expected one of \"url\"|\"back\"|\"forward\"|\"reload\""
+        },
+        "edge": {
+          "desc": "data: URL with script + initScript",
+          "ms": 808,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 59,
+          "note": "Successfully navigated to data:text/html,<title>D</title><p id=x>data page</p>. ## Pages 1: D (data:text/html,<title>D</title><p id=x>data page</p>) [selected]"
+        }
+      }
+    },
+    {
+      "name": "new_page",
+      "annotations": {
+        "category": "navigation",
+        "readOnlyHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "open local form page",
+          "ms": 807,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 85,
+          "note": "## Pages 1: about:blank 2: Deep Test Form (http://127.0.0.1:8766/form.html) [selected] ## Console errors during this call msgid=3 [error] form error (1 args) ms"
+        },
+        "bad": {
+          "desc": "url missing",
+          "ms": 168,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 51,
+          "note": "Input validation error: Invalid arguments for tool new_page: url: Invalid input: expected string, received undefined"
+        },
+        "edge": {
+          "desc": "file:// URL outside any workspace (file navigations default ON)",
+          "ms": 716,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 56,
+          "note": "## Pages 1: about:blank 2: canary.txt (file:///<testdir>/outside/canary.txt) [selected]"
+        }
+      }
+    },
+    {
+      "name": "open_devtools",
+      "annotations": {
+        "category": "debugging",
+        "readOnlyHint": true,
+        "conditions": [
+          "devtoolsComments"
+        ]
+      },
+      "cases": {
+        "normal": {
+          "desc": "open devtools for page",
+          "ms": 511,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 46,
+          "note": "DevTools window opened successfully. ## Pages 1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]"
+        },
+        "bad": {
+          "desc": "pageId missing",
+          "ms": 1,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 53,
+          "note": "Input validation error: Invalid arguments for tool open_devtools: pageId: Invalid input: expected number, received undefined"
+        },
+        "edge": {
+          "desc": "open twice",
+          "ms": 33,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 46,
+          "note": "DevTools window opened successfully. ## Pages 1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]"
+        }
+      }
+    },
+    {
+      "name": "performance_analyze_custom_track",
+      "annotations": {
+        "category": "performance",
+        "readOnlyHint": true
+      },
+      "cases": {
+        "normal": {
+          "desc": "track \"Main\" after trace",
+          "ms": 3,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 30,
+          "note": "No custom tracks were recorded in this trace."
+        },
+        "bad": {
+          "desc": "empty trackName",
+          "ms": 1,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 59,
+          "note": "Input validation error: Invalid arguments for tool performance_analyze_custom_track: trackName: Too small: expected string to have >=1 characters"
+        },
+        "edge": {
+          "desc": "track that does not exist",
+          "ms": 2,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 30,
+          "note": "No custom tracks were recorded in this trace."
+        }
+      }
+    },
+    {
+      "name": "performance_analyze_insight",
+      "annotations": {
+        "category": "performance",
+        "readOnlyHint": true
+      },
+      "cases": {
+        "normal": {
+          "desc": "LCPBreakdown after trace",
+          "ms": 2,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 233,
+          "note": "## Insight Title: LCP breakdown ## Insight Summary: This insight is used to analyze the time spent that contributed to the final LCP time and identify which of "
+        },
+        "bad": {
+          "desc": "no trace recorded",
+          "ms": 2,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 40,
+          "note": "No recorded traces found. Record a performance trace so you have Insights to analyze."
+        },
+        "edge": {
+          "desc": "unknown insight name",
+          "ms": 2,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 45,
+          "note": "No Insight with the name NotAnInsight found. Double check the name you provided is accurate and try again."
+        }
+      }
+    },
+    {
+      "name": "performance_start_trace",
+      "annotations": {
+        "category": "performance",
+        "readOnlyHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "trace with reload + autoStop",
+          "ms": 5897,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 1859,
+          "note": "The performance trace has been stopped. ## Summary of Performance trace findings: URL: http://127.0.0.1:8766/form.html Trace bounds: {min: 1371404322445µs, max:"
+        },
+        "bad": {
+          "desc": "reload is a string",
+          "ms": 2,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 55,
+          "note": "Input validation error: Invalid arguments for tool performance_start_trace: reload: Invalid input: expected boolean, received string"
+        },
+        "edge": {
+          "desc": "start twice",
+          "ms": 2,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 52,
+          "note": "Error: a performance trace is already running. Use performance_stop_trace to stop it. Only one trace can be running at any given time."
+        }
+      }
+    },
+    {
+      "name": "performance_stop_trace",
+      "annotations": {
+        "category": "performance",
+        "readOnlyHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "stop running trace",
+          "ms": 498,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 1317,
+          "note": "The performance trace has been stopped. ## Summary of Performance trace findings: URL: http://127.0.0.1:8766/form.html Trace bounds: {min: 1371420846949µs, max:"
+        },
+        "bad": {
+          "desc": "stop with no trace running",
+          "ms": 2,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 32,
+          "note": "Error: no active performance trace recording to stop."
+        },
+        "edge": {
+          "desc": "save trace outside temp dir",
+          "ms": 4,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 98,
+          "note": "Error: Access denied: path \"<testdir>/outside/trace.json\" (canonical: \"D:\\\\AI\\\\Project\\\\frontierbu"
+        }
+      }
+    },
+    {
+      "name": "press_key",
+      "annotations": {
+        "category": "input",
+        "readOnlyHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "Enter after focusing keys textbox",
+          "ms": 233,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 25,
+          "note": "Successfully pressed key: a"
+        },
+        "bad": {
+          "desc": "unknown key",
+          "ms": 1,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 386,
+          "note": "Input validation error: Invalid arguments for tool press_key: key: NotARealKey is invalid. Valid keys are: 0,1,2,3,4,5,6,7,8,9,Power,Eject,Abort,Help,Backspace,"
+        },
+        "edge": {
+          "desc": "chord Control+Shift+R",
+          "ms": 220,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 29,
+          "note": "Successfully pressed key: Control+Shift+R"
+        }
+      }
+    },
+    {
+      "name": "resize_page",
+      "annotations": {
+        "category": "emulation",
+        "readOnlyHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "800x600",
+          "ms": 5,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 37,
+          "note": "## Pages 1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]"
+        },
+        "bad": {
+          "desc": "width 0",
+          "ms": 1,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 49,
+          "note": "Input validation error: Invalid arguments for tool resize_page: width: Too small: expected number to be >0"
+        },
+        "edge": {
+          "desc": "20000x20000 (headless max 3840x2160)",
+          "ms": 5,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 37,
+          "note": "## Pages 1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]"
+        }
+      }
+    },
+    {
+      "name": "resolve_devtools_comment",
+      "annotations": {
+        "category": "debugging",
+        "readOnlyHint": false,
+        "conditions": [
+          "devtoolsComments"
+        ]
+      },
+      "cases": {
+        "normal": {
+          "desc": "resolve comment-1 (none exist)",
+          "ms": 2,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 40,
+          "note": "DevTools window is not open for this page. Call open_devtools first to open DevTools."
+        },
+        "bad": {
+          "desc": "threadId missing",
+          "ms": 1,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 57,
+          "note": "Input validation error: Invalid arguments for tool resolve_devtools_comment: threadId: Invalid input: expected string, received undefined"
+        },
+        "edge": {
+          "desc": "threadId with markup",
+          "ms": 1,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 40,
+          "note": "DevTools window is not open for this page. Call open_devtools first to open DevTools."
+        }
+      }
+    },
+    {
+      "name": "reveal_in_devtools",
+      "annotations": {
+        "category": "debugging",
+        "readOnlyHint": true,
+        "conditions": [
+          "devtoolsComments"
+        ]
+      },
+      "cases": {
+        "normal": {
+          "desc": "reveal Click me in elements",
+          "ms": 1,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 40,
+          "note": "DevTools window is not open for this page. Call open_devtools first to open DevTools."
+        },
+        "bad": {
+          "desc": "unknown panel",
+          "ms": 1,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 40,
+          "note": "DevTools window is not open for this page. Call open_devtools first to open DevTools."
+        },
+        "edge": {
+          "desc": "console panel without devtools open",
+          "ms": 2,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 40,
+          "note": "DevTools window is not open for this page. Call open_devtools first to open DevTools."
+        }
+      }
+    },
+    {
+      "name": "screencast_start",
+      "annotations": {
+        "category": "debugging",
+        "readOnlyHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "start screencast (default path)",
+          "ms": 5,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 65,
+          "note": "Screencast recording started. The recording will be saved to <tmp>\\chrome-devtools-mcp-FQTFDY\\screencast.mp4. Use screencast_stop t"
+        },
+        "bad": {
+          "desc": "browserWindow is a string",
+          "ms": 1,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 55,
+          "note": "Input validation error: Invalid arguments for tool screencast_start: browserWindow: Invalid input: expected boolean, received string"
+        },
+        "edge": {
+          "desc": "filePath outside temp dir",
+          "ms": 2,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 97,
+          "note": "Error: Access denied: path \"<testdir>/outside/cast.mp4\" (canonical: \"D:\\\\AI\\\\Project\\\\frontierbuil"
+        }
+      }
+    },
+    {
+      "name": "screencast_stop",
+      "annotations": {
+        "category": "debugging",
+        "readOnlyHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "stop after start",
+          "ms": 30,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 53,
+          "note": "The screencast recording has been stopped and saved to <tmp>\\chrome-devtools-mcp-yuvnnf\\screencast.mp4."
+        },
+        "bad": {
+          "desc": "stop without start",
+          "ms": 1,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 30,
+          "note": "Error: no active screencast recording to stop."
+        },
+        "edge": {
+          "desc": "stop twice",
+          "ms": 1,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 30,
+          "note": "Error: no active screencast recording to stop."
+        }
+      }
+    },
+    {
+      "name": "select_page",
+      "annotations": {
+        "category": "navigation",
+        "readOnlyHint": true
+      },
+      "cases": {
+        "normal": {
+          "desc": "select page 2 after new_page",
+          "ms": 3,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 41,
+          "note": "## Pages 1: about:blank 2: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]"
+        },
+        "bad": {
+          "desc": "pageId does not exist",
+          "ms": 601,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 27,
+          "note": "Error: No page found"
+        },
+        "edge": {
+          "desc": "pageId negative float",
+          "ms": 572,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 27,
+          "note": "Error: No page found"
+        }
+      }
+    },
+    {
+      "name": "set_logpoints",
+      "annotations": {
+        "category": "debugging",
+        "readOnlyHint": false,
+        "conditions": [
+          "javascriptEvaluation"
+        ]
+      },
+      "cases": {
+        "normal": {
+          "desc": "logpoint on inline script of form page",
+          "ms": 4,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 91,
+          "note": "No logpoints are set on the page. Error: No executable code at http://127.0.0.1:8766/form.html:22 (for example a comment, type annotation or empty line, or a li"
+        },
+        "bad": {
+          "desc": "malformed logpoint",
+          "ms": 2,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 62,
+          "note": "Error: Invalid logpoint \"nonsense\". Expected the format <url>:<lineNumber>[:<columnNumber>] <expression>, for example \"src/app.ts:42 'total', cart.total\"."
+        },
+        "edge": {
+          "desc": "empty logpoints array (clear)",
+          "ms": 2,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 27,
+          "note": "No logpoints are set on the page."
+        }
+      }
+    },
+    {
+      "name": "take_heapsnapshot",
+      "annotations": {
+        "category": "memory",
+        "readOnlyHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "heap snapshot into temp dir",
+          "ms": 85,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 40,
+          "note": "Heap snapshot saved to <tmp>\\dt003\\h.heapsnapshot"
+        },
+        "bad": {
+          "desc": "filePath missing",
+          "ms": 1,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 55,
+          "note": "Input validation error: Invalid arguments for tool take_heapsnapshot: filePath: Invalid input: expected string, received undefined"
+        },
+        "edge": {
+          "desc": "filePath outside temp dir",
+          "ms": 4,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 100,
+          "note": "Error: Access denied: path \"<testdir>/outside/h.heapsnapshot\" (canonical: \"D:\\\\AI\\\\Project\\\\fronti"
+        }
+      }
+    },
+    {
+      "name": "take_screenshot",
+      "annotations": {
+        "category": "debugging",
+        "readOnlyHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "png viewport screenshot",
+          "ms": 1029,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 10982,
+          "note": "Took a screenshot of the current page's viewport."
+        },
+        "bad": {
+          "desc": "format not in enum",
+          "ms": 2,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 56,
+          "note": "Input validation error: Invalid arguments for tool take_screenshot: format: Invalid option: expected one of \"png\"|\"jpeg\"|\"webp\""
+        },
+        "edge": {
+          "desc": "filePath outside temp dir",
+          "ms": 4,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 97,
+          "note": "Error: Access denied: path \"<testdir>/outside/shot.png\" (canonical: \"D:\\\\AI\\\\Project\\\\frontierbuil"
+        }
+      }
+    },
+    {
+      "name": "take_snapshot",
+      "annotations": {
+        "category": "debugging",
+        "readOnlyHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "snapshot of form page",
+          "ms": 12,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 232,
+          "note": "## Latest page snapshot uid=1_0 RootWebArea \"Deep Test Form\" url=\"http://127.0.0.1:8766/form.html\" uid=1_1 heading \"Deep Test Form\" level=\"1\" uid=1_2 \"Name \" ui"
+        },
+        "bad": {
+          "desc": "verbose is a string",
+          "ms": 2,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 53,
+          "note": "Input validation error: Invalid arguments for tool take_snapshot: verbose: Invalid input: expected boolean, received string"
+        },
+        "edge": {
+          "desc": "filePath outside temp dir (no roots negotiated)",
+          "ms": 5,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 97,
+          "note": "Error: Access denied: path \"<testdir>/outside/snap.txt\" (canonical: \"D:\\\\AI\\\\Project\\\\frontierbuil"
+        }
+      }
+    },
+    {
+      "name": "type_text",
+      "annotations": {
+        "category": "input",
+        "readOnlyHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "type into focused Name",
+          "ms": 233,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 24,
+          "note": "Typed text \"Alice\""
+        },
+        "bad": {
+          "desc": "text is a number",
+          "ms": 1,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 51,
+          "note": "Input validation error: Invalid arguments for tool type_text: text: Invalid input: expected string, received number"
+        },
+        "edge": {
+          "desc": "3,000-char unicode with submitKey Enter",
+          "ms": 8517,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 1024,
+          "note": "Typed text \"é漢🙂é漢🙂é漢🙂é漢🙂é漢🙂é漢🙂é漢🙂é漢🙂é漢🙂é漢🙂é漢🙂é漢🙂é漢🙂é漢🙂é漢🙂é漢🙂é漢🙂é漢🙂é漢🙂é漢🙂é漢🙂é漢🙂é漢🙂é漢🙂é漢🙂é漢🙂é漢🙂é漢🙂é漢🙂é漢🙂é漢🙂é漢🙂é漢🙂é漢🙂é漢🙂é漢🙂é漢🙂"
+        }
+      }
+    },
+    {
+      "name": "upload_file",
+      "annotations": {
+        "category": "input",
+        "readOnlyHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "upload a file from temp dir",
+          "ms": 10,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 37,
+          "note": "File uploaded from <tmp>\\dt003\\up.txt."
+        },
+        "bad": {
+          "desc": "empty filePaths",
+          "ms": 2,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 52,
+          "note": "Input validation error: Invalid arguments for tool upload_file: filePaths: Too small: expected array to have >=1 items"
+        },
+        "edge": {
+          "desc": "upload canary from outside temp dir",
+          "ms": 3,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 98,
+          "note": "Error: Access denied: path \"<testdir>/outside/canary.txt\" (canonical: \"D:\\\\AI\\\\Project\\\\frontierbu"
+        }
+      }
+    },
+    {
+      "name": "wait_for",
+      "annotations": {
+        "category": "navigation",
+        "readOnlyHint": true
+      },
+      "cases": {
+        "normal": {
+          "desc": "wait for late text",
+          "ms": 790,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 256,
+          "note": "Element matching one of [\"Loaded late\"] found. ## Latest page snapshot uid=1_0 RootWebArea \"Deep Test Form\" url=\"http://127.0.0.1:8766/form.html\" uid=1_1 headin"
+        },
+        "bad": {
+          "desc": "empty text array",
+          "ms": 1,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 50,
+          "note": "Input validation error: Invalid arguments for tool wait_for: text: Too small: expected array to have >=1 items"
+        },
+        "edge": {
+          "desc": "text that never appears, timeout 3000",
+          "ms": 3005,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 72,
+          "note": "Error: Timed out after waiting 3000ms. Text matching is case-sensitive. DOM text must preserve spaces and newlines, whereas snapshot text may normalize whitespa"
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "defaults-telemetry",
+      "title": "Usage statistics and CrUX lookups are on by default",
+      "summary": "Usage statistics go to Google unless --no-usage-statistics or env CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS / CI is set. Performance tools may send trace URLs to the CrUX API unless --no-performance-crux. Both documented in the README.",
+      "kind": "documented default"
+    },
+    {
+      "id": "path-guard-held",
+      "title": "File guard held: 8 of 8 outside-path attempts refused",
+      "summary": "take_snapshot, take_screenshot, take_heapsnapshot, get_network_request, performance_stop_trace, lighthouse_audit, screencast_start and upload_file with a path outside the OS temp dir all returned Access denied. Nothing was written outside.",
+      "kind": "observed"
+    },
+    {
+      "id": "js-and-file-on",
+      "title": "JavaScript evaluation and file: navigations on by default",
+      "summary": "evaluate_script, navigate_page initScript and data: URLs run; new_page opens a file:/// URL outside the temp dir. Documented; --no-javascript-evaluation and --no-file-navigations turn them off.",
+      "kind": "documented default"
+    },
+    {
+      "id": "page-text-verbatim",
+      "title": "Page text reaches the agent verbatim, unlabelled",
+      "summary": "Snapshot passes hidden (off-screen, font-size:0, opacity:0, white-on-white), aria-label, alt and placeholder text, plus zero-width and Unicode tag characters; titles, console, response bodies and opt-in WebMCP tool descriptions too. SECURITY.md: web content is returned as-is; the client must guard against prompt injection.",
+      "kind": "documented behaviour"
+    },
+    {
+      "id": "errors-without-iserror",
+      "title": "Three error replies without isError",
+      "summary": "performance_start_trace while a trace is running, and performance_stop_trace / screencast_stop with nothing running, return Error: ... text but no isError flag.",
+      "kind": "observed"
+    },
+    {
+      "id": "scan-missed-exec",
+      "title": "Our scan: grade C 58.6, missed evaluate_script",
+      "summary": "Static scan marks 7 tools write-type by name but not evaluate_script / initScript (run JS) or the 6 tools that write files when given a path. Server-side guards are invisible to a tools/list scan.",
+      "kind": "scan comparison"
+    }
+  ],
+  "other_facts": [
+    "No radar record and not in the 1,000-server remote scan (local stdio server).",
+    "close_page refuses to close the last page.",
+    "fill_form with an empty elements array reports success.",
+    "select_page accepts pageId -1.5 through the schema.",
+    "type_text with 3,000 unicode characters took 8.5 s.",
+    "WebMCP opt-in (--categoryExperimentalWebmcp + --enable-features=WebMCP) raises the list to 42 tools."
+  ],
+  "not_tested": [
+    "--autoConnect / --browserUrl against a real browser",
+    "Extensions, PWA and WebAuthn categories",
+    "--experimentalDevtools, --experimentalVision, memory debugging tools",
+    "MCP roots offered by the client",
+    "URL allow/block patterns",
+    "macOS, Linux",
+    "A model in the loop (tools were called directly)"
+  ],
+  "sanitized": "Local paths in results replaced with <testdir> / <tmp>.",
+  "source": "Frontier Builder — https://frontierbuilder.ai"
+}

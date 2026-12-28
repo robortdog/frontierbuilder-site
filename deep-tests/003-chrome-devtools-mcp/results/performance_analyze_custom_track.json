@@ -1,0 +1,132 @@
+{
+  "tool": "performance_analyze_custom_track",
+  "testedAt": "2026-12-27T22:55:18.673Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "track \"Main\" after trace",
+      "args": {
+        "pageId": 1,
+        "trackName": "Main"
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 740,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        },
+        {
+          "n": "performance_start_trace",
+          "args": {
+            "pageId": 1,
+            "reload": true,
+            "autoStop": true
+          },
+          "ms": 5661,
+          "isError": null,
+          "timeout": false,
+          "head": "The performance trace has been stopped.\n## Summary of Performance trace findings:\nURL: http://127.0.0.1:8766/form.html\nTrace bounds: {min: 1371368847890µs, max: 1371373883238µs}\nCPU throttling: 1x\nNet"
+        }
+      ],
+      "ms": 3,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 30,
+      "rawBytes": 118,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "No custom tracks were recorded in this trace.",
+      "textLen": 45,
+      "observe": null
+    },
+    {
+      "label": "bad",
+      "desc": "empty trackName",
+      "args": {
+        "pageId": 1,
+        "trackName": ""
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 739,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        }
+      ],
+      "ms": 1,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 59,
+      "rawBytes": 233,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Input validation error: Invalid arguments for tool performance_analyze_custom_track: trackName: Too small: expected string to have >=1 characters",
+      "textLen": 145,
+      "observe": null
+    },
+    {
+      "label": "edge",
+      "desc": "track that does not exist",
+      "args": {
+        "pageId": 1,
+        "trackName": "No Such Track"
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 798,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        },
+        {
+          "n": "performance_start_trace",
+          "args": {
+            "pageId": 1,
+            "reload": true,
+            "autoStop": true
+          },
+          "ms": 5621,
+          "isError": null,
+          "timeout": false,
+          "head": "The performance trace has been stopped.\n## Summary of Performance trace findings:\nURL: http://127.0.0.1:8766/form.html\nTrace bounds: {min: 1371378026059µs, max: 1371383060841µs}\nCPU throttling: 1x\nNet"
+        }
+      ],
+      "ms": 2,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 30,
+      "rawBytes": 118,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "No custom tracks were recorded in this trace.",
+      "textLen": 45,
+      "observe": null
+    }
+  ],
+  "outsideFilesAfter": [
+    "canary.txt"
+  ]
+}

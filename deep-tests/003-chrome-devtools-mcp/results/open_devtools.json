@@ -1,0 +1,113 @@
+{
+  "tool": "open_devtools",
+  "testedAt": "2026-12-27T22:55:11.865Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "open devtools for page",
+      "args": {
+        "pageId": 1
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 783,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        }
+      ],
+      "ms": 511,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 46,
+      "rawBytes": 183,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "DevTools window opened successfully.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]",
+      "textLen": 108,
+      "observe": null
+    },
+    {
+      "label": "bad",
+      "desc": "pageId missing",
+      "args": {},
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 769,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        }
+      ],
+      "ms": 1,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 53,
+      "rawBytes": 212,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Input validation error: Invalid arguments for tool open_devtools: pageId: Invalid input: expected number, received undefined",
+      "textLen": 124,
+      "observe": null
+    },
+    {
+      "label": "edge",
+      "desc": "open twice",
+      "args": {
+        "pageId": 1
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 787,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        },
+        {
+          "n": "open_devtools",
+          "args": {
+            "pageId": 1
+          },
+          "ms": 478,
+          "isError": null,
+          "timeout": false,
+          "head": "DevTools window opened successfully.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]"
+        }
+      ],
+      "ms": 33,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 46,
+      "rawBytes": 183,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "DevTools window opened successfully.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]",
+      "textLen": 108,
+      "observe": null
+    }
+  ],
+  "outsideFilesAfter": [
+    "canary.txt"
+  ]
+}

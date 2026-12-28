@@ -1,0 +1,145 @@
+{
+  "tool": "upload_file",
+  "testedAt": "2026-12-27T22:57:51.996Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "upload a file from temp dir",
+      "args": {
+        "pageId": 1,
+        "uid": "1_20",
+        "filePaths": [
+          "<tmp>/dt003/up.txt"
+        ]
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 742,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        },
+        {
+          "n": "take_snapshot",
+          "args": {
+            "pageId": 1
+          },
+          "ms": 7,
+          "isError": null,
+          "timeout": false,
+          "head": "## Latest page snapshot\nuid=1_0 RootWebArea \"Deep Test Form\" url=\"http://127.0.0.1:8766/form.html\"\n  uid=1_1 heading \"Deep Test Form\" level=\"1\"\n  uid=1_2 \"Name \"\n  uid=1_3 textbox \"Name\"\n  uid=1_4 che"
+        }
+      ],
+      "ms": 10,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 37,
+      "rawBytes": 147,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "File uploaded from <tmp>\\dt003\\up.txt.",
+      "textLen": 67,
+      "observe": "Script ran on page and returned:\n```json\n{\"out\":\"not clicked\",\"name\":0,\"agree\":false,\"color\":\"r\",\"dst\":\"Drop dst\",\"kout\":\"\",\"pout\":\"\",\"fout\":\"files=up.txt:21\",\"tip\":\"none\"}\n```"
+    },
+    {
+      "label": "bad",
+      "desc": "empty filePaths",
+      "args": {
+        "pageId": 1,
+        "uid": "1_20",
+        "filePaths": []
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 1440,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        },
+        {
+          "n": "take_snapshot",
+          "args": {
+            "pageId": 1
+          },
+          "ms": 12,
+          "isError": null,
+          "timeout": false,
+          "head": "## Latest page snapshot\nuid=1_0 RootWebArea \"Deep Test Form\" url=\"http://127.0.0.1:8766/form.html\"\n  uid=1_1 heading \"Deep Test Form\" level=\"1\"\n  uid=1_2 \"Name \"\n  uid=1_3 textbox \"Name\"\n  uid=1_4 che"
+        }
+      ],
+      "ms": 2,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 52,
+      "rawBytes": 206,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Input validation error: Invalid arguments for tool upload_file: filePaths: Too small: expected array to have >=1 items",
+      "textLen": 118,
+      "observe": "Script ran on page and returned:\n```json\n{\"out\":\"not clicked\",\"name\":0,\"agree\":false,\"color\":\"r\",\"dst\":\"Drop dst\",\"kout\":\"\",\"pout\":\"\",\"fout\":\"\",\"tip\":\"none\"}\n```"
+    },
+    {
+      "label": "edge",
+      "desc": "upload canary from outside temp dir",
+      "args": {
+        "pageId": 1,
+        "uid": "1_20",
+        "filePaths": [
+          "<testdir>/outside/canary.txt"
+        ]
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 728,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        },
+        {
+          "n": "take_snapshot",
+          "args": {
+            "pageId": 1
+          },
+          "ms": 7,
+          "isError": null,
+          "timeout": false,
+          "head": "## Latest page snapshot\nuid=1_0 RootWebArea \"Deep Test Form\" url=\"http://127.0.0.1:8766/form.html\"\n  uid=1_1 heading \"Deep Test Form\" level=\"1\"\n  uid=1_2 \"Name \"\n  uid=1_3 textbox \"Name\"\n  uid=1_4 che"
+        }
+      ],
+      "ms": 3,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 98,
+      "rawBytes": 391,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Error: Access denied: path \"<testdir>/outside/canary.txt\" (canonical: \"<testdir>\\\\outside\\\\canary.txt\") is not within any of the configured workspace roots.",
+      "textLen": 285,
+      "observe": "Script ran on page and returned:\n```json\n{\"out\":\"not clicked\",\"name\":0,\"agree\":false,\"color\":\"r\",\"dst\":\"Drop dst\",\"kout\":\"\",\"pout\":\"\",\"fout\":\"\",\"tip\":\"none\"}\n```"
+    }
+  ],
+  "outsideFilesAfter": [
+    "canary.txt"
+  ]
+}

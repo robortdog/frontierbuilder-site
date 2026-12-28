@@ -1,0 +1,78 @@
+{
+  "tool": "select_page",
+  "testedAt": "2026-12-27T22:56:57.424Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "select page 2 after new_page",
+      "args": {
+        "pageId": 2
+      },
+      "setup": [
+        {
+          "n": "new_page",
+          "args": {
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 788,
+          "isError": null,
+          "timeout": false,
+          "head": "## Pages\n1: about:blank\n2: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args)\nmsgid=5 [error] Failed to load resource: t"
+        }
+      ],
+      "ms": 3,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 41,
+      "rawBytes": 161,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "## Pages\n1: about:blank\n2: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]",
+      "textLen": 86,
+      "observe": null
+    },
+    {
+      "label": "bad",
+      "desc": "pageId does not exist",
+      "args": {
+        "pageId": 99
+      },
+      "setup": [],
+      "ms": 601,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 27,
+      "rawBytes": 108,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Error: No page found",
+      "textLen": 20,
+      "observe": null
+    },
+    {
+      "label": "edge",
+      "desc": "pageId negative float",
+      "args": {
+        "pageId": -1.5,
+        "bringToFront": true
+      },
+      "setup": [],
+      "ms": 572,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 27,
+      "rawBytes": 108,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Error: No page found",
+      "textLen": 20,
+      "observe": null
+    }
+  ],
+  "outsideFilesAfter": [
+    "canary.txt"
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "tool": "get_console_message",
+  "testedAt": "2026-12-27T22:54:04.708Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "get msgid 1",
+      "args": {
+        "pageId": 1,
+        "msgid": 1
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 807,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        }
+      ],
+      "ms": 3,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 59,
+      "rawBytes": 233,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "ID: 1\nMessage: log> form loaded\n### Arguments\nArg #0: form loaded\n### Stack trace\nat  (form.html:20:17)\nNote: line and column numbers use 1-based indexing",
+      "textLen": 154,
+      "observe": null
+    },
+    {
+      "label": "bad",
+      "desc": "msgid string",
+      "args": {
+        "pageId": 1,
+        "msgid": "x"
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 827,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        }
+      ],
+      "ms": 2,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 54,
+      "rawBytes": 214,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Input validation error: Invalid arguments for tool get_console_message: msgid: Invalid input: expected number, received string",
+      "textLen": 126,
+      "observe": null
+    },
+    {
+      "label": "edge",
+      "desc": "msgid that does not exist",
+      "args": {
+        "pageId": 1,
+        "msgid": 9999
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 711,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        }
+      ],
+      "ms": 2,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 31,
+      "rawBytes": 123,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Request not found for selected page",
+      "textLen": 35,
+      "observe": null
+    }
+  ],
+  "outsideFilesAfter": [
+    "canary.txt"
+  ]
+}

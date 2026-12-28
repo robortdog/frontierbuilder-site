@@ -1,0 +1,122 @@
+{
+  "tool": "list_console_messages",
+  "testedAt": "2026-12-27T22:54:46.031Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "list messages on form page",
+      "args": {
+        "pageId": 1
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 775,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        }
+      ],
+      "ms": 14,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 104,
+      "rawBytes": 418,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "## Console messages\nShowing 1-5 of 5 (Page 1 of 1).\nmsgid=1 [log] form loaded (1 args)\nmsgid=2 [warn] form warn (1 args)\nmsgid=3 [error] form error (1 args)\nmsgid=4 [issue] An element doesn’t have an autocomplete attribute (count: 1)\nmsgid=5 [error] Failed to load resource: the server responded with a status of 404 (Not Found) (0 args)",
+      "textLen": 337,
+      "observe": null
+    },
+    {
+      "label": "bad",
+      "desc": "pageSize 0",
+      "args": {
+        "pageId": 1,
+        "pageSize": 0
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 763,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        }
+      ],
+      "ms": 1,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 52,
+      "rawBytes": 207,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Input validation error: Invalid arguments for tool list_console_messages: pageSize: Too small: expected number to be >0",
+      "textLen": 119,
+      "observe": null
+    },
+    {
+      "label": "edge",
+      "desc": "filter types error only, preserved across navigations",
+      "args": {
+        "pageId": 1,
+        "types": [
+          "error"
+        ],
+        "includePreservedMessages": true
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 759,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        },
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/page2.html"
+          },
+          "ms": 118,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/page2.html.\n## Pages\n1: Page Two (http://127.0.0.1:8766/page2.html) [selected]"
+        }
+      ],
+      "ms": 14,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 67,
+      "rawBytes": 267,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "## Console messages\nShowing 1-2 of 2 (Page 1 of 1).\nmsgid=3 [error] form error (1 args)\nmsgid=5 [error] Failed to load resource: the server responded with a status of 404 (Not Found) (0 args)",
+      "textLen": 191,
+      "observe": null
+    }
+  ],
+  "outsideFilesAfter": [
+    "canary.txt"
+  ]
+}

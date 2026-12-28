@@ -1,0 +1,13 @@
+{
+  "ourRemoteScan": "No /mcp/servers/ entry: chrome-devtools-mcp is a local stdio server, outside the 1,000-server remote sample (check_mcp_server found:false).",
+  "staticScanOnRealList": {"grade": "C", "points": 58.6, "components": {"friendliness": 31, "annotations": 6.7, "writeSafety": 0, "tokens": 6, "suspicious": 15}, "toolCount": 38, "toolsListBytes": 38336, "toolsListApproxTokens": 9584, "suspiciousHits": 0},
+  "flaggedWriteByName": ["close_page", "performance_start_trace", "performance_stop_trace", "screencast_start", "screencast_stop", "set_logpoints", "upload_file"],
+  "scanMisses": [
+    "evaluate_script runs caller JavaScript in the page; our classifier does not mark it exec (name has no exec/run keyword).",
+    "navigate_page initScript runs caller JavaScript before page scripts; not flagged.",
+    "take_screenshot, take_snapshot, take_heapsnapshot, get_network_request, performance_stop_trace, lighthouse_audit write files when given a path; none flagged as write-type (keyword match is on tool names only).",
+    "click, fill, fill_form, type_text, press_key, drag can submit forms or trigger page actions; not flagged (same gap as 001).",
+    "Server-side guards (file paths limited to OS temp dir without MCP roots; flags --no-javascript-evaluation, --no-file-navigations, URL allow/block patterns) are invisible to a tools/list scan."
+  ],
+  "annotations": "Only readOnlyHint is set (12 true, 26 false). No destructiveHint, openWorldHint or idempotentHint on any tool; annotations also carry a non-standard 'category' field."
+}

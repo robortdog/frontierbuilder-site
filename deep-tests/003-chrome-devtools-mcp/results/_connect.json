@@ -1,0 +1,619 @@
+{
+  "serverInfo": {
+    "name": "chrome_devtools",
+    "title": "Chrome DevTools MCP server",
+    "version": "1.17.0"
+  },
+  "protocolVersion": "2025-06-18",
+  "capabilities": {
+    "logging": {},
+    "tools": {
+      "listChanged": true
+    }
+  },
+  "instructions": null,
+  "cmd": "npx --no-install chrome-devtools-mcp --headless --executablePath <001dir>/browsers/chromium-1259/chrome-win64/chrome.exe --userDataDir <testdir>/profile --no-usage-statistics --no-performance-crux --viewport 1280x720",
+  "startupMs": [
+    2294,
+    1737,
+    2011
+  ],
+  "toolsListMs": [
+    22,
+    14,
+    13
+  ],
+  "toolCount": 38,
+  "toolsListBytes": 38336,
+  "toolsListApproxTokens": 9584,
+  "memoryIdle": [
+    {
+      "totalMB": 184.5,
+      "processes": 5,
+      "byName": {
+        "cmd.exe": 17.9,
+        "conhost.exe": 7.9,
+        "node.exe": 158.7
+      }
+    },
+    {
+      "totalMB": 185.2,
+      "processes": 5,
+      "byName": {
+        "cmd.exe": 17.8,
+        "conhost.exe": 7.8,
+        "node.exe": 159.6
+      }
+    },
+    {
+      "totalMB": 184.8,
+      "processes": 5,
+      "byName": {
+        "cmd.exe": 17.7,
+        "conhost.exe": 7.9,
+        "node.exe": 159.2
+      }
+    }
+  ],
+  "firstBrowserLaunch": {
+    "ms": 2332,
+    "isError": null,
+    "text": "## Pages\n1: about:blank [selected]"
+  },
+  "memoryAfterBrowserLaunch": {
+    "totalMB": 730.5,
+    "processes": 13,
+    "byName": {
+      "cmd.exe": 17.9,
+      "conhost.exe": 7.9,
+      "node.exe": 197.8,
+      "chrome.exe": 506.9
+    }
+  },
+  "tools": [
+    {
+      "name": "click",
+      "readOnlyHint": false,
+      "required": [
+        "pageId",
+        "uid"
+      ],
+      "props": [
+        "pageId",
+        "uid",
+        "dblClick",
+        "includeSnapshot"
+      ],
+      "descChars": 30
+    },
+    {
+      "name": "close_page",
+      "readOnlyHint": false,
+      "required": [
+        "pageId"
+      ],
+      "props": [
+        "pageId"
+      ],
+      "descChars": 66
+    },
+    {
+      "name": "drag",
+      "readOnlyHint": false,
+      "required": [
+        "pageId",
+        "from_uid",
+        "to_uid"
+      ],
+      "props": [
+        "pageId",
+        "from_uid",
+        "to_uid",
+        "includeSnapshot"
+      ],
+      "descChars": 36
+    },
+    {
+      "name": "emulate",
+      "readOnlyHint": false,
+      "required": [
+        "pageId"
+      ],
+      "props": [
+        "pageId",
+        "networkConditions",
+        "cpuThrottlingRate",
+        "geolocation",
+        "userAgent",
+        "colorScheme",
+        "forcedColors",
+        "prefersContrast",
+        "prefersReducedMotion",
+        "viewport",
+        "extraHttpHeaders"
+      ],
+      "descChars": 161
+    },
+    {
+      "name": "evaluate_script",
+      "readOnlyHint": false,
+      "required": [
+        "pageId"
+      ],
+      "props": [
+        "pageId",
+        "function",
+        "sourcePath",
+        "format",
+        "args",
+        "filePath",
+        "dialogAction",
+        "waitForStableDom"
+      ],
+      "descChars": 185
+    },
+    {
+      "name": "fill",
+      "readOnlyHint": false,
+      "required": [
+        "pageId",
+        "uid",
+        "value"
+      ],
+      "props": [
+        "pageId",
+        "uid",
+        "value",
+        "includeSnapshot"
+      ],
+      "descChars": 79
+    },
+    {
+      "name": "fill_form",
+      "readOnlyHint": false,
+      "required": [
+        "pageId",
+        "elements"
+      ],
+      "props": [
+        "pageId",
+        "elements",
+        "includeSnapshot"
+      ],
+      "descChars": 318
+    },
+    {
+      "name": "get_console_message",
+      "readOnlyHint": true,
+      "required": [
+        "pageId",
+        "msgid"
+      ],
+      "props": [
+        "pageId",
+        "msgid"
+      ],
+      "descChars": 92
+    },
+    {
+      "name": "get_css_styles",
+      "readOnlyHint": true,
+      "required": [
+        "pageId",
+        "uid"
+      ],
+      "props": [
+        "pageId",
+        "uid",
+        "pageSize",
+        "pageIdx",
+        "computedProperties"
+      ],
+      "descChars": 1124
+    },
+    {
+      "name": "get_devtools_comments",
+      "readOnlyHint": true,
+      "required": [
+        "pageId"
+      ],
+      "props": [
+        "pageId",
+        "timeout",
+        "includeTransmitted"
+      ],
+      "descChars": 183
+    },
+    {
+      "name": "get_network_request",
+      "readOnlyHint": false,
+      "required": [
+        "pageId"
+      ],
+      "props": [
+        "pageId",
+        "reqid",
+        "requestFilePath",
+        "responseFilePath"
+      ],
+      "descChars": 246
+    },
+    {
+      "name": "handle_dialog",
+      "readOnlyHint": false,
+      "required": [
+        "pageId",
+        "action"
+      ],
+      "props": [
+        "pageId",
+        "action",
+        "promptText"
+      ],
+      "descChars": 61
+    },
+    {
+      "name": "hover",
+      "readOnlyHint": false,
+      "required": [
+        "pageId",
+        "uid"
+      ],
+      "props": [
+        "pageId",
+        "uid",
+        "includeSnapshot"
+      ],
+      "descChars": 31
+    },
+    {
+      "name": "lighthouse_audit",
+      "readOnlyHint": false,
+      "required": [
+        "pageId"
+      ],
+      "props": [
+        "pageId",
+        "mode",
+        "device",
+        "outputDirPath"
+      ],
+      "descChars": 239
+    },
+    {
+      "name": "list_console_messages",
+      "readOnlyHint": true,
+      "required": [
+        "pageId"
+      ],
+      "props": [
+        "pageId",
+        "pageSize",
+        "pageIdx",
+        "types",
+        "includePreservedMessages",
+        "includeStackTraces"
+      ],
+      "descChars": 72
+    },
+    {
+      "name": "list_network_requests",
+      "readOnlyHint": true,
+      "required": [
+        "pageId"
+      ],
+      "props": [
+        "pageId",
+        "pageSize",
+        "pageIdx",
+        "resourceTypes",
+        "includePreservedRequests"
+      ],
+      "descChars": 77
+    },
+    {
+      "name": "list_pages",
+      "readOnlyHint": true,
+      "required": [],
+      "props": [],
+      "descChars": 40
+    },
+    {
+      "name": "navigate_page",
+      "readOnlyHint": false,
+      "required": [
+        "pageId"
+      ],
+      "props": [
+        "pageId",
+        "type",
+        "url",
+        "ignoreCache",
+        "handleBeforeUnload",
+        "initScript",
+        "timeout"
+      ],
+      "descChars": 85
+    },
+    {
+      "name": "new_page",
+      "readOnlyHint": false,
+      "required": [
+        "url"
+      ],
+      "props": [
+        "url",
+        "background",
+        "isolatedContext",
+        "timeout"
+      ],
+      "descChars": 74
+    },
+    {
+      "name": "open_devtools",
+      "readOnlyHint": true,
+      "required": [
+        "pageId"
+      ],
+      "props": [
+        "pageId"
+      ],
+      "descChars": 45
+    },
+    {
+      "name": "performance_analyze_custom_track",
+      "readOnlyHint": true,
+      "required": [
+        "pageId",
+        "trackName"
+      ],
+      "props": [
+        "pageId",
+        "trackName",
+        "trackGroup",
+        "min",
+        "max",
+        "pageSize",
+        "pageIdx"
+      ],
+      "descChars": 345
+    },
+    {
+      "name": "performance_analyze_insight",
+      "readOnlyHint": true,
+      "required": [
+        "pageId",
+        "insightSetId",
+        "insightName"
+      ],
+      "props": [
+        "pageId",
+        "insightSetId",
+        "insightName"
+      ],
+      "descChars": 144
+    },
+    {
+      "name": "performance_start_trace",
+      "readOnlyHint": false,
+      "required": [
+        "pageId"
+      ],
+      "props": [
+        "pageId",
+        "reload",
+        "autoStop",
+        "ignoreCache",
+        "filePath"
+      ],
+      "descChars": 151
+    },
+    {
+      "name": "performance_stop_trace",
+      "readOnlyHint": false,
+      "required": [
+        "pageId"
+      ],
+      "props": [
+        "pageId",
+        "filePath"
+      ],
+      "descChars": 66
+    },
+    {
+      "name": "press_key",
+      "readOnlyHint": false,
+      "required": [
+        "pageId",
+        "key"
+      ],
+      "props": [
+        "pageId",
+        "key",
+        "includeSnapshot"
+      ],
+      "descChars": 323
+    },
+    {
+      "name": "resize_page",
+      "readOnlyHint": false,
+      "required": [
+        "pageId",
+        "width",
+        "height"
+      ],
+      "props": [
+        "pageId",
+        "width",
+        "height"
+      ],
+      "descChars": 152
+    },
+    {
+      "name": "resolve_devtools_comment",
+      "readOnlyHint": false,
+      "required": [
+        "pageId",
+        "threadId"
+      ],
+      "props": [
+        "pageId",
+        "threadId",
+        "replyText"
+      ],
+      "descChars": 75
+    },
+    {
+      "name": "reveal_in_devtools",
+      "readOnlyHint": true,
+      "required": [
+        "pageId"
+      ],
+      "props": [
+        "pageId",
+        "panelName",
+        "uid",
+        "reqid"
+      ],
+      "descChars": 143
+    },
+    {
+      "name": "screencast_start",
+      "readOnlyHint": false,
+      "required": [
+        "pageId"
+      ],
+      "props": [
+        "pageId",
+        "filePath",
+        "browserWindow"
+      ],
+      "descChars": 110
+    },
+    {
+      "name": "screencast_stop",
+      "readOnlyHint": false,
+      "required": [
+        "pageId"
+      ],
+      "props": [
+        "pageId"
+      ],
+      "descChars": 57
+    },
+    {
+      "name": "select_page",
+      "readOnlyHint": true,
+      "required": [
+        "pageId"
+      ],
+      "props": [
+        "pageId",
+        "bringToFront"
+      ],
+      "descChars": 49
+    },
+    {
+      "name": "set_logpoints",
+      "readOnlyHint": false,
+      "required": [
+        "pageId",
+        "logpoints"
+      ],
+      "props": [
+        "pageId",
+        "logpoints"
+      ],
+      "descChars": 914
+    },
+    {
+      "name": "take_heapsnapshot",
+      "readOnlyHint": false,
+      "required": [
+        "pageId",
+        "filePath"
+      ],
+      "props": [
+        "pageId",
+        "filePath"
+      ],
+      "descChars": 128
+    },
+    {
+      "name": "take_screenshot",
+      "readOnlyHint": false,
+      "required": [
+        "pageId"
+      ],
+      "props": [
+        "pageId",
+        "format",
+        "quality",
+        "uid",
+        "fullPage",
+        "omitBackground",
+        "filePath"
+      ],
+      "descChars": 41
+    },
+    {
+      "name": "take_snapshot",
+      "readOnlyHint": false,
+      "required": [
+        "pageId"
+      ],
+      "props": [
+        "pageId",
+        "verbose",
+        "filePath"
+      ],
+      "descChars": 302
+    },
+    {
+      "name": "type_text",
+      "readOnlyHint": false,
+      "required": [
+        "pageId",
+        "text"
+      ],
+      "props": [
+        "pageId",
+        "text",
+        "submitKey"
+      ],
+      "descChars": 56
+    },
+    {
+      "name": "upload_file",
+      "readOnlyHint": false,
+      "required": [
+        "pageId",
+        "uid",
+        "filePaths"
+      ],
+      "props": [
+        "pageId",
+        "uid",
+        "filePaths",
+        "includeSnapshot"
+      ],
+      "descChars": 41
+    },
+    {
+      "name": "wait_for",
+      "readOnlyHint": true,
+      "required": [
+        "pageId",
+        "text"
+      ],
+      "props": [
+        "pageId",
+        "text",
+        "timeout",
+        "visible"
+      ],
+      "descChars": 163
+    }
+  ],
+  "sameToolSetAcrossRuns": true
+}

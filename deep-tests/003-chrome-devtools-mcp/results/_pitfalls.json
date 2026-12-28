@@ -1,0 +1,12 @@
+{
+  "checkedAt": "2026-12-28 ~06:58 SGT",
+  "radar": "No Chrome DevTools MCP record: check_tool 'Chrome DevTools MCP' -> found:false; search_radar 'chrome devtools' -> 0 of 36 tracked; no match in site data/ on the working branch or any origin/*radar* branch.",
+  "mcp_server_scan": "check_mcp_server 'chrome-devtools-mcp' -> found:false (1,000 servers tracked, remote sample; this is a local stdio server).",
+  "pitfalls_to_recheck": [],
+  "documented_defaults_from_README": [
+    "Disclaimer: server exposes browser content to the MCP client; avoid sharing sensitive info.",
+    "Performance tools may send trace URLs to Google CrUX API; opt out with --no-performance-crux.",
+    "Usage statistics collection enabled by default; opt out with --no-usage-statistics or env CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS / CI."
+  ],
+  "note": "No radar pitfalls exist to reproduce. README documents the data-sharing defaults, so these are documented behaviour, not findings."
+}

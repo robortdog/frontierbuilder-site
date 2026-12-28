@@ -1,0 +1,757 @@
+{
+  "metrics": {
+    "toolCount": 38,
+    "blastRadius": {
+      "writeTools": 7,
+      "destructiveTools": 0,
+      "execTools": 0,
+      "writeToolNames": [
+        "close_page (name:close)",
+        "performance_start_trace (name:start)",
+        "performance_stop_trace (name:stop)",
+        "screencast_start (name:start)",
+        "screencast_stop (name:stop)",
+        "set_logpoints (name:set)",
+        "upload_file (name:upload)"
+      ],
+      "annotationCoverage": {
+        "readOnlyHint": 100,
+        "destructiveHint": 0,
+        "openWorldHint": 0,
+        "anyAnnotation": 100
+      },
+      "flaggedWriteTools": [
+        {
+          "tool": "close_page",
+          "reason": "name:close",
+          "destructive": false,
+          "problem": "no_destructiveHint"
+        },
+        {
+          "tool": "performance_start_trace",
+          "reason": "name:start",
+          "destructive": false,
+          "problem": "no_destructiveHint"
+        },
+        {
+          "tool": "performance_stop_trace",
+          "reason": "name:stop",
+          "destructive": false,
+          "problem": "no_destructiveHint"
+        },
+        {
+          "tool": "screencast_start",
+          "reason": "name:start",
+          "destructive": false,
+          "problem": "no_destructiveHint"
+        },
+        {
+          "tool": "screencast_stop",
+          "reason": "name:stop",
+          "destructive": false,
+          "problem": "no_destructiveHint"
+        },
+        {
+          "tool": "set_logpoints",
+          "reason": "name:set",
+          "destructive": false,
+          "problem": "no_destructiveHint"
+        },
+        {
+          "tool": "upload_file",
+          "reason": "name:upload",
+          "destructive": false,
+          "problem": "no_destructiveHint"
+        }
+      ]
+    },
+    "tokens": {
+      "payloadChars": 35841,
+      "charsDiv4": 8961,
+      "tokenizer": null,
+      "tokenizerName": null,
+      "perToolMean": 236,
+      "heaviestTool": {
+        "name": "emulate",
+        "tokens": 606
+      }
+    },
+    "friendliness": {
+      "score": 77.4,
+      "issueCounts": {
+        "no_when_to_use": 30,
+        "params_lack_examples_or_constraints": 15
+      },
+      "perTool": [
+        {
+          "name": "click",
+          "score": 67.5,
+          "issues": [
+            "no_when_to_use"
+          ]
+        },
+        {
+          "name": "close_page",
+          "score": 70,
+          "issues": [
+            "no_when_to_use",
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "drag",
+          "score": 63.8,
+          "issues": [
+            "no_when_to_use",
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "emulate",
+          "score": 82.3,
+          "issues": [
+            "no_when_to_use"
+          ]
+        },
+        {
+          "name": "evaluate_script",
+          "score": 92.5,
+          "issues": []
+        },
+        {
+          "name": "fill",
+          "score": 77.5,
+          "issues": [
+            "no_when_to_use"
+          ]
+        },
+        {
+          "name": "fill_form",
+          "score": 75,
+          "issues": [
+            "no_when_to_use",
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "get_console_message",
+          "score": 70,
+          "issues": [
+            "no_when_to_use",
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "get_css_styles",
+          "score": 94,
+          "issues": []
+        },
+        {
+          "name": "get_devtools_comments",
+          "score": 95,
+          "issues": []
+        },
+        {
+          "name": "get_network_request",
+          "score": 85,
+          "issues": [
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "handle_dialog",
+          "score": 90,
+          "issues": [
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "hover",
+          "score": 65,
+          "issues": [
+            "no_when_to_use",
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "lighthouse_audit",
+          "score": 77.5,
+          "issues": [
+            "no_when_to_use"
+          ]
+        },
+        {
+          "name": "list_console_messages",
+          "score": 82.5,
+          "issues": [
+            "no_when_to_use"
+          ]
+        },
+        {
+          "name": "list_network_requests",
+          "score": 82,
+          "issues": [
+            "no_when_to_use"
+          ]
+        },
+        {
+          "name": "list_pages",
+          "score": 75,
+          "issues": [
+            "no_when_to_use"
+          ]
+        },
+        {
+          "name": "navigate_page",
+          "score": 78.6,
+          "issues": [
+            "no_when_to_use"
+          ]
+        },
+        {
+          "name": "new_page",
+          "score": 77.5,
+          "issues": [
+            "no_when_to_use"
+          ]
+        },
+        {
+          "name": "open_devtools",
+          "score": 60,
+          "issues": [
+            "no_when_to_use",
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "performance_analyze_custom_track",
+          "score": 78.6,
+          "issues": [
+            "no_when_to_use"
+          ]
+        },
+        {
+          "name": "performance_analyze_insight",
+          "score": 80,
+          "issues": [
+            "no_when_to_use"
+          ]
+        },
+        {
+          "name": "performance_start_trace",
+          "score": 97,
+          "issues": []
+        },
+        {
+          "name": "performance_stop_trace",
+          "score": 77.5,
+          "issues": [
+            "no_when_to_use"
+          ]
+        },
+        {
+          "name": "press_key",
+          "score": 95,
+          "issues": []
+        },
+        {
+          "name": "resize_page",
+          "score": 80,
+          "issues": [
+            "no_when_to_use"
+          ]
+        },
+        {
+          "name": "resolve_devtools_comment",
+          "score": 75,
+          "issues": [
+            "no_when_to_use",
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "reveal_in_devtools",
+          "score": 73.8,
+          "issues": [
+            "no_when_to_use",
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "screencast_start",
+          "score": 75,
+          "issues": [
+            "no_when_to_use",
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "screencast_stop",
+          "score": 60,
+          "issues": [
+            "no_when_to_use",
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "select_page",
+          "score": 67.5,
+          "issues": [
+            "no_when_to_use"
+          ]
+        },
+        {
+          "name": "set_logpoints",
+          "score": 77.5,
+          "issues": [
+            "no_when_to_use"
+          ]
+        },
+        {
+          "name": "take_heapsnapshot",
+          "score": 85,
+          "issues": [
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "take_screenshot",
+          "score": 68.6,
+          "issues": [
+            "no_when_to_use"
+          ]
+        },
+        {
+          "name": "take_snapshot",
+          "score": 75,
+          "issues": [
+            "no_when_to_use",
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "type_text",
+          "score": 65,
+          "issues": [
+            "no_when_to_use",
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "upload_file",
+          "score": 67.5,
+          "issues": [
+            "no_when_to_use"
+          ]
+        },
+        {
+          "name": "wait_for",
+          "score": 81.3,
+          "issues": [
+            "no_when_to_use"
+          ]
+        }
+      ]
+    },
+    "suspicious": {
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "hits": []
+    },
+    "grade": {
+      "points": 58.6,
+      "letter": "C",
+      "capped": false,
+      "components": {
+        "friendliness": 31,
+        "annotations": 6.7,
+        "writeSafety": 0,
+        "tokens": 6,
+        "suspicious": 15
+      }
+    }
+  },
+  "perTool": [
+    {
+      "name": "click",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "close_page",
+      "write": {
+        "write": true,
+        "destructive": false,
+        "exec": false,
+        "reason": "name:close"
+      },
+      "suspicious": []
+    },
+    {
+      "name": "drag",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "emulate",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "evaluate_script",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "fill",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "fill_form",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "get_console_message",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "get_css_styles",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "get_devtools_comments",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "get_network_request",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "handle_dialog",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "hover",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "lighthouse_audit",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "list_console_messages",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "list_network_requests",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "list_pages",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "navigate_page",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "new_page",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "open_devtools",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "performance_analyze_custom_track",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "performance_analyze_insight",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "performance_start_trace",
+      "write": {
+        "write": true,
+        "destructive": false,
+        "exec": false,
+        "reason": "name:start"
+      },
+      "suspicious": []
+    },
+    {
+      "name": "performance_stop_trace",
+      "write": {
+        "write": true,
+        "destructive": false,
+        "exec": false,
+        "reason": "name:stop"
+      },
+      "suspicious": []
+    },
+    {
+      "name": "press_key",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "resize_page",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "resolve_devtools_comment",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "reveal_in_devtools",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "screencast_start",
+      "write": {
+        "write": true,
+        "destructive": false,
+        "exec": false,
+        "reason": "name:start"
+      },
+      "suspicious": []
+    },
+    {
+      "name": "screencast_stop",
+      "write": {
+        "write": true,
+        "destructive": false,
+        "exec": false,
+        "reason": "name:stop"
+      },
+      "suspicious": []
+    },
+    {
+      "name": "select_page",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "set_logpoints",
+      "write": {
+        "write": true,
+        "destructive": false,
+        "exec": false,
+        "reason": "name:set"
+      },
+      "suspicious": []
+    },
+    {
+      "name": "take_heapsnapshot",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "take_screenshot",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "take_snapshot",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "type_text",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "upload_file",
+      "write": {
+        "write": true,
+        "destructive": false,
+        "exec": false,
+        "reason": "name:upload"
+      },
+      "suspicious": []
+    },
+    {
+      "name": "wait_for",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    }
+  ]
+}

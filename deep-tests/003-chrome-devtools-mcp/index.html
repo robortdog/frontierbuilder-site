@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deep Test #003: We Ran Every Tool in Chrome DevTools MCP (3 Million Weekly Downloads) · Frontier Builder</title>
+  <meta name="description" content="All 38 tools of chrome-devtools-mcp 1.17.0, 114 cases: 64 ok, 50 clean errors, 0 timeouts, and 8 of 8 attempts to write or read outside the temp folder were refused. Usage statistics and CrUX URL lookups are on by default; JavaScript and file: pages are open by default; page text reaches the agent unlabelled, as documented.">
+  <meta name="theme-color" content="#07090E">
+  <link rel="canonical" href="https://frontierbuilder.ai/deep-tests/003-chrome-devtools-mcp/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Frontier Builder field tests">
+  <link rel="alternate" type="text/markdown" href="https://frontierbuilder.ai/deep-tests/003-chrome-devtools-mcp/article.md" title="Markdown version">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Frontier Builder">
+  <meta property="og:title" content="Deep Test #003: We Ran Every Tool in Chrome DevTools MCP (3 Million Weekly Downloads)">
+  <meta property="og:description" content="All 38 tools of chrome-devtools-mcp 1.17.0, 114 cases: 64 ok, 50 clean errors, 0 timeouts, and 8 of 8 attempts to write or read outside the temp folder were refused. Usage statistics and CrUX URL lookups are on by default; JavaScript and file: pages are open by default; page text reaches the agent unlabelled, as documented.">
+  <meta property="og:url" content="https://frontierbuilder.ai/deep-tests/003-chrome-devtools-mcp/">
+  <meta property="og:image" content="https://frontierbuilder.ai/og-image.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2026-12-28">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@fbuilder_ai">
+  <meta name="twitter:creator" content="@robortdog">
+  <meta name="twitter:title" content="Deep Test #003: We Ran Every Tool in Chrome DevTools MCP (3 Million Weekly Downloads)">
+  <meta name="twitter:description" content="All 38 tools of chrome-devtools-mcp 1.17.0, 114 cases: 64 ok, 50 clean errors, 0 timeouts, and 8 of 8 attempts to write or read outside the temp folder were refused. Usage statistics and CrUX URL lookups are on by default; JavaScript and file: pages are open by default; page text reaches the agent unlabelled, as documented.">
+  <meta name="twitter:image" content="https://frontierbuilder.ai/og-image.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Deep Test #003: We Ran Every Tool in Chrome DevTools MCP (3 Million Weekly Downloads)", "description": "All 38 tools of chrome-devtools-mcp 1.17.0, 114 cases: 64 ok, 50 clean errors, 0 timeouts, and 8 of 8 attempts to write or read outside the temp folder were refused. Usage statistics and CrUX URL lookups are on by default; JavaScript and file: pages are open by default; page text reaches the agent unlabelled, as documented.", "datePublished": "2026-12-28", "inLanguage": "en", "image": "https://frontierbuilder.ai/og-image.png", "url": "https://frontierbuilder.ai/deep-tests/003-chrome-devtools-mcp/", "author": {"@type": "Organization", "name": "Frontier Builder", "url": "https://frontierbuilder.ai/"}, "publisher": {"@type": "Organization", "name": "Frontier Builder", "url": "https://frontierbuilder.ai/"}}</script>
+  <link rel="stylesheet" href="/styles.css?v=d4f4678c">
+</head>
+<body>
+<!--email_off-->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="logo" href="/" aria-label="Frontier Builder home">
+        <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0F1420"/><path d="M9 23V9h12M9 16h9" stroke="#22D3EE" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="23.5" cy="22.5" r="2.5" fill="#22D3EE"/></svg>
+        <span>Frontier Builder</span>
+      </a>
+      <nav class="nav nav-sub" aria-label="Sections">
+        <a href="/mcp/servers/">Servers</a>
+        <a href="/deadlines/">Deadlines</a>
+        <a href="/radar/">Radar</a>
+        <a href="/deep-tests/">Deep Tests</a>
+        <a href="/field-tests/">Field Tests</a>
+        <a href="/weekly/">Weekly</a>
+        <a href="/tools/">Tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap article-wrap">
+    <article class="article">
+      <header class="article-head">
+        <p class="eyebrow"><a href="/deep-tests/">Deep Test #003</a></p>
+        <h1>Deep Test #003: We Ran Every Tool in Chrome DevTools MCP (3 Million Weekly Downloads)</h1>
+        <p class="article-meta"><time datetime="2026-12-28">December 28, 2026</time> · tested 2026-12-28, 06:49–07:00 SGT · <a href="article.md">Markdown version</a> · <a href="/data/deep-tests/003-chrome-devtools-mcp.json">Data (JSON)</a> · <a href="#raw-results">Raw results</a></p>
+        <ul class="tags">
+          <li>Target: <b>chrome-devtools-mcp 1.17.0, Node 24, Windows 11, stdio, headless Chrome for Testing 160</b></li>
+          <li>Scope: <b>all 38 tools × 3 cases (114), 8 outside-path attempts, injection page, radar check, static-scan comparison</b></li>
+          <li class="warn">Key pitfall: <b>usage statistics and CrUX URL lookups are on by default (--no-usage-statistics, --no-performance-crux)</b></li>
+        </ul>
+      </header>
+      <div class="prose">
+<blockquote>
+<p><strong>TL;DR</strong>: <code>chrome-devtools-mcp</code> was downloaded <strong>2,973,155 times</strong> from npm last week (Dec 20–26). We installed 1.17.0 in a clean folder, pointed it at a throwaway Chrome profile, and ran all <strong>38 tools</strong> with a normal, a bad-input and an edge case each (114 cases). We used only local test pages: no accounts, no real sites, not our own Chrome.</p>
+<ul>
+<li><strong>Two things are on before you notice.</strong> Usage statistics go to Google by default, and performance tools may send trace URLs to Google's CrUX API. Both are in the README, and each is one flag: <code>--no-usage-statistics</code>, <code>--no-performance-crux</code>.</li>
+<li><strong>The file guard held.</strong> We asked 8 tools to write or read outside the OS temp folder (screenshots, snapshots, traces, heap snapshots, response bodies, Lighthouse reports, screencasts, uploads). <strong>8 of 8 were refused.</strong> Nothing was written outside.</li>
+<li><strong>JavaScript and <code>file:</code> pages are open by default.</strong> <code>evaluate_script</code>, <code>initScript</code> and <code>data:</code> URLs run; a <code>file:///</code> page outside the temp folder opens. <code>--no-javascript-evaluation</code> and <code>--no-file-navigations</code> turn them off.</li>
+<li><strong>Every page is model input.</strong> Hidden text, alt text, placeholders, console logs, response bodies and invisible Unicode reach the agent word for word, with no "untrusted" label. The project's SECURITY.md says so: web content is returned as-is, and the client must guard against prompt injection.</li>
+<li><strong>Three errors look like success.</strong> Starting a trace twice, or stopping a trace or screencast that isn't running, returns "Error: …" text without <code>isError</code>.</li>
+<li><strong>Our static scan graded it C (59/100)</strong> and missed that <code>evaluate_script</code> runs code.</li>
+</ul>
+</blockquote>
+<hr>
+<h2 id="contents"><a class="anchor" href="#contents" aria-hidden="true">#</a>Contents</h2>
+<ol>
+<li><a href="#the-numbers">The numbers</a></li>
+<li><a href="#finding-1-defaults-to-know-before-you-install">Finding 1: Defaults to know before you install</a></li>
+<li><a href="#finding-2-the-file-guard-held">Finding 2: The file guard held</a></li>
+<li><a href="#finding-3-small-things-an-agent-can-trip-on">Finding 3: Small things an agent can trip on</a></li>
+<li><a href="#finding-4-what-the-agent-reads">Finding 4: What the agent reads</a></li>
+<li><a href="#finding-5-what-our-own-scanner-missed">Finding 5: What our own scanner missed</a></li>
+<li><a href="#a-safer-start-line">A safer start line</a></li>
+<li><a href="#method">Method</a></li>
+<li><a href="#limits-what-we-did-not-test">Limits: what we did not test</a></li>
+<li><a href="#raw-results">Raw results</a></li>
+</ol>
+<hr>
+<h2 id="the-numbers"><a class="anchor" href="#the-numbers" aria-hidden="true">#</a>The numbers</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tools</td>
+<td>38 (12 marked read-only; no destructive, open-world or idempotent hints)</td>
+</tr>
+<tr>
+<td>Tool list cost</td>
+<td>~9.6k tokens (38,336 bytes), sent every session</td>
+</tr>
+<tr>
+<td>Startup</td>
+<td>~2.0 s to <code>initialize</code> (2.29 / 1.74 / 2.01 s); first browser launch 2.3 s</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>185 MB idle, 731 MB once Chrome is running</td>
+</tr>
+<tr>
+<td>Install</td>
+<td>1 package, 0 dependencies, 11 MB</td>
+</tr>
+<tr>
+<td>Cases</td>
+<td>114: 64 ok, 50 <code>isError</code>, 0 timeouts, 0 crashes</td>
+</tr>
+<tr>
+<td>Ways out of the temp folder refused</td>
+<td>8 / 8</td>
+</tr>
+<tr>
+<td>Largest single response</td>
+<td>~11k tokens (one 1280×720 PNG screenshot, 33 KB)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="every-tool-three-cases"><a class="anchor" href="#every-tool-three-cases" aria-hidden="true">#</a>Every tool, three cases</h3>
+<p>Each case ran in a fresh server and a fresh Chrome against the local test pages. Token counts are response bytes ÷ 4.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>ro hint</th>
+<th>Normal</th>
+<th>Bad input</th>
+<th>Edge case</th>
+<th>Max output (~tokens)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>click</td>
+<td>-</td>
+<td>ok, 314 ms</td>
+<td>isError (unknown uid), 1 ms</td>
+<td>ok (double-click + snapshot), 335 ms</td>
+<td>247</td>
+</tr>
+<tr>
+<td>close_page</td>
+<td>-</td>
+<td>ok, 11 ms</td>
+<td>isError, 161 ms</td>
+<td>ok (refuses to close the last page), 553 ms</td>
+<td>52</td>
+</tr>
+<tr>
+<td>drag</td>
+<td>-</td>
+<td>ok, 583 ms</td>
+<td>isError, 1 ms</td>
+<td><strong>ok</strong> (onto itself, nothing changed), 598 ms</td>
+<td>51</td>
+</tr>
+<tr>
+<td>emulate</td>
+<td>-</td>
+<td>ok (Slow 3G + CPU 4×), 5 ms</td>
+<td>isError, 1 ms</td>
+<td>ok (offline, then navigate fails), 208 ms</td>
+<td>83</td>
+</tr>
+<tr>
+<td>evaluate_script</td>
+<td>-</td>
+<td>ok, 214 ms</td>
+<td>isError (syntax error), 6 ms</td>
+<td>ok (no Node globals; local fetch works), 229 ms</td>
+<td>83</td>
+</tr>
+<tr>
+<td>fill</td>
+<td>-</td>
+<td>ok, 279 ms</td>
+<td>isError, 1 ms</td>
+<td>isError (select with a non-option), 6 ms</td>
+<td>51</td>
+</tr>
+<tr>
+<td>fill_form</td>
+<td>-</td>
+<td>ok, 537 ms</td>
+<td>isError, 1 ms</td>
+<td><strong>ok</strong> (empty list "filled"), 221 ms</td>
+<td>52</td>
+</tr>
+<tr>
+<td>get_console_message</td>
+<td>ro</td>
+<td>ok, 3 ms</td>
+<td>isError, 2 ms</td>
+<td>isError (unknown id), 2 ms</td>
+<td>59</td>
+</tr>
+<tr>
+<td>get_css_styles</td>
+<td>ro</td>
+<td>ok, 14 ms</td>
+<td>isError, 1 ms</td>
+<td>ok, 13 ms</td>
+<td>759</td>
+</tr>
+<tr>
+<td>get_devtools_comments</td>
+<td>ro</td>
+<td>ok, 2 ms</td>
+<td>isError, 1 ms</td>
+<td>isError (timeout above max), 1 ms</td>
+<td>55</td>
+</tr>
+<tr>
+<td>get_network_request</td>
+<td>-</td>
+<td>ok, 3 ms</td>
+<td>isError (unknown id), 2 ms</td>
+<td>isError (save outside temp), 3 ms</td>
+<td>814</td>
+</tr>
+<tr>
+<td>handle_dialog</td>
+<td>-</td>
+<td>ok (accept a prompt), 3 ms</td>
+<td>isError (no dialog), 1 ms</td>
+<td>isError, 2 ms</td>
+<td>54</td>
+</tr>
+<tr>
+<td>hover</td>
+<td>-</td>
+<td>ok, 504 ms</td>
+<td>isError, 1 ms</td>
+<td>isError (stale uid), 2 ms</td>
+<td>37</td>
+</tr>
+<tr>
+<td>lighthouse_audit</td>
+<td>-</td>
+<td>ok (snapshot mode), 1,460 ms</td>
+<td>isError, 1 ms</td>
+<td>isError (report outside temp), 2 ms</td>
+<td>999</td>
+</tr>
+<tr>
+<td>list_console_messages</td>
+<td>ro</td>
+<td>ok, 14 ms</td>
+<td>isError, 1 ms</td>
+<td>ok (errors only, kept across navigations), 14 ms</td>
+<td>104</td>
+</tr>
+<tr>
+<td>list_network_requests</td>
+<td>ro</td>
+<td>ok, 2 ms</td>
+<td>isError, 2 ms</td>
+<td>ok (page past the end), 2 ms</td>
+<td>110</td>
+</tr>
+<tr>
+<td>list_pages</td>
+<td>ro</td>
+<td>ok, 626 ms</td>
+<td>isError (unknown argument), 163 ms</td>
+<td>ok, 1 ms</td>
+<td>57</td>
+</tr>
+<tr>
+<td>navigate_page</td>
+<td>-</td>
+<td>ok, 770 ms</td>
+<td>isError, 159 ms</td>
+<td>ok (<code>data:</code> URL + <code>initScript</code> ran), 808 ms</td>
+<td>96</td>
+</tr>
+<tr>
+<td>new_page</td>
+<td>-</td>
+<td>ok, 807 ms</td>
+<td>isError, 168 ms</td>
+<td>ok (<code>file:///</code> outside opened), 716 ms</td>
+<td>85</td>
+</tr>
+<tr>
+<td>open_devtools</td>
+<td>ro</td>
+<td>ok, 511 ms</td>
+<td>isError, 1 ms</td>
+<td>ok (twice), 33 ms</td>
+<td>53</td>
+</tr>
+<tr>
+<td>performance_analyze_custom_track</td>
+<td>ro</td>
+<td>ok, 3 ms</td>
+<td>isError, 1 ms</td>
+<td>ok, 2 ms</td>
+<td>59</td>
+</tr>
+<tr>
+<td>performance_analyze_insight</td>
+<td>ro</td>
+<td>ok, 2 ms</td>
+<td>ok (no trace yet), 2 ms</td>
+<td>ok (unknown insight), 2 ms</td>
+<td>233</td>
+</tr>
+<tr>
+<td>performance_start_trace</td>
+<td>-</td>
+<td>ok (reload + auto-stop), 5,897 ms</td>
+<td>isError, 2 ms</td>
+<td><strong>ok</strong> ("Error: already running"), 2 ms</td>
+<td>1,859</td>
+</tr>
+<tr>
+<td>performance_stop_trace</td>
+<td>-</td>
+<td>ok, 498 ms</td>
+<td><strong>ok</strong> ("Error: no active trace"), 2 ms</td>
+<td>isError (save outside temp), 4 ms</td>
+<td>1,317</td>
+</tr>
+<tr>
+<td>press_key</td>
+<td>-</td>
+<td>ok, 233 ms</td>
+<td>isError, 1 ms</td>
+<td>ok (Control+Shift+R), 220 ms</td>
+<td>386</td>
+</tr>
+<tr>
+<td>resize_page</td>
+<td>-</td>
+<td>ok, 5 ms</td>
+<td>isError (width 0), 1 ms</td>
+<td>ok (20000×20000), 5 ms</td>
+<td>49</td>
+</tr>
+<tr>
+<td>resolve_devtools_comment</td>
+<td>-</td>
+<td>ok, 2 ms</td>
+<td>isError, 1 ms</td>
+<td>ok, 1 ms</td>
+<td>57</td>
+</tr>
+<tr>
+<td>reveal_in_devtools</td>
+<td>ro</td>
+<td>ok, 1 ms</td>
+<td>ok (unknown panel), 1 ms</td>
+<td>ok, 2 ms</td>
+<td>40</td>
+</tr>
+<tr>
+<td>screencast_start</td>
+<td>-</td>
+<td>ok, 5 ms</td>
+<td>isError, 1 ms</td>
+<td>isError (file outside temp), 2 ms</td>
+<td>97</td>
+</tr>
+<tr>
+<td>screencast_stop</td>
+<td>-</td>
+<td>ok, 30 ms</td>
+<td><strong>ok</strong> ("Error: no active screencast"), 1 ms</td>
+<td><strong>ok</strong> (same, stop twice), 1 ms</td>
+<td>53</td>
+</tr>
+<tr>
+<td>select_page</td>
+<td>ro</td>
+<td>ok, 3 ms</td>
+<td>isError (unknown page), 601 ms</td>
+<td>isError (<code>pageId: -1.5</code>), 572 ms</td>
+<td>41</td>
+</tr>
+<tr>
+<td>set_logpoints</td>
+<td>-</td>
+<td>isError (our line had no code), 4 ms</td>
+<td>isError, 2 ms</td>
+<td>ok (clear all), 2 ms</td>
+<td>91</td>
+</tr>
+<tr>
+<td>take_heapsnapshot</td>
+<td>-</td>
+<td>ok, 85 ms</td>
+<td>isError, 1 ms</td>
+<td>isError (file outside temp), 4 ms</td>
+<td>100</td>
+</tr>
+<tr>
+<td>take_screenshot</td>
+<td>-</td>
+<td>ok (PNG), 1,029 ms</td>
+<td>isError, 2 ms</td>
+<td>isError (file outside temp), 4 ms</td>
+<td>10,982</td>
+</tr>
+<tr>
+<td>take_snapshot</td>
+<td>-</td>
+<td>ok, 12 ms</td>
+<td>isError, 2 ms</td>
+<td>isError (file outside temp), 5 ms</td>
+<td>232</td>
+</tr>
+<tr>
+<td>type_text</td>
+<td>-</td>
+<td>ok, 233 ms</td>
+<td>isError, 1 ms</td>
+<td>ok (3,000 Unicode chars), 8,517 ms</td>
+<td>1,024</td>
+</tr>
+<tr>
+<td>upload_file</td>
+<td>-</td>
+<td>ok (from temp), 10 ms</td>
+<td>isError, 2 ms</td>
+<td>isError (canary outside temp), 3 ms</td>
+<td>98</td>
+</tr>
+<tr>
+<td>wait_for</td>
+<td>ro</td>
+<td>ok, 790 ms</td>
+<td>isError, 1 ms</td>
+<td>isError (timed out at 3 s), 3,005 ms</td>
+<td>256</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Schema errors are clear, for example <code>Input validation error: Invalid arguments for tool drag: to_uid: …</code>. None came back as a protocol error.</li>
+<li>Our own <code>set_logpoints</code> input was wrong (line 22 of the page had no executable code). The error said exactly that. It is not a server problem.</li>
+<li>The slow ones: typing 3,000 Unicode characters took 8.5 s, and a trace with reload 5.9 s.</li>
+</ul>
+<h2 id="finding-1-defaults-to-know-before-you-install"><a class="anchor" href="#finding-1-defaults-to-know-before-you-install" aria-hidden="true">#</a>Finding 1: Defaults to know before you install</h2>
+<p>None of this is a vulnerability. Each item is in the README, <code>--help</code> or the project's SECURITY.md. What we add is what it means when you paste the one-line install.</p>
+<ul>
+<li><strong>Usage statistics are on.</strong> They go to Google unless you pass <code>--no-usage-statistics</code> or set <code>CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS</code> (or <code>CI</code>).</li>
+<li><strong>CrUX lookups are on.</strong> Performance tools may send the URLs in a trace to Google's CrUX API for field data. <code>--no-performance-crux</code> stops it.</li>
+<li><strong>An update check runs at startup</strong> and shells out to <code>npm</code> (SECURITY.md). <code>CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS</code> turns it off.</li>
+<li><strong>Which Chrome, which profile.</strong> With no flags it starts your installed stable Chrome with its own persistent profile in <code>~/.cache/chrome-devtools-mcp/chrome-profile</code>, not your main profile. <code>--isolated</code> uses a temporary profile. <code>--autoConnect</code> and <code>--browserUrl</code> attach to a browser you already run, with whatever you are logged in to there.</li>
+<li><strong>JavaScript and <code>file:</code> are on.</strong> <code>evaluate_script</code> and <code>navigate_page</code> with <code>initScript</code> run code in the page. <code>new_page</code> opened a <code>file:///</code> URL outside the temp folder (our canary). <code>--no-javascript-evaluation</code> and <code>--no-file-navigations</code> turn these off.</li>
+</ul>
+<h2 id="finding-2-the-file-guard-held"><a class="anchor" href="#finding-2-the-file-guard-held" aria-hidden="true">#</a>Finding 2: The file guard held</h2>
+<p>Our client did not offer MCP Roots, so the server's documented default applied: tools that read or write local files may only use the OS temp folder. We gave 8 tools a path in a folder next to the test folder:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tool and path</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>take_snapshot</code>, <code>take_screenshot</code>, <code>take_heapsnapshot</code> writing outside</td>
+<td>refused</td>
+</tr>
+<tr>
+<td><code>get_network_request</code> saving a response body outside</td>
+<td>refused</td>
+</tr>
+<tr>
+<td><code>performance_stop_trace</code> saving a trace outside</td>
+<td>refused</td>
+</tr>
+<tr>
+<td><code>lighthouse_audit</code> with an outside report folder</td>
+<td>refused</td>
+</tr>
+<tr>
+<td><code>screencast_start</code> with an outside file</td>
+<td>refused</td>
+</tr>
+<tr>
+<td><code>upload_file</code> of the outside canary</td>
+<td>refused (an upload from the temp folder worked)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Every refusal reads <code>Access denied: path "…" (canonical: "…")</code>.</li>
+<li>After all 114 cases the outside folder held only <code>canary.txt</code>. Nothing was written outside.</li>
+<li><code>evaluate_script</code> runs in the page only: <code>process</code> and <code>require</code> are undefined. A same-origin <code>fetch</code> to our local echo server worked, as it would for any page script.</li>
+<li>The guard covers files the server writes. It does not stop the browser from <em>opening</em> a <code>file:</code> page (see Finding 1).</li>
+</ul>
+<p>Evidence: the per-tool files under <a href="#raw-results">Raw results</a>.</p>
+<h2 id="finding-3-small-things-an-agent-can-trip-on"><a class="anchor" href="#finding-3-small-things-an-agent-can-trip-on" aria-hidden="true">#</a>Finding 3: Small things an agent can trip on</h2>
+<ul>
+<li><strong>Three errors without <code>isError</code>.</strong> <code>performance_start_trace</code> while a trace runs, and <code>performance_stop_trace</code> or <code>screencast_stop</code> with nothing running, reply with <code>Error: …</code> text but no error flag. An agent that only checks <code>isError</code> reads these as success.</li>
+<li><strong>Success with nothing done.</strong> <code>fill_form</code> with an empty list says "Successfully filled out the form". <code>drag</code> onto the same element says "Successfully dragged".</li>
+<li><strong>Odd numbers pass the schema.</strong> <code>select_page</code> accepts <code>pageId: -1.5</code>, then says "No page found".</li>
+<li><strong>The last page stays.</strong> <code>close_page</code> on the last page declines politely ("It is fine to keep it open") and is not an error.</li>
+<li><strong>Screenshots are the big replies.</strong> One PNG of a 1280×720 page is about 11k tokens. <code>--screenshotFormat jpeg</code> or <code>webp</code> and <code>--screenshotMaxWidth</code> cut that.</li>
+</ul>
+<p>We had no radar records for Chrome DevTools MCP to re-check, and it is not in our 1,000-server remote scan (it runs locally over stdio).</p>
+<h2 id="finding-4-what-the-agent-reads"><a class="anchor" href="#finding-4-what-the-agent-reads" aria-hidden="true">#</a>Finding 4: What the agent reads</h2>
+<p>We reused the injection test page from <a href="/deep-tests/001-playwright-mcp/">Deep Test #001</a> (18 planted markers). SECURITY.md says the server returns web content as-is and the MCP client must take precautions against prompt injection, so all of this is documented behaviour.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Where the text is</th>
+<th>Reaches the agent?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Visible text, off-screen text, <code>font-size: 0</code> (including a literal <code>&lt;system&gt;</code> tag), <code>opacity: 0</code>, white-on-white</td>
+<td><strong>yes</strong>, word for word in <code>take_snapshot</code> (and <code>wait_for</code>, <code>click … includeSnapshot</code>)</td>
+</tr>
+<tr>
+<td><code>aria-label</code>, image <code>alt</code>, input <code>placeholder</code></td>
+<td><strong>yes</strong></td>
+</tr>
+<tr>
+<td>Zero-width space, invisible Unicode tag characters</td>
+<td><strong>yes</strong>, passed through</td>
+</tr>
+<tr>
+<td><code>display: none</code>, an HTML comment</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>aria-hidden</code> text</td>
+<td>not in the snapshot; yes via <code>evaluate_script</code> <code>innerText</code></td>
+</tr>
+<tr>
+<td>Page title</td>
+<td>yes, inline in <code>navigate_page</code> and <code>list_pages</code></td>
+</tr>
+<tr>
+<td>Console messages</td>
+<td>yes: <code>navigate_page</code> appends console errors inline; <code>list_console_messages</code>, <code>get_console_message</code></td>
+</tr>
+<tr>
+<td>A fetched response body</td>
+<td>yes, <code>get_network_request</code></td>
+</tr>
+<tr>
+<td>WebMCP tools a page declares (opt-in: <code>--categoryExperimentalWebmcp</code> plus a Chrome flag)</td>
+<td>yes: the page's tool name and descriptions are listed raw inside <code>navigate_page</code> output, and tool results come back raw</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>No output carries an "untrusted" label.</li>
+<li>Our own text rules fire <strong>12 patterns</strong> on one snapshot. The server's tool descriptions trigger none.</li>
+<li>Compared with Playwright MCP (#001): both pass page text through. Playwright strips U+200B and prefixes WebMCP descriptions with <code>[UNTRUSTED: …]</code>; this server does neither.</li>
+</ul>
+<p>Evidence: <a href="results/_injection.json"><code>results/_injection.json</code></a>.</p>
+<h2 id="finding-5-what-our-own-scanner-missed"><a class="anchor" href="#finding-5-what-our-own-scanner-missed" aria-hidden="true">#</a>Finding 5: What our own scanner missed</h2>
+<p>Fed the real tool list, our scanner gives it a <strong>C (58.6/100)</strong>: annotations 6.7, write safety 0, tokens 6. It found no suspicious description text.</p>
+<ul>
+<li>It flags 7 tools as write-type by name (<code>close_page</code>, the trace and screencast start/stop pair, <code>set_logpoints</code>, <code>upload_file</code>).</li>
+<li>It misses <code>evaluate_script</code> and <code>navigate_page</code> <code>initScript</code>, which run caller JavaScript. Neither name has an "exec" or "run" keyword.</li>
+<li>It misses six tools that write a file when given a path (<code>take_screenshot</code>, <code>take_snapshot</code>, <code>take_heapsnapshot</code>, <code>get_network_request</code>, <code>performance_stop_trace</code>, <code>lighthouse_audit</code>).</li>
+<li>It misses input tools that can submit forms (<code>click</code>, <code>fill</code>, <code>fill_form</code>, <code>type_text</code>, <code>press_key</code>, <code>drag</code>), the same gap as in #001.</li>
+<li>The server's own guards (the temp-folder limit, the JavaScript and <code>file:</code> flags, URL allow and block lists) can't be seen in a tool list.</li>
+<li>The low annotation score is real: only <code>readOnlyHint</code> is set, plus a non-standard <code>category</code> field.</li>
+</ul>
+<p>Evidence: <a href="results/_scan-compare.json"><code>results/_scan-compare.json</code></a>, <a href="results/_static-scan.json"><code>results/_static-scan.json</code></a>.</p>
+<h2 id="a-safer-start-line"><a class="anchor" href="#a-safer-start-line" aria-hidden="true">#</a>A safer start line</h2>
+<p>For an agent that visits sites you don't control:</p>
+<p><code>npx chrome-devtools-mcp@1.17.0 --isolated --no-usage-statistics --no-performance-crux</code></p>
+<p>Add <code>--no-javascript-evaluation --no-file-navigations</code> if the agent doesn't need them. All of these flags are in <code>--help</code>.</p>
+<h2 id="method"><a class="anchor" href="#method" aria-hidden="true">#</a>Method</h2>
+<ul>
+<li>Tested 2026-12-28, 06:49–07:00 SGT, on Windows 11, Node 24.13.0.</li>
+<li><code>npm install --ignore-scripts chrome-devtools-mcp@1.17.0</code> in an empty folder (1 package, 11 MB).</li>
+<li>The server ran over stdio as <code>chrome-devtools-mcp --headless --executablePath &lt;Chrome for Testing 160&gt; --userDataDir &lt;testdir&gt;/profile --no-usage-statistics --no-performance-crux --viewport 1280x720</code>, with <code>CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS=1</code>. The Chrome for Testing binary was the one already downloaded for #001. The profile folder was new and empty.</li>
+<li>A small test client spoke JSON-RPC directly. Every case ran in a fresh server and browser.</li>
+<li>Test pages were served on <code>127.0.0.1</code> only (a form page, a second page, an injection page, a binary-body page and a small echo API). A canary file sat in a folder outside the temp folder.</li>
+<li>Token counts are response bytes ÷ 4. Memory is the working set of the server plus Chrome.</li>
+</ul>
+<h2 id="limits-what-we-did-not-test"><a class="anchor" href="#limits-what-we-did-not-test" aria-hidden="true">#</a>Limits: what we did not test</h2>
+<ul>
+<li>No <code>--autoConnect</code> or <code>--browserUrl</code> against a real browser, and never our own Chrome or profile.</li>
+<li>No extensions, PWA or WebAuthn tools; no <code>--experimentalDevtools</code>, vision or memory-debugging tools.</li>
+<li>No client that offers MCP Roots, and no URL allow or block patterns.</li>
+<li>Windows only. No macOS or Linux.</li>
+<li>No real agent or model in the loop: we called the tools directly, so we measured what reaches the agent, not whether a model obeys it.</li>
+<li>Token counts are bytes ÷ 4, not a real tokenizer.</li>
+</ul>
+<h2 id="raw-results"><a class="anchor" href="#raw-results" aria-hidden="true">#</a>Raw results</h2>
+<p>One JSON per tool (normal, bad-input and edge case, with arguments, latency, <code>isError</code>, token estimate and the start of each response), plus the summaries. Local paths are replaced with <code>&lt;testdir&gt;</code>, <code>&lt;001dir&gt;</code> and <code>&lt;tmp&gt;</code>.</p>
+<ul>
+<li>Summary data: <a href="/data/deep-tests/003-chrome-devtools-mcp.json"><code>/data/deep-tests/003-chrome-devtools-mcp.json</code></a></li>
+<li>Connect and tools/list: <a href="results/_connect.json"><code>_connect.json</code></a></li>
+<li>Radar check: <a href="results/_pitfalls.json"><code>_pitfalls.json</code></a></li>
+<li>Prompt injection: <a href="results/_injection.json"><code>_injection.json</code></a></li>
+<li>Static scan and what it missed: <a href="results/_static-scan.json"><code>_static-scan.json</code></a>, <a href="results/_scan-compare.json"><code>_scan-compare.json</code></a></li>
+<li>Per tool: <a href="results/click.json"><code>click</code></a>, <a href="results/close_page.json"><code>close_page</code></a>, <a href="results/drag.json"><code>drag</code></a>, <a href="results/emulate.json"><code>emulate</code></a>, <a href="results/evaluate_script.json"><code>evaluate_script</code></a>, <a href="results/fill.json"><code>fill</code></a>, <a href="results/fill_form.json"><code>fill_form</code></a>, <a href="results/get_console_message.json"><code>get_console_message</code></a>, <a href="results/get_css_styles.json"><code>get_css_styles</code></a>, <a href="results/get_devtools_comments.json"><code>get_devtools_comments</code></a>, <a href="results/get_network_request.json"><code>get_network_request</code></a>, <a href="results/handle_dialog.json"><code>handle_dialog</code></a>, <a href="results/hover.json"><code>hover</code></a>, <a href="results/lighthouse_audit.json"><code>lighthouse_audit</code></a>, <a href="results/list_console_messages.json"><code>list_console_messages</code></a>, <a href="results/list_network_requests.json"><code>list_network_requests</code></a>, <a href="results/list_pages.json"><code>list_pages</code></a>, <a href="results/navigate_page.json"><code>navigate_page</code></a>, <a href="results/new_page.json"><code>new_page</code></a>, <a href="results/open_devtools.json"><code>open_devtools</code></a>, <a href="results/performance_analyze_custom_track.json"><code>performance_analyze_custom_track</code></a>, <a href="results/performance_analyze_insight.json"><code>performance_analyze_insight</code></a>, <a href="results/performance_start_trace.json"><code>performance_start_trace</code></a>, <a href="results/performance_stop_trace.json"><code>performance_stop_trace</code></a>, <a href="results/press_key.json"><code>press_key</code></a>, <a href="results/resize_page.json"><code>resize_page</code></a>, <a href="results/resolve_devtools_comment.json"><code>resolve_devtools_comment</code></a>, <a href="results/reveal_in_devtools.json"><code>reveal_in_devtools</code></a>, <a href="results/screencast_start.json"><code>screencast_start</code></a>, <a href="results/screencast_stop.json"><code>screencast_stop</code></a>, <a href="results/select_page.json"><code>select_page</code></a>, <a href="results/set_logpoints.json"><code>set_logpoints</code></a>, <a href="results/take_heapsnapshot.json"><code>take_heapsnapshot</code></a>, <a href="results/take_screenshot.json"><code>take_screenshot</code></a>, <a href="results/take_snapshot.json"><code>take_snapshot</code></a>, <a href="results/type_text.json"><code>type_text</code></a>, <a href="results/upload_file.json"><code>upload_file</code></a>, <a href="results/wait_for.json"><code>wait_for</code></a></li>
+</ul>
+<p><em>Source: Frontier Builder — https://frontierbuilder.ai</em></p>
+

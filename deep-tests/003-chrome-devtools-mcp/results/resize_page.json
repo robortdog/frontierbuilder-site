@@ -1,0 +1,111 @@
+{
+  "tool": "resize_page",
+  "testedAt": "2026-12-27T22:56:31.256Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "800x600",
+      "args": {
+        "pageId": 1,
+        "width": 800,
+        "height": 600
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 761,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        }
+      ],
+      "ms": 5,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 37,
+      "rawBytes": 145,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]",
+      "textLen": 71,
+      "observe": null
+    },
+    {
+      "label": "bad",
+      "desc": "width 0",
+      "args": {
+        "pageId": 1,
+        "width": 0,
+        "height": 600
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 714,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        }
+      ],
+      "ms": 1,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 49,
+      "rawBytes": 194,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Input validation error: Invalid arguments for tool resize_page: width: Too small: expected number to be >0",
+      "textLen": 106,
+      "observe": null
+    },
+    {
+      "label": "edge",
+      "desc": "20000x20000 (headless max 3840x2160)",
+      "args": {
+        "pageId": 1,
+        "width": 20000,
+        "height": 20000
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 700,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        }
+      ],
+      "ms": 5,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 37,
+      "rawBytes": 145,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]",
+      "textLen": 71,
+      "observe": null
+    }
+  ],
+  "outsideFilesAfter": [
+    "canary.txt"
+  ]
+}

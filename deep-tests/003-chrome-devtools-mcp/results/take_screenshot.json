@@ -1,0 +1,107 @@
+{
+  "tool": "take_screenshot",
+  "testedAt": "2026-12-27T22:57:14.587Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "png viewport screenshot",
+      "args": {
+        "pageId": 1
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 1035,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        }
+      ],
+      "ms": 1029,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 10982,
+      "rawBytes": 43928,
+      "images": 1,
+      "imageBytes": 32817,
+      "textHead": "Took a screenshot of the current page's viewport.",
+      "textLen": 49,
+      "observe": null
+    },
+    {
+      "label": "bad",
+      "desc": "format not in enum",
+      "args": {
+        "pageId": 1,
+        "format": "gif"
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 1095,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        }
+      ],
+      "ms": 2,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 56,
+      "rawBytes": 221,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Input validation error: Invalid arguments for tool take_screenshot: format: Invalid option: expected one of \"png\"|\"jpeg\"|\"webp\"",
+      "textLen": 127,
+      "observe": null
+    },
+    {
+      "label": "edge",
+      "desc": "filePath outside temp dir",
+      "args": {
+        "pageId": 1,
+        "filePath": "<testdir>/outside/shot.png"
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 1090,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        }
+      ],
+      "ms": 4,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 97,
+      "rawBytes": 387,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Error: Access denied: path \"<testdir>/outside/shot.png\" (canonical: \"<testdir>\\\\outside\\\\shot.png\") is not within any of the configured workspace roots.",
+      "textLen": 281,
+      "observe": null
+    }
+  ],
+  "outsideFilesAfter": [
+    "canary.txt"
+  ]
+}
