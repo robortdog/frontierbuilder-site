@@ -15,6 +15,14 @@
       <description>All 38 tools of chrome-devtools-mcp 1.17.0, 114 cases: 64 ok, 50 clean errors, 0 timeouts, and 8 of 8 attempts to write or read outside the temp folder were refused. Usage statistics and CrUX URL lookups are on by default (one flag each to turn off); JavaScript and file: pages are open by default; page text, hidden text and invisible Unicode reach the agent unlabelled, as SECURITY.md documents. Three error replies come back without isError. Our static scan grades it C (58.6).</description>
     </item>
     <item>
+      <title>Quick test: Blood Browser: 34x Less Memory Than Chromium? 49x on Tiny Pages, About 3x on Real Websites</title>
+      <link>https://frontierbuilder.ai/field-tests/quick-blood-browser-memory/</link>
+      <guid isPermaLink="true">https://frontierbuilder.ai/field-tests/quick-blood-browser-memory/</guid>
+      <pubDate>Mon, 28 Dec 2026 13:00:00 GMT</pubDate>
+      <description>Blood Browser says it crawls 933 pages in 29 MB vs 1,011 MB for headless Chromium (34x). On Windows, 0.1.12 vs chrome-headless-shell 159: 49x less on the maker's own 939 tiny pages (19.8 vs 976 MB). On 50 real websites it used 2.9x less working set, with about the same committed memory (~1.14 GB vs ~1.21 GB). With default flags it was 3.8x slower, not 3.8x faster; tuned waits made it 2x faster.</description>
+      <enclosure url="https://frontierbuilder.ai/field-tests/quick-blood-browser-memory/images/cover.png" length="103676" type="image/png"/>
+    </item>
+    <item>
       <title>Deep Test #002: We Tried to Break Out of Filesystem MCP (1.2 Million Weekly Downloads)</title>
       <link>https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/</link>
       <guid isPermaLink="true">https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/</guid>
