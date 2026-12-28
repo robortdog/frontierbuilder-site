@@ -5,7 +5,7 @@ import { mkdtemp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { SITEMAP_START, build, esc, factRows, indexPage, serverPage, updateSitemap, validate } from "./build-mcp-servers.mjs";
+import { SITEMAP_START, build, esc, factRows, indexPage, pageServers, serverPage, updateSitemap, validate } from "./build-mcp-servers.mjs";
 
 const srv = (o = {}) => ({
   slug: "com-x-x", name: "X", registryId: "com.x/x", url: "https://x.example/mcp", transport: "streamable-http",
@@ -92,4 +92,32 @@ test("shared head and nav: RSS alternate, Servers and Deadlines links, both X ac
     assert.ok(html.includes('<a href="/deadlines/">Deadlines</a>'));
     assert.ok(html.includes("https://x.com/robortdog") && html.includes("https://x.com/fbuilder_ai"));
   }
+});
+
+test("registry-wide list: only sample servers get pages; new fields and OAuth are shown", async () => {
+  const oauth = srv({
+    slug: "com-o-o", name: "O", url: "https://o.example/mcp", scanList: "registry", inSample: true, trackedSince: "2026-12-29",
+    lastScanned: "2026-12-29", lastStatus: "auth_required", lastOk: null, auth: "oauth", toolCount: null, writeTools: [], destructiveTools: [], recent: null,
+    authEvidence: "credentials required on 2026-12-29; advertised: Bearer; OAuth protected-resource metadata lists https://auth.o.example",
+    authScheme: "Bearer; OAuth protected-resource metadata lists https://auth.o.example", httpStatus: 401, reachable: true,
+  });
+  const fresh = srv({ slug: "com-n-n", name: "N", url: "https://n.example/mcp", scanList: "registry", trackedSince: "2026-12-29", httpStatus: 200, initializeMs: 120, toolsListMs: 80 });
+  const idx = { latestScan: "2026-12-29", servers: [srv(), never, oauth, fresh] };
+  assert.deepEqual(pageServers(idx).servers.map((s) => s.slug), ["com-x-x", "com-y-y", "com-o-o"]);
+  const html = serverPage(oauth);
+  assert.ok(html.includes("<th scope=\"row\">Auth seen</th><td>OAuth — "));
+  assert.ok(html.includes("Auth the server advertised</th><td>Bearer; OAuth protected-resource metadata lists https://auth.o.example"));
+  assert.ok(html.includes("HTTP status (latest scan)</th><td>401"));
+  assert.ok(html.includes("Re-scanned daily since 2026-12-29 (registry-wide list)"));
+  assert.ok(serverPage(fresh).includes("Latency (latest scan)</th><td>initialize 120 ms, tools/list 80 ms"));
+  assert.ok(!serverPage(srv()).includes("Latency (latest scan)"));
+  const index = indexPage(idx);
+  assert.ok(!index.includes("never claim either"));
+  assert.ok(index.includes("<i>OAuth</i>: the server refused"));
+  assert.ok(!index.includes("/mcp/servers/com-n-n/"));
+  const root = await mkdtemp(join(tmpdir(), "mcp-reg-"));
+  await writeFile(join(root, "sitemap.xml"), "<urlset>\n</urlset>\n");
+  const r = await build(idx, root);
+  assert.equal(r.pages, 3);
+  assert.ok(!existsSync(join(root, "mcp", "servers", "com-n-n")));
 });
