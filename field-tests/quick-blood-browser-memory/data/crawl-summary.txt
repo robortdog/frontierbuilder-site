@@ -1,0 +1,5 @@
+blood n=3 {'wall_ms': (219626.0, [232174.0, 209447.0, 219626.0]), 'cpu_ms': (10953.0, [11062.0, 10953.0, 9703.0]), 'peak_tree_ws_mb': (19.8, [30.4, 19.8, 19.7]), 'peak_tree_private_ws_mb': (6.6, [6.7, 6.6, 6.6]), 'peak_job_commit_mb': (10.5, [10.7, 10.4, 10.5])}
+chrome n=3 {'wall_ms': (58182.0, [58182.0, 60810.0, 33944.0]), 'cpu_ms': (78016.0, [78016.0, 78016.0, 47484.0]), 'peak_tree_ws_mb': (975.6, [917.6, 975.6, 1011.3]), 'peak_tree_private_ws_mb': (758.0, [703.0, 758.0, 785.4]), 'peak_job_commit_mb': (975.9, [918.5, 975.9, 1002.2])}
+blood-tuned n=3 {'wall_ms': (28948.0, [33534.0, 28948.0, 28503.0]), 'cpu_ms': (9250.0, [9250.0, 7750.0, 9484.0]), 'peak_tree_ws_mb': (19.7, [19.8, 19.4, 19.7]), 'peak_tree_private_ws_mb': (6.6, [6.7, 6.3, 6.6]), 'peak_job_commit_mb': (10.9, [10.9, 10.6, 12.9])}
+chrome / blood {'wall_ms': 0.26, 'cpu_ms': 7.12, 'peak_tree_ws_mb': 49.27, 'peak_tree_private_ws_mb': 114.85, 'peak_job_commit_mb': 92.94}
+chrome / blood-tuned {'wall_ms': 2.01, 'cpu_ms': 8.43, 'peak_tree_ws_mb': 49.52, 'peak_tree_private_ws_mb': 114.85, 'peak_job_commit_mb': 89.53}
