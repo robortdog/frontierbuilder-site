@@ -77,6 +77,21 @@ export function recentHtml(s) {
   return `${esc(r.from)} → ${esc(r.to)}: ${parts.join("; ")}`;
 }
 
+/** "initialize 120 ms, tools/list 70 ms (median of 3 tries on <date>; from one GitHub Actions region, not your latency)". */
+export function latencyHtml(s) {
+  const tries = s.latencyTries ?? 1;
+  const parts = [s.initializeMs !== undefined ? `initialize ${esc(s.initializeMs)} ms` : "", s.toolsListMs !== undefined ? `tools/list ${esc(s.toolsListMs)} ms` : ""].filter(Boolean);
+  return `${parts.join(", ")} (${tries > 1 ? `median of ${esc(tries)} tries` : "1 try"} on ${esc(s.lastScanned)}; measured from one GitHub Actions region, not your latency: <a href="${METHOD_PATH}">how</a>)`;
+}
+
+/** 7-day uptime: a percentage only with 7 scanned days, otherwise "n of m days". */
+export function uptimeHtml(u) {
+  if (!u) return "Not available yet (no daily scan in the last 7 days)";
+  const span = `${esc(u.from)} to ${esc(u.to)}`;
+  if (u.pct !== null && u.pct !== undefined) return `${esc(u.pct)}% (answered on ${esc(u.daysUp)} of 7 days, ${span})`;
+  return `Answered on ${esc(u.daysUp)} of ${esc(u.daysScanned)} scanned day${u.daysScanned === 1 ? "" : "s"} (${span}); only ${esc(u.daysScanned)} of 7 days scanned so far, so no percentage yet`;
+}
+
 /** [label, html] rows: the same facts check_mcp_server returns. */
 export function factRows(s) {
   const rows = [
@@ -91,8 +106,9 @@ export function factRows(s) {
   if (s.authScheme) rows.push(["Auth the server advertised", esc(s.authScheme)]);
   if (s.httpStatus !== undefined && s.httpStatus !== null) rows.push(["HTTP status (latest scan)", esc(s.httpStatus)]);
   if (s.initializeMs !== undefined || s.toolsListMs !== undefined) {
-    rows.push(["Latency (latest scan)", [s.initializeMs !== undefined ? `initialize ${esc(s.initializeMs)} ms` : "", s.toolsListMs !== undefined ? `tools/list ${esc(s.toolsListMs)} ms` : ""].filter(Boolean).join(", ")]);
+    rows.push(["Latency (latest scan)", latencyHtml(s)]);
   }
+  if (s.tracking === "daily") rows.push(["Uptime, last 7 days", uptimeHtml(s.uptime7d)]);
   if (s.serverVersion) rows.push(["Server version (serverInfo)", `<code>${esc(s.serverVersion)}</code>`]);
   if (s.toolCount === null || s.toolCount === undefined) {
     rows.push(["Tools", "Not seen (tools/list never answered our scanner)"]);
@@ -232,7 +248,7 @@ export function indexPage(full) {
   const body = `    <header class="article-head">
       <p class="eyebrow"><a href="/tools/">Tools</a> · MCP servers · data updated daily · English only</p>
       <h1>MCP servers: scan facts</h1>
-      <p class="article-meta">One page per remote MCP server that Frontier Builder's read-only scanner has looked at: ${idx.servers.length} servers from a fixed random sample of the official MCP Registry (2026-12-19), ${daily} of them re-scanned daily. Each page lists what we observed: last scan, auth seen, tool count, write- and delete-type tools, suspicious-text rule hits and recent tool changes. Facts only, no scores or ratings. Agents can query the same data over MCP: <code>check_mcp_server</code> at <code>${MCP_ENDPOINT}</code>.</p>
+      <p class="article-meta">One page per remote MCP server that Frontier Builder's read-only scanner has looked at: ${idx.servers.length} servers from a fixed random sample of the official MCP Registry (2026-12-19), ${daily} of them re-scanned daily. Each page lists what we observed: last scan, auth seen, HTTP status, latency, 7-day uptime, tool count, write- and delete-type tools, suspicious-text rule hits and recent tool changes. Facts only, no scores or ratings. Agents can query the same data over MCP: <code>check_mcp_server</code> at <code>${MCP_ENDPOINT}</code>.</p>
     </header>
 
     <section class="md-panel">
@@ -254,6 +270,9 @@ ${sourceLine(idx.latestScan)}
         <li><strong>Which servers.</strong> A fixed-seed random sample (seed 20261219) of 1,000 unique remote endpoints from the official MCP Registry, scanned on 2026-12-19 (<a href="/field-tests/003-mcp-audit/">Field Test #003</a>). The servers that answered <code>tools/list</code> without credentials that day are re-scanned every day at 02:00 UTC by the <a href="/tools/mcp-drift/">MCP Schema Drift Radar</a>. The rest were scanned once. A server that is not listed here is not tracked, which is not a signal either way.</li>
         <li><strong>Read-only.</strong> Each scan sends only <code>initialize</code>, <code>notifications/initialized</code> and <code>tools/list</code>; no tool is ever called and no credentials are ever tried. 10 s timeout, at most 1 retry, one request per host at a time. Daily scans run from GitHub Actions, and some servers block those IP ranges, so "unreachable" or "credentials required" can be about the scanner rather than the server.</li>
         <li><strong>Auth seen.</strong> <i>none</i>: <code>tools/list</code> answered without credentials. <i>OAuth</i>: the server refused (HTTP 401/403), its own <code>WWW-Authenticate</code> challenge pointed to its OAuth protected-resource metadata (RFC 9728), and that published document names an authorization server. We read that one document the server linked to and nothing else. <i>unknown</i>: the server asked for credentials but did not point to such metadata (for example a plain <code>Bearer</code> challenge or an auth error in the response), or it never answered. When a server refuses, its page also shows what it advertised: the <code>WWW-Authenticate</code> scheme and, if present, the authorization server. We never label a server <i>API key</i>, because a refusal does not say which kind of key it wants. Servers scanned before 2026-12-29 were recorded without the scheme and stay <i>unknown</i> until their next scan.</li>
+        <li><strong>HTTP status.</strong> The status code of the last HTTP response in the latest scan (for example 200, or 401 when the server asked for credentials). Absent when no HTTP response came back (DNS failure, timeout, refused connection).</li>
+        <li><strong>Uptime, last 7 days</strong> (what counts as up). A server counts as <i>up</i> on a day when it answered that day's scan: <code>tools/list</code> answered, or it refused with a credentials challenge (it is running, it just wants auth). It counts as <i>down</i> when the scan got no answer (DNS failure, timeout, connection error) or an HTTP or protocol error (for example HTTP 5xx or a reply that is not MCP). One scan per server per day counts (the last one, UTC); days a server was not scanned are left out, never filled in. The percentage is days up out of 7 and is only shown once all 7 of the last 7 days were scanned; before that the page says "answered on n of m scanned days". Daily history starts 2026-12-26 for the daily cohort and 2026-12-29 for the registry-wide list. Our scanner runs from GitHub Actions, and a server that blocks those IP ranges counts as down here even if it works for you.</li>
+        <li><strong>Latency.</strong> <i>initialize</i>: milliseconds from sending the <code>initialize</code> request until its answer arrived, including DNS lookup, TCP and TLS setup of the first connection (for the older SSE transport, also opening the event stream). <i>tools/list</i>: milliseconds for all <code>tools/list</code> pages. Servers in the daily cohort are probed 3 times back to back (1 s apart, one request at a time per site, no retries, stopped early if the server answers HTTP 429 or 503) and the page shows the median; the second and third tries may reuse the open connection. Servers on the registry-wide list are probed once, so their figure is a single try. Measured from a GitHub-hosted <code>ubuntu-latest</code> runner, in whichever single region GitHub runs it; network distance alone can add hundreds of milliseconds, so this is not the latency you or your users will see. Latency is only recorded for the latest scan.</li>
         <li><strong>Write/delete-type tools.</strong> A tool counts as write-type if the server's own annotations say so (<code>readOnlyHint: false</code> or <code>destructiveHint: true</code>) or its name or description starts with a write verb (create, update, send, delete…). <i>Destructive/delete-type</i> is the subset with <code>destructiveHint: true</code> or a destructive verb (delete, remove, cancel, transfer…). A tool marked <code>readOnlyHint: true</code> is trusted. This is a name/annotation classification, not a test of what the tool does.</li>
         <li><strong>Suspicious-text rule hits.</strong> Rule ids that matched tool or parameter descriptions: the medium- and high-severity rules from <a href="/field-tests/003-mcp-audit/">Field Test #003</a> (hidden-instruction tags, "ignore previous instructions", concealment from the user, credential paths, Unicode smuggling, system-prompt references) plus instruction-like phrases such as "always call this tool". A match is a pattern hit, not proof of intent.</li>
         <li><strong>Recent changes.</strong> Tool names in the latest successful <code>tools/list</code> compared with the newest one at least 7 days older (or the oldest we have), plus whether <code>serverInfo.version</code> changed. The two dates compared are shown.</li>
