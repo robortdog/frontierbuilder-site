@@ -6,7 +6,15 @@
     <atom:link href="https://frontierbuilder.ai/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Hands-on AI agent field tests (real time spent, real cost, real pitfalls), micro-tools, and guides for building agents that act.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 28 Dec 2026 13:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 15:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Names-Only MCP Tool Lists: What the Lookups Cost Afterwards</title>
+      <link>https://frontierbuilder.ai/field-tests/010-lookup-cost/</link>
+      <guid isPermaLink="true">https://frontierbuilder.ai/field-tests/010-lookup-cost/</guid>
+      <pubDate>Mon, 28 Dec 2026 15:00:00 GMT</pubDate>
+      <description>20 tasks on the median 10-server MCP stack from Field Test #004 (138 tools), run once each way in headless Claude Code (claude-sonnet-5-5): names-only + lookup used 10,743 input tokens per task vs 113,648 for the full list (median; p90 16,134 vs 170,799), at +1 round trip on every task and 1.75 lookups per task, with 0 wrong picks either way. Cache-adjusted (read 0.05x, 1h write 2x) the median is 3,732 vs 7,291, and on a 5-tool task names-only cost more (9,956 vs 8,763).</description>
+      <enclosure url="https://frontierbuilder.ai/field-tests/010-lookup-cost/images/cover.png" length="81207" type="image/png"/>
+    </item>
     <item>
       <title>Deep Test #003: We Ran Every Tool in Chrome DevTools MCP (3 Million Weekly Downloads)</title>
       <link>https://frontierbuilder.ai/deep-tests/003-chrome-devtools-mcp/</link>
