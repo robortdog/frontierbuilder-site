@@ -55,7 +55,7 @@
       <header class="article-head">
         <p class="eyebrow"><a href="/field-tests/">Field Test #010</a></p>
         <h1>Names-Only MCP Tool Lists: What the Lookups Cost Afterwards</h1>
-        <p class="article-meta"><time datetime="2026-12-28">December 28, 2026</time> · runs on 2026-12-28 · 14 min read · <a href="article.md">Markdown version</a> · <a href="https://github.com/robortdog/frontierbuilder-mcp/tree/robortdog/field-test-010-names/audit/results/2026-12-28/lookup-cost">Scripts and data</a></p>
+        <p class="article-meta"><time datetime="2026-12-28">December 28, 2026</time> · runs on 2026-12-28 · 14 min read · <a href="article.md">Markdown version</a> · <a href="https://github.com/robortdog/frontierbuilder-mcp/tree/main/audit/results/2026-12-28/lookup-cost">Scripts and data</a></p>
         <ul class="tags">
           <li>Time spent: <b>~1 evening: re-fetch 10 servers, build a local stub, 40 measured runs (about 5 s each) plus 4 dry runs, analysis</b></li>
           <li>Real cost: <b>$0 out of pocket. All runs used my Claude Pro quota through headless Claude Code; Claude Code itself reports $0.89 at API list prices for the 44 runs.</b></li>
@@ -451,7 +451,7 @@
 </ul>
 <hr />
 <h2 id="s12-try-it-yourself"><a class="anchor" href="#s12-try-it-yourself" aria-hidden="true">#</a>12. Try it yourself</h2>
-<p>Everything is in <a target="_blank" rel="noopener" href="https://github.com/robortdog/frontierbuilder-mcp">github.com/robortdog/frontierbuilder-mcp</a> (<a target="_blank" rel="noopener" href="https://github.com/robortdog/frontierbuilder-mcp/pull/30">draft PR #30</a>) under <a target="_blank" rel="noopener" href="https://github.com/robortdog/frontierbuilder-mcp/tree/robortdog/field-test-010-names/audit/scripts/lookup-cost"><code>audit/scripts/lookup-cost/</code></a> (scripts) and <a target="_blank" rel="noopener" href="https://github.com/robortdog/frontierbuilder-mcp/tree/robortdog/field-test-010-names/audit/results/2026-12-28/lookup-cost"><code>audit/results/2026-12-28/lookup-cost/</code></a> (definitions, tasks, per-run outputs and call logs, <code>state.json</code>, <code>summary.json</code>).</p>
+<p>Everything is in <a target="_blank" rel="noopener" href="https://github.com/robortdog/frontierbuilder-mcp">github.com/robortdog/frontierbuilder-mcp</a> (<a target="_blank" rel="noopener" href="https://github.com/robortdog/frontierbuilder-mcp/pull/30">PR #30</a>) under <a target="_blank" rel="noopener" href="https://github.com/robortdog/frontierbuilder-mcp/tree/main/audit/scripts/lookup-cost"><code>audit/scripts/lookup-cost/</code></a> (scripts) and <a target="_blank" rel="noopener" href="https://github.com/robortdog/frontierbuilder-mcp/tree/main/audit/results/2026-12-28/lookup-cost"><code>audit/results/2026-12-28/lookup-cost/</code></a> (definitions, tasks, per-run outputs and call logs, <code>state.json</code>, <code>summary.json</code>).</p>
 <pre><code class="language-sh">git clone https://github.com/robortdog/frontierbuilder-mcp &amp;&amp; cd frontierbuilder-mcp &amp;&amp; npm install
 npx tsx audit/scripts/lookup-cost/pick-stack.ts      # offline: find the median stack
 npx tsx audit/scripts/lookup-cost/fetch-defs.ts 160  # re-fetch tools/list (read-only)

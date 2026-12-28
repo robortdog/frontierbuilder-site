@@ -7,7 +7,7 @@ time_spent: "~1 evening: re-fetch 10 servers, build a local stub, 40 measured ru
 real_cost: "$0 out of pocket. All runs used my Claude Pro quota through headless Claude Code; Claude Code itself reports $0.89 at API list prices for the 44 runs."
 key_pitfall: "Compare cache-adjusted cost as well as raw tokens. With a warm prompt cache the full list is cheap to re-read, and each lookup adds new tokens that have to be written to the cache, so the 10x token gap shrinks to about 2x in cost, and B already cost more than A on a 5-tool task."
 sample: "The median-cost 10-server stack from Field Test #004 (draw #160 of 1,000, seed 20261226), tools/list re-fetched 2026-12-28: 138 tools from 10 open remote servers. 20 tasks run once each way (40 runs), claude-sonnet-5-5 via Claude Code 2.1.337."
-harness: "frontierbuilder-mcp repo, audit/scripts/lookup-cost/ and audit/results/2026-12-28/lookup-cost/ (draft PR #30)"
+harness: "frontierbuilder-mcp repo, audit/scripts/lookup-cost/ and audit/results/2026-12-28/lookup-cost/ (PR #30)"
 status: published
 ---
 
@@ -239,7 +239,7 @@ The simple estimate: B costs more once `lookups × tokens-per-definition > full 
 
 ## 12. Try it yourself
 
-Everything is in [github.com/robortdog/frontierbuilder-mcp](https://github.com/robortdog/frontierbuilder-mcp) ([draft PR #30](https://github.com/robortdog/frontierbuilder-mcp/pull/30)) under [`audit/scripts/lookup-cost/`](https://github.com/robortdog/frontierbuilder-mcp/tree/robortdog/field-test-010-names/audit/scripts/lookup-cost) (scripts) and [`audit/results/2026-12-28/lookup-cost/`](https://github.com/robortdog/frontierbuilder-mcp/tree/robortdog/field-test-010-names/audit/results/2026-12-28/lookup-cost) (definitions, tasks, per-run outputs and call logs, `state.json`, `summary.json`).
+Everything is in [github.com/robortdog/frontierbuilder-mcp](https://github.com/robortdog/frontierbuilder-mcp) ([PR #30](https://github.com/robortdog/frontierbuilder-mcp/pull/30)) under [`audit/scripts/lookup-cost/`](https://github.com/robortdog/frontierbuilder-mcp/tree/main/audit/scripts/lookup-cost) (scripts) and [`audit/results/2026-12-28/lookup-cost/`](https://github.com/robortdog/frontierbuilder-mcp/tree/main/audit/results/2026-12-28/lookup-cost) (definitions, tasks, per-run outputs and call logs, `state.json`, `summary.json`).
 
 ```bash
 git clone https://github.com/robortdog/frontierbuilder-mcp && cd frontierbuilder-mcp && npm install
