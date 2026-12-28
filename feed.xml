@@ -8,12 +8,12 @@
     <language>en</language>
     <lastBuildDate>Sun, 27 Dec 2026 23:00:00 GMT</lastBuildDate>
     <item>
-      <title>Quick test: Does Blood Browser Really Use 34x Less Memory Than Headless Chromium? (Windows)</title>
+      <title>Quick test: Blood Browser: 34x Less Memory Than Chromium? 49x on Tiny Pages, About 3x on Real Websites</title>
       <link>https://frontierbuilder.ai/field-tests/quick-blood-browser-memory/</link>
       <guid isPermaLink="true">https://frontierbuilder.ai/field-tests/quick-blood-browser-memory/</guid>
       <pubDate>Mon, 28 Dec 2026 13:00:00 GMT</pubDate>
-      <description>Blood Browser says it crawls 933 pages in 29 MB vs 1,011 MB for headless Chromium (34x). On Windows, 0.1.12 vs chrome-headless-shell 159: 49x less on the maker's own 939 tiny pages (19.8 vs 976 MB), but only 2.9x less working set and about the same committed memory on 50 real websites. With default flags it was 3.8x slower, not 3.8x faster; tuned waits made it 2x faster.</description>
-      <enclosure url="https://frontierbuilder.ai/field-tests/quick-blood-browser-memory/images/cover.png" length="100961" type="image/png"/>
+      <description>Blood Browser says it crawls 933 pages in 29 MB vs 1,011 MB for headless Chromium (34x). On Windows, 0.1.12 vs chrome-headless-shell 159: 49x less on the maker's own 939 tiny pages (19.8 vs 976 MB). On 50 real websites it used 2.9x less working set, with about the same committed memory (~1.14 GB vs ~1.21 GB). With default flags it was 3.8x slower, not 3.8x faster; tuned waits made it 2x faster.</description>
+      <enclosure url="https://frontierbuilder.ai/field-tests/quick-blood-browser-memory/images/cover.png" length="103676" type="image/png"/>
     </item>
     <item>
       <title>Deep Test #002: We Tried to Break Out of Filesystem MCP (1.2 Million Weekly Downloads)</title>

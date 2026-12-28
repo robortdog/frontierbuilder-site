@@ -1,17 +1,17 @@
 ---
-title: "Does Blood Browser Really Use 34x Less Memory Than Headless Chromium? (Windows)"
+title: "Blood Browser: 34x Less Memory Than Chromium? 49x on Tiny Pages, About 3x on Real Websites"
 slug: quick-blood-browser-memory
 date: 2026-12-28
 type: quick-test
 time_spent: "1 session of runs: 939-page local crawl x3 per engine (+3 tuned), 50 live pages x2 per engine, 50 single-page Blood runs"
 real_cost: "$0. No model calls; everything ran locally. One 39 MB download (official v0.1.12 Windows release)."
-key_pitfall: "The 34x is real on the maker's own tiny-page crawl (49x here), but on 50 real websites Blood still needed 750+ MB, about as much committed memory as Chromium. With default flags it was also 3.8x slower, not 3.8x faster."
+key_pitfall: "The 34x is real on the maker's own tiny-page crawl (49x here). On 50 real websites it shrinks to 2.9x less working set, and committed memory is about the same as Chromium's (~1.14 GB vs ~1.21 GB). With default flags it was also 3.8x slower, not 3.8x faster."
 sample: "Blood Browser 0.1.12 Windows CLI vs Playwright's chrome-headless-shell 159.0.8154.6, one Windows 11 PC (i9-14900HX, 32 GB), Windows Job Object measurement."
 harness: "scripts and per-run CSVs in data/ next to this page"
 status: draft
 ---
 
-# Does Blood Browser Really Use 34x Less Memory Than Headless Chromium? (Windows)
+# Blood Browser: 34x Less Memory Than Chromium? 49x on Tiny Pages, About 3x on Real Websites
 
 ## The claim
 Blood Browser (Context.dev, MIT) launched on Product Hunt on 2026-12-27 and finished #3 of the day. It is a headless browser written from scratch and shipped as one file. The README's first benchmark row says: **"Memory to crawl 933 pages: 29 MB vs 1,011 MB, 34x less"**. The other rows: **3.8x faster** (3.8 s vs 14.5 s), **16x less CPU**, and **10x smaller on disk** (26 MB vs 273 MB). The comparison is `chrome-headless-shell` 151 on Linux.
@@ -72,7 +72,7 @@ Run alone, one page at a time, Blood needed a **median of 179 MB** of working se
 - Blood returned clearly more text on 3 (vercel.com, together.ai, langchain.com). This is likely hidden or collapsed content that `innerText` leaves out. We did not check it.
 
 ## Verdict
-On the maker's own workload the "34x less memory" holds, and is 49x on this Windows PC. It does not carry over to real websites. On 50 live pages Blood still peaked at about 750 MB, with roughly the same committed memory as Chromium. The "3.8x faster" only appears once you change the wait flags. Out of the box, the Windows CLI was 3.8x slower on the same crawl.
+On the maker's own workload the "34x less memory" holds, and is 49x on this Windows PC. On real websites it shrinks to about 3x. On 50 live pages Blood used **2.9x less working set** (770 vs 2,265 MB peak). Committed memory was about the same: **~1.14 GB vs ~1.21 GB**. One JavaScript-heavy page alone cost Blood 674 MB. The "3.8x faster" only appears once you change the wait flags. Out of the box, the Windows CLI was 3.8x slower on the same crawl.
 
 ## Limits
 - Windows only, Blood **0.1.12** (not the claim's 0.1.1). One PC, 3 rounds for the crawl and 2 for the real web. Live pages change between runs, and the network adds noise to all real-web timing.
