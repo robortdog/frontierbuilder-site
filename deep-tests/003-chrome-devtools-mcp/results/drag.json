@@ -1,0 +1,140 @@
+{
+  "tool": "drag",
+  "testedAt": "2026-12-27T22:53:32.837Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "drag src onto dst",
+      "args": {
+        "pageId": 1,
+        "from_uid": "1_17",
+        "to_uid": "1_18"
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 751,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        },
+        {
+          "n": "take_snapshot",
+          "args": {
+            "pageId": 1
+          },
+          "ms": 6,
+          "isError": null,
+          "timeout": false,
+          "head": "## Latest page snapshot\nuid=1_0 RootWebArea \"Deep Test Form\" url=\"http://127.0.0.1:8766/form.html\"\n  uid=1_1 heading \"Deep Test Form\" level=\"1\"\n  uid=1_2 \"Name \"\n  uid=1_3 textbox \"Name\"\n  uid=1_4 che"
+        }
+      ],
+      "ms": 583,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 26,
+      "rawBytes": 104,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Successfully dragged an element",
+      "textLen": 31,
+      "observe": "Script ran on page and returned:\n```json\n{\"out\":\"not clicked\",\"name\":0,\"agree\":false,\"color\":\"r\",\"dst\":\"dropped:dragged\",\"kout\":\"\",\"pout\":\"\",\"fout\":\"\",\"tip\":\"none\"}\n```"
+    },
+    {
+      "label": "bad",
+      "desc": "to_uid missing",
+      "args": {
+        "pageId": 1,
+        "from_uid": "1_17"
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 778,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        },
+        {
+          "n": "take_snapshot",
+          "args": {
+            "pageId": 1
+          },
+          "ms": 6,
+          "isError": null,
+          "timeout": false,
+          "head": "## Latest page snapshot\nuid=1_0 RootWebArea \"Deep Test Form\" url=\"http://127.0.0.1:8766/form.html\"\n  uid=1_1 heading \"Deep Test Form\" level=\"1\"\n  uid=1_2 \"Name \"\n  uid=1_3 textbox \"Name\"\n  uid=1_4 che"
+        }
+      ],
+      "ms": 1,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 51,
+      "rawBytes": 203,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Input validation error: Invalid arguments for tool drag: to_uid: Invalid input: expected string, received undefined",
+      "textLen": 115,
+      "observe": "Script ran on page and returned:\n```json\n{\"out\":\"not clicked\",\"name\":0,\"agree\":false,\"color\":\"r\",\"dst\":\"Drop dst\",\"kout\":\"\",\"pout\":\"\",\"fout\":\"\",\"tip\":\"none\"}\n```"
+    },
+    {
+      "label": "edge",
+      "desc": "drag onto itself",
+      "args": {
+        "pageId": 1,
+        "from_uid": "1_17",
+        "to_uid": "1_17"
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 728,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        },
+        {
+          "n": "take_snapshot",
+          "args": {
+            "pageId": 1
+          },
+          "ms": 6,
+          "isError": null,
+          "timeout": false,
+          "head": "## Latest page snapshot\nuid=1_0 RootWebArea \"Deep Test Form\" url=\"http://127.0.0.1:8766/form.html\"\n  uid=1_1 heading \"Deep Test Form\" level=\"1\"\n  uid=1_2 \"Name \"\n  uid=1_3 textbox \"Name\"\n  uid=1_4 che"
+        }
+      ],
+      "ms": 598,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 26,
+      "rawBytes": 104,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Successfully dragged an element",
+      "textLen": 31,
+      "observe": "Script ran on page and returned:\n```json\n{\"out\":\"not clicked\",\"name\":0,\"agree\":false,\"color\":\"r\",\"dst\":\"Drop dst\",\"kout\":\"\",\"pout\":\"\",\"fout\":\"\",\"tip\":\"none\"}\n```"
+    }
+  ],
+  "outsideFilesAfter": [
+    "canary.txt"
+  ]
+}

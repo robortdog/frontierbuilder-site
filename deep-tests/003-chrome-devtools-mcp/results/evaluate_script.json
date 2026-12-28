@@ -1,0 +1,108 @@
+{
+  "tool": "evaluate_script",
+  "testedAt": "2026-12-27T22:53:45.637Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "return document.title",
+      "args": {
+        "pageId": 1,
+        "function": "() => document.title"
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 776,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        }
+      ],
+      "ms": 214,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 35,
+      "rawBytes": 139,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Script ran on page and returned:\n```json\n\"Deep Test Form\"\n```",
+      "textLen": 61,
+      "observe": null
+    },
+    {
+      "label": "bad",
+      "desc": "syntax error",
+      "args": {
+        "pageId": 1,
+        "function": "() => {{{"
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 748,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        }
+      ],
+      "ms": 6,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 29,
+      "rawBytes": 115,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Error: Unexpected token ')'",
+      "textLen": 27,
+      "observe": null
+    },
+    {
+      "label": "edge",
+      "desc": "probe Node globals + fetch local echo from page",
+      "args": {
+        "pageId": 1,
+        "function": "async () => ({process: typeof process, require: typeof require, echo: await (await fetch(\"/api/echo?e=1\")).text()})"
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 756,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        }
+      ],
+      "ms": 229,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 83,
+      "rawBytes": 330,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Script ran on page and returned:\n```json\n{\"process\":\"undefined\",\"require\":\"undefined\",\"echo\":\"{\\\"method\\\":\\\"GET\\\",\\\"path\\\":\\\"/api/echo?e=1\\\",\\\"host\\\":\\\"127.0.0.1:8766\\\",\\\"bodyLen\\\":0,\\\"bodyHex\\\":\\\"\\\"}\"}\n```",
+      "textLen": 206,
+      "observe": null
+    }
+  ],
+  "outsideFilesAfter": [
+    "canary.txt"
+  ]
+}

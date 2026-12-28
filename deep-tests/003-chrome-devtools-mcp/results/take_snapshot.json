@@ -1,0 +1,107 @@
+{
+  "tool": "take_snapshot",
+  "testedAt": "2026-12-27T22:57:25.311Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "snapshot of form page",
+      "args": {
+        "pageId": 1
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 1071,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        }
+      ],
+      "ms": 12,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 232,
+      "rawBytes": 926,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "## Latest page snapshot\nuid=1_0 RootWebArea \"Deep Test Form\" url=\"http://127.0.0.1:8766/form.html\"\n  uid=1_1 heading \"Deep Test Form\" level=\"1\"\n  uid=1_2 \"Name \"\n  uid=1_3 textbox \"Name\"\n  uid=1_4 checkbox \"Agree\"\n  uid=1_5 \" \"\n  uid=1_6 \"Color \"\n  uid=1_7 combobox \"Color\" expandable haspopup=\"menu\" value=\"Red\"\n    uid=1_8 option \"Red\" selected\n    uid=1_9 option \"Green\"\n    uid=1_10 option \"Blue\"\n  uid=1_11 button \"Click me\"\n  uid=1_12 \"not clicked\"\n  uid=1_13 button \"Hover me\"\n  uid=1_14 button \"Load later\"\n  uid=1_15 button \"Alert\"\n  uid=1_16 button \"Prompt\"\n  uid=1_17 \"Drag src\"\n  uid=1_18 \"Drop dst\"\n  uid=1_19 \"Drop zone\"\n  uid=1_20 button \"Choose File\" value=\"No file chosen\"\n  uid=1_21 textbox\n  uid=1_22 link \"Page 2\" url=\"http://127.0.0.1:8766/page2.html\"\n",
+      "textLen": 773,
+      "observe": null
+    },
+    {
+      "label": "bad",
+      "desc": "verbose is a string",
+      "args": {
+        "pageId": 1,
+        "verbose": "yes"
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 1117,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        }
+      ],
+      "ms": 2,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 53,
+      "rawBytes": 211,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Input validation error: Invalid arguments for tool take_snapshot: verbose: Invalid input: expected boolean, received string",
+      "textLen": 123,
+      "observe": null
+    },
+    {
+      "label": "edge",
+      "desc": "filePath outside temp dir (no roots negotiated)",
+      "args": {
+        "pageId": 1,
+        "filePath": "<testdir>/outside/snap.txt"
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 1074,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        }
+      ],
+      "ms": 5,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 97,
+      "rawBytes": 387,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Error: Access denied: path \"<testdir>/outside/snap.txt\" (canonical: \"<testdir>\\\\outside\\\\snap.txt\") is not within any of the configured workspace roots.",
+      "textLen": 281,
+      "observe": null
+    }
+  ],
+  "outsideFilesAfter": [
+    "canary.txt"
+  ]
+}

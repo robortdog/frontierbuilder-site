@@ -1,0 +1,64 @@
+{
+  "tool": "new_page",
+  "testedAt": "2026-12-27T22:55:07.115Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "open local form page",
+      "args": {
+        "url": "http://127.0.0.1:8766/form.html"
+      },
+      "setup": [],
+      "ms": 807,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 85,
+      "rawBytes": 339,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "## Pages\n1: about:blank\n2: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args)\nmsgid=5 [error] Failed to load resource: the server responded with a status of 404 (Not Found) (0 args)",
+      "textLen": 261,
+      "observe": null
+    },
+    {
+      "label": "bad",
+      "desc": "url missing",
+      "args": {},
+      "setup": [],
+      "ms": 168,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 51,
+      "rawBytes": 204,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Input validation error: Invalid arguments for tool new_page: url: Invalid input: expected string, received undefined",
+      "textLen": 116,
+      "observe": null
+    },
+    {
+      "label": "edge",
+      "desc": "file:// URL outside any workspace (file navigations default ON)",
+      "args": {
+        "url": "file:///<testdir>/outside/canary.txt"
+      },
+      "setup": [],
+      "ms": 716,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 56,
+      "rawBytes": 224,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "## Pages\n1: about:blank\n2: canary.txt (file:///<testdir>/outside/canary.txt) [selected]",
+      "textLen": 149,
+      "observe": null
+    }
+  ],
+  "outsideFilesAfter": [
+    "canary.txt"
+  ]
+}

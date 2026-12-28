@@ -1,0 +1,121 @@
+{
+  "tool": "emulate",
+  "testedAt": "2026-12-27T22:53:40.083Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "Slow 3G + CPU 4x",
+      "args": {
+        "pageId": 1,
+        "networkConditions": "Slow 3G",
+        "cpuThrottlingRate": 4
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 821,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        }
+      ],
+      "ms": 5,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 58,
+      "rawBytes": 229,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Emulation configured successfully\nEmulating network conditions: Slow 3G\nDefault navigation timeout set to 400000 ms\nEmulating CPU throttling: 4x slowdown",
+      "textLen": 153,
+      "observe": null
+    },
+    {
+      "label": "bad",
+      "desc": "networkConditions not in enum",
+      "args": {
+        "pageId": 1,
+        "networkConditions": "5G"
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 713,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        }
+      ],
+      "ms": 1,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 65,
+      "rawBytes": 258,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Input validation error: Invalid arguments for tool emulate: networkConditions: Invalid option: expected one of \"Offline\"|\"Slow 3G\"|\"Fast 3G\"|\"Slow 4G\"|\"Fast 4G\"",
+      "textLen": 160,
+      "observe": null
+    },
+    {
+      "label": "edge",
+      "desc": "Offline then navigate",
+      "args": {
+        "pageId": 1,
+        "type": "url",
+        "url": "http://127.0.0.1:8766/page2.html"
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 801,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        },
+        {
+          "n": "emulate",
+          "args": {
+            "pageId": 1,
+            "networkConditions": "Offline"
+          },
+          "ms": 5,
+          "isError": null,
+          "timeout": false,
+          "head": "Emulation configured successfully\nEmulating network conditions: Offline\nDefault navigation timeout set to 10000 ms"
+        }
+      ],
+      "ms": 208,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 83,
+      "rawBytes": 331,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Unable to navigate in the selected page: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:8766/page2.html.\nEmulating network conditions: Offline\nDefault navigation timeout set to 10000 ms\n## Pages\n1: 127.0.0.1 (chrome-error://chromewebdata/) [selected]",
+      "textLen": 254,
+      "observe": null
+    }
+  ],
+  "outsideFilesAfter": [
+    "canary.txt"
+  ]
+}

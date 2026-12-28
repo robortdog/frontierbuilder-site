@@ -1,0 +1,135 @@
+{
+  "tool": "performance_analyze_insight",
+  "testedAt": "2026-12-27T22:55:35.312Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "LCPBreakdown after trace",
+      "args": {
+        "pageId": 1,
+        "insightSetId": "NAVIGATION_0",
+        "insightName": "LCPBreakdown"
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 711,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        },
+        {
+          "n": "performance_start_trace",
+          "args": {
+            "pageId": 1,
+            "reload": true,
+            "autoStop": true
+          },
+          "ms": 5710,
+          "isError": null,
+          "timeout": false,
+          "head": "The performance trace has been stopped.\n## Summary of Performance trace findings:\nURL: http://127.0.0.1:8766/form.html\nTrace bounds: {min: 1371385431881µs, max: 1371390470030µs}\nCPU throttling: 1x\nNet"
+        }
+      ],
+      "ms": 2,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 233,
+      "rawBytes": 932,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "## Insight Title: LCP breakdown\n\n## Insight Summary:\nThis insight is used to analyze the time spent that contributed to the final LCP time and identify which of the 4 subparts (or 2 if there was no LCP resource) are contributing most to the delay in rendering the LCP element.\n\n## Detailed analysis:\nThe Largest Contentful Paint (LCP) time for this navigation was 55 ms.\nThe LCP element (BODY, nodeId: 7) is text and was not fetched from the network.\n\nWe can break this time down into the 2 subparts that combine to make the LCP time:\n\n- Time to first byte: 2 ms (3.0% of total LCP time)\n- Element render delay: 53 ms (97.0% of total LCP time)\n\n## Estimated savings: none\n\n## External resources:\n- https://developer.chrome.com/docs/performance/insights/lcp-breakdown\n- https://web.dev/articles/lcp\n- https://web.dev/articles/optimize-lcp",
+      "textLen": 837,
+      "observe": null
+    },
+    {
+      "label": "bad",
+      "desc": "no trace recorded",
+      "args": {
+        "pageId": 1,
+        "insightSetId": "NAVIGATION_0",
+        "insightName": "LCPBreakdown"
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 802,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        }
+      ],
+      "ms": 2,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 40,
+      "rawBytes": 158,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "No recorded traces found. Record a performance trace so you have Insights to analyze.",
+      "textLen": 85,
+      "observe": null
+    },
+    {
+      "label": "edge",
+      "desc": "unknown insight name",
+      "args": {
+        "pageId": 1,
+        "insightSetId": "NAVIGATION_0",
+        "insightName": "NotAnInsight"
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 713,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        },
+        {
+          "n": "performance_start_trace",
+          "args": {
+            "pageId": 1,
+            "reload": true,
+            "autoStop": true
+          },
+          "ms": 5817,
+          "isError": null,
+          "timeout": false,
+          "head": "The performance trace has been stopped.\n## Summary of Performance trace findings:\nURL: http://127.0.0.1:8766/form.html\nTrace bounds: {min: 1371394900415µs, max: 1371399940003µs}\nCPU throttling: 1x\nNet"
+        }
+      ],
+      "ms": 2,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 45,
+      "rawBytes": 179,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "No Insight with the name NotAnInsight found. Double check the name you provided is accurate and try again.",
+      "textLen": 106,
+      "observe": null
+    }
+  ],
+  "outsideFilesAfter": [
+    "canary.txt"
+  ]
+}

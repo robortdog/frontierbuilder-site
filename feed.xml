@@ -6,7 +6,14 @@
     <atom:link href="https://frontierbuilder.ai/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Hands-on AI agent field tests (real time spent, real cost, real pitfalls), micro-tools, and guides for building agents that act.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 27 Dec 2026 23:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 13:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Deep Test #003: We Ran Every Tool in Chrome DevTools MCP (3 Million Weekly Downloads)</title>
+      <link>https://frontierbuilder.ai/deep-tests/003-chrome-devtools-mcp/</link>
+      <guid isPermaLink="true">https://frontierbuilder.ai/deep-tests/003-chrome-devtools-mcp/</guid>
+      <pubDate>Mon, 28 Dec 2026 13:00:00 GMT</pubDate>
+      <description>All 38 tools of chrome-devtools-mcp 1.17.0, 114 cases: 64 ok, 50 clean errors, 0 timeouts, and 8 of 8 attempts to write or read outside the temp folder were refused. Usage statistics and CrUX URL lookups are on by default (one flag each to turn off); JavaScript and file: pages are open by default; page text, hidden text and invisible Unicode reach the agent unlabelled, as SECURITY.md documents. Three error replies come back without isError. Our static scan grades it C (58.6).</description>
+    </item>
     <item>
       <title>Deep Test #002: We Tried to Break Out of Filesystem MCP (1.2 Million Weekly Downloads)</title>
       <link>https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/</link>

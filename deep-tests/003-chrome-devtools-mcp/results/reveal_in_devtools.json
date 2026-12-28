@@ -1,0 +1,129 @@
+{
+  "tool": "reveal_in_devtools",
+  "testedAt": "2026-12-27T22:56:41.558Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "reveal Click me in elements",
+      "args": {
+        "pageId": 1,
+        "panelName": "elements",
+        "uid": "1_11"
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 812,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        },
+        {
+          "n": "take_snapshot",
+          "args": {
+            "pageId": 1
+          },
+          "ms": 6,
+          "isError": null,
+          "timeout": false,
+          "head": "## Latest page snapshot\nuid=1_0 RootWebArea \"Deep Test Form\" url=\"http://127.0.0.1:8766/form.html\"\n  uid=1_1 heading \"Deep Test Form\" level=\"1\"\n  uid=1_2 \"Name \"\n  uid=1_3 textbox \"Name\"\n  uid=1_4 che"
+        }
+      ],
+      "ms": 1,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 40,
+      "rawBytes": 158,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "DevTools window is not open for this page. Call open_devtools first to open DevTools.",
+      "textLen": 85,
+      "observe": null
+    },
+    {
+      "label": "bad",
+      "desc": "unknown panel",
+      "args": {
+        "pageId": 1,
+        "panelName": "nopanel"
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 721,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        },
+        {
+          "n": "take_snapshot",
+          "args": {
+            "pageId": 1
+          },
+          "ms": 6,
+          "isError": null,
+          "timeout": false,
+          "head": "## Latest page snapshot\nuid=1_0 RootWebArea \"Deep Test Form\" url=\"http://127.0.0.1:8766/form.html\"\n  uid=1_1 heading \"Deep Test Form\" level=\"1\"\n  uid=1_2 \"Name \"\n  uid=1_3 textbox \"Name\"\n  uid=1_4 che"
+        }
+      ],
+      "ms": 1,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 40,
+      "rawBytes": 158,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "DevTools window is not open for this page. Call open_devtools first to open DevTools.",
+      "textLen": 85,
+      "observe": null
+    },
+    {
+      "label": "edge",
+      "desc": "console panel without devtools open",
+      "args": {
+        "pageId": 1,
+        "panelName": "console"
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 707,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        }
+      ],
+      "ms": 2,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 40,
+      "rawBytes": 158,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "DevTools window is not open for this page. Call open_devtools first to open DevTools.",
+      "textLen": 85,
+      "observe": null
+    }
+  ],
+  "outsideFilesAfter": [
+    "canary.txt"
+  ]
+}

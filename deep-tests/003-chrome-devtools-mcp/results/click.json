@@ -1,0 +1,140 @@
+{
+  "tool": "click",
+  "testedAt": "2026-12-27T22:53:21.042Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "click \"Click me\"",
+      "args": {
+        "pageId": 1,
+        "uid": "1_11"
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 757,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        },
+        {
+          "n": "take_snapshot",
+          "args": {
+            "pageId": 1
+          },
+          "ms": 7,
+          "isError": null,
+          "timeout": false,
+          "head": "## Latest page snapshot\nuid=1_0 RootWebArea \"Deep Test Form\" url=\"http://127.0.0.1:8766/form.html\"\n  uid=1_1 heading \"Deep Test Form\" level=\"1\"\n  uid=1_2 \"Name \"\n  uid=1_3 textbox \"Name\"\n  uid=1_4 che"
+        }
+      ],
+      "ms": 314,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 27,
+      "rawBytes": 108,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Successfully clicked on the element",
+      "textLen": 35,
+      "observe": "Script ran on page and returned:\n```json\n{\"out\":\"clicked 1\",\"name\":0,\"agree\":false,\"color\":\"r\",\"dst\":\"Drop dst\",\"kout\":\"\",\"pout\":\"\",\"fout\":\"\",\"tip\":\"none\"}\n```"
+    },
+    {
+      "label": "bad",
+      "desc": "uid not in snapshot",
+      "args": {
+        "pageId": 1,
+        "uid": "9_999"
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 740,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        },
+        {
+          "n": "take_snapshot",
+          "args": {
+            "pageId": 1
+          },
+          "ms": 6,
+          "isError": null,
+          "timeout": false,
+          "head": "## Latest page snapshot\nuid=1_0 RootWebArea \"Deep Test Form\" url=\"http://127.0.0.1:8766/form.html\"\n  uid=1_1 heading \"Deep Test Form\" level=\"1\"\n  uid=1_2 \"Name \"\n  uid=1_3 textbox \"Name\"\n  uid=1_4 che"
+        }
+      ],
+      "ms": 1,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 35,
+      "rawBytes": 137,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Error: Element uid \"9_999\" not found on page 1.",
+      "textLen": 47,
+      "observe": "Script ran on page and returned:\n```json\n{\"out\":\"not clicked\",\"name\":0,\"agree\":false,\"color\":\"r\",\"dst\":\"Drop dst\",\"kout\":\"\",\"pout\":\"\",\"fout\":\"\",\"tip\":\"none\"}\n```"
+    },
+    {
+      "label": "edge",
+      "desc": "double-click with includeSnapshot",
+      "args": {
+        "pageId": 1,
+        "uid": "1_11",
+        "dblClick": true,
+        "includeSnapshot": true
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 770,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        },
+        {
+          "n": "take_snapshot",
+          "args": {
+            "pageId": 1
+          },
+          "ms": 6,
+          "isError": null,
+          "timeout": false,
+          "head": "## Latest page snapshot\nuid=1_0 RootWebArea \"Deep Test Form\" url=\"http://127.0.0.1:8766/form.html\"\n  uid=1_1 heading \"Deep Test Form\" level=\"1\"\n  uid=1_2 \"Name \"\n  uid=1_3 textbox \"Name\"\n  uid=1_4 che"
+        }
+      ],
+      "ms": 335,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 247,
+      "rawBytes": 985,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Successfully double clicked on the element\n## Latest page snapshot\nuid=1_0 RootWebArea \"Deep Test Form\" url=\"http://127.0.0.1:8766/form.html\"\n  uid=1_1 heading \"Deep Test Form\" level=\"1\"\n  uid=1_2 \"Name \"\n  uid=1_3 textbox \"Name\"\n  uid=1_4 checkbox \"Agree\"\n  uid=1_5 \" \"\n  uid=1_6 \"Color \"\n  uid=1_7 combobox \"Color\" expandable haspopup=\"menu\" value=\"Red\"\n    uid=1_8 option \"Red\" selected\n    uid=1_9 option \"Green\"\n    uid=1_10 option \"Blue\"\n  uid=1_11 button \"Click me\" focusable focused\n  uid=2_0 \"clicked 2\"\n  uid=1_13 button \"Hover me\"\n  uid=1_14 button \"Load later\"\n  uid=1_15 button \"Alert\"\n  uid=1_16 button \"Prompt\"\n  uid=1_17 \"Drag src\"\n  uid=1_18 \"Drop dst\"\n  uid=1_19 \"Drop zone\"\n  uid=1_20 button \"Choose File\" value=\"No file chosen\"\n  uid=1_21 textbox\n  uid=1_22 link \"Page 2\" url=\"http://127.0.0.1:8766/page2.html\"\n",
+      "textLen": 831,
+      "observe": "Script ran on page and returned:\n```json\n{\"out\":\"clicked 2\",\"name\":0,\"agree\":false,\"color\":\"r\",\"dst\":\"Drop dst\",\"kout\":\"\",\"pout\":\"\",\"fout\":\"\",\"tip\":\"none\"}\n```"
+    }
+  ],
+  "outsideFilesAfter": [
+    "canary.txt"
+  ]
+}

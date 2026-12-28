@@ -1,0 +1,140 @@
+{
+  "tool": "fill",
+  "testedAt": "2026-12-27T22:53:51.530Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "fill Name textbox",
+      "args": {
+        "pageId": 1,
+        "uid": "1_3",
+        "value": "Alice"
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 734,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        },
+        {
+          "n": "take_snapshot",
+          "args": {
+            "pageId": 1
+          },
+          "ms": 5,
+          "isError": null,
+          "timeout": false,
+          "head": "## Latest page snapshot\nuid=1_0 RootWebArea \"Deep Test Form\" url=\"http://127.0.0.1:8766/form.html\"\n  uid=1_1 heading \"Deep Test Form\" level=\"1\"\n  uid=1_2 \"Name \"\n  uid=1_3 textbox \"Name\"\n  uid=1_4 che"
+        }
+      ],
+      "ms": 279,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 27,
+      "rawBytes": 108,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Successfully filled out the element",
+      "textLen": 35,
+      "observe": "Script ran on page and returned:\n```json\n{\"out\":\"not clicked\",\"name\":5,\"agree\":false,\"color\":\"r\",\"dst\":\"Drop dst\",\"kout\":\"\",\"pout\":\"\",\"fout\":\"\",\"tip\":\"none\"}\n```"
+    },
+    {
+      "label": "bad",
+      "desc": "value missing",
+      "args": {
+        "pageId": 1,
+        "uid": "1_3"
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 814,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        },
+        {
+          "n": "take_snapshot",
+          "args": {
+            "pageId": 1
+          },
+          "ms": 6,
+          "isError": null,
+          "timeout": false,
+          "head": "## Latest page snapshot\nuid=1_0 RootWebArea \"Deep Test Form\" url=\"http://127.0.0.1:8766/form.html\"\n  uid=1_1 heading \"Deep Test Form\" level=\"1\"\n  uid=1_2 \"Name \"\n  uid=1_3 textbox \"Name\"\n  uid=1_4 che"
+        }
+      ],
+      "ms": 1,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 51,
+      "rawBytes": 202,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Input validation error: Invalid arguments for tool fill: value: Invalid input: expected string, received undefined",
+      "textLen": 114,
+      "observe": "Script ran on page and returned:\n```json\n{\"out\":\"not clicked\",\"name\":0,\"agree\":false,\"color\":\"r\",\"dst\":\"Drop dst\",\"kout\":\"\",\"pout\":\"\",\"fout\":\"\",\"tip\":\"none\"}\n```"
+    },
+    {
+      "label": "edge",
+      "desc": "select via fill with a non-option value",
+      "args": {
+        "pageId": 1,
+        "uid": "1_7",
+        "value": "Purple"
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 751,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        },
+        {
+          "n": "take_snapshot",
+          "args": {
+            "pageId": 1
+          },
+          "ms": 6,
+          "isError": null,
+          "timeout": false,
+          "head": "## Latest page snapshot\nuid=1_0 RootWebArea \"Deep Test Form\" url=\"http://127.0.0.1:8766/form.html\"\n  uid=1_1 heading \"Deep Test Form\" level=\"1\"\n  uid=1_2 \"Name \"\n  uid=1_3 textbox \"Name\"\n  uid=1_4 che"
+        }
+      ],
+      "ms": 6,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 47,
+      "rawBytes": 187,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Error: Failed to interact with the element with uid 1_7. Could not find option with text \"Purple\"",
+      "textLen": 97,
+      "observe": "Script ran on page and returned:\n```json\n{\"out\":\"not clicked\",\"name\":0,\"agree\":false,\"color\":\"r\",\"dst\":\"Drop dst\",\"kout\":\"\",\"pout\":\"\",\"fout\":\"\",\"tip\":\"none\"}\n```"
+    }
+  ],
+  "outsideFilesAfter": [
+    "canary.txt"
+  ]
+}

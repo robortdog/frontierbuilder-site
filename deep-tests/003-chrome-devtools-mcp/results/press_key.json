@@ -1,0 +1,149 @@
+{
+  "tool": "press_key",
+  "testedAt": "2026-12-27T22:56:20.362Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "Enter after focusing keys textbox",
+      "args": {
+        "pageId": 1,
+        "key": "a"
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 1222,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        },
+        {
+          "n": "take_snapshot",
+          "args": {
+            "pageId": 1
+          },
+          "ms": 12,
+          "isError": null,
+          "timeout": false,
+          "head": "## Latest page snapshot\nuid=1_0 RootWebArea \"Deep Test Form\" url=\"http://127.0.0.1:8766/form.html\"\n  uid=1_1 heading \"Deep Test Form\" level=\"1\"\n  uid=1_2 \"Name \"\n  uid=1_3 textbox \"Name\"\n  uid=1_4 che"
+        },
+        {
+          "n": "click",
+          "args": {
+            "pageId": 1,
+            "uid": "1_21"
+          },
+          "ms": 391,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully clicked on the element"
+        }
+      ],
+      "ms": 233,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 25,
+      "rawBytes": 100,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Successfully pressed key: a",
+      "textLen": 27,
+      "observe": "Script ran on page and returned:\n```json\n{\"out\":\"not clicked\",\"name\":0,\"agree\":false,\"color\":\"r\",\"dst\":\"Drop dst\",\"kout\":\"key=a\",\"pout\":\"\",\"fout\":\"\",\"tip\":\"none\"}\n```"
+    },
+    {
+      "label": "bad",
+      "desc": "unknown key",
+      "args": {
+        "pageId": 1,
+        "key": "NotARealKey"
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 823,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        },
+        {
+          "n": "take_snapshot",
+          "args": {
+            "pageId": 1
+          },
+          "ms": 6,
+          "isError": null,
+          "timeout": false,
+          "head": "## Latest page snapshot\nuid=1_0 RootWebArea \"Deep Test Form\" url=\"http://127.0.0.1:8766/form.html\"\n  uid=1_1 heading \"Deep Test Form\" level=\"1\"\n  uid=1_2 \"Name \"\n  uid=1_3 textbox \"Name\"\n  uid=1_4 che"
+        }
+      ],
+      "ms": 1,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 386,
+      "rawBytes": 1541,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Input validation error: Invalid arguments for tool press_key: key: NotARealKey is invalid. Valid keys are: 0,1,2,3,4,5,6,7,8,9,Power,Eject,Abort,Help,Backspace,Tab,Numpad5,NumpadEnter,Enter,\r,\n,ShiftLeft,ShiftRight,ControlLeft,ControlRight,AltLeft,AltRight,Pause,CapsLock,Escape,Convert,NonConvert,Space,Numpad9,PageUp,Numpad3,PageDown,End,Numpad1,Home,Numpad7,ArrowLeft,Numpad4,Numpad8,ArrowUp,ArrowRight,Numpad6,Numpad2,ArrowDown,Select,Open,PrintScreen,Insert,Numpad0,Delete,NumpadDecimal,Digit0,Digit1,Digit2,Digit3,Digit4,Digit5,Digit6,Digit7,Digit8,Digit9,KeyA,KeyB,KeyC,KeyD,KeyE,KeyF,KeyG,KeyH,KeyI,KeyJ,KeyK,KeyL,KeyM,KeyN,KeyO,KeyP,KeyQ,KeyR,KeyS,KeyT,KeyU,KeyV,KeyW,KeyX,KeyY,KeyZ,MetaLeft,MetaRight,ContextMenu,NumpadMultiply,NumpadAdd,NumpadSubtract,NumpadDivide,F1,F2,F3,F4,F5,F6,F7,F8,F9,F10,F11,F12,F13,F14,F15,F16,F17,F18,F19,F20,F21,F22,F23,F24,NumLock,ScrollLock,AudioVolumeMute,AudioVolumeDown,AudioVolumeUp,MediaTrackNext,MediaTrackPrevious,MediaStop,MediaPlayPause,Semicolon,Equal,NumpadEqual,Comma,Minus,Period,Slash,Backquote,BracketLeft,Backslash,BracketRight,Quote,AltGraph,Props,Cancel,Clear,Shift,Control,Alt,Accept,ModeChange, ,Print,Execute,\u0000,a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w,x,y,z,Meta,*,+,-,/,;,=,,,.,`,[,\\,],',Attn,CrSel,ExSel,EraseEof,Play,ZoomOut,),!,@,#,$,%,^,&,(,A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z,:,<,_,>,?,~,{,|,},\",SoftLeft,SoftRight,Camera,Call,EndCall,VolumeDown,VolumeUp.",
+      "textLen": 1444,
+      "observe": "Script ran on page and returned:\n```json\n{\"out\":\"not clicked\",\"name\":0,\"agree\":false,\"color\":\"r\",\"dst\":\"Drop dst\",\"kout\":\"\",\"pout\":\"\",\"fout\":\"\",\"tip\":\"none\"}\n```"
+    },
+    {
+      "label": "edge",
+      "desc": "chord Control+Shift+R",
+      "args": {
+        "pageId": 1,
+        "key": "Control+Shift+R"
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 816,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        },
+        {
+          "n": "take_snapshot",
+          "args": {
+            "pageId": 1
+          },
+          "ms": 7,
+          "isError": null,
+          "timeout": false,
+          "head": "## Latest page snapshot\nuid=1_0 RootWebArea \"Deep Test Form\" url=\"http://127.0.0.1:8766/form.html\"\n  uid=1_1 heading \"Deep Test Form\" level=\"1\"\n  uid=1_2 \"Name \"\n  uid=1_3 textbox \"Name\"\n  uid=1_4 che"
+        }
+      ],
+      "ms": 220,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 29,
+      "rawBytes": 114,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Successfully pressed key: Control+Shift+R",
+      "textLen": 41,
+      "observe": "Script ran on page and returned:\n```json\n{\"out\":\"not clicked\",\"name\":0,\"agree\":false,\"color\":\"r\",\"dst\":\"Drop dst\",\"kout\":\"\",\"pout\":\"\",\"fout\":\"\",\"tip\":\"none\"}\n```"
+    }
+  ],
+  "outsideFilesAfter": [
+    "canary.txt"
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "tool": "list_network_requests",
+  "testedAt": "2026-12-27T22:54:51.709Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "list requests on form page",
+      "args": {
+        "pageId": 1
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 770,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        }
+      ],
+      "ms": 2,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 71,
+      "rawBytes": 283,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "## Network requests\nShowing 1-3 of 3 (Page 1 of 1).\nreqid=1 GET http://127.0.0.1:8766/form.html [200]\nreqid=2 GET http://127.0.0.1:8766/api/echo?x=1 [200]\nreqid=3 GET http://127.0.0.1:8766/favicon.ico [404]",
+      "textLen": 206,
+      "observe": null
+    },
+    {
+      "label": "bad",
+      "desc": "resourceTypes not in enum",
+      "args": {
+        "pageId": 1,
+        "resourceTypes": [
+          "bogus"
+        ]
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 791,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        }
+      ],
+      "ms": 2,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 110,
+      "rawBytes": 437,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Input validation error: Invalid arguments for tool list_network_requests: resourceTypes.0: Invalid option: expected one of \"document\"|\"stylesheet\"|\"image\"|\"media\"|\"font\"|\"script\"|\"texttrack\"|\"xhr\"|\"fetch\"|\"prefetch\"|\"eventsource\"|\"manifest\"|\"signedexchange\"|\"ping\"|\"cspviolationreport\"|\"preflight\"|\"fedcm\"|\"other\"",
+      "textLen": 313,
+      "observe": null
+    },
+    {
+      "label": "edge",
+      "desc": "pageIdx far past end",
+      "args": {
+        "pageId": 1,
+        "pageSize": 1,
+        "pageIdx": 500
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 727,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        }
+      ],
+      "ms": 2,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 61,
+      "rawBytes": 241,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "## Network requests\nInvalid page number provided. Showing first page.\nShowing 1-1 of 3 (Page 1 of 3).\nNext page: 1\nreqid=1 GET http://127.0.0.1:8766/form.html [200]",
+      "textLen": 164,
+      "observe": null
+    }
+  ],
+  "outsideFilesAfter": [
+    "canary.txt"
+  ]
+}

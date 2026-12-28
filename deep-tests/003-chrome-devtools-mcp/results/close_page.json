@@ -1,0 +1,77 @@
+{
+  "tool": "close_page",
+  "testedAt": "2026-12-27T22:53:28.037Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "close second page",
+      "args": {
+        "pageId": 2
+      },
+      "setup": [
+        {
+          "n": "new_page",
+          "args": {
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 873,
+          "isError": null,
+          "timeout": false,
+          "head": "## Pages\n1: about:blank\n2: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args)\nmsgid=5 [error] Failed to load resource: t"
+        }
+      ],
+      "ms": 11,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 45,
+      "rawBytes": 180,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Note: the previously selected page was closed. Page 1 is now selected.\n## Pages\n1: about:blank [selected]",
+      "textLen": 105,
+      "observe": null
+    },
+    {
+      "label": "bad",
+      "desc": "pageId is a string",
+      "args": {
+        "pageId": "one"
+      },
+      "setup": [],
+      "ms": 161,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 52,
+      "rawBytes": 206,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Input validation error: Invalid arguments for tool close_page: pageId: Invalid input: expected number, received string",
+      "textLen": 118,
+      "observe": null
+    },
+    {
+      "label": "edge",
+      "desc": "close the last remaining page",
+      "args": {
+        "pageId": 1
+      },
+      "setup": [],
+      "ms": 553,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 44,
+      "rawBytes": 174,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "The last open page cannot be closed. It is fine to keep it open.\n## Pages\n1: about:blank [selected]",
+      "textLen": 99,
+      "observe": null
+    }
+  ],
+  "outsideFilesAfter": [
+    "canary.txt"
+  ]
+}

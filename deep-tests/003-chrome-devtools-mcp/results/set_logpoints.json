@@ -1,0 +1,112 @@
+{
+  "tool": "set_logpoints",
+  "testedAt": "2026-12-27T22:57:02.458Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "logpoint on inline script of form page",
+      "args": {
+        "pageId": 1,
+        "logpoints": [
+          "http://127.0.0.1:8766/form.html:22 \"lp:\"+1"
+        ]
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 816,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        }
+      ],
+      "ms": 4,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 91,
+      "rawBytes": 361,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "No logpoints are set on the page.\nError: No executable code at http://127.0.0.1:8766/form.html:22 (for example a comment, type annotation or empty line, or a line not mapped to the generated script). Pick lines containing executable code. The other logpoints were applied.",
+      "textLen": 272,
+      "observe": null
+    },
+    {
+      "label": "bad",
+      "desc": "malformed logpoint",
+      "args": {
+        "pageId": 1,
+        "logpoints": [
+          "nonsense"
+        ]
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 796,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        }
+      ],
+      "ms": 2,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 62,
+      "rawBytes": 246,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Error: Invalid logpoint \"nonsense\". Expected the format <url>:<lineNumber>[:<columnNumber>] <expression>, for example \"src/app.ts:42 'total', cart.total\".",
+      "textLen": 154,
+      "observe": null
+    },
+    {
+      "label": "edge",
+      "desc": "empty logpoints array (clear)",
+      "args": {
+        "pageId": 1,
+        "logpoints": []
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 873,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        }
+      ],
+      "ms": 2,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 27,
+      "rawBytes": 106,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "No logpoints are set on the page.",
+      "textLen": 33,
+      "observe": null
+    }
+  ],
+  "outsideFilesAfter": [
+    "canary.txt"
+  ]
+}

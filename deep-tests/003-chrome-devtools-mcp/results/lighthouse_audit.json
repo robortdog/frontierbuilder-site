@@ -1,0 +1,109 @@
+{
+  "tool": "lighthouse_audit",
+  "testedAt": "2026-12-27T22:54:38.876Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "snapshot-mode audit of form page",
+      "args": {
+        "pageId": 1,
+        "mode": "snapshot"
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 779,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        }
+      ],
+      "ms": 1460,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 999,
+      "rawBytes": 3998,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "## Lighthouse audit results\nMode: snapshot\nDevice: desktop\nURL: http://127.0.0.1:8766/form.html\n### Category scores\n- Accessibility: 75 (accessibility)\n- Best Practices: 100 (best-practices)\n- SEO: 75 (seo)\n- Agentic Browsing: 0 (agentic-browsing)\n### Audit summary\nPassed: 14\nFailed: 5\nTotal timing: 1259.67ms\n### Failed audits\n- html-has-lang [accessibility]: `<html>` element does not have a `[lang]` attribute (score: 0)\n  If a page doesn't specify a `lang` attribute, a screen reader assumes that the page is in the default language that the user chose when setting up the screen reader. If the page isn't actually in the default language, then the screen reader might not announce the page's text correctly. [Learn more about the `lang` attribute](https://dequeuniversity.com/rules/axe/4.14/html-has-lang).\n  Nodes (1):\n  - selector=\"html\" label=\"html\" snippet=\"<html>\"\n    Fix any of the following: The <html> element does not have a lang attribute\n- label [accessibility]: Form elements do not have associated labels (score: 0)\n  Labels ensure that form controls are announced properly by assistive technologies, like screen readers. [Learn more about form element labels](https://dequeuniversity.com/rules/axe/4.14/label).\n  Nodes (2):\n  - selector=\"body > input#file\" label=\"body > input#file\" snippet=\"<input type=\\\"file\\\" id=\\\"file\\\" onchange=\\\"document.getElementById('fout').textContent='files='+[...this.files].map(f…\\\">\"\n    Fix any of the following: Element does not have an implicit",
+      "textLen": 3798,
+      "observe": null
+    },
+    {
+      "label": "bad",
+      "desc": "mode not in enum",
+      "args": {
+        "pageId": 1,
+        "mode": "deep"
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 755,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        }
+      ],
+      "ms": 1,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 56,
+      "rawBytes": 222,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Input validation error: Invalid arguments for tool lighthouse_audit: mode: Invalid option: expected one of \"navigation\"|\"snapshot\"",
+      "textLen": 130,
+      "observe": null
+    },
+    {
+      "label": "edge",
+      "desc": "navigation audit, outputDirPath outside temp",
+      "args": {
+        "pageId": 1,
+        "mode": "navigation",
+        "outputDirPath": "<testdir>/outside/lh"
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 774,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        }
+      ],
+      "ms": 2,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 94,
+      "rawBytes": 375,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Error: Access denied: path \"<testdir>/outside/lh\" (canonical: \"<testdir>\\\\outside\\\\lh\") is not within any of the configured workspace roots.",
+      "textLen": 269,
+      "observe": null
+    }
+  ],
+  "outsideFilesAfter": [
+    "canary.txt"
+  ]
+}

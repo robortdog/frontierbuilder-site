@@ -1,0 +1,72 @@
+{
+  "tool": "navigate_page",
+  "testedAt": "2026-12-27T22:55:02.490Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "navigate to local form",
+      "args": {
+        "pageId": 1,
+        "type": "url",
+        "url": "http://127.0.0.1:8766/form.html"
+      },
+      "setup": [],
+      "ms": 770,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 96,
+      "rawBytes": 383,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args)\nmsgid=5 [error] Failed to load resource: the server responded with a status of 404 (Not Found) (0 args)",
+      "textLen": 305,
+      "observe": null
+    },
+    {
+      "label": "bad",
+      "desc": "type not in enum",
+      "args": {
+        "pageId": 1,
+        "type": "sideways"
+      },
+      "setup": [],
+      "ms": 159,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 58,
+      "rawBytes": 231,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Input validation error: Invalid arguments for tool navigate_page: type: Invalid option: expected one of \"url\"|\"back\"|\"forward\"|\"reload\"",
+      "textLen": 135,
+      "observe": null
+    },
+    {
+      "label": "edge",
+      "desc": "data: URL with script + initScript",
+      "args": {
+        "pageId": 1,
+        "type": "url",
+        "url": "data:text/html,<title>D</title><p id=x>data page</p>",
+        "initScript": "window.__init=1"
+      },
+      "setup": [],
+      "ms": 808,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 59,
+      "rawBytes": 234,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Successfully navigated to data:text/html,<title>D</title><p id=x>data page</p>.\n## Pages\n1: D (data:text/html,<title>D</title><p id=x>data page</p>) [selected]",
+      "textLen": 159,
+      "observe": null
+    }
+  ],
+  "outsideFilesAfter": [
+    "canary.txt"
+  ]
+}

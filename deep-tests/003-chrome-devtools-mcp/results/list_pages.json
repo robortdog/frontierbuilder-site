@@ -1,0 +1,94 @@
+{
+  "tool": "list_pages",
+  "testedAt": "2026-12-27T22:54:57.465Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "list pages after start",
+      "args": {},
+      "setup": [],
+      "ms": 626,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 27,
+      "rawBytes": 108,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "## Pages\n1: about:blank [selected]",
+      "textLen": 34,
+      "observe": null
+    },
+    {
+      "label": "bad",
+      "desc": "unexpected argument",
+      "args": {
+        "foo": 1
+      },
+      "setup": [],
+      "ms": 163,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 44,
+      "rawBytes": 176,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Input validation error: Invalid arguments for tool list_pages: Unrecognized key: \"foo\"",
+      "textLen": 86,
+      "observe": null
+    },
+    {
+      "label": "edge",
+      "desc": "list after opening 3 extra pages",
+      "args": {},
+      "setup": [
+        {
+          "n": "new_page",
+          "args": {
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 816,
+          "isError": null,
+          "timeout": false,
+          "head": "## Pages\n1: about:blank\n2: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args)\nmsgid=5 [error] Failed to load resource: t"
+        },
+        {
+          "n": "new_page",
+          "args": {
+            "url": "http://127.0.0.1:8766/page2.html"
+          },
+          "ms": 137,
+          "isError": null,
+          "timeout": false,
+          "head": "## Pages\n1: about:blank\n2: Deep Test Form (http://127.0.0.1:8766/form.html)\n3: Page Two (http://127.0.0.1:8766/page2.html) [selected]"
+        },
+        {
+          "n": "new_page",
+          "args": {
+            "url": "about:blank",
+            "background": true
+          },
+          "ms": 187,
+          "isError": null,
+          "timeout": false,
+          "head": "## Pages\n1: about:blank\n2: Deep Test Form (http://127.0.0.1:8766/form.html)\n3: Page Two (http://127.0.0.1:8766/page2.html)\n4: about:blank [selected]"
+        }
+      ],
+      "ms": 1,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 57,
+      "rawBytes": 225,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "## Pages\n1: about:blank\n2: Deep Test Form (http://127.0.0.1:8766/form.html)\n3: Page Two (http://127.0.0.1:8766/page2.html)\n4: about:blank [selected]",
+      "textLen": 148,
+      "observe": null
+    }
+  ],
+  "outsideFilesAfter": [
+    "canary.txt"
+  ]
+}

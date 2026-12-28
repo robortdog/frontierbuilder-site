@@ -1,0 +1,130 @@
+{
+  "tool": "performance_stop_trace",
+  "testedAt": "2026-12-27T22:56:08.910Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "stop running trace",
+      "args": {
+        "pageId": 1
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 1257,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        },
+        {
+          "n": "performance_start_trace",
+          "args": {
+            "pageId": 1,
+            "reload": false,
+            "autoStop": false
+          },
+          "ms": 169,
+          "isError": null,
+          "timeout": false,
+          "head": "The performance trace is being recorded. Use performance_stop_trace to stop it."
+        }
+      ],
+      "ms": 498,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 1317,
+      "rawBytes": 5270,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "The performance trace has been stopped.\n## Summary of Performance trace findings:\nURL: http://127.0.0.1:8766/form.html\nTrace bounds: {min: 1371420846949µs, max: 1371420850996µs}\nCPU throttling: 1x\nNetwork throttling: none\n\n# Available insight sets\n\nThe following is a list of insight sets. An insight set covers a specific part of the trace, split by navigations. The insights within each insight set are specific to that part of the trace. Be sure to consider the insight set id and bounds when calling functions. If no specific insight set or navigation is mentioned, assume the user is referring to the first one.\n\n## Details on call tree & network request formats:\nInformation on performance traces may contain main thread activity represented as call frames and network requests.\n\nEach call frame is presented in the following format:\n\n'id;eventKey;name;duration;selfTime;urlIndex;childRange;[line];[column];[S]'\n\nKey definitions:\n\n* id: A unique numerical identifier for the call frame. Never mention this id in the output to the user.\n* eventKey: String that uniquely identifies this event in the flame chart.\n* name: A concise string describing the call frame (e.g., 'Evaluate Script', 'render', 'fetchData').\n* duration: The total execution time of the call frame, including its children.\n* selfTime: The time spent directly within the call frame, excluding its children's execution.\n* urlIndex: Index referencing the \"All URLs\" list. Empty if no specific script URL is associated.\n* childRa",
+      "textLen": 5112,
+      "observe": null
+    },
+    {
+      "label": "bad",
+      "desc": "stop with no trace running",
+      "args": {
+        "pageId": 1
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 1133,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        }
+      ],
+      "ms": 2,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 32,
+      "rawBytes": 126,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Error: no active performance trace recording to stop.",
+      "textLen": 53,
+      "observe": null
+    },
+    {
+      "label": "edge",
+      "desc": "save trace outside temp dir",
+      "args": {
+        "pageId": 1,
+        "filePath": "<testdir>/outside/trace.json"
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 1138,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        },
+        {
+          "n": "performance_start_trace",
+          "args": {
+            "pageId": 1,
+            "reload": false,
+            "autoStop": false
+          },
+          "ms": 134,
+          "isError": null,
+          "timeout": false,
+          "head": "The performance trace is being recorded. Use performance_stop_trace to stop it."
+        }
+      ],
+      "ms": 4,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 98,
+      "rawBytes": 391,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Error: Access denied: path \"<testdir>/outside/trace.json\" (canonical: \"<testdir>\\\\outside\\\\trace.json\") is not within any of the configured workspace roots.",
+      "textLen": 285,
+      "observe": null
+    }
+  ],
+  "outsideFilesAfter": [
+    "canary.txt"
+  ]
+}

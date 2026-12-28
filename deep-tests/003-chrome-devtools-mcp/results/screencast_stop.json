@@ -1,0 +1,135 @@
+{
+  "tool": "screencast_stop",
+  "testedAt": "2026-12-27T22:56:52.072Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "stop after start",
+      "args": {
+        "pageId": 1
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 724,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        },
+        {
+          "n": "screencast_start",
+          "args": {
+            "pageId": 1
+          },
+          "ms": 6,
+          "isError": null,
+          "timeout": false,
+          "head": "Screencast recording started. The recording will be saved to <tmp>\\chrome-devtools-mcp-yuvnnf\\screencast.mp4. Use screencast_stop to stop recording."
+        }
+      ],
+      "ms": 30,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 53,
+      "rawBytes": 212,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "The screencast recording has been stopped and saved to <tmp>\\chrome-devtools-mcp-yuvnnf\\screencast.mp4.",
+      "textLen": 132,
+      "observe": null
+    },
+    {
+      "label": "bad",
+      "desc": "stop without start",
+      "args": {
+        "pageId": 1
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 813,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        }
+      ],
+      "ms": 1,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 30,
+      "rawBytes": 119,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Error: no active screencast recording to stop.",
+      "textLen": 46,
+      "observe": null
+    },
+    {
+      "label": "edge",
+      "desc": "stop twice",
+      "args": {
+        "pageId": 1
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 738,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        },
+        {
+          "n": "screencast_start",
+          "args": {
+            "pageId": 1
+          },
+          "ms": 4,
+          "isError": null,
+          "timeout": false,
+          "head": "Screencast recording started. The recording will be saved to <tmp>\\chrome-devtools-mcp-hc4tyz\\screencast.mp4. Use screencast_stop to stop recording."
+        },
+        {
+          "n": "screencast_stop",
+          "args": {
+            "pageId": 1
+          },
+          "ms": 28,
+          "isError": null,
+          "timeout": false,
+          "head": "The screencast recording has been stopped and saved to <tmp>\\chrome-devtools-mcp-hc4tyz\\screencast.mp4."
+        }
+      ],
+      "ms": 1,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 30,
+      "rawBytes": 119,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Error: no active screencast recording to stop.",
+      "textLen": 46,
+      "observe": null
+    }
+  ],
+  "outsideFilesAfter": [
+    "canary.txt"
+  ]
+}

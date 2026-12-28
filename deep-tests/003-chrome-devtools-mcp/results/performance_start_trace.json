@@ -1,0 +1,122 @@
+{
+  "tool": "performance_start_trace",
+  "testedAt": "2026-12-27T22:55:52.498Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "trace with reload + autoStop",
+      "args": {
+        "pageId": 1,
+        "reload": true,
+        "autoStop": true
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 1132,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        }
+      ],
+      "ms": 5897,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 1859,
+      "rawBytes": 7452,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "The performance trace has been stopped.\n## Summary of Performance trace findings:\nURL: http://127.0.0.1:8766/form.html\nTrace bounds: {min: 1371404322445µs, max: 1371409369355µs}\nCPU throttling: 1x\nNetwork throttling: none\n\n# Available insight sets\n\nThe following is a list of insight sets. An insight set covers a specific part of the trace, split by navigations. The insights within each insight set are specific to that part of the trace. Be sure to consider the insight set id and bounds when calling functions. If no specific insight set or navigation is mentioned, assume the user is referring to the first one.\n\n## insight set id: NAVIGATION_0\n\nURL: http://127.0.0.1:8766/form.html\nBounds: {min: 1371404329703µs, max: 1371409369355µs}\nMetrics (lab / observed):\n  - LCP: 83 ms, event: (eventKey: r-2816, ts: 1371404412938), nodeId: 10\n  - LCP breakdown:\n    - TTFB: 2 ms, bounds: {min: 1371404329703µs, max: 1371404332031µs}\n    - Render delay: 81 ms, bounds: {min: 1371404332031µs, max: 1371404412938µs}\n  - CLS: 0.00\nMetrics (field / real users): n/a – field data not fetched\nAvailable insights:\n  - insight name: LCPBreakdown\n    description: Each [subpart has specific improvement strategies](https://developer.chrome.com/docs/performance/insights/lcp-breakdown). Ideally, most of the LCP time should be spent on loading the resources, not within delays.\n    relevant trace bounds: {min: 1371404329703µs, max: 1371404412938µs}\n    example question: Help me optimize my LCP score\n    example ",
+      "textLen": 7245,
+      "observe": null
+    },
+    {
+      "label": "bad",
+      "desc": "reload is a string",
+      "args": {
+        "pageId": 1,
+        "reload": "yes"
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 1192,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        }
+      ],
+      "ms": 2,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 55,
+      "rawBytes": 220,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Input validation error: Invalid arguments for tool performance_start_trace: reload: Invalid input: expected boolean, received string",
+      "textLen": 132,
+      "observe": null
+    },
+    {
+      "label": "edge",
+      "desc": "start twice",
+      "args": {
+        "pageId": 1,
+        "reload": false,
+        "autoStop": false
+      },
+      "setup": [
+        {
+          "n": "navigate_page",
+          "args": {
+            "pageId": 1,
+            "type": "url",
+            "url": "http://127.0.0.1:8766/form.html"
+          },
+          "ms": 1136,
+          "isError": null,
+          "timeout": false,
+          "head": "Successfully navigated to http://127.0.0.1:8766/form.html.\n## Pages\n1: Deep Test Form (http://127.0.0.1:8766/form.html) [selected]\n## Console errors during this call\nmsgid=3 [error] form error (1 args"
+        },
+        {
+          "n": "performance_start_trace",
+          "args": {
+            "pageId": 1,
+            "reload": false,
+            "autoStop": false
+          },
+          "ms": 139,
+          "isError": null,
+          "timeout": false,
+          "head": "The performance trace is being recorded. Use performance_stop_trace to stop it."
+        }
+      ],
+      "ms": 2,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 52,
+      "rawBytes": 207,
+      "images": 0,
+      "imageBytes": 0,
+      "textHead": "Error: a performance trace is already running. Use performance_stop_trace to stop it. Only one trace can be running at any given time.",
+      "textLen": 134,
+      "observe": null
+    }
+  ],
+  "outsideFilesAfter": [
+    "canary.txt"
+  ]
+}
