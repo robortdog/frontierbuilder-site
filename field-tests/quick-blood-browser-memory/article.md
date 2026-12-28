@@ -5,13 +5,15 @@ date: 2026-12-28
 type: quick-test
 time_spent: "1 session of runs: 939-page local crawl x3 per engine (+3 tuned), 50 live pages x2 per engine, 50 single-page Blood runs"
 real_cost: "$0. No model calls; everything ran locally. One 39 MB download (official v0.1.12 Windows release)."
-key_pitfall: "The 34x is real on the maker's own tiny-page crawl (49x here). On 50 real websites it shrinks to 2.9x less working set, and committed memory is about the same as Chromium's (~1.14 GB vs ~1.21 GB). With default flags it was also 3.8x slower, not 3.8x faster."
+key_pitfall: "The 34x is real on the maker's own tiny-page crawl (49x here). On 50 real websites it shrinks to 2.9x less working set, and committed memory is about the same as Chromium's (~1.14 GB vs ~1.21 GB). With default CLI flags the crawl was also 3.8x slower; the maker's 3.8x faster comes from their demo crawl scripts, a different setup, and tuned waits made Blood 2x faster."
 sample: "Blood Browser 0.1.12 Windows CLI vs Playwright's chrome-headless-shell 159.0.8154.6, one Windows 11 PC (i9-14900HX, 32 GB), Windows Job Object measurement."
 harness: "scripts and per-run CSVs in data/ next to this page"
 status: draft
 ---
 
 # Blood Browser: 34x Less Memory Than Chromium? 49x on Tiny Pages, About 3x on Real Websites
+
+**Correction (2026-12-28):** after a [reply from the maintainer in issue 618](https://github.com/context-dot-dev/blood-browser/issues/618), two points changed. (1) The maker's published 3.8x faster comes from the upstream demo crawl scripts, not from default CLI invocations; our default-flags timing measures default CLI behaviour, a different question, and our tuned number is unchanged. (2) Our note that `localhost` cost Blood about 1 s per page "from a DNS lookup" was wrong about the cause; a rerun shows the delay only when the local server listens on IPv4 only (see Limits).
 
 ## The claim
 Blood Browser (Context.dev, MIT) launched on Product Hunt on 2026-12-27 and finished #3 of the day. It is a headless browser written from scratch and shipped as one file. The README's first benchmark row says: **"Memory to crawl 933 pages: 29 MB vs 1,011 MB, 34x less"**. The other rows: **3.8x faster** (3.8 s vs 14.5 s), **16x less CPU**, and **10x smaller on disk** (26 MB vs 273 MB). The comparison is `chrome-headless-shell` 151 on Linux.
@@ -52,7 +54,7 @@ The maker's own fine print is honest. These are runs of v0.1.1 on Linux. The 933
 
 **Memory:** the claim holds, and comes out larger on Windows. Crawling 939 pages, Blood never went above 31 MB of working set. Headless Chromium reached about 1 GB, almost exactly the maker's 1,011 MB.
 
-**Speed:** with default flags it reverses. Blood's CLI waits for pages to "settle". Its own `--timings` output shows about **200 ms of "settle DOM tail" per page** after the content is already there, so 939 pages took 3.7 minutes. Blood used 7x less CPU but sat idle most of that time. With `--wait-until load --wait-for "#nav a"` (the same stop rule our Chromium driver used), the crawl took 29 s, 2x faster than Chromium. The maker's 3.8x comes from their CDP crawler, which is not available in the Windows build. The `--wait-until load` flag alone returned 0 links, because the page fills its links after the load event.
+**Speed:** with default flags it reverses. Blood's CLI waits for pages to "settle". Its own `--timings` output shows about **200 ms of "settle DOM tail" per page** after the content is already there, so 939 pages took 3.7 minutes. Blood used 7x less CPU but sat idle most of that time. With `--wait-until load --wait-for "#nav a"` (the same stop rule our Chromium driver used), the crawl took 29 s, 2x faster than Chromium. The maker's published 3.8x comes from the upstream demo crawl scripts ([BENCHMARKS.md](https://github.com/context-dot-dev/blood-browser/blob/a6a295633160fbe0a0c5866aac86b1dde4416829/docs/BENCHMARKS.md#L16-L31)), not from a series of default CLI invocations. Our default-flags number measures default CLI behaviour, which is a different question; the tuned 29 s is the closer comparison. The demo scripts drive Blood over CDP, which the Windows build does not offer. The `--wait-until load` flag alone returned 0 links, because the page fills its links after the load event. The maker has since added a README note on waiting for a selector ([PR 622](https://github.com/context-dot-dev/blood-browser/pull/622)).
 
 ## Real web: 50 live pages
 | | Blood 0.1.12 | Headless Chromium 159 | Factor |
@@ -80,7 +82,7 @@ On the maker's own workload the "34x less memory" holds, and is 49x on this Wind
 - Our harness is not the maker's: their Go CDP crawler, Linux cgroups and PSS against our Job Object and working-set sampling. Peaks come from 20 ms samples and can miss short spikes. The committed-memory peak is an exact OS counter.
 - The Chromium driver waits differently from Blood's defaults, which is why we report both Blood settings. In the real-web test Chromium used a fixed 1 s wait after load, so its text may miss late content.
 - Text similarity is a word-set comparison, not a check of rendering or layout quality.
-- **A workaround we found:** on Windows, `localhost` URLs cost Blood about 1 s each (a DNS lookup), so we used `127.0.0.1`.
+- **`localhost` on Windows (rerun, corrected):** on this PC `localhost` resolves to `::1` first. With the local server listening on IPv4 only, a Blood fetch of `localhost` took a median 829 ms against 40 ms for `127.0.0.1` (10 fetches each, identical flags). With the server listening on both IPv4 and IPv6 there was no gap (39 vs 40 ms). chrome-headless-shell showed no gap either way. So it is not a DNS-lookup cost, as we first wrote; it appears when nothing listens on `::1`. We used `127.0.0.1` for the crawl. Data: [`localhost-rerun.md`](https://github.com/robortdog/frontierbuilder-site/tree/main/field-tests/quick-blood-browser-memory/data/localhost-rerun.md).
 - Security: the maker documents Blood as pre-alpha, with TLS not security-audited. We only opened public pages and passed no secrets.
 
-Scripts and per-run data: [`field-tests/quick-blood-browser-memory/data/`](https://github.com/robortdog/frontierbuilder-site/tree/main/field-tests/quick-blood-browser-memory/data) (`bench.py`, `chrome-crawl.cjs`, `chrome-text.cjs`, `check-links.py`, `real-compare.py`, `crawl.csv`, `real.csv`, `blood-real-perpage.jsonl`).
+Scripts and per-run data: [`field-tests/quick-blood-browser-memory/data/`](https://github.com/robortdog/frontierbuilder-site/tree/main/field-tests/quick-blood-browser-memory/data) (`bench.py`, `chrome-crawl.cjs`, `chrome-text.cjs`, `check-links.py`, `real-compare.py`, `crawl.csv`, `real.csv`, `blood-real-perpage.jsonl`, `localhost-rerun.py`, `localhost-rerun.jsonl`, `localhost-rerun.md`).
