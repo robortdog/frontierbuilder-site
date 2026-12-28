@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>WebRobot AI Lab: MCP server scan facts · Frontier Builder</title>
-  <meta name="description" content="Scan facts for the MCP server WebRobot AI Lab (https://mcp-pro.webrobot.eu/mcp): last scanned 2026-12-27, auth seen none, 160 tools, 66 write/delete-type. From Frontier Builder&#39;s read-only scanner.">
+  <meta name="description" content="Scan facts for the MCP server WebRobot AI Lab (https://mcp-pro.webrobot.eu/mcp): last scanned 2026-12-28, auth seen unknown, 160 tools, 66 write/delete-type. From Frontier Builder&#39;s read-only scanner.">
   <meta name="theme-color" content="#07090E">
   <link rel="canonical" href="https://frontierbuilder.ai/mcp/servers/eu-webrobot-webrobot/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
   <meta property="og:site_name" content="Frontier Builder">
   <meta property="og:type" content="website">
   <meta property="og:title" content="WebRobot AI Lab: MCP server scan facts · Frontier Builder">
-  <meta property="og:description" content="Scan facts for the MCP server WebRobot AI Lab (https://mcp-pro.webrobot.eu/mcp): last scanned 2026-12-27, auth seen none, 160 tools, 66 write/delete-type. From Frontier Builder&#39;s read-only scanner.">
+  <meta property="og:description" content="Scan facts for the MCP server WebRobot AI Lab (https://mcp-pro.webrobot.eu/mcp): last scanned 2026-12-28, auth seen unknown, 160 tools, 66 write/delete-type. From Frontier Builder&#39;s read-only scanner.">
   <meta property="og:url" content="https://frontierbuilder.ai/mcp/servers/eu-webrobot-webrobot/">
   <link rel="stylesheet" href="/styles.css?v=d4f4678c">
   <link rel="stylesheet" href="/tools/mcp-drift/drift.css?v=1">
@@ -53,18 +53,18 @@
           <tr><th scope="row">Registry name</th><td><code>eu.webrobot/webrobot</code></td></tr>
           <tr><th scope="row">URL</th><td><code>https://mcp-pro.webrobot.eu/mcp</code> (streamable-http)</td></tr>
           <tr><th scope="row">Tracking</th><td>Re-scanned daily since 2026-12-19</td></tr>
-          <tr><th scope="row">Last scanned</th><td>2026-12-27, result: tools/list answered</td></tr>
+          <tr><th scope="row">Last scanned</th><td>2026-12-28, result: credentials required (<code>initialize: HTTP 401 + WWW-Authenticate</code>)</td></tr>
           <tr><th scope="row">Last successful tools/list</th><td>2026-12-27</td></tr>
-          <tr><th scope="row">Auth seen</th><td>none — tools/list answered without credentials on 2026-12-27</td></tr>
+          <tr><th scope="row">Auth seen</th><td>unknown — credentials required on 2026-12-28 (initialize: HTTP 401 + WWW-Authenticate); the scanner does not record whether it is an API key or OAuth; it answered without credentials on 2026-12-27</td></tr>
           <tr><th scope="row">Server version (serverInfo)</th><td><code>2.14.7</code></td></tr>
-          <tr><th scope="row">Tools</th><td>160</td></tr>
+          <tr><th scope="row">Tools</th><td>160 as of 2026-12-27</td></tr>
           <tr><th scope="row">Write/delete-type tools</th><td>66: <code>addJobToProject</code>, <code>agentProfileCreate</code>, <code>agentProfileDraftDelete</code>, <code>agentProfileUpdate</code>, <code>agentRun</code>, <code>agentSchedule</code>, <code>agentSchedulePause</code>, <code>applyVariables_1</code>, <code>approveSocialPost</code>, <code>byocSetRunPreferences</code>, <code>cancel</code>, <code>cancelExecution_2</code>, <code>cancelSocialPost</code>, <code>cmfAwaitResolution_1</code>, <code>cmfClose_1</code>, <code>cmfOpen_1</code>, <code>cmfResume_1</code>, <code>cmfStep_1</code>, <code>copyAgent</code>, <code>createAnalyticsReport</code>, <code>createProject</code>, <code>createSocialPost</code>, <code>createTrigger</code>, <code>delete_7</code>, <code>deleteAgenticSchedule</code>, <code>deleteAnalyticsReport</code>, <code>deleteDataset</code>, <code>deleteProfile</code>, <code>deleteSocialPost</code>, <code>deleteTrigger</code>, <code>executeJob</code>, <code>executeQuery</code>, <code>fineTuningCancel</code>, <code>generatePythonTransform_1</code>, <code>hostingPublishSystem</code>, <code>inferVariables_1</code>, <code>manifestApply</code>, <code>pauseAgenticSchedule</code>, <code>pipelineDraftDelete</code>, <code>publishSocialPostNow</code>, +26 more</td></tr>
           <tr><th scope="row">of which destructive/delete-type</th><td>14: <code>agentProfileDraftDelete</code>, <code>cancel</code>, <code>cancelExecution_2</code>, <code>cancelSocialPost</code>, <code>cmfClose_1</code>, <code>delete_7</code>, <code>deleteAgenticSchedule</code>, <code>deleteAnalyticsReport</code>, <code>deleteDataset</code>, <code>deleteProfile</code>, <code>deleteSocialPost</code>, <code>deleteTrigger</code>, <code>fineTuningCancel</code>, <code>pipelineDraftDelete</code></td></tr>
           <tr><th scope="row">Suspicious-text rule hits</th><td>none</td></tr>
           <tr><th scope="row">Recent changes (scans about 7 days apart)</th><td>2026-12-19 → 2026-12-27: 8 tool(s) added: <code>agentSchedulePause</code>, <code>agentSchedules</code>, <code>delete_7</code>, <code>get_8</code>, <code>listAgenticSchedules</code>, <code>list_18</code>, <code>pauseAgenticSchedule</code>, <code>resumeAgenticSchedule</code>; 3 tool(s) removed: <code>delete_6</code>, <code>get_7</code>, <code>list_17</code>; server version unchanged (<code>2.14.7</code>)</td></tr>
         </tbody>
       </table></div>
-    <p class="md-cap">Scan date: 2026-12-27. Method: <a href="/mcp/servers/#method">https://frontierbuilder.ai/mcp/servers/#method</a><br>Source: Frontier Builder — <a href="/">https://frontierbuilder.ai</a></p>
+    <p class="md-cap">Scan date: 2026-12-28. Method: <a href="/mcp/servers/#method">https://frontierbuilder.ai/mcp/servers/#method</a><br>Source: Frontier Builder — <a href="/">https://frontierbuilder.ai</a></p>
     </section>
 
     <div class="prose md-notes">
