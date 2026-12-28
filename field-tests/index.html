@@ -56,6 +56,18 @@
       </div>
       <div class="grid">
         <article class="card">
+          <a class="card-cover" href="/field-tests/010-lookup-cost/" tabindex="-1" aria-hidden="true"><img src="/field-tests/010-lookup-cost/images/cover.png" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
+          <p class="label">Field Test #010 · <time datetime="2026-12-28">2026-12-28</time></p>
+          <h3><a href="/field-tests/010-lookup-cost/">Names-Only MCP Tool Lists: What the Lookups Cost Afterwards</a></h3>
+          <p>20 tasks on the median 10-server MCP stack from Field Test #004 (138 tools), run once each way in headless Claude Code (claude-sonnet-5-5): names-only + lookup used 10,743 input tokens per task vs 113,648 for the full list (median; p90 16,134 vs 170,799), at +1 round trip on every task and 1.75 lookups per task, with 0 wrong picks either way. Cache-adjusted (read 0.05x, 1h write 2x) the median is 3,732 vs 7,291, and on a 5-tool task names-only cost more (9,956 vs 8,763).</p>
+          <ul class="tags">
+            <li>Time spent: <b>~1 evening: re-fetch 10 servers, local stub, 40 measured runs (about 5 s each) plus 4 dry runs</b></li>
+            <li>Real cost: <b>$0 out of pocket (Claude Pro quota); Claude Code reports $0.89 at API list prices for the 44 runs</b></li>
+            <li class="warn">Key pitfall: <b>Price it cache-adjusted, not only in raw tokens: the 10x token gap is about 2x in cost with a warm cache, and names-only already lost on a 5-tool task.</b></li>
+          </ul>
+          <a class="more" href="/field-tests/010-lookup-cost/">Read →</a>
+        </article>
+        <article class="card">
           <a class="card-cover" href="/field-tests/quick-blood-browser-memory/" tabindex="-1" aria-hidden="true"><img src="/field-tests/quick-blood-browser-memory/images/cover.png" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
           <p class="label">Quick test · <time datetime="2026-12-28">2026-12-28</time></p>
           <h3><a href="/field-tests/quick-blood-browser-memory/">Blood Browser: 34x Less Memory Than Chromium? 49x on Tiny Pages, About 3x on Real Websites</a></h3>
