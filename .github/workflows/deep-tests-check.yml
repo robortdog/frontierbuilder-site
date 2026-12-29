@@ -1,13 +1,14 @@
-# Checks that the Deep Tests lists (deep-tests/index.html and the homepage "Deep Tests" section)
-# were regenerated from data/deep-tests/*.json (node scripts/build-deep-tests.mjs). No secrets needed.
+# Checks that the Deep Tests lists (deep-tests/index.html and the homepage "Deep Tests" section) and the
+# article "Version" tags were regenerated from data/deep-tests/*.json and data/deep-test-versions.json
+# (node scripts/build-deep-tests.mjs), and runs the version-check unit tests. No secrets needed.
 name: Deep tests check
 
 on:
   pull_request:
-    paths: ['data/deep-tests/**', 'deep-tests/**', 'scripts/build-deep-tests.mjs', 'index.html']
+    paths: ['data/deep-tests/**', 'data/deep-test-versions.json', 'deep-tests/**', 'scripts/build-deep-tests.mjs', 'scripts/check-deep-test-versions*.mjs', '.github/workflows/deep-test*.yml', 'index.html']
   push:
     branches: [main]
-    paths: ['data/deep-tests/**', 'deep-tests/**', 'scripts/build-deep-tests.mjs', 'index.html']
+    paths: ['data/deep-tests/**', 'data/deep-test-versions.json', 'deep-tests/**', 'scripts/build-deep-tests.mjs', 'scripts/check-deep-test-versions*.mjs', '.github/workflows/deep-test*.yml', 'index.html']
 
 permissions:
   contents: read
@@ -20,4 +21,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: node --test scripts/check-deep-test-versions.test.mjs
       - run: node scripts/build-deep-tests.mjs --check
