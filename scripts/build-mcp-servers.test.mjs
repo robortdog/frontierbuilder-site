@@ -69,6 +69,20 @@ test("sitemap: indexable servers only, idempotent", () => {
   assert.equal(once.split(SITEMAP_START).length, 2);
 });
 
+test("sitemap: CRLF input and duplicated blocks collapse to one block, each URL once", () => {
+  const base = '<?xml version="1.0"?>\n<urlset>\n  <url><loc>https://frontierbuilder.ai/</loc><lastmod>2026-01-01</lastmod></url>\n</urlset>\n';
+  const once = updateSitemap(base, IDX);
+  const crlf = once.replace(/\n/g, "\r\n");
+  assert.equal(updateSitemap(crlf, IDX), once);
+  // Two generated blocks (the old CRLF bug), a stray copy of a block URL and a repeated page.
+  const block = once.slice(once.indexOf(SITEMAP_START), once.indexOf("</urlset>"));
+  const messy = once.replace("</urlset>", `${block}  <url><loc>https://frontierbuilder.ai/mcp/servers/com-x-x/</loc></url>\n  <url><loc>https://frontierbuilder.ai/</loc><lastmod>2026-01-01</lastmod></url>\n</urlset>`).replace(/\n/g, "\r\n");
+  const fixed = updateSitemap(messy, IDX);
+  assert.equal(fixed, once);
+  const locs = [...fixed.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.equal(new Set(locs).size, locs.length);
+});
+
 test("validate rejects bad slugs and duplicates", () => {
   assert.throws(() => validate({ latestScan: "x", servers: [srv({ slug: "../x" })] }));
   assert.throws(() => validate({ latestScan: "x", servers: [srv(), srv()] }));
