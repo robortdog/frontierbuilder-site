@@ -8,7 +8,7 @@ Pure static HTML + CSS + vanilla JS. No build step, no dependencies. The repo ro
 ```
 index.html          page markup (English only)
 styles.css          styles
-app.js              UI strings, waitlist form, radar loader; CONFIG constant at the top
+app.js              UI strings, waitlist link, radar loader; CONFIG constant at the top
 data/radar.json     Pain-Point Radar data
 llms.txt            machine-readable site summary for LLMs
 favicon.svg
@@ -34,7 +34,7 @@ Open http://localhost:8000.
 Edit the `CONFIG` object at the top of `app.js`:
 
 - `SUBMIT_URL`: replace `YOUR_GITHUB_USERNAME` with your GitHub username. Also update the same link in `llms.txt`.
-- Waitlist: currently opens `mailto:hi@frontierbuilder.ai`. A commented hook in `app.js` (search for `HOOK:`) shows how to switch to Formspree or a Cloudflare Worker.
+- Waitlist: "Join Pro Waitlist" is a plain link to the Tally form https://tally.so/r/BEZG55 (new tab, `rel="noopener"`, no embed script). The URL is in `index.html` and `CONFIG.WAITLIST_URL` in `app.js`.
 
 ## Add a radar entry
 

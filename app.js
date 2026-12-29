@@ -8,7 +8,7 @@
   var CONFIG = {
     SUBMIT_URL: 'https://github.com/robortdog/frontierbuilder-site/issues/new?template=submit-tool.yml',
     EMAIL: 'hi@frontierbuilder.ai',
-    WAITLIST_SUBJECT: 'Frontier Builder Pro Waitlist',
+    WAITLIST_URL: 'https://tally.so/r/BEZG55',
     RADAR_URL: '/data/radar.json',
     SERVERS_URL: '/mcp/servers/'
   };
@@ -20,11 +20,6 @@
     en: {
       'hero.submit': 'Submit Tool / Pain Point',
       'hero.waitlist': 'Join Pro Waitlist',
-      'waitlist.label': 'Email',
-      'waitlist.submit': 'Notify me',
-      'waitlist.hint': 'Opens your mail app. No spam, unsubscribe anytime.',
-      'waitlist.invalid': 'Please enter a valid email address.',
-      'waitlist.opened': 'Your mail app should open now. Just hit send.',
       'common.example': 'Example',
       'common.painPoint': 'Pain point',
       'common.demo': 'Live Demo',
@@ -157,56 +152,13 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Hero: submit link + waitlist form
+  // Hero: submit link + waitlist link (Tally form, opens in a new tab)
   // ---------------------------------------------------------------------------
   function initHero() {
     var submit = document.getElementById('submit-link');
-    if (!submit) return;
-    submit.setAttribute('href', CONFIG.SUBMIT_URL);
-
-    var toggle = document.getElementById('waitlist-toggle');
-    var form = document.getElementById('waitlist-form');
-    var input = document.getElementById('waitlist-email');
-    var msg = document.getElementById('waitlist-msg');
-
-    toggle.addEventListener('click', function () {
-      var open = form.hidden;
-      form.hidden = !open;
-      toggle.setAttribute('aria-expanded', String(open));
-      if (open) input.focus();
-    });
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var email = input.value.trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        input.setAttribute('aria-invalid', 'true');
-        msg.removeAttribute('data-i18n');
-        msg.textContent = t('waitlist.invalid');
-        return;
-      }
-      input.removeAttribute('aria-invalid');
-
-      // -----------------------------------------------------------------------
-      // HOOK: replace the mailto fallback below with a real backend later.
-      //
-      // Formspree:
-      //   fetch('https://formspree.io/f/YOUR_FORM_ID', {
-      //     method: 'POST',
-      //     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      //     body: JSON.stringify({ email: email })
-      //   }).then(function (r) { /* show success / error */ });
-      //
-      // Cloudflare Worker (e.g. functions/api/waitlist.js or a separate Worker):
-      //   fetch('/api/waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      //     body: JSON.stringify({ email: email }) });
-      // -----------------------------------------------------------------------
-      var subject = encodeURIComponent(CONFIG.WAITLIST_SUBJECT);
-      var body = encodeURIComponent('Please add me to the Pro waitlist: ' + email);
-      window.location.href = 'mailto:' + CONFIG.EMAIL + '?subject=' + subject + '&body=' + body;
-      msg.removeAttribute('data-i18n');
-      msg.textContent = t('waitlist.opened');
-    });
+    if (submit) submit.setAttribute('href', CONFIG.SUBMIT_URL);
+    var waitlist = document.getElementById('waitlist-link');
+    if (waitlist) waitlist.setAttribute('href', CONFIG.WAITLIST_URL);
   }
 
   // ---------------------------------------------------------------------------
