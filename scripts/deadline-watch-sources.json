@@ -1,0 +1,11 @@
+{
+  "description": "Vendor deprecation and retirement pages the daily deadline watcher (scripts/watch-deadlines.mjs) fetches on top of every source_url in data/deadlines.json. The watcher only reports changes in an issue; it never edits data/deadlines.json.",
+  "sources": [
+    { "name": "OpenAI API deprecations", "url": "https://developers.openai.com/api/docs/deprecations" },
+    { "name": "Anthropic model deprecations", "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations" },
+    { "name": "Google Gemini API deprecations", "url": "https://ai.google.dev/gemini-api/docs/deprecations" },
+    { "name": "Stripe API changelog", "url": "https://docs.stripe.com/changelog" },
+    { "name": "GitHub changelog: retired / closing down", "url": "https://github.blog/changelog/?label=closing-down" },
+    { "name": "MCP specification changelog (draft)", "url": "https://modelcontextprotocol.io/specification/draft/changelog" }
+  ]
+}

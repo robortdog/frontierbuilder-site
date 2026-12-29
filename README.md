@@ -116,6 +116,10 @@ node scripts/build-deadlines.mjs --check  # what CI runs (.github/workflows/dead
 
 Rules: only dated, officially announced changes to AI agent tools, MCP servers, model APIs and agent platforms (shutdowns, deprecations, auth/key changes, pricing changes, API/endpoint and model retirements). Each entry needs the vendor's own page as `source_url` (docs, changelog or official blog, recorded in `evidence`), the date exactly as the vendor states it, and `checked_on`. No rumors, third-party-only claims or inferred dates; a month without a day (e.g. "February 2027") does not qualify. Keep entries sorted by date, then vendor, then tool. Past entries stay in the file (the page dims them); prune them when they are a month old. `deadlines/deadlines.js` recounts "in N days" and the 30-day highlight in the visitor's browser.
 
+### Daily deadline watcher
+
+`.github/workflows/deadline-watch.yml` runs `scripts/watch-deadlines.mjs` every day at 05:41 UTC. It fetches every `source_url` in `data/deadlines.json` plus the vendor pages in `scripts/deadline-watch-sources.json` (OpenAI, Anthropic and Gemini deprecations, Stripe API changelog, GitHub changelog "Retired" posts, MCP spec draft changelog) and compares each page with the last run: sha256 of the visible text and the full dates it mentions. It opens an issue labelled `deadline-watch` when an entry's date disappears from its source page, a page mentions a future date it did not mention before, or a page that worked starts failing; the issue lists each source link. It never edits `data/deadlines.json`: check the vendor page and update the entry by hand in a PR. State lives in the Actions cache (a missing cache only means a silent new baseline). Run it locally with `node scripts/watch-deadlines.mjs --state=.deadline-watch`; tests: `node --test scripts/watch-deadlines.test.mjs`. To watch another page, add it to `scripts/deadline-watch-sources.json`.
+
 ## Tool: 2026 Agent Driver's License (unlisted)
 
 Owner decision 2026-12-27: not linked from the nav, homepage or /tools/; the page stays online by direct link and in the sitemap.
