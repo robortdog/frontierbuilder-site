@@ -35,17 +35,42 @@ header,
   gap: 16px;
 }
 header {
-  height: 78px;
+  min-height: 108px;
   justify-content: space-between;
   border-bottom: 1px solid var(--line);
 }
 .brand {
-  font-size: 21px;
-  font-weight: 700;
-  gap: 10px;
-  letter-spacing: -0.7px;
+  color: #101010;
+  gap: 23px;
+  font: 34px/1.15 "Times New Roman", Times, serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
-header svg,
+.brand img {
+  filter: brightness(0) invert(6.27%);
+}
+.brand:hover {
+  color: #101010;
+  text-decoration: none;
+}
+.brand-tagline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 9px;
+  font: 12px/1.4 "Segoe UI", Arial, sans-serif;
+  letter-spacing: 0.35px;
+  text-transform: none;
+}
+.brand-tagline::before,
+.brand-tagline::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.55;
+}
 .brief svg {
   flex: none;
   width: 28px;
@@ -214,16 +239,12 @@ time {
   --line: #bdc6bf;
   --r: 3px;
 }
-.brand,
 h1,
 h2 {
   font-family: Georgia, serif;
   font-weight: normal;
 }
-.brand {
-  font-weight: bold;
-  font-size: 24px;
-}
+
 header {
   border-bottom: 2px solid;
 }
@@ -275,6 +296,10 @@ h2 {
   background: var(--ink);
 }
 @media (max-width: 1150px) {
+  header { min-height: 78px; flex-wrap: wrap; padding: 12px 0; }
+  .brand { font-size: clamp(20px, 6vw, 24px); gap: 10px; }
+  .brand img { width: 42px; height: 42px; }
+  .brand-tagline { display: none; }
   .intro {
     grid-template-columns: 1.3fr 1fr;
   }

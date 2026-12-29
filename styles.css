@@ -38,6 +38,21 @@ h1, h2, h3 { line-height: 1.2; margin: 0; letter-spacing: -.01em; }
 .topbar { position: sticky; top: 0; z-index: 10; background: rgba(7, 9, 14, .82); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .topbar-inner { display: flex; align-items: center; gap: 24px; min-height: 60px; }
 .logo { display: flex; flex-shrink: 0; align-items: center; gap: 10px; color: var(--text); font-weight: 700; }
+/* Compact masthead on existing generated pages. */
+.topbar-inner .logo {
+  font: 19px/1.2 "Times New Roman", Times, serif;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+}
+.topbar-inner .logo > svg { display: none; }
+.topbar-inner .logo::before {
+  content: "";
+  width: 30px;
+  height: 30px;
+  background: currentColor;
+  mask: url("/favicon.svg?v=t1") center / contain no-repeat;
+}
+.topbar-inner { flex-wrap: wrap; }
 .logo:hover { text-decoration: none; }
 /* The nav may wrap instead of overflowing (narrow windows, large zoom or wider fallback fonts). */
 .nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 20px; min-width: 0; margin-left: auto; }
