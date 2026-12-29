@@ -1,0 +1,13 @@
+{
+  "checkedAt": "2026-12-29 ~21:15 SGT",
+  "radar": "No Context7 record: check_tool 'Context7' -> found:false; search_radar 'context7' -> 0 of 68 tracked; no match in site data/ on origin/main or any origin/*radar* branch.",
+  "mcp_server_scan": "check_mcp_server 'https://mcp.context7.com/mcp' and 'io.github.upstash/context7' -> found:false (6,986 servers tracked). The hosted endpoint is not in our remote sample; this test covers the local stdio package.",
+  "pitfalls_to_recheck": [],
+  "documented_behaviour_from_README": [
+    "Disclaimer 1: Context7 projects are community-contributed; Context7 cannot guarantee the accuracy, completeness, or security of all library documentation.",
+    "Disclaimer 2: the API backend, parsing engine and crawling engine are private and not part of the repository.",
+    "API key optional; without one, a monthly anonymous allowance applies and supported clients may offer browser sign-in when it runs out.",
+    "--experimental lists every experimental tool (stdio only)."
+  ],
+  "upstream_SECURITY_md": "Saved raw/upstream-SECURITY.md. Its Supported Versions table lists only 1.0.x while the npm package is 4.9.20 (table looks out of date)."
+}
