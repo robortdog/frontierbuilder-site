@@ -1,5 +1,43 @@
 [
   {
+    "id": "2026-12-30-perplexity-guardian-low-recall-at-1pct-fpr",
+    "date": "2026-12-30",
+    "tier": "confirmed",
+    "name": "Perplexity Guardian 1 Decider",
+    "url": "https://docs.perplexity.ai/docs/decisions/guardian",
+    "source": "Perplexity blog, \"Perplexity Guardian 1 Decider for cybersecurity\" (2026-12-16), vendor benchmarks; Decisions docs",
+    "source_url": "https://www.perplexity.ai/hub/blog/perplexity-guardian-1-decider-for-cybersecurity",
+    "evidence": "research",
+    "category": "agent-security",
+    "pricing": "$0.02 per 1M input tokens, output tokens free (Perplexity Decisions API)",
+    "pain_points": [
+      "Perplexity reports that at a false-positive rate of at most 1% it catches 806 of 2,342 SecDetect violations (34.4%); at 5% FPR it catches 75.1%",
+      "On long coding-agent sessions it averages 0.6799 AUPRC across 8k-64k tokens, falling to 0.5943 at 64k; Perplexity says every model degrades as context grows",
+      "It cannot answer locate questions, so it does not return the matching text span; a request with a locate question returns 400 and no question in it is answered"
+    ],
+    "workaround": "Pick your threshold on your own labeled logs, run frequent short checks instead of scoring a whole session after the fact (Perplexity's advice), pin guardian-1-decider rather than the moving alias, and use pplx-decider-v1.3 when you need the span.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-30-nvidia-noca-narrow-guarantees",
+    "date": "2026-12-30",
+    "tier": "confirmed",
+    "name": "NVIDIA Open Computer Agent (NOCA)",
+    "url": "https://github.com/NVIDIA/NOCA",
+    "source": "NOCA paper (arXiv 2612.29645), Section 11 \"Limitations and Discussion\"",
+    "source_url": "https://arxiv.org/html/2612.29645v1",
+    "evidence": "research",
+    "category": "agent-security",
+    "pricing": "Free, open source (Apache 2.0); model costs are yours",
+    "pain_points": [
+      "The authors say prompt-injection robustness is bounded, not measured: they do not measure how often the agent is misled, and router input checks inspect only user input, not content the agent reads from the target",
+      "Approvals are oversight, not a security boundary: a compromised sandbox holds the controller credential for its linked target and can act with the target account's permissions without them",
+      "The completion check verifies that cited evidence is eligible, not relevant, so an assessor can cite an irrelevant observation and pass"
+    ],
+    "workaround": "Run it only against a disposable target (for example a Multipass VM) under a least-privilege account, since the paper says the target account's permissions are what bound the agent; treat approvals as review, not protection, and spot-check the evidence cited for completed tasks.",
+    "status": "tracked"
+  },
+  {
     "id": "2026-12-30-claude-mobile-device-check",
     "date": "2026-12-30",
     "tier": "confirmed",
@@ -993,6 +1031,19 @@
     ],
     "workaround": "Do not auto-approve tools on readOnlyHint alone; pin server versions and review tool-text diffs on every upgrade.",
     "status": "tracked"
+  },
+  {
+    "id": "2026-12-30-invofox-field-provenance",
+    "date": "2026-12-30",
+    "tier": "watch",
+    "name": "Invofox (Field Provenance)",
+    "url": "https://www.invofox.com/en/",
+    "source": "Invofox site and blog (2026-12-29); Product Hunt #9 (2026-12-29)",
+    "source_url": "https://www.invofox.com/en/blog/splitter-classifier-field-provenance-self-serve/",
+    "category": "document-ai",
+    "pricing": "Free (500 pages); Starter from $500/mo billed annually (up to 5,000 pages/mo); Scale and Enterprise custom",
+    "claim": "One API to extract structured data from any document, with every extracted value linked back to the page, line and words it was read from.",
+    "status": "new"
   },
   {
     "id": "2026-12-27-loglane",
