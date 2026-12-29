@@ -61,6 +61,7 @@
           <p>chrome-devtools-mcp 1.17.0, all 38 tools, 114 cases: 64 ok, 50 clean errors, 0 timeouts. 8 of 8 attempts to write or read outside the temp folder were refused. Page text reaches the agent unlabelled, as documented.</p>
           <ul class="tags">
             <li>Target: <b>chrome-devtools-mcp 1.17.0 (npm), stdio, headless Chrome for Testing 160, fresh empty profile</b></li>
+            <li>Version: <b>tested 1.17.0, still the latest on npm (checked daily)</b></li>
             <li>Data: <b><a href="/data/deep-tests/003-chrome-devtools-mcp.json">JSON summary</a></b></li>
             <li class="warn">Key pitfall: <b>Usage statistics and CrUX URL lookups are on by default (documented; --no-usage-statistics, --no-performance-crux).</b></li>
           </ul>
@@ -72,6 +73,7 @@
           <p>@modelcontextprotocol/server-filesystem 2.6.0, all 18 tools, 54 cases: 18/18 normal calls work, 16/18 bad inputs fail cleanly and 12 of 12 ways out of the sandbox were refused. Client Roots replace the command-line folders unless --confine-roots is set; head/tail has no size cap; file contents and names reach the agent unlabelled.</p>
           <ul class="tags">
             <li>Target: <b>@modelcontextprotocol/server-filesystem 2.6.0, Node 24, Windows 11</b></li>
+            <li>Version: <b>tested 2.6.0, still the latest on npm (checked daily)</b></li>
             <li>Data: <b><a href="/data/deep-tests/002-filesystem-mcp.json">JSON summary</a></b></li>
             <li class="warn">Key pitfall: <b>a client's Roots replace the command-line folders unless --confine-roots is set</b></li>
           </ul>
@@ -83,6 +85,7 @@
           <p>@playwright/mcp 0.0.88, all 25 tools, 75 cases: 25/25 normal calls work and 23/25 bad inputs fail cleanly. Hidden page text reaches the agent unlabelled; the documented RCE-equivalent browser_run_code_unsafe is on by default and not covered by the file restrictions; issue #1928 still reproduces.</p>
           <ul class="tags">
             <li>Target: <b>@playwright/mcp 0.0.88, Chromium, headless, Windows 11</b></li>
+            <li>Version: <b>tested 0.0.88, still the latest on npm (checked daily)</b></li>
             <li>Data: <b><a href="/data/deep-tests/001-playwright-mcp.json">JSON summary</a></b></li>
             <li class="warn">Key pitfall: <b>browser_run_code_unsafe is on by default and not covered by the file restrictions</b></li>
           </ul>

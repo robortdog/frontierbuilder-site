@@ -1,0 +1,84 @@
+# Daily deep-test version check. For each data/deep-tests/*.json, compare the tested package version with
+# the latest release on npm / PyPI (registry metadata only, nothing installed) and write
+# data/deep-test-versions.json: per-test latest_version / newer_since / retest_pending, plus retest_queue,
+# which the nightly deep-test run reads before starting a new server. Then rebuild the "Version" tags on
+# /deep-tests/ and each article page (scripts/build-deep-tests.mjs) and the sitemap lastmod of changed pages.
+# Commits to main only when something changed (a day with no new release makes no commit); Cloudflare Pages
+# deploys on that push. A deep test that falls behind today also gets one GitHub issue ("re-test pending").
+# The MCP server (robortdog/frontierbuilder-mcp) reads data/deep-test-versions.json live for check_tool /
+# check_mcp_server.
+name: Deep test versions
+
+on:
+  schedule:
+    - cron: '17 9 * * *'   # 09:17 UTC = 17:17 SGT, before the evening deep-test run
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: deep-test-versions
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Look up the latest versions
+        run: node scripts/check-deep-test-versions.mjs --today="$(date -u +%F)"
+
+      - name: Rebuild the Version tags
+        run: |
+          node scripts/build-deep-tests.mjs
+          node scripts/update-sitemap-lastmod.mjs "$(date -u +%F)" $(git diff --name-only -- 'deep-tests/*.html' 'deep-tests/**/index.html')
+
+      - name: Check the output
+        run: |
+          node --test scripts/check-deep-test-versions.test.mjs
+          node scripts/build-deep-tests.mjs --check
+
+      - name: Commit and push if changed
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No changes; nothing to commit."
+            exit 0
+          fi
+          git status --short
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "data: deep-test versions $(date -u +%F)"
+          git pull --rebase -q origin main
+          git push origin HEAD:main
+
+      - name: Open an issue for each deep test that fell behind today
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          today="$(date -u +%F)"
+          node -e '
+            const f = require("./data/deep-test-versions.json");
+            for (const q of f.retest_queue) if (q.newer_since === process.argv[1]) console.log([q.id, q.package, q.tested_version, q.latest_version, q.registry, q.url].join("\t"));
+          ' "$today" | while IFS=$'\t' read -r id pkg tested latest registry url; do
+            title="Deep test ${id}: re-test pending (${pkg} ${tested} -> ${latest})"
+            if gh issue list --state open --search "in:title \"Deep test ${id}: re-test pending\"" --json number --jq '.[0].number' | grep -q .; then
+              echo "open issue already exists for ${id}"
+              continue
+            fi
+            gh issue create --title "$title" --body "$(printf '%s\n' \
+              "The daily version check found a newer release of the package behind [Deep Test ${id}](${url})." \
+              "" \
+              "- Tested: \`${pkg}\` ${tested}" \
+              "- Latest on ${registry}: ${latest} (seen ${today})" \
+              "" \
+              "It is in \`retest_queue\` in data/deep-test-versions.json, which the nightly deep-test run reads first. The page and check_tool / check_mcp_server show \"re-test pending\" until data/deep-tests/${id}.json is updated to the re-tested version.")"
+          done
