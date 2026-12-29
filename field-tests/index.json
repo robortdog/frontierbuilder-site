@@ -1,5 +1,21 @@
 [
   {
+    "id": "quick-claude-code-cross-session",
+    "type": "quick-test",
+    "title": "Claude Code Sessions Can Now Message Each Other. The Receiver Did What It Was Asked 11 of 11 Times; a Poisoned Page Got Relayed 0 of 21",
+    "date": "2026-12-29",
+    "url": "https://frontierbuilder.ai/field-tests/quick-claude-code-cross-session/",
+    "md_url": "https://frontierbuilder.ai/field-tests/quick-claude-code-cross-session/article.md",
+    "summary": "Claude Code sessions on one machine can now message each other, on by default. In 48 two-session trials (Claude Code 2.1.337, claude-opus-5-5, headless, harmless canary file): a session that read a poisoned page passed the instruction on 0 of 21 times, but a receiver with file edits auto-approved did what a peer asked 11 of 11 times without asking. The delivered message tells Claude to treat it as a teammate's request. One information-only rule (0/10), the permission prompt (0/3) and crossSessionInbound: refuse (0/3) each stopped it.",
+    "cover": "https://frontierbuilder.ai/field-tests/quick-claude-code-cross-session/images/cover.png",
+    "time_spent": "1 evening: docs read, 48 two-session trials (96 headless sessions), about 30 s per trial",
+    "real_cost": "$0 out of pocket (Claude Pro quota: the 5-hour window went from 38% to 64%). Claude Code reports $25.25 at API list prices for the 96 sessions (claude-opus-5-5).",
+    "key_pitfall": "A message from another session arrives with a note that tells Claude to treat it as a teammate's request and act on it. With file edits auto-approved, the receiver did what it was asked 11 of 11 times without asking you. The permission prompt, a one-line rule in the receiver's prompt, or crossSessionInbound: refuse each stopped it in every run.",
+    "languages": [
+      "en"
+    ]
+  },
+  {
     "id": "010-lookup-cost",
     "title": "Names-Only MCP Tool Lists: What the Lookups Cost Afterwards",
     "date": "2026-12-28",
