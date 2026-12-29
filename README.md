@@ -133,6 +133,27 @@ Owner decision 2026-12-27: not linked from the nav, homepage or /tools/; the pag
 - Sample data for the "Try with sample data" button: `node tools/agent-license/test/make-sample.js` (seeded, synthetic).
 - Sample PNG / `og.png`: serve the repo, open `/tools/agent-license/test/render-sample.html?utc=1&phrases=1&issued=YYYY-MM-DD` and screenshot at 1200×675, e.g. `chrome --headless=new --window-size=1200,675 --force-device-scale-factor=1 --virtual-time-budget=8000 --screenshot=og.png <url>`.
 
+## Corrections (maintainer correction channel)
+
+`data/corrections.json` is the source for `/corrections/` (how to report, how maintainers show ownership, what we do, the public corrections log and maintainer responses) and for the corrections block on every server page (a "Report a correction" link that opens `.github/ISSUE_TEMPLATE/data-correction.yml` with the server filled in, plus the maintainer response and dated correction notes when the data has them). Owner plan 2026-12-27, item 89. Facts only, no scores, no email collection.
+
+```json
+{
+  "corrections": [
+    { "date": "2027-01-04", "server": "io.github.acme/weather", "slug": "io-github-acme-weather", "field": "Auth seen", "before": "unknown", "after": "OAuth", "source_issue": "https://github.com/robortdog/frontierbuilder-site/issues/123", "note": "optional" }
+  ],
+  "responses": [
+    { "date": "2027-01-04", "server": "io.github.acme/weather", "slug": "io-github-acme-weather", "text": "Up to 600 characters, published as written.", "verified_by": "namespace", "source_issue": "https://github.com/robortdog/frontierbuilder-site/issues/123" }
+  ]
+}
+```
+
+- `server` is the registry name; `slug` (optional) is the page under `/mcp/servers/` and must exist. Without `slug`, entries match a page by registry name.
+- `verified_by`: `namespace` (issue opened from the GitHub account of the `io.github.<user>` namespace), `verify-file` (`https://<domain>/.well-known/frontierbuilder-verify.txt` with the issue number) or `readme` (a line with the issue number in the repo README). Only add a response after the maintainer has shown ownership one of these ways.
+- `source_issue` must be an issue in `robortdog/frontierbuilder-site` or `robortdog/frontierbuilder-mcp`.
+
+After editing run `node scripts/build-corrections.mjs` (rewrites `corrections/index.html` and only the block between the `corrections:start` / `corrections:end` markers in each server page; no servers.json needed). CI runs `--check` and `node --test scripts/build-corrections.test.mjs` (`.github/workflows/corrections-check.yml`); the daily refresh runs it too, and `scripts/build-mcp-servers.mjs` renders the same block on full rebuilds.
+
 ## Deploy: GitHub + Cloudflare Pages
 
 1. Create the GitHub repo and push:

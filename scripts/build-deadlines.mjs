@@ -201,6 +201,7 @@ ${sorted.map(item).join('\n')}
         <li><a href="/feed.xml">RSS</a></li>
         <li><a href="/llms.txt">/llms.txt</a></li>
         <li><a href="/guides/">Guides</a></li>
+        <li><a href="/corrections/">Corrections</a></li>
         <li><a href="https://x.com/robortdog" target="_blank" rel="noopener">X @robortdog</a></li>
         <li><a href="https://x.com/fbuilder_ai" target="_blank" rel="noopener">X @fbuilder_ai</a></li>
       </ul>

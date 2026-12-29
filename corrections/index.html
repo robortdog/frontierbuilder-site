@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corrections: report a wrong fact · Frontier Builder</title>
+  <meta name="description" content="How to report a wrong fact on a Frontier Builder server page, how maintainers show they own a server, what we do with a report, and the public log of corrections.">
+  <meta name="theme-color" content="#faf9f5">
+  <link rel="canonical" href="https://frontierbuilder.ai/corrections/">
+  <link rel="icon" href="/favicon.ico?v=t1" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/favicon.svg?v=t1" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=t1">
+  <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Frontier Builder">
+  <meta property="og:site_name" content="Frontier Builder">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Corrections: report a wrong fact · Frontier Builder">
+  <meta property="og:description" content="How to report a wrong fact on a Frontier Builder server page, how maintainers show they own a server, what we do with a report, and the public log of corrections.">
+  <meta property="og:url" content="https://frontierbuilder.ai/corrections/">
+  <link rel="stylesheet" href="/styles.css?v=nav1229">
+  <link rel="stylesheet" href="/home.css?v=t2">
+  <link rel="stylesheet" href="/corrections/corrections.css?v=1">
+</head>
+<body>
+<!--email_off-->
+  <header>
+      <a class="brand" href="/" aria-label="Frontier Builder home">
+        <img width="82" height="82" src="/favicon.svg?v=t1" alt="">
+        <span class="wordmark">Frontier Builder
+          <span class="brand-tagline">Independent risk data for AI agent tools</span>
+        </span>
+      </a>
+      <nav class="sections" aria-label="Sections">
+        <a href="/mcp/servers/">Servers</a>
+        <a href="/deadlines/">Deadlines</a>
+        <a href="/radar/">Radar</a>
+        <a href="/deep-tests/">Deep Tests</a>
+        <a href="/field-tests/">Field Tests</a>
+        <a href="/weekly/">Weekly</a>
+        <a href="/tools/">Tools</a>
+      </nav>
+  </header>
+  <main>
+    <article class="brief corrections">
+      <p class="kicker">Corrections · maintainers · English only</p>
+      <h1>Corrections</h1>
+      <p class="lede">Our server pages list facts our read-only scanner observed, plus registry data from the official MCP Registry (<a href="https://registry.modelcontextprotocol.io">https://registry.modelcontextprotocol.io</a>). If one of them is wrong or out of date, tell us. Facts only: we do not score or rate servers, and a correction changes a fact, not a verdict.</p>
+
+      <section aria-labelledby="report-h">
+        <h2 id="report-h">How to report</h2>
+        <ol>
+          <li>Open the server's page under <a href="/mcp/servers/">/mcp/servers/</a> and use <b>Report a correction</b>. It opens our <a href="https://github.com/robortdog/frontierbuilder-site/issues/new?template=data-correction.yml">Data correction</a> issue form on GitHub with the server already filled in. You can also open the form directly.</li>
+          <li>Say which field is wrong, what the page says and what it should say.</li>
+          <li>Add public links that show the correct fact: the registry entry, a changelog, release notes, docs, or the server's own <code>tools/list</code> output.</li>
+        </ol>
+        <p>The issue is public. Do not post credentials, tokens or private data. We do not ask for an email address; we reply on the issue.</p>
+      </section>
+
+      <section id="ownership" aria-labelledby="ownership-h">
+        <h2 id="ownership-h">How maintainers show they own a server</h2>
+        <p>Anyone can report a wrong fact. A maintainer response is shown on the server page only when the maintainer has shown ownership in one of these ways:</p>
+        <ul>
+          <li><b>GitHub namespace.</b> For servers registered in the <code>io.github.&lt;user&gt;</code> namespace of the official MCP Registry, open the issue from the GitHub account <code>&lt;user&gt;</code> (or a member of the organization <code>&lt;user&gt;</code>). The registry ties that namespace to the same GitHub account (<a href="https://registry.modelcontextprotocol.io">https://registry.modelcontextprotocol.io</a>).</li>
+          <li><b>Verify file.</b> For a domain namespace (for example <code>com.example/server</code>), publish a small text file at <code>https://example.com/.well-known/frontierbuilder-verify.txt</code> that contains the issue number, for example <code>frontierbuilder-issue: 123</code>.</li>
+          <li><b>README line.</b> Or add a line with the issue number, for example <code>frontierbuilder-issue: 123</code>, to the README of the server's repository as listed in its registry entry.</li>
+        </ul>
+        <p>Tick <b>I maintain this server</b> in the form and say which way you used. You can remove the file or line once we have confirmed it on the issue.</p>
+      </section>
+
+      <section aria-labelledby="do-h">
+        <h2 id="do-h">What we do</h2>
+        <ul>
+          <li><b>Re-check.</b> We re-run our read-only scan of the server (<code>initialize</code> and <code>tools/list</code> only, no tool calls, no credentials), compare it with the registry entry and your evidence, and reply on the issue.</li>
+          <li><b>Fix the page.</b> If a fact on our page is wrong, we fix it and add a dated correction note to the server page and to the log below, linking the issue. If the page was right, we say why on the issue and leave the page as it is.</li>
+          <li><b>Re-test on request.</b> Changed your server? Ask on the issue and we re-scan it and post the result there. Pages also refresh from the daily scan.</li>
+          <li><b>Maintainer response.</b> A maintainer who has shown ownership can ask us to show a short factual response (up to 600 characters) on the server page. We publish it as written, dated, with the issue link, and do not edit or rate it.</li>
+        </ul>
+        <p>How each field is measured: <a href="/mcp/servers/#method">method</a>.</p>
+      </section>
+
+      <section aria-labelledby="log-h">
+        <h2 id="log-h">Corrections log</h2>
+        <p class="note">Generated from <a href="/data/corrections.json">/data/corrections.json</a>; newest first.</p>
+      <p class="empty">No corrections yet. When we change a fact after a report, it is listed here with the date, the server, the field, the old and new value, and the issue it came from.</p>
+      </section>
+
+      <section aria-labelledby="resp-h">
+        <h2 id="resp-h">Maintainer responses</h2>
+      <p class="empty">No maintainer responses yet.</p>
+      </section>
+
+      <p class="source">Registry data: the official MCP Registry, <a href="https://registry.modelcontextprotocol.io">https://registry.modelcontextprotocol.io</a>. Source: Frontier Builder — <a href="/">https://frontierbuilder.ai</a></p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>Frontier Builder</strong>
+        <p class="muted small" data-i18n="footer.note">Independent, hands-on, no sponsored rankings.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="https://frontierbuilder.ai">frontierbuilder.ai</a></li>
+        <li><a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a></li>
+        <li><a href="/llms.txt">/llms.txt</a></li>
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="/corrections/">Corrections</a></li>
+        <li><a href="https://x.com/robortdog" target="_blank" rel="noopener">X @robortdog</a></li>
+        <li><a href="https://x.com/fbuilder_ai" target="_blank" rel="noopener">X @fbuilder_ai</a></li>
+      </ul>
+    </div>
+  </footer>
+<!--/email_off-->
+</body>
+</html>

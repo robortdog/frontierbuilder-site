@@ -3,10 +3,10 @@ name: MCP server pages check
 
 on:
   pull_request:
-    paths: ['scripts/build-mcp-servers*.mjs', 'mcp/**', 'sitemap.xml']
+    paths: ['scripts/build-mcp-servers*.mjs', 'scripts/corrections.mjs', 'data/corrections.json', 'mcp/**', 'sitemap.xml']
   push:
     branches: [main]
-    paths: ['scripts/build-mcp-servers*.mjs', 'mcp/**', 'sitemap.xml']
+    paths: ['scripts/build-mcp-servers*.mjs', 'scripts/corrections.mjs', 'data/corrections.json', 'mcp/**', 'sitemap.xml']
 
 permissions:
   contents: read

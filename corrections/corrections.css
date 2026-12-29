@@ -1,0 +1,22 @@
+/* /corrections/: light research-brief page on top of styles.css + home.css. */
+.corrections { max-width: 860px; padding: 40px 0 24px; }
+.corrections .kicker { margin: 0 0 10px; font: 12px/1.4 Consolas, monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.corrections h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.05; margin: 0 0 16px; }
+.corrections h2 { font-size: 26px; margin: 36px 0 12px; padding-top: 18px; border-top: 1px solid var(--line); }
+.corrections p, .corrections li { color: var(--ink); font-size: 16px; line-height: 1.6; max-width: 72ch; }
+.corrections .lede { font-size: 18px; color: var(--muted); }
+.corrections ol, .corrections ul { padding-left: 22px; }
+.corrections li { margin: 0 0 8px; }
+.corrections a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.corrections code { font: 14px Consolas, monospace; background: var(--card-2); padding: 1px 4px; border-radius: var(--r); overflow-wrap: anywhere; }
+.corrections .note, .corrections .source { font-size: 14px; color: var(--muted); }
+.corrections .empty { padding: 16px 18px; background: var(--card-2); border-left: 3px solid var(--line); }
+.corrections .table-scroll { overflow-x: auto; }
+.corrections table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--panel); }
+.corrections th, .corrections td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.corrections th { font-weight: 600; color: var(--muted); }
+.corrections .source { margin-top: 36px; }
+@media (max-width: 600px) {
+  .corrections { padding-top: 24px; }
+  .corrections h2 { font-size: 22px; }
+}

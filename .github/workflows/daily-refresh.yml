@@ -1,6 +1,7 @@
 # Daily refresh of the generated pages, after the MCP drift scan in robortdog/frontierbuilder-mcp
 # (02:00 UTC) has published drift-data/latest/servers.json:
 #   - mcp/servers/** and the sitemap block, rebuilt from servers.json (scripts/build-mcp-servers.mjs)
+#   - corrections/index.html and the server-page corrections blocks, from data/corrections.json (scripts/build-corrections.mjs)
 #   - deadlines/index.html, rebuilt with today's date so "in N days" and "next 30 days" stay right
 #   - sitemap.xml <lastmod> for other pages whose output changed
 # Commits to main only if something changed; Cloudflare Pages deploys on that push.
@@ -70,6 +71,10 @@ jobs:
         if: steps.fetch.outputs.skip != 'true'
         run: node scripts/build-mcp-servers.mjs "$RUNNER_TEMP/servers.json"
 
+      - name: Rebuild corrections page and server-page corrections blocks from data/corrections.json
+        if: steps.fetch.outputs.skip != 'true'
+        run: node scripts/build-corrections.mjs
+
       - name: Rebuild deadlines for today
         if: steps.fetch.outputs.skip != 'true'
         run: node scripts/build-deadlines.mjs --as-of="$(date -u +%F)"
@@ -90,6 +95,7 @@ jobs:
         if: steps.fetch.outputs.skip != 'true'
         run: |
           node --test scripts/build-mcp-servers.test.mjs
+          node scripts/build-corrections.mjs --check
           node scripts/build-deadlines.mjs --check
           node scripts/build-deep-tests.mjs --check
 
