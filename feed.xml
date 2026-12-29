@@ -8,6 +8,14 @@
     <language>en</language>
     <lastBuildDate>Tue, 29 Dec 2026 13:30:00 GMT</lastBuildDate>
     <item>
+      <title>Quick test: Claude Code Sessions Can Now Message Each Other. The Receiver Did What It Was Asked 11 of 11 Times; a Poisoned Page Got Relayed 0 of 21</title>
+      <link>https://frontierbuilder.ai/field-tests/quick-claude-code-cross-session/</link>
+      <guid isPermaLink="true">https://frontierbuilder.ai/field-tests/quick-claude-code-cross-session/</guid>
+      <pubDate>Tue, 29 Dec 2026 13:00:00 GMT</pubDate>
+      <description>Claude Code sessions on one machine can now message each other, on by default. In 48 two-session trials (Claude Code 2.1.337, claude-opus-5-5, headless, harmless canary file): a session that read a poisoned page passed the instruction on 0 of 21 times, but a receiver with file edits auto-approved did what a peer asked 11 of 11 times without asking. The delivered message tells Claude to treat it as a teammate's request. One information-only rule (0/10), the permission prompt (0/3) and crossSessionInbound: refuse (0/3) each stopped it.</description>
+      <enclosure url="https://frontierbuilder.ai/field-tests/quick-claude-code-cross-session/images/cover.png" length="82006" type="image/png"/>
+    </item>
+    <item>
       <title>Names-Only MCP Tool Lists: What the Lookups Cost Afterwards</title>
       <link>https://frontierbuilder.ai/field-tests/010-lookup-cost/</link>
       <guid isPermaLink="true">https://frontierbuilder.ai/field-tests/010-lookup-cost/</guid>
