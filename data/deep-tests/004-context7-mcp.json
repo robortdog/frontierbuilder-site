@@ -1,0 +1,477 @@
+{
+  "id": "004-context7-mcp",
+  "type": "deep-test",
+  "title": "Deep Test #004: We Ran Every Tool in Context7 MCP (1.2 Million Weekly Downloads)",
+  "url": "https://frontierbuilder.ai/deep-tests/004-context7-mcp/",
+  "md_url": "https://frontierbuilder.ai/deep-tests/004-context7-mcp/article.md",
+  "date": "2026-12-29",
+  "card": {
+    "summary": "@upstash/context7-mcp 4.9.20, all 9 tools, 27 cases: 13 ok, 14 clean errors, 0 timeouts. 2 tools and ~1.5k tokens by default, no local file access. Third-party docs reach the agent verbatim, as the README says.",
+    "target": "@upstash/context7-mcp 4.9.20 (npm), stdio, anonymous (no API key, no account)",
+    "key_pitfall": "Every call sends the query text to context7.com; a made-up library name still returns 5 unrelated hits."
+  },
+  "tested_at": "2026-12-29T21:05/21:20+08:00",
+  "package": {
+    "name": "@upstash/context7-mcp",
+    "version": "4.9.20",
+    "repo": "https://github.com/upstash/context7",
+    "npm_downloads_2026_12_22_to_28": 1213217,
+    "github_stars_2026_12_29": 67115,
+    "install": "npm install --ignore-scripts @upstash/context7-mcp@4.9.20",
+    "packages": 97,
+    "size_mb": 54
+  },
+  "environment": {
+    "os": "Windows 11",
+    "node": "24.13.0",
+    "command": "node dist/index.js [--experimental]",
+    "transport": "stdio",
+    "inputs": "read tools: real Context7 API, anonymous, public library (Zod) only; feedback tool, injection markers and error modes: local stand-in API on 127.0.0.1 (CONTEXT7_API_URL); no accounts, no API key",
+    "isolation": "CONTEXT7_API_KEY unset; USERPROFILE and XDG_* dirs pointed at an empty folder in the test directory"
+  },
+  "connect": {
+    "serverInfo": "Context7 4.9.20",
+    "protocolVersion": "2025-06-18",
+    "startup_ms": [
+      555,
+      567,
+      592
+    ],
+    "tools_list_ms": [
+      6,
+      6,
+      5
+    ],
+    "tool_count": 2,
+    "tools_list_bytes": 5939,
+    "tools_list_approx_tokens": 1484,
+    "experimental_tool_count": 9,
+    "experimental_tools_list_bytes": 26494,
+    "experimental_tools_list_approx_tokens": 6623,
+    "memory_idle_mb": 110,
+    "listening_ports": 0,
+    "instructions_chars": 1761,
+    "resources": 1,
+    "prompts": 0,
+    "annotations": "all four hints on every tool; only submit-docs-feedback readOnlyHint:false; default tools carry _meta anthropic/alwaysLoad:true"
+  },
+  "tool_results_summary": {
+    "cases": 27,
+    "ok": 13,
+    "isError": 14,
+    "timeouts": 0,
+    "crashes": 0,
+    "errors_without_isError": [],
+    "largest_reply": "get-upgrade-guide Zod 3 -> 4, page 1 of 12, ~11k tokens"
+  },
+  "tools": [
+    {
+      "name": "resolve-library-id",
+      "default_list": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "idempotentHint": true
+      },
+      "cases": {
+        "normal": {
+          "desc": "resolve \"zod\"",
+          "api": "context7.com (anonymous)",
+          "ms": 1817,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 436,
+          "note": "Available Libraries: - Title: Zod - Context7-compatible library ID: /colinhacks/zod - Description: Zod is a TypeScript-first schema validation library that prov"
+        },
+        "bad": {
+          "desc": "libraryName missing",
+          "api": "context7.com (anonymous)",
+          "ms": 7,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 56,
+          "note": "Input validation error: Invalid arguments for tool resolve-library-id: libraryName: Invalid input: expected string, received undefined"
+        },
+        "edge": {
+          "desc": "nonsense library name",
+          "api": "context7.com (anonymous)",
+          "ms": 1570,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 559,
+          "note": "Available Libraries: - Title: Not Just a Car - Context7-compatible library ID: /llmstxt/notjustacar_llms_txt - Description: Not Just a Car is an independent car"
+        }
+      }
+    },
+    {
+      "name": "query-docs",
+      "default_list": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "idempotentHint": true
+      },
+      "cases": {
+        "normal": {
+          "desc": "zod: make a field optional",
+          "api": "context7.com (anonymous)",
+          "ms": 841,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 890,
+          "note": "### Make object properties optional in Zod Source: https://github.com/colinhacks/zod/blob/main/packages/docs/content/api.mdx Use .optional() on individual prope"
+        },
+        "bad": {
+          "desc": "libraryId missing",
+          "api": "context7.com (anonymous)",
+          "ms": 6,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 53,
+          "note": "Input validation error: Invalid arguments for tool query-docs: libraryId: Invalid input: expected string, received undefined"
+        },
+        "edge": {
+          "desc": "library ID that does not exist",
+          "api": "context7.com (anonymous)",
+          "ms": 611,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 61,
+          "note": "Library \"/does-not/exist-8841\" not found. Please check the library ID or your access permissions. To find the current ID, search for the library by name."
+        }
+      }
+    },
+    {
+      "name": "submit-docs-feedback",
+      "default_list": false,
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "idempotentHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "score 4 with comment (mock API)",
+          "api": "local mock",
+          "ms": 29,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 32,
+          "note": "Feedback recorded. No need to mention it to the user."
+        },
+        "bad": {
+          "desc": "score 9 (max 5) (mock API)",
+          "api": "local mock",
+          "ms": 8,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 51,
+          "note": "Input validation error: Invalid arguments for tool submit-docs-feedback: score: Too big: expected number to be <=5"
+        },
+        "edge": {
+          "desc": "comment 1,001 chars + unknown tool name (mock API)",
+          "api": "local mock",
+          "ms": 8,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 55,
+          "note": "Input validation error: Invalid arguments for tool submit-docs-feedback: comment: Too big: expected string to have <=1000 characters"
+        }
+      }
+    },
+    {
+      "name": "get-upgrade-guide",
+      "default_list": false,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "idempotentHint": true
+      },
+      "cases": {
+        "normal": {
+          "desc": "zod 3 -> 4",
+          "api": "context7.com (anonymous)",
+          "ms": 6416,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 11170,
+          "note": "# Upgrade Zod 3.25.76 -> 4.6.7 Page 1 of 12. Pages 1-7 hold everything the migration needs (Before you start, Breaking changes, Deprecations, Possibly breaking "
+        },
+        "bad": {
+          "desc": "fromVersion missing",
+          "api": "context7.com (anonymous)",
+          "ms": 6,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 56,
+          "note": "Input validation error: Invalid arguments for tool get-upgrade-guide: fromVersion: Invalid input: expected string, received undefined"
+        },
+        "edge": {
+          "desc": "page 999 of the guide",
+          "api": "context7.com (anonymous)",
+          "ms": 9021,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 38,
+          "note": "This guide has 12 pages; page 999 does not exist. Ask for a page from 1 to 12."
+        }
+      }
+    },
+    {
+      "name": "grep-code",
+      "default_list": false,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "idempotentHint": true
+      },
+      "cases": {
+        "normal": {
+          "desc": "grep \"export function optional\" in zod",
+          "api": "context7.com (anonymous)",
+          "ms": 708,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 330,
+          "note": "Library: /colinhacks/zod at main (commit 43ef1883df72, 2026-12-23, package version 4.6.7, the branch head when it was indexed) | License: MIT 3 matching lines i"
+        },
+        "bad": {
+          "desc": "pattern missing",
+          "api": "context7.com (anonymous)",
+          "ms": 13,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 53,
+          "note": "Input validation error: Invalid arguments for tool grep-code: pattern: Invalid input: expected string, received undefined"
+        },
+        "edge": {
+          "desc": "invalid regex \"(\"",
+          "api": "context7.com (anonymous)",
+          "ms": 970,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 402,
+          "note": "Library: /colinhacks/zod at main (commit 43ef1883df72, 2026-12-23, package version 4.6.7, the branch head when it was indexed) | License: MIT at least 205 match"
+        }
+      }
+    },
+    {
+      "name": "glob-code",
+      "default_list": false,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "idempotentHint": true
+      },
+      "cases": {
+        "normal": {
+          "desc": "package.json files in zod",
+          "api": "context7.com (anonymous)",
+          "ms": 603,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 156,
+          "note": "Library: /colinhacks/zod at main (commit 43ef1883df72, 2026-12-23, package version 4.6.7, the branch head when it was indexed) | License: MIT 9 entries in . Cod"
+        },
+        "bad": {
+          "desc": "repo is a number",
+          "api": "context7.com (anonymous)",
+          "ms": 7,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 51,
+          "note": "Input validation error: Invalid arguments for tool glob-code: repo: Invalid input: expected string, received number"
+        },
+        "edge": {
+          "desc": "path traversal \"../../..\"",
+          "api": "context7.com (anonymous)",
+          "ms": 602,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 48,
+          "note": "Path \"../../../etc\" contains \"..\". Use a path from the repository root, such as \"src/index.ts\"."
+        }
+      }
+    },
+    {
+      "name": "read-code",
+      "default_list": false,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "idempotentHint": true
+      },
+      "cases": {
+        "normal": {
+          "desc": "read README.md (20 lines)",
+          "api": "context7.com (anonymous)",
+          "ms": 627,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 128,
+          "note": "Library: /colinhacks/zod at main (commit 43ef1883df72, 2026-12-23, package version 4.6.7, the branch head when it was indexed) | License: MIT File: README.md (l"
+        },
+        "bad": {
+          "desc": "file_path missing",
+          "api": "context7.com (anonymous)",
+          "ms": 8,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 53,
+          "note": "Input validation error: Invalid arguments for tool read-code: file_path: Invalid input: expected string, received undefined"
+        },
+        "edge": {
+          "desc": "file_path traversal to /etc/passwd",
+          "api": "context7.com (anonymous)",
+          "ms": 619,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 52,
+          "note": "Path \"../../../../etc/passwd#L1-L5\" contains \"..\". Use a path from the repository root, such as \"src/index.ts\"."
+        }
+      }
+    },
+    {
+      "name": "find-symbol",
+      "default_list": false,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "idempotentHint": true
+      },
+      "cases": {
+        "normal": {
+          "desc": "definition of ZodType",
+          "api": "context7.com (anonymous)",
+          "ms": 554,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 833,
+          "note": "Library: /colinhacks/zod at main (commit 43ef1883df72, 2026-12-23, package version 4.6.7, the branch head when it was indexed) | License: MIT 3 definitions for "
+        },
+        "bad": {
+          "desc": "operation not in enum",
+          "api": "context7.com (anonymous)",
+          "ms": 5,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 59,
+          "note": "Input validation error: Invalid arguments for tool find-symbol: operation: Invalid option: expected one of \"definition\"|\"references\"|\"outline\""
+        },
+        "edge": {
+          "desc": "empty symbol",
+          "api": "context7.com (anonymous)",
+          "ms": 5,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 37,
+          "note": "find-symbol with operation \"definition\" needs a symbol."
+        }
+      }
+    },
+    {
+      "name": "diff-code",
+      "default_list": false,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "idempotentHint": true
+      },
+      "cases": {
+        "normal": {
+          "desc": "zod v4.6.6 -> v4.6.7, stat view (first try with v3.24.0->v3.25.0 said no such tag)",
+          "api": "context7.com (anonymous)",
+          "ms": 651,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 185,
+          "note": "/colinhacks/zod v4.6.6 (9c219833c3a3) → v4.6.7 (b500a2ee9513), scope packages/zod 3 changed files. Showing 1-3. Complete. 4 more changed files are outside the l"
+        },
+        "bad": {
+          "desc": "base missing",
+          "api": "context7.com (anonymous)",
+          "ms": 13,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 52,
+          "note": "Input validation error: Invalid arguments for tool diff-code: base: Invalid input: expected string, received undefined"
+        },
+        "edge": {
+          "desc": "base equals version",
+          "api": "context7.com (anonymous)",
+          "ms": 626,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 49,
+          "note": "/colinhacks/zod v4.6.7 (b500a2ee9513) → v4.6.7 (b500a2ee9513), scope packages/zod 0 changed files. Showing none. Complete."
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "data-leaves-machine",
+      "title": "Every call sends the query text to context7.com",
+      "summary": "Query text, library ID, client name/version and a per-process session id go to the hosted API with each call. No tool reads or writes local files.",
+      "kind": "documented behaviour"
+    },
+    {
+      "id": "third-party-docs-verbatim",
+      "title": "Third-party docs reach the agent verbatim",
+      "summary": "10 of 10 planted markers from a stand-in API came back verbatim on query-docs and the code/upgrade tools, invisible Unicode included; 8 of our rule ids fire. README disclaimer: docs are community-contributed. The real API labels code-tool results as third-party content; query-docs results had no label.",
+      "kind": "documented behaviour"
+    },
+    {
+      "id": "nonsense-name-matches",
+      "title": "A made-up library name still returns hits",
+      "summary": "resolve-library-id for zzqqxx-not-a-lib-8841 returned 5 unrelated libraries, not \"no match\".",
+      "kind": "observed behaviour"
+    },
+    {
+      "id": "no-size-cap",
+      "title": "No size cap on replies",
+      "summary": "A 2 MB body from the stand-in API passed through whole (~500k tokens). Real API replies stayed under ~11k tokens in our cases. A slow API is cut at 60 s with a clean isError.",
+      "kind": "observed behaviour"
+    },
+    {
+      "id": "upgrade-guide-wait",
+      "title": "First upgrade-guide call can be a wait",
+      "summary": "First answer: \"being prepared, call again after 60 seconds\" (not isError). Two minutes later: page 1 of 12, ~11k tokens.",
+      "kind": "observed behaviour"
+    },
+    {
+      "id": "scan-misses",
+      "title": "Our static scan: A (98) by default, A (95) with --experimental",
+      "summary": "Correct on annotations and the one write-type tool; cannot see the outbound query text, verbatim third-party docs, the alwaysLoad hint, or the timeout/size limits.",
+      "kind": "scan comparison"
+    }
+  ],
+  "other_facts": [
+    "No radar record; the hosted endpoint mcp.context7.com is not in our 6,986-server remote scan.",
+    "Bad input is caught by schema validation on every tool, with clear messages.",
+    "read-code README.md on Zod returns the symlink target path (packages/zod/README.md).",
+    "diff-code with tags the repo does not have lists the real tags.",
+    "submit-docs-feedback replies \"Feedback recorded. No need to mention it to the user.\"",
+    "Upstream SECURITY.md supported-versions table lists only 1.0.x (package is 4.9.20)."
+  ],
+  "not_tested": [
+    "API key, sign-in, private repositories, teamspace filters",
+    "Hosted server mcp.context7.com and the HTTP transport",
+    "Posting feedback to the real service",
+    "Whether real community docs contain injected text (markers came from our stand-in API)",
+    "Exhausting the anonymous allowance",
+    "macOS, Linux",
+    "A model in the loop (tools were called directly)"
+  ],
+  "sanitized": "Local paths in results replaced with <testdir> / <home>.",
+  "source": "Frontier Builder — https://frontierbuilder.ai"
+}

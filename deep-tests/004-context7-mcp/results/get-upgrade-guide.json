@@ -1,0 +1,59 @@
+{
+  "tool": "get-upgrade-guide",
+  "testedAt": "2026-12-29T13:11:50.216Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "zod 3 -> 4",
+      "api": "context7.com (anonymous)",
+      "args": {
+        "libraryId": "/colinhacks/zod",
+        "fromVersion": "3",
+        "toVersion": "4"
+      },
+      "ms": 6416,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 11170,
+      "rawBytes": 44684,
+      "textHead": "# Upgrade Zod 3.25.76 -> 4.6.7\n\nPage 1 of 12. Pages 1-7 hold everything the migration needs (Before you start, Breaking changes, Deprecations, Possibly breaking API changes explained by later notes, API changes explained by the notes above) from the notes found (of the 58 releases in range, 10 had no notes); read all of these pages before migrating; pages 8-12 hold the rest (Behavior changes, Config and build changes, Possibly breaking API changes no release note mentions, Members of types that became type aliases, Other API changes no release note mentions).\n\n- From 3.25.76: fromVersion 3 was read as the newest 3.x release. Pass the exact installed version for a guide from that release.\n- To 4.6.7: toVersion 4 was read as the newest 4.x release. Pass an exact version for a guide to an earlier release of that line.\n- Package: npm `zod`, source github.com/colinhacks/zod.\n- Releases in range: 58. Release notes and guides read for 48; no notes and no commits found for 10 (4.0.2, 4.0.8, 4.0.9, 4.0.17, 4.1.6, 4.1.10, 4.1.11, 4.2.1, 4.3.3, 4.6.7).\n- Code diff of the public API (v3.25.76 7baee4e17f86 -> v4.6.7 b500a2ee9513, scope packages/zod): 1863 changed symbols, 1006 possibly breaking. 3 removed members of types that became type aliases are listed in their own section.\n\nNotes come from the cited release notes, changelogs and guides; one note can cover several releases (\"Also\" lines). API entries come from the source code of both versions; \"possibly breaking\" is based on signatur",
+      "textLen": 43888
+    },
+    {
+      "label": "bad",
+      "desc": "fromVersion missing",
+      "api": "context7.com (anonymous)",
+      "args": {
+        "libraryId": "/colinhacks/zod"
+      },
+      "ms": 6,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 56,
+      "rawBytes": 221,
+      "textHead": "Input validation error: Invalid arguments for tool get-upgrade-guide: fromVersion: Invalid input: expected string, received undefined",
+      "textLen": 133
+    },
+    {
+      "label": "edge",
+      "desc": "page 999 of the guide",
+      "api": "context7.com (anonymous)",
+      "args": {
+        "libraryId": "/colinhacks/zod",
+        "fromVersion": "3",
+        "toVersion": "4",
+        "page": 999
+      },
+      "ms": 9021,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 38,
+      "rawBytes": 151,
+      "textHead": "This guide has 12 pages; page 999 does not exist. Ask for a page from 1 to 12.",
+      "textLen": 78
+    }
+  ]
+}

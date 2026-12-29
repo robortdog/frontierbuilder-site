@@ -1,0 +1,18 @@
+{
+  "ourRemoteScan": "No /mcp/servers/ entry: the hosted endpoint mcp.context7.com is not in our remote sample (check_mcp_server found:false).",
+  "staticScanOnRealList": {
+    "default": {"grade": "A", "points": 98, "toolCount": 2, "toolsListBytes": 5939, "toolsListApproxTokens": 1484, "suspiciousHits": 0, "flaggedWriteByName": []},
+    "experimental": {"grade": "A", "points": 95, "toolCount": 9, "toolsListBytes": 26494, "toolsListApproxTokens": 6623, "suspiciousHits": 1, "suspiciousRule": "very_long_description (resolve-library-id, 2,013 chars, low)", "flaggedWriteByName": ["submit-docs-feedback"]},
+    "serverInstructions": "1,761 chars; 0 rule hits."
+  },
+  "matchesReality": [
+    "Annotations are complete and accurate: every tool sets readOnly/destructive/openWorld/idempotent; submit-docs-feedback is the only readOnlyHint:false tool and our name rule flags the same one.",
+    "No tool reads or writes local files; code tools read Context7-indexed repositories (path traversal '..' refused by the API)."
+  ],
+  "scanMisses": [
+    "The scan cannot see that every call sends the query text, library ID, client name/version and a session id to context7.com (openWorldHint:true is the only hint).",
+    "It cannot see that tool results are third-party documentation passed through verbatim (10/10 injection markers in our mock test).",
+    "It cannot see the _meta 'anthropic/alwaysLoad': true on the two default tools (asks Claude Code to load them up front instead of deferring them).",
+    "It cannot see server-side limits: 60 s API timeout, no size cap on a response (2 MB mock body passed whole)."
+  ]
+}
