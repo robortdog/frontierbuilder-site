@@ -1,0 +1,56 @@
+{
+  "tool": "resolve-library-id",
+  "testedAt": "2026-12-29T13:09:45.949Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "resolve \"zod\"",
+      "api": "context7.com (anonymous)",
+      "args": {
+        "query": "validate a JSON request body",
+        "libraryName": "zod"
+      },
+      "ms": 1817,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 436,
+      "rawBytes": 1741,
+      "textHead": "Available Libraries:\n\n- Title: Zod\n- Context7-compatible library ID: /colinhacks/zod\n- Description: Zod is a TypeScript-first schema validation library that provides static type inference for strongly typed, validated data.\n- Code Snippets: 2257\n- Source Reputation: High\n- Benchmark Score: 75.22\n- Source code: searchable with grep-code, glob-code and read-code\n----------\n- Title: Zod\n- Context7-compatible library ID: /websites/zod_dev\n- Description: Zod is a TypeScript-first schema validation library that enables you to define and validate data schemas with static type inference, from simple strings to complex nested objects.\n- Code Snippets: 1124\n- Source Reputation: High\n- Benchmark Score: 75.83\n----------\n- Title: Zod\n- Context7-compatible library ID: /llmstxt/zod_dev_llms-full_txt\n- Description: Zod is a TypeScript-first schema validation library with static type inference, offering comprehensive features for defining and validating data structures.\n- Code Snippets: 2975\n- Source Reputation: High\n- Benchmark Score: 75.08\n----------\n- Title: Zod\n- Context7-compatible library ID: /llmstxt/zod_dev_llms_txt\n- Description: Zod is a TypeScript-first schema validation library that provides static type inference for robust data validation.\n- Code Snippets: 1903\n- Source Reputation: High\n- Benchmark Score: 76.5\n----------\n- Title: Zod (Deepwiki)\n- Context7-compatible library ID: /websites/deepwiki_colinhacks_zod\n- Description: Zod is a TypeScript-first schema validation library th",
+      "textLen": 1632
+    },
+    {
+      "label": "bad",
+      "desc": "libraryName missing",
+      "api": "context7.com (anonymous)",
+      "args": {
+        "query": "validate"
+      },
+      "ms": 7,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 56,
+      "rawBytes": 222,
+      "textHead": "Input validation error: Invalid arguments for tool resolve-library-id: libraryName: Invalid input: expected string, received undefined",
+      "textLen": 134
+    },
+    {
+      "label": "edge",
+      "desc": "nonsense library name",
+      "api": "context7.com (anonymous)",
+      "args": {
+        "query": "anything",
+        "libraryName": "zzqqxx-not-a-lib-8841"
+      },
+      "ms": 1570,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 559,
+      "rawBytes": 2236,
+      "textHead": "Available Libraries:\n\n- Title: Not Just a Car\n- Context7-compatible library ID: /llmstxt/notjustacar_llms_txt\n- Description: Not Just a Car is an independent car-culture magazine and hub delivering opinion pieces, news, hands-on guides, a growing community forum & classifieds, curated driver deals, and a suite of interactive tools for enthusiasts who actually put miles on their cars.\n- Code Snippets: 166\n- Source Reputation: Medium\n- Benchmark Score: 34\n----------\n- Title: Not Diamond\n- Context7-compatible library ID: /websites/notdiamond_ai\n- Description: Not Diamond is an intelligent multi-model AI infrastructure platform that adapts prompts across models and predictively routes LLM requests to accelerate development, improve accuracy, and lower costs.\n- Code Snippets: 159\n- Source Reputation: High\n- Benchmark Score: 57.38\n----------\n- Title: GT: Not Leisure\n- Context7-compatible library ID: /abkqpo/gt-not-leisure\n- Description: GT: Not Leisure is a massive content overhaul for GregTech New Horizons that bridges magic and industry with over 217 multiblocks, boss-level mechanics, and endgame quality of life improvements.\n- Code Snippets: 74\n- Source Reputation: Medium\n- Source code: searchable with grep-code, glob-code and read-code\n----------\n- Title: GT-Not-Hard\n- Context7-compatible library ID: /z1564058782/gt-not-hard\n- Description: A Minecraft mod for GregTech: New Horizons (GTNH) that unifies and enhances various machine shapes, introducing three new machines: Chaos (p",
+      "textLen": 2127
+    }
+  ]
+}
