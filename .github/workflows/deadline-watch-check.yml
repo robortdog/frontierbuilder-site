@@ -1,0 +1,22 @@
+# Tests the daily deadline watcher (scripts/watch-deadlines.mjs) without fetching anything. No secrets needed.
+name: Deadline watch check
+
+on:
+  pull_request:
+    paths: ['scripts/watch-deadlines*.mjs', 'scripts/deadline-watch-sources.json', 'data/deadlines.json', '.github/workflows/deadline-watch*.yml']
+  push:
+    branches: [main]
+    paths: ['scripts/watch-deadlines*.mjs', 'scripts/deadline-watch-sources.json', 'data/deadlines.json', '.github/workflows/deadline-watch*.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test scripts/watch-deadlines.test.mjs

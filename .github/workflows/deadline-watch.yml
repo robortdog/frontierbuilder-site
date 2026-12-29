@@ -1,0 +1,80 @@
+# Daily vendor deadline watcher (scripts/watch-deadlines.mjs). Fetches every source_url in
+# data/deadlines.json plus the vendor deprecation pages in scripts/deadline-watch-sources.json, compares
+# each page with the previous run (sha256 of the visible text + the full dates it mentions) and opens
+# an issue labelled "deadline-watch" when an entry's date vanished from its source, a page mentions a
+# new future date, or a page that worked starts failing. It never edits data/deadlines.json; a human
+# checks the source and updates the entry in a PR.
+# State (last hash and dates per page) lives in the Actions cache. If the cache is gone (unused for 7
+# days, or first run) the run records a fresh baseline and opens no issue. No secrets beyond GITHUB_TOKEN.
+name: Deadline watch
+
+on:
+  schedule:
+    - cron: '41 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: deadline-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Restore last run's state
+        id: restore
+        uses: actions/cache/restore@v4
+        with:
+          path: .deadline-watch
+          key: deadline-watch-${{ github.run_id }}
+          restore-keys: deadline-watch-
+
+      - name: Tests
+        run: node --test scripts/watch-deadlines.test.mjs
+
+      - name: Fetch pages and compare
+        id: watch
+        run: |
+          if [ ! -f .deadline-watch/state.json ]; then echo "::notice::No saved state; this run records the baseline."; fi
+          node scripts/watch-deadlines.mjs --state=.deadline-watch --report="$RUNNER_TEMP/report.md"
+
+      - name: Open an issue
+        if: steps.watch.outputs.changes != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          N: ${{ steps.watch.outputs.changes }}
+        run: |
+          gh label create deadline-watch --color D93F0B --description "Daily deadline watcher: vendor page changed" --force
+          gh issue create --label deadline-watch \
+            --title "Deadline watch $(date -u +%F): $N source page(s) to re-check" \
+            --body-file "$RUNNER_TEMP/report.md"
+
+      # Saved only after the issue step succeeded, so a failed issue is reported again next run.
+      - name: Save state
+        uses: actions/cache/save@v4
+        with:
+          path: .deadline-watch
+          key: deadline-watch-${{ github.run_id }}
+
+      - name: Keep state and report for debugging
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: deadline-watch
+          path: |
+            .deadline-watch/state.json
+            ${{ runner.temp }}/report.md
+          if-no-files-found: ignore
+          retention-days: 14
