@@ -446,3 +446,38 @@ body {
 .btn-primary:hover {
   background: #004638;
 }
+
+/* Homepage Field Tests */
+#field-tests .card{padding:0 22px 20px;gap:0;border:0;box-shadow:0 1px 3px #153d2912,inset 0 0 0 1px #153d291a;overflow:hidden}
+#field-tests .finding{margin:0 -22px;padding:18px 22px 20px;background:#e8f1e9;color:#132f26;display:block;text-decoration:none}
+#field-tests article:nth-child(2) .finding{background:#edf0ed}
+#field-tests article:nth-child(3) .finding{background:#f4efe3}
+#field-tests .stamp{display:flex;justify-content:space-between;font:12px Consolas,monospace;letter-spacing:.06em;color:#466058}
+#field-tests .stat{display:flex;align-items:center;justify-content:space-between;margin:16px 0 8px}
+#field-tests strong{font:normal 58px/1 Georgia,serif;letter-spacing:-.05em;color:#075642}
+#field-tests svg{width:35%;height:60px;color:#28775e}
+#field-tests .caption{display:block;font:500 15px/1.4 system-ui;min-height:42px}
+#field-tests h3{font:normal 24px/1.15 Georgia,serif;letter-spacing:-.02em;padding:0;margin:20px 0 13px}
+#field-tests .risk{color:#924909;font:14px/1.45 system-ui;margin:0 0 20px;padding-left:12px;border-left:2px solid #d59541}
+#field-tests .facts{margin-top:auto;border-top:1px solid #e6e9e4;padding-top:13px;font:13px/1.5 system-ui;color:#344841}
+#field-tests .facts div{display:grid;grid-template-columns:49px 1fr;margin-bottom:5px}
+#field-tests .facts span{color:#62716b}
+#field-tests .more{margin-top:14px;color:#00604c}
+
+#field-tests .card { overflow-wrap: anywhere; }
+#field-tests .stamp + .caption { margin-top: 16px; }
+#field-tests .risk:empty { border: 0; }
+@supports (grid-template-rows: subgrid) {
+  #field-tests .card {
+    display: grid;
+    grid-row: span 6;
+    grid-template-rows: subgrid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #field-tests .facts {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    margin-top: 0;
+  }
+}

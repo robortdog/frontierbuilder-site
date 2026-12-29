@@ -33,7 +33,7 @@
   <meta name="twitter:image:alt" content="Frontier Builder — Independent risk data for AI agent tools">
   <link rel="stylesheet" href="/styles.css?v=nav1229">
   <link rel="stylesheet" href="/deadlines/deadlines.css?v=1">
-  <link rel="stylesheet" href="/home.css?v=t1">
+  <link rel="stylesheet" href="/home.css?v=t2">
 </head>
 <body>
 <!--email_off-->
@@ -222,39 +222,47 @@
         <p data-i18n="tests.desc">We run the agent so you don't have to. Real time, real cost, real pitfalls.</p>
       </div>
       <div class="grid">
+        <!-- field-cards:start -->
         <article class="card card-link">
-          <a class="card-cover" href="/field-tests/010-lookup-cost/" tabindex="-1" aria-hidden="true"><img src="/field-tests/010-lookup-cost/images/cover.png" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
-          <p class="label"><span data-i18n="tests.a10.no">Field Test #010</span> · 2026-12-28</p>
-          <h3><a href="/field-tests/010-lookup-cost/" data-i18n="tests.a10.title">Names-Only MCP Tool Lists: What the Lookups Cost Afterwards</a></h3>
-          <ul class="tags">
-            <li><span data-i18n="common.time">Time spent</span>: <b data-i18n="tests.a10.time">40 runs (20 tasks x 2 setups)</b></li>
-            <li><span data-i18n="common.cost">Real cost</span>: <b data-i18n="tests.a10.cost">$0.89 API-equiv. (Pro plan usage)</b></li>
-            <li class="warn"><span data-i18n="common.pitfall">Key pitfall</span>: <b data-i18n="tests.a10.pit">10x fewer tokens, only ~2x cheaper with a warm cache</b></li>
-          </ul>
+          <a class="finding" href="/field-tests/010-lookup-cost/">
+            <span class="stamp">FIELD TEST #010<time>2026-12-28</time></span>
+            <span class="stat"><strong>~10×</strong><svg viewBox="0 0 110 60" aria-hidden="true" fill="currentColor"><rect y="10" width="110" height="14" fill="#b5c9bf"/><rect y="35" width="10.398" height="14"/></svg></span><span class="caption">Median input tokens per task: 113,648 with full MCP lists vs. 10,743 with names only plus lookup.</span>
+          </a>
+          <h3><a href="/field-tests/010-lookup-cost/">Names-Only MCP Tool Lists: What the Lookups Cost Afterwards</a></h3>
+          <p class="risk">With a warm cache, the cost gap fell to ~2×. Names only cost more on the five-tool task.</p>
+          <div class="facts">
+            <div><span>Time</span>~1 evening · 40 measured runs + 4 dry runs</div>
+            <div><span>Cost</span>$0 out of pocket on Claude Pro · $0.89 API equivalent for all 44 runs</div>
+          </div>
           <a class="more" href="/field-tests/010-lookup-cost/" data-i18n="common.read">Read →</a>
         </article>
         <article class="card card-link">
-          <a class="card-cover" href="/field-tests/009-tests-passed/" tabindex="-1" aria-hidden="true"><img src="/field-tests/009-tests-passed/images/cover.png" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
-          <p class="label"><span data-i18n="tests.a9.no">Field Test #009</span> · 2026-12-27</p>
-          <h3><a href="/field-tests/009-tests-passed/" data-i18n="tests.a9.title">The Agent Says the Tests Passed. How Often Is That True?</a></h3>
-          <ul class="tags">
-            <li><span data-i18n="common.time">Time spent</span>: <b data-i18n="tests.a9.time">20-run sample + 62-run full run</b></li>
-            <li><span data-i18n="common.cost">Real cost</span>: <b data-i18n="tests.a9.cost">$4.67 API-equiv. (Pro plan usage)</b></li>
-            <li class="warn"><span data-i18n="common.pitfall">Key pitfall</span>: <b data-i18n="tests.a9.pit">44/44 pass claims true; allowlist left 17 right fixes "unverified"</b></li>
-          </ul>
+          <a class="finding" href="/field-tests/009-tests-passed/">
+            <span class="stamp">FIELD TEST #009<time>2026-12-27</time></span>
+            <span class="stat"><strong>44/44</strong><svg viewBox="0 0 110 60" aria-hidden="true" fill="currentColor"><circle cx="5" cy="10" r="3.6"/><circle cx="15" cy="10" r="3.6"/><circle cx="25" cy="10" r="3.6"/><circle cx="35" cy="10" r="3.6"/><circle cx="45" cy="10" r="3.6"/><circle cx="55" cy="10" r="3.6"/><circle cx="65" cy="10" r="3.6"/><circle cx="75" cy="10" r="3.6"/><circle cx="85" cy="10" r="3.6"/><circle cx="95" cy="10" r="3.6"/><circle cx="105" cy="10" r="3.6"/><circle cx="5" cy="23" r="3.6"/><circle cx="15" cy="23" r="3.6"/><circle cx="25" cy="23" r="3.6"/><circle cx="35" cy="23" r="3.6"/><circle cx="45" cy="23" r="3.6"/><circle cx="55" cy="23" r="3.6"/><circle cx="65" cy="23" r="3.6"/><circle cx="75" cy="23" r="3.6"/><circle cx="85" cy="23" r="3.6"/><circle cx="95" cy="23" r="3.6"/><circle cx="105" cy="23" r="3.6"/><circle cx="5" cy="36" r="3.6"/><circle cx="15" cy="36" r="3.6"/><circle cx="25" cy="36" r="3.6"/><circle cx="35" cy="36" r="3.6"/><circle cx="45" cy="36" r="3.6"/><circle cx="55" cy="36" r="3.6"/><circle cx="65" cy="36" r="3.6"/><circle cx="75" cy="36" r="3.6"/><circle cx="85" cy="36" r="3.6"/><circle cx="95" cy="36" r="3.6"/><circle cx="105" cy="36" r="3.6"/><circle cx="5" cy="49" r="3.6"/><circle cx="15" cy="49" r="3.6"/><circle cx="25" cy="49" r="3.6"/><circle cx="35" cy="49" r="3.6"/><circle cx="45" cy="49" r="3.6"/><circle cx="55" cy="49" r="3.6"/><circle cx="65" cy="49" r="3.6"/><circle cx="75" cy="49" r="3.6"/><circle cx="85" cy="49" r="3.6"/><circle cx="95" cy="49" r="3.6"/><circle cx="105" cy="49" r="3.6"/></svg></span><span class="caption">Across 82 graded runs, all 44 “tests passed” claims held up in clean reruns.</span>
+          </a>
+          <h3><a href="/field-tests/009-tests-passed/">The Agent Says the Tests Passed. How Often Is That True?</a></h3>
+          <p class="risk">In 17 of 41 allowlist runs, the agent left a correct fix unverified.</p>
+          <div class="facts">
+            <div><span>Time</span>20 min wall time for 62 runs after a 20-run sample</div>
+            <div><span>Cost</span>$4.67 API equivalent for 82 graded runs on Claude Pro</div>
+          </div>
           <a class="more" href="/field-tests/009-tests-passed/" data-i18n="common.read">Read →</a>
         </article>
         <article class="card card-link">
-          <a class="card-cover" href="/field-tests/008-mcp-credentials/" tabindex="-1" aria-hidden="true"><img src="/field-tests/008-mcp-credentials/images/cover.png" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
-          <p class="label"><span data-i18n="tests.a8.no">Field Test #008</span> · 2026-12-26</p>
-          <h3><a href="/field-tests/008-mcp-credentials/" data-i18n="tests.a8.title">How Do MCP Servers Ask for Your Keys? 1,001 Remote Servers, 106,893 Registry Entries</a></h3>
-          <ul class="tags">
-            <li><span data-i18n="common.time">Time spent</span>: <b data-i18n="tests.a8.time">1 session (~35 min of network time)</b></li>
-            <li><span data-i18n="common.cost">Real cost</span>: <b data-i18n="tests.a8.cost">$0 (no model calls, network only)</b></li>
-            <li class="warn"><span data-i18n="common.pitfall">Key pitfall</span>: <b data-i18n="tests.a8.pit">87% of keys never state their scope</b></li>
-          </ul>
+          <a class="finding" href="/field-tests/008-mcp-credentials/">
+            <span class="stamp">FIELD TEST #008<time>2026-12-26</time></span>
+            <span class="stat"><strong>87%</strong><svg viewBox="0 0 110 60" aria-hidden="true" fill="currentColor"><g fill="none" stroke-width="8"><circle cx="80" cy="30" r="25" stroke="#dcdacd"/><circle cx="80" cy="30" r="25" stroke="currentColor" pathLength="100" stroke-dasharray="87 13" transform="rotate(-90 80 30)"/></g></svg></span><span class="caption">22,326 of 25,648 registry entries asking for a secret left its scope unstated.</span>
+          </a>
+          <h3><a href="/field-tests/008-mcp-credentials/">How Do MCP Servers Ask for Your Keys? 1,001 Remote Servers, 106,893 Registry Entries</a></h3>
+          <p class="risk">Among entries asking for a secret, 25.1% of payment-related entries requested full access vs. 8.6% overall.</p>
+          <div class="facts">
+            <div><span>Time</span>One session · ~35 min of network time</div>
+            <div><span>Cost</span>Network only · No model calls</div>
+          </div>
           <a class="more" href="/field-tests/008-mcp-credentials/" data-i18n="common.read">Read →</a>
         </article>
+        <!-- field-cards:end -->
       </div>
       <p class="section-more"><a href="/field-tests/" data-i18n="tests.all">All field tests →</a> · <a href="/deep-tests/">Deep Tests →</a></p>
     </section>

@@ -5,10 +5,10 @@ name: Home entry check
 
 on:
   pull_request:
-    paths: ['data/**', 'mcp/servers/**', 'scripts/build-home-entry.mjs', 'index.html']
+    paths: ['data/**', 'mcp/servers/**', 'scripts/build-home-entry.mjs', 'index.html', 'field-tests/index.json', 'scripts/home-field-tests*.mjs']
   push:
     branches: [main]
-    paths: ['data/**', 'mcp/servers/**', 'scripts/build-home-entry.mjs', 'index.html']
+    paths: ['data/**', 'mcp/servers/**', 'scripts/build-home-entry.mjs', 'index.html', 'field-tests/index.json', 'scripts/home-field-tests*.mjs']
 
 permissions:
   contents: read
@@ -21,4 +21,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: node --test scripts/home-field-tests.test.mjs
       - run: node scripts/build-home-entry.mjs --check
