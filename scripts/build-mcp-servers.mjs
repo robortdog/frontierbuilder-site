@@ -219,7 +219,6 @@ ${body}
         <li><a href="/guides/">Guides</a></li>
         <li><a href="/corrections/">Corrections</a></li>
         <li><a href="https://x.com/robortdog" target="_blank" rel="noopener">X @robortdog</a></li>
-        <li><a href="https://x.com/fbuilder_ai" target="_blank" rel="noopener">X @fbuilder_ai</a></li>
       </ul>
     </div>
   </footer>

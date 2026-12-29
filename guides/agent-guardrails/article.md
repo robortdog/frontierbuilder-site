@@ -319,7 +319,7 @@ If you build agents, the more useful lesson is this: **the more capable an agent
 
 I'm working these ideas into [agent-harness-starter](https://frontierbuilder.ai/tools/agent-harness-starter/), the open starter kit from [Field Test #002](https://frontierbuilder.ai/field-tests/002-agent-harness-verifier/), and I'll write up a hands-on test once it's done.
 
-What can your agent actually *do* today, and what are you most worried it will get wrong? Tell me on X at [@fbuilder_ai](https://x.com/fbuilder_ai).
+What can your agent actually *do* today, and what are you most worried it will get wrong? Tell me on X at [@robortdog](https://x.com/robortdog).
 
 ---
 
