@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Validate data/deadlines.json and regenerate the static page deadlines/index.html from it.
 //   node scripts/build-deadlines.mjs          validate + write deadlines/index.html and the
-//                                             "Upcoming deadlines" block (next 5) in index.html
+//                                             "Upcoming deadlines" block (next 3) in index.html
 //   node scripts/build-deadlines.mjs --check  validate + fail if either output is out of date
 // Exit code 0 = ok, 1 = problems (listed on stderr).
 // Option:
@@ -17,7 +17,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const DATA = 'data/deadlines.json';
 const OUT = 'deadlines/index.html';
 const HOME = 'index.html';
-const HOME_COUNT = 5;
+const HOME_COUNT = 3;
 const CHECK = process.argv.includes('--check');
 const AS_OF_ARG = (process.argv.find((a) => a.startsWith('--as-of=')) || '').slice('--as-of='.length);
 
@@ -109,25 +109,8 @@ function item(e) {
 
 // Compact card for the homepage "Upcoming deadlines" block; full details stay on /deadlines/.
 function homeItem(e) {
-  const d = daysBetween(asOf, e.date);
-  const soon = d >= 0 && d <= 30;
-  const when = d === 0 ? 'today' : `in ${d} days`;
-  return `        <li class="radar-item dl-item${soon ? ' dl-soon' : ''}" data-date="${esc(e.date)}">
-          <div>
-            <p class="dl-date"><time datetime="${esc(e.date)}">${esc(human(e.date))}</time> <span class="dl-when">${esc(when)}</span></p>
-            <h3><a href="/deadlines/#${esc(e.id)}">${esc(e.tool)}</a></h3>
-            <div class="radar-meta"><span class="pill cat">${esc(CHANGE_TYPES[e.change_type])}</span><span class="pill">${esc(e.vendor)}</span></div>
-          </div>
-          <div>
-            <p class="label">What changes</p>
-            <p class="dl-text">${esc(e.summary)}</p>
-          </div>
-          <div>
-            <p class="label">Impact on agents</p>
-            <p class="dl-text">${esc(e.agent_impact)}</p>
-            <p class="price">Source: <a href="${esc(e.source_url)}" target="_blank" rel="noopener">${esc(host(e.source_url))}</a></p>
-          </div>
-        </li>`;
+  const date = human(e.date).replace(/^([A-Za-z]{3})[a-z]+/, '$1');
+  return `        <li><a class="row" href="/deadlines/#${esc(e.id)}">${esc(e.tool.split(' (')[0])}<time datetime="${esc(e.date)}">${esc(date)}</time></a></li>`;
 }
 
 const upcoming = sorted.filter((e) => e.date >= asOf);
@@ -235,7 +218,7 @@ const HOME_RE = /      <!-- deadlines:start[^\n]*-->\n[\s\S]*?      <!-- deadlin
 const next = upcoming.slice(0, HOME_COUNT);
 const homeBlock = [HOME_START,
   next.length
-    ? `      <ol class="radar-list dl-list">\n${next.map(homeItem).join('\n')}\n      </ol>`
+    ? `      <ol class="dates">\n${next.map(homeItem).join('\n')}\n      </ol>`
     : '      <p class="radar-status">No announced deadlines ahead right now.</p>',
   HOME_END].join('\n');
 const homeCur = readFileSync(HOME, 'utf8').replace(/\r\n/g, '\n');

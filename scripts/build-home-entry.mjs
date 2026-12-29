@@ -54,36 +54,38 @@ if (!DAY.test(asOf || '')) fail('as-of day missing: pass --as-of=YYYY-MM-DD or s
 const upcoming = (dl.entries || []).filter((e) => DAY.test(e.date || '') && e.date >= asOf)
   .sort((a, b) => a.date.localeCompare(b.date) || String(a.tool).localeCompare(String(b.tool)));
 const next = upcoming[0];
-const sameDay = next ? upcoming.filter((e) => e.date === next.date).length : 0;
-const changeLabel = (t) => String(t || 'change').replace(/-/g, ' ');
-
-const card = (href, label, value, detail) => [
-  `        <a class="entry" href="${href}">`,
-  `          <span class="entry-label">${esc(label)}</span>`,
-  `          <span class="entry-value">${esc(value)}</span>`,
-  `          <span class="entry-detail">${esc(detail)}</span>`,
-  `        </a>`,
-].join('\n');
-
+const testNumber = dtNum ? '#' + dtNum : dtName;
+const testPath = '/deep-tests/' + esc(dt.id) + '/';
 const block = [
   START,
-  `      <nav class="entries" aria-label="Start here">`,
-  card('/mcp/servers/', 'Check an MCP server', `${fmt(servers)} servers`, 'From the official MCP Registry: auth, write tools, recent changes'),
-  card(`/deep-tests/${dt.id}/`, 'Latest deep test', `${dtNum ? `#${dtNum} ` : ''}${dtName}`, `Published ${human(dt.date)}`),
-  card('/radar/', 'Pitfall radar', `${fmt(confirmed)} confirmed`, 'Pitfalls with a linked public source'),
-  next
-    ? card('/deadlines/', 'Deadlines', human(next.date), `${next.tool}: ${changeLabel(next.change_type)}${sameDay > 1 ? ` (+${sameDay - 1} more that day)` : ''}`)
-    : card('/deadlines/', 'Deadlines', 'None dated ahead', `No announced dates on or after ${human(asOf)}`),
-  `      </nav>`,
-  `      <p class="entry-agent">Use it from your agent: MCP endpoint <a href="https://mcp.frontierbuilder.ai/mcp"><code>https://mcp.frontierbuilder.ai/mcp</code></a> · <a href="/server-cards/frontierbuilder-radar.json">server card</a></p>`,
+  `      <div class="stats">`,
+  `        <a href="/mcp/servers/">MCP servers<b>${fmt(servers)}</b></a>`,
+  `        <a href="${testPath}">Latest deep test<b>${esc(testNumber)}</b></a>`,
+  `        <a href="/radar/">Pitfall radar<b>${fmt(confirmed)} confirmed</b></a>`,
+  `        <a href="/deadlines/">Deadlines<b>${next ? human(next.date) : 'None dated ahead'}</b></a>`,
+  `      </div>`,
+  `      <a class="source" href="https://registry.modelcontextprotocol.io/">From the official MCP Registry ↗</a>`,
   `      ${END}`,
+].join('\n');
+
+const feature = [
+  '<!-- feature:start -->',
+  '      <article>',
+  `        <small>Latest deep test · ${esc(testNumber)} · ${human(dt.date)}</small>`,
+  `        <h2>${esc(dt.title.replace(/^Deep Test #\d+:\s*/, ''))}</h2>`,
+  `        <p>${esc(dt.card?.key_pitfall || dt.card?.summary || dtName).replace(/--[a-z-]+/g, '<code>$&</code>')}</p>`,
+  `        <a class="more" href="${testPath}">Read the deep test →</a>`,
+  '      </article>',
+  '      <!-- feature:end -->',
 ].join('\n');
 
 const html = readFileSync(HOME, 'utf8');
 const i = html.indexOf(START);
 const j = html.indexOf(END);
 if (i < 0 || j < i) fail(`${HOME}: home-entry markers not found`);
-const out = html.slice(0, i) + block + html.slice(j + END.length);
+const featurePattern = /<!-- feature:start -->[\s\S]*?<!-- feature:end -->/;
+if (!featurePattern.test(html)) fail('feature markers not found');
+const out = (html.slice(0, i) + block + html.slice(j + END.length)).replace(featurePattern, () => feature);
 if (CHECK) {
   console.log(out === html
     ? 'ok: home-entry block builds and is up to date'
