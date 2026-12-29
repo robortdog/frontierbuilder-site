@@ -1,5 +1,100 @@
 [
   {
+    "id": "2026-12-30-perplexity-guardian-low-recall-at-1pct-fpr",
+    "date": "2026-12-30",
+    "tier": "confirmed",
+    "name": "Perplexity Guardian 1 Decider",
+    "url": "https://docs.perplexity.ai/docs/decisions/guardian",
+    "source": "Perplexity blog, \"Perplexity Guardian 1 Decider for cybersecurity\" (2026-12-16), vendor benchmarks; Decisions docs",
+    "source_url": "https://www.perplexity.ai/hub/blog/perplexity-guardian-1-decider-for-cybersecurity",
+    "evidence": "research",
+    "category": "agent-security",
+    "pricing": "$0.02 per 1M input tokens, output tokens free (Perplexity Decisions API)",
+    "pain_points": [
+      "Perplexity reports that at a false-positive rate of at most 1% it catches 806 of 2,342 SecDetect violations (34.4%); at 5% FPR it catches 75.1%",
+      "On long coding-agent sessions it averages 0.6799 AUPRC across 8k-64k tokens, falling to 0.5943 at 64k; Perplexity says every model degrades as context grows",
+      "It cannot answer locate questions, so it does not return the matching text span; a request with a locate question returns 400 and no question in it is answered"
+    ],
+    "workaround": "Pick your threshold on your own labeled logs, run frequent short checks instead of scoring a whole session after the fact (Perplexity's advice), pin guardian-1-decider rather than the moving alias, and use pplx-decider-v1.3 when you need the span.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-30-nvidia-noca-narrow-guarantees",
+    "date": "2026-12-30",
+    "tier": "confirmed",
+    "name": "NVIDIA Open Computer Agent (NOCA)",
+    "url": "https://github.com/NVIDIA/NOCA",
+    "source": "NOCA paper (arXiv 2612.29645), Section 11 \"Limitations and Discussion\"",
+    "source_url": "https://arxiv.org/html/2612.29645v1",
+    "evidence": "research",
+    "category": "agent-security",
+    "pricing": "Free, open source (Apache 2.0); model costs are yours",
+    "pain_points": [
+      "The authors say prompt-injection robustness is bounded, not measured: they do not measure how often the agent is misled, and router input checks inspect only user input, not content the agent reads from the target",
+      "Approvals are oversight, not a security boundary: a compromised sandbox holds the controller credential for its linked target and can act with the target account's permissions without them",
+      "The completion check verifies that cited evidence is eligible, not relevant, so an assessor can cite an irrelevant observation and pass"
+    ],
+    "workaround": "Run it only against a disposable target (for example a Multipass VM) under a least-privilege account, since the paper says the target account's permissions are what bound the agent; treat approvals as review, not protection, and spot-check the evidence cited for completed tasks.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-30-claude-mobile-device-check",
+    "date": "2026-12-30",
+    "tier": "confirmed",
+    "name": "Claude mobile apps (iOS / Android)",
+    "url": "https://claude.ai/download",
+    "source": "Anthropic Help Center, \"Removing a fraud prevention test from Claude\" (checked 2026-12-30)",
+    "source_url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+    "evidence": "docs",
+    "category": "agent-security",
+    "pricing": "Free app; Claude Pro/Max plans",
+    "pain_points": [
+      "Anthropic says its iOS and Android apps also included code related to the device-check test it ran in Claude Desktop; the test is turned off, but the related code stays in the mobile apps until upcoming app updates remove it",
+      "The Desktop test (December 15 to 27, fewer than 10% of Free, Pro, Max and Ultra accounts) collected hashed machine IDs, hardware serial numbers and TPM public keys, plus disk encryption and antivirus status, VPN or proxy use, and whether the device was remotely accessed or employer-managed",
+      "Anthropic says the code was broader than the test required and could have allowed access to data it did not collect; a personal plan used on a work device may have been included"
+    ],
+    "workaround": "Install the iOS or Android app update that removes the code as soon as it ships (keep automatic updates on); update Claude Desktop to 20.3155.2 or later on the stable channel (20.9373.0 latest, 19.39161.8 staggered).",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-30-ui-tars-mcp-servers-open-exec",
+    "date": "2026-12-30",
+    "tier": "confirmed",
+    "name": "UI-TARS-desktop MCP servers (@agent-infra/mcp-server-commands, mcp-server-filesystem)",
+    "url": "https://github.com/bytedance/UI-TARS-desktop",
+    "source": "GitHub advisory GHSA-p68p-fq8j-3639 / CVE-2026-81735 (critical, CVSS 10)",
+    "source_url": "https://github.com/advisories/GHSA-p68p-fq8j-3639",
+    "evidence": "docs",
+    "category": "agent-security",
+    "pricing": "Free, open source",
+    "pain_points": [
+      "The mcp-http-server package defaulted its listen address to '::' when no host was given, binding the Streamable HTTP and SSE MCP transports to every interface, and its authentication middleware was optional",
+      "The commands and filesystem servers passed no middleware, so neither required a credential; the commands server's run_command tool hands the caller's string to child_process.exec, letting any client that can reach the port run commands as the user",
+      "The fix (default 127.0.0.1) landed in commit c2ad42e on 2026-07-01 without a version change, so the advisory names the commit, not a release, as the boundary"
+    ],
+    "workaround": "Run these servers over stdio, or pass an explicit 127.0.0.1 host and an auth middleware; build from source at or after commit c2ad42e, and firewall the port.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-30-agents-md-context-files-cost",
+    "date": "2026-12-30",
+    "tier": "confirmed",
+    "name": "AGENTS.md context files (coding agents)",
+    "url": "https://agents.md",
+    "source": "ETH Zurich / LogicStar paper, \"Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?\" (arXiv 2602.11988)",
+    "source_url": "https://arxiv.org/abs/2602.11988",
+    "evidence": "research",
+    "category": "coding-agent",
+    "pricing": "Free, open format",
+    "pain_points": [
+      "Across SWE-bench tasks with LLM-generated context files and real issues from repos with developer-committed context files, providing context files did not generally improve task success rates",
+      "Context files increased inference cost by over 20% on average, across different LLMs and coding agents",
+      "Agents followed the instructions in context files well, but repository overviews, though recommended by model providers, were not helpful"
+    ],
+    "workaround": "Keep AGENTS.md / CLAUDE.md short and limited to non-standard practices (build, test, style rules); skip auto-generated repository overviews, and measure success and cost with and without the file before keeping it.",
+    "status": "tracked"
+  },
+  {
     "id": "2026-12-29-claude-desktop-device-check-module",
     "date": "2026-12-29",
     "tier": "confirmed",
@@ -15,7 +110,7 @@
       "Reported fields include Windows MachineGuid, TPM endorsement and storage root public keys, listening local TCP ports, proxy and hosts-file settings, Defender and third-party antivirus status, local and administrator usernames, and keyboard and mouse event counts over 5 seconds",
       "The report says the module was undisclosed to users; the same post lists a separate data-collection set in Claude Code CLI (git branch, git user name, changed files, recent commits, working directory path)"
     ],
-    "workaround": "Anthropic says the test is turned off; keep Claude Desktop updated, and on machines where device fingerprinting is not acceptable use claude.ai in a browser or run the desktop app in a separate VM or user account.",
+    "workaround": "Anthropic says the test ran December 15 to 27 and is turned off, and it is deleting the data; update Claude Desktop to 20.3155.2 or later on the stable channel (20.9373.0 latest, 19.39161.8 staggered) to remove the code, and on machines where device fingerprinting is not acceptable use claude.ai in a browser.",
     "status": "tracked"
   },
   {
@@ -936,6 +1031,19 @@
     ],
     "workaround": "Do not auto-approve tools on readOnlyHint alone; pin server versions and review tool-text diffs on every upgrade.",
     "status": "tracked"
+  },
+  {
+    "id": "2026-12-30-invofox-field-provenance",
+    "date": "2026-12-30",
+    "tier": "watch",
+    "name": "Invofox (Field Provenance)",
+    "url": "https://www.invofox.com/en/",
+    "source": "Invofox site and blog (2026-12-29); Product Hunt #9 (2026-12-29)",
+    "source_url": "https://www.invofox.com/en/blog/splitter-classifier-field-provenance-self-serve/",
+    "category": "document-ai",
+    "pricing": "Free (500 pages); Starter from $500/mo billed annually (up to 5,000 pages/mo); Scale and Enterprise custom",
+    "claim": "One API to extract structured data from any document, with every extracted value linked back to the page, line and words it was read from.",
+    "status": "new"
   },
   {
     "id": "2026-12-27-loglane",
