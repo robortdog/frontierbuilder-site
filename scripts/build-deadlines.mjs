@@ -141,7 +141,7 @@ const html = `<!doctype html>
   <meta property="og:image:height" content="900">
   <meta property="og:image:alt" content="Frontier Builder: hands-on AI agent field tests, pain-point radar and micro-tools">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content="@fbuilder_ai">
+  <meta name="twitter:site" content="@robortdog">
   <meta name="twitter:title" content="AI Tool Deadline Calendar · Frontier Builder">
   <meta name="twitter:description" content="${esc(DESC)}">
   <meta name="twitter:image" content="https://frontierbuilder.ai/og-image.png">
@@ -203,7 +203,6 @@ ${sorted.map(item).join('\n')}
         <li><a href="/guides/">Guides</a></li>
         <li><a href="/corrections/">Corrections</a></li>
         <li><a href="https://x.com/robortdog" target="_blank" rel="noopener">X @robortdog</a></li>
-        <li><a href="https://x.com/fbuilder_ai" target="_blank" rel="noopener">X @fbuilder_ai</a></li>
       </ul>
     </div>
   </footer>

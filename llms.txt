@@ -1,6 +1,6 @@
 # Frontier Builder
 
-> Frontier Builder (https://frontierbuilder.ai) publishes independent risk data on AI agent tools: a pain-point radar of reported pitfalls of AI tools (each entry links its source), read-only scans of public MCP servers, and hands-on AI agent field tests. Agents can query the radar through a public, read-only MCP server at https://mcp.frontierbuilder.ai/mcp. Content is in English. Contact: hi@frontierbuilder.ai, X: [@fbuilder_ai](https://x.com/fbuilder_ai).
+> Frontier Builder (https://frontierbuilder.ai) publishes independent risk data on AI agent tools: a pain-point radar of reported pitfalls of AI tools (each entry links its source), read-only scans of public MCP servers, and hands-on AI agent field tests. Agents can query the radar through a public, read-only MCP server at https://mcp.frontierbuilder.ai/mcp. Content is in English. Contact: hi@frontierbuilder.ai, X: [@robortdog](https://x.com/robortdog).
 
 Frontier Builder is an independent site. Field tests report real time spent, real cost, and the key pitfall hit while using an AI agent or product. The Pain-Point Radar is a machine-readable JSON list of reported pitfalls of existing AI tools; every entry links the source that shows the pitfall and names the evidence type.
 
