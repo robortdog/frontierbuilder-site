@@ -1,0 +1,29 @@
+# Checks the maintainer correction channel: data/corrections.json is valid, and /corrections/ plus the
+# corrections block on every server page were regenerated from it (node scripts/build-corrections.mjs). No secrets needed.
+name: Corrections check
+
+on:
+  pull_request:
+    paths: ['data/corrections.json', 'corrections/**', 'scripts/corrections.mjs', 'scripts/build-corrections*.mjs', 'scripts/build-mcp-servers*.mjs', 'mcp/servers/**', '.github/ISSUE_TEMPLATE/data-correction.yml', '.github/workflows/corrections-check.yml']
+  push:
+    branches: [main]
+    paths: ['data/corrections.json', 'corrections/**', 'scripts/corrections.mjs', 'scripts/build-corrections*.mjs', 'scripts/build-mcp-servers*.mjs', 'mcp/servers/**', '.github/ISSUE_TEMPLATE/data-correction.yml', '.github/workflows/corrections-check.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test scripts/build-corrections.test.mjs
+      - run: node scripts/build-corrections.mjs --check
+      - name: Every server page has a Report a correction link
+        run: |
+          n=$(ls mcp/servers/*/index.html | wc -l)
+          m=$(grep -l 'issues/new?template=data-correction.yml' mcp/servers/*/index.html | wc -l)
+          echo "pages=$n with-link=$m"; test "$n" -gt 0; test "$n" = "$m"

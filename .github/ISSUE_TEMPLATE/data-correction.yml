@@ -1,0 +1,65 @@
+name: Data correction
+description: Report a fact on a Frontier Builder server page that is wrong or out of date
+title: "[Correction] "
+labels: ["data-correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to report a wrong or outdated fact on a server page (for example under https://frontierbuilder.ai/mcp/servers/). How we handle reports and how maintainers prove ownership: https://frontierbuilder.ai/corrections/
+
+        Registry data on our pages comes from the official MCP Registry (https://registry.modelcontextprotocol.io). Please do not post credentials, tokens or private data here: this issue is public.
+  - type: input
+    id: server
+    attributes:
+      label: Server
+      description: Server name, registry ID (for example io.github.user/server) or the URL of our page for it.
+      placeholder: e.g. io.github.example/weather-mcp or https://frontierbuilder.ai/mcp/servers/io-github-example-weather-mcp/
+    validations:
+      required: true
+  - type: dropdown
+    id: field
+    attributes:
+      label: Field that is wrong
+      options:
+        - Server name or registry name
+        - URL or transport
+        - Last scanned / result / HTTP status
+        - Auth seen
+        - Latency
+        - Uptime, last 7 days
+        - Tools (count or names)
+        - Write/delete-type tools
+        - Suspicious-text rule hits
+        - Recent changes
+        - Other (say which below)
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong
+      description: What the page says, and what it should say instead.
+      placeholder: |
+        The page says: ...
+        It should say: ...
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence (links)
+      description: Public links that show the correct fact, such as the registry entry, a changelog, release notes, docs or the server's own tools/list output.
+      placeholder: |
+        - https://registry.modelcontextprotocol.io/...
+        - https://github.com/...
+    validations:
+      required: true
+  - type: checkboxes
+    id: maintainer
+    attributes:
+      label: Maintainer
+      description: Optional. If you maintain this server, see https://frontierbuilder.ai/corrections/#ownership for how to show it (open this issue from the GitHub account in the io.github.<user> namespace, or add a verify file or README line with this issue's number).
+      options:
+        - label: I maintain this server
+          required: false

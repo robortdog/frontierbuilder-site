@@ -1070,7 +1070,8 @@
         <li><strong>Suspicious-text rule hits.</strong> Rule ids that matched tool or parameter descriptions: the medium- and high-severity rules from <a href="/field-tests/003-mcp-audit/">Field Test #003</a> (hidden-instruction tags, "ignore previous instructions", concealment from the user, credential paths, Unicode smuggling, system-prompt references) plus instruction-like phrases such as "always call this tool". A match is a pattern hit, not proof of intent.</li>
         <li><strong>Recent changes.</strong> Tool names in the latest successful <code>tools/list</code> compared with the newest one at least 7 days older (or the oldest we have), plus whether <code>serverInfo.version</code> changed. The two dates compared are shown.</li>
         <li><strong>Data and code.</strong> <a href="https://raw.githubusercontent.com/robortdog/frontierbuilder-mcp/drift-data/latest/servers.json">servers.json</a> (regenerated daily) · <a href="https://github.com/robortdog/frontierbuilder-mcp/blob/main/audit/src/serverindex.ts">index builder</a> · <a href="https://github.com/robortdog/frontierbuilder-mcp/blob/main/audit/src/checks.ts">classification rules</a>. These pages are rebuilt from servers.json with <code>scripts/build-mcp-servers.mjs</code>, so the scan date on each page shows how fresh it is.</li>
-        <li>Want a server added, or think a fact is wrong? <a href="https://github.com/robortdog/frontierbuilder-mcp/issues">Open an issue</a> or email <a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a>.</li>
+        <li><strong>Corrections.</strong> Think a fact is wrong? Use <i>Report a correction</i> on the server's page. <a href="/corrections/">Corrections</a> explains how we re-check a report, how maintainers show they own a server (GitHub account in the <code>io.github.&lt;user&gt;</code> registry namespace, a verify file or a README line), and lists every correction with its date and source issue.</li>
+        <li>Want a server added? <a href="https://github.com/robortdog/frontierbuilder-mcp/issues">Open an issue</a> or email <a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a>.</li>
       </ul>
     </div>
   </main>
@@ -1088,6 +1089,7 @@
         <li><a href="/feed.xml">RSS</a></li>
         <li><a href="/llms.txt">/llms.txt</a></li>
         <li><a href="/guides/">Guides</a></li>
+        <li><a href="/corrections/">Corrections</a></li>
         <li><a href="https://x.com/robortdog" target="_blank" rel="noopener">X @robortdog</a></li>
         <li><a href="https://x.com/fbuilder_ai" target="_blank" rel="noopener">X @fbuilder_ai</a></li>
       </ul>

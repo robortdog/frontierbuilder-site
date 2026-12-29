@@ -15,6 +15,7 @@ import { mkdir, readFile, rm, writeFile, readdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { DATA_PATH as CORRECTIONS_DATA, serverBlock, validateCorrections } from "./corrections.mjs";
 
 export const SERVERS_URL = "https://raw.githubusercontent.com/robortdog/frontierbuilder-mcp/drift-data/latest/servers.json";
 export const SITE = "https://frontierbuilder.ai";
@@ -216,6 +217,7 @@ ${body}
         <li><a href="/feed.xml">RSS</a></li>
         <li><a href="/llms.txt">/llms.txt</a></li>
         <li><a href="/guides/">Guides</a></li>
+        <li><a href="/corrections/">Corrections</a></li>
         <li><a href="https://x.com/robortdog" target="_blank" rel="noopener">X @robortdog</a></li>
         <li><a href="https://x.com/fbuilder_ai" target="_blank" rel="noopener">X @fbuilder_ai</a></li>
       </ul>
@@ -231,7 +233,10 @@ ${body}
 const sourceLine = (scanDate) =>
   `    <p class="md-cap">Scan date: ${esc(scanDate)}. Method: <a href="${METHOD_PATH}">${SITE}${METHOD_PATH}</a><br>Source: Frontier Builder — <a href="/">https://frontierbuilder.ai</a></p>`;
 
-export function serverPage(s) {
+const NO_CORRECTIONS = { corrections: [], responses: [] };
+
+/** `corrections`: data/corrections.json (validated), for the corrections block. */
+export function serverPage(s, corrections = NO_CORRECTIONS) {
   const path = `${BASE_PATH}${s.slug}/`;
   const tools = s.toolCount === null || s.toolCount === undefined ? "tools not seen" : `${s.toolCount} tools, ${s.writeTools.length} write/delete-type`;
   const description = `Scan facts for the MCP server ${s.name} (${s.url}): last scanned ${s.lastScanned}, auth seen ${AUTH_TEXT[s.auth] ?? s.auth}, ${tools}. From Frontier Builder's read-only scanner.`;
@@ -253,10 +258,12 @@ ${rows}
 ${sourceLine(s.lastScanned)}
     </section>
 
+    ${serverBlock(s, corrections)}
+
     <div class="prose md-notes">
       <h2>Query this from an agent</h2>
       <p>The same facts are available over MCP: connect to <code>${MCP_ENDPOINT}</code> (no auth) and call <code>check_mcp_server(${esc(call)})</code>. Claude Code: <code>claude mcp add --transport http frontierbuilder ${MCP_ENDPOINT}</code>.</p>
-      <p>How these fields are measured: <a href="${METHOD_PATH}">method</a>. All scanned servers: <a href="${BASE_PATH}">MCP servers</a>. Daily changes across servers: <a href="/tools/mcp-drift/">MCP Schema Drift Radar</a>. Think something here is wrong? <a href="https://github.com/robortdog/frontierbuilder-mcp/issues">Open an issue</a>.</p>
+      <p>How these fields are measured: <a href="${METHOD_PATH}">method</a>. All scanned servers: <a href="${BASE_PATH}">MCP servers</a>. Daily changes across servers: <a href="/tools/mcp-drift/">MCP Schema Drift Radar</a>. Think something here is wrong? <a href="/corrections/">Corrections</a> explains how we check reports and lists every correction.</p>
     </div>`;
   return layout({ title: `${s.name}: MCP server scan facts · Frontier Builder`, description, path, noindex: !isIndexable(s), body });
 }
@@ -314,7 +321,8 @@ ${sourceLine(idx.latestScan)}
         <li><strong>Suspicious-text rule hits.</strong> Rule ids that matched tool or parameter descriptions: the medium- and high-severity rules from <a href="/field-tests/003-mcp-audit/">Field Test #003</a> (hidden-instruction tags, "ignore previous instructions", concealment from the user, credential paths, Unicode smuggling, system-prompt references) plus instruction-like phrases such as "always call this tool". A match is a pattern hit, not proof of intent.</li>
         <li><strong>Recent changes.</strong> Tool names in the latest successful <code>tools/list</code> compared with the newest one at least 7 days older (or the oldest we have), plus whether <code>serverInfo.version</code> changed. The two dates compared are shown.</li>
         <li><strong>Data and code.</strong> <a href="${esc(SERVERS_URL)}">servers.json</a> (regenerated daily) · <a href="https://github.com/robortdog/frontierbuilder-mcp/blob/main/audit/src/serverindex.ts">index builder</a> · <a href="https://github.com/robortdog/frontierbuilder-mcp/blob/main/audit/src/checks.ts">classification rules</a>. These pages are rebuilt from servers.json with <code>scripts/build-mcp-servers.mjs</code>, so the scan date on each page shows how fresh it is.</li>
-        <li>Want a server added, or think a fact is wrong? <a href="https://github.com/robortdog/frontierbuilder-mcp/issues">Open an issue</a> or email <a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a>.</li>
+        <li><strong>Corrections.</strong> Think a fact is wrong? Use <i>Report a correction</i> on the server's page. <a href="/corrections/">Corrections</a> explains how we re-check a report, how maintainers show they own a server (GitHub account in the <code>io.github.&lt;user&gt;</code> registry namespace, a verify file or a README line), and lists every correction with its date and source issue.</li>
+        <li>Want a server added? <a href="https://github.com/robortdog/frontierbuilder-mcp/issues">Open an issue</a> or email <a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a>.</li>
       </ul>
     </div>`;
   return layout({
@@ -345,6 +353,8 @@ export function updateSitemap(xml, full) {
 export async function build(full, root) {
   validate(full);
   const idx = pageServers(full);
+  const cp = join(root, CORRECTIONS_DATA);
+  const corrections = existsSync(cp) ? validateCorrections(JSON.parse(await readFile(cp, "utf8"))) : NO_CORRECTIONS;
   const dir = join(root, "mcp", "servers");
   // Drop pages for servers that left the index.
   if (existsSync(dir)) {
@@ -355,7 +365,7 @@ export async function build(full, root) {
   }
   for (const s of idx.servers) {
     await mkdir(join(dir, s.slug), { recursive: true });
-    await writeFile(join(dir, s.slug, "index.html"), serverPage(s));
+    await writeFile(join(dir, s.slug, "index.html"), serverPage(s, corrections));
   }
   await writeFile(join(dir, "index.html"), indexPage(full));
   await mkdir(join(root, "data"), { recursive: true });

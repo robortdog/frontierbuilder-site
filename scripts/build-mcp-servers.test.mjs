@@ -128,7 +128,7 @@ test("uptime and latency rows: percentage only with 7 scanned days, median tries
   assert.ok(seven.includes("initialize 120 ms, tools/list 70 ms (median of 3 tries on 2026-12-27; measured from one GitHub Actions region, not your latency"));
   const few = serverPage(srv({ uptime7d: { from: "2026-12-23", to: "2026-12-29", daysScanned: 3, daysUp: 2, pct: null } }));
   assert.ok(few.includes("Answered on 2 of 3 scanned days (2026-12-23 to 2026-12-29); only 3 of 7 days scanned so far, so no percentage yet"));
-  assert.ok(!few.includes("%"));
+  assert.ok(!few.replace(/href="[^"]*"/g, "").includes("%"), "no percentage outside link URLs");
   assert.ok(serverPage(srv()).includes("Uptime, last 7 days</th><td>Not available yet"));
   assert.ok(!serverPage(never).includes("Uptime, last 7 days"), "scanned-once servers have no uptime row");
   assert.ok(serverPage(srv({ initializeMs: 300 })).includes("initialize 300 ms (1 try on 2026-12-27"));
