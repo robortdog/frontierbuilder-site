@@ -5,6 +5,7 @@
 //   mcp/servers/index.html            index of every scanned server + method section (#method)
 //   mcp/servers/<slug>/index.html     one page per server (facts only, plain table)
 //   sitemap.xml                       block between the mcp-servers markers is rewritten
+//   data/mcp-servers.json             coverage summary (servers tracked, pages, latest scan) for the homepage
 //
 // Pages for servers that never answered tools/list are marked noindex and left out of the sitemap.
 // No dependencies. Usage:
@@ -44,6 +45,40 @@ export const isIndexable = (s) => !!s.lastOk;
  * stays the same whichever layout servers.json has.
  */
 export const pageServers = (idx) => ({ ...idx, servers: idx.servers.filter((s) => s.scanList !== "registry" || s.inSample) });
+/**
+ * Coverage, counted the same way as the MCP server's check_mcp_server (frontierbuilder-mcp src/servers.ts coverage()):
+ * every server in servers.json plus the registry-wide servers kept in its part files (parts.total).
+ */
+export function coverage(idx) {
+  let cohortDaily = 0, registryInIndex = 0, sampleOnce = 0;
+  for (const s of idx.servers) {
+    if (s.scanList === "registry") registryInIndex++;
+    else if (s.tracking === "daily") cohortDaily++;
+    else sampleOnce++;
+  }
+  const inParts = Number.isInteger(idx.parts?.total) ? idx.parts.total : 0;
+  return { total: idx.servers.length + inParts, cohortDaily, registry: registryInIndex + inParts, sampleOnce };
+}
+
+export const SUMMARY_PATH = "data/mcp-servers.json";
+
+/** Small summary the homepage entry row reads (scripts/build-home-entry.mjs); rewritten by every build. */
+export function summary(full) {
+  const c = coverage(full);
+  return {
+    latestScan: full.latestScan,
+    serversTracked: c.total,
+    dailyCohort: c.cohortDaily,
+    registryWide: c.registry,
+    scannedOnce: c.sampleOnce,
+    serverPages: pageServers(full).servers.length,
+    source: "Official MCP Registry (https://registry.modelcontextprotocol.io), public API /v0/servers",
+    data: SERVERS_URL,
+    generatedBy: "scripts/build-mcp-servers.mjs",
+  };
+}
+
+const fmt = (n) => Number(n).toLocaleString("en-US");
 const slugOk = (s) => typeof s === "string" && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(s);
 
 export function validate(idx) {
@@ -231,6 +266,8 @@ export function indexPage(full) {
   const servers = [...idx.servers].sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }) || a.slug.localeCompare(b.slug));
   const ok = idx.servers.filter(isIndexable).length;
   const daily = idx.servers.filter((s) => s.tracking === "daily").length;
+  const cov = coverage(full);
+  const others = cov.total - idx.servers.length;
   const recentShort = (s) => {
     const r = s.recent;
     if (!r) return "—";
@@ -248,7 +285,7 @@ export function indexPage(full) {
   const body = `    <header class="article-head">
       <p class="eyebrow"><a href="/tools/">Tools</a> · MCP servers · data updated daily · English only</p>
       <h1>MCP servers: scan facts</h1>
-      <p class="article-meta">One page per remote MCP server that Frontier Builder's read-only scanner has looked at: ${idx.servers.length} servers from a fixed random sample of the official MCP Registry (2026-12-19), ${daily} of them re-scanned daily. Each page lists what we observed: last scan, auth seen, HTTP status, latency, 7-day uptime, tool count, write- and delete-type tools, suspicious-text rule hits and recent tool changes. Facts only, no scores or ratings. Agents can query the same data over MCP: <code>check_mcp_server</code> at <code>${MCP_ENDPOINT}</code>.</p>
+      <p class="article-meta">Frontier Builder's read-only scanner tracks ${fmt(cov.total)} remote MCP servers listed in the official MCP Registry. This list has one page per server from a fixed random sample of the registry (2026-12-19): ${fmt(idx.servers.length)} servers, ${fmt(daily)} of them re-scanned daily${others > 0 ? `. The other ${fmt(others)} are on the registry-wide daily scan and have no page yet; agents can look them up over MCP` : ""}. Each page lists what we observed: last scan, auth seen, HTTP status, latency, 7-day uptime, tool count, write- and delete-type tools, suspicious-text rule hits and recent tool changes. Facts only, no scores or ratings. Agents can query the same data over MCP: <code>check_mcp_server</code> at <code>${MCP_ENDPOINT}</code>.</p>
     </header>
 
     <section class="md-panel">
@@ -267,7 +304,7 @@ ${sourceLine(idx.latestScan)}
       <h2 id="method">Method</h2>
       <ul>
         <li><strong>Data source.</strong> ${REGISTRY_SOURCE.replace("Data source: the", "The")}</li>
-        <li><strong>Which servers.</strong> A fixed-seed random sample (seed 20261219) of 1,000 unique remote endpoints from the official MCP Registry, scanned on 2026-12-19 (<a href="/field-tests/003-mcp-audit/">Field Test #003</a>). The servers that answered <code>tools/list</code> without credentials that day are re-scanned every day at 02:00 UTC by the <a href="/tools/mcp-drift/">MCP Schema Drift Radar</a>. The rest were scanned once. A server that is not listed here is not tracked, which is not a signal either way.</li>
+        <li><strong>Which servers.</strong> A fixed-seed random sample (seed 20261219) of 1,000 unique remote endpoints from the official MCP Registry, scanned on 2026-12-19 (<a href="/field-tests/003-mcp-audit/">Field Test #003</a>). The servers that answered <code>tools/list</code> without credentials that day are re-scanned every day at 02:00 UTC by the <a href="/tools/mcp-drift/">MCP Schema Drift Radar</a>. The rest were scanned once.${cov.registry ? ` Since 2026-12-29 a registry-wide daily scan also covers remote servers across the whole registry and grows each run (${fmt(cov.registry)} so far, ${fmt(cov.total)} servers tracked in total); those servers can be looked up with <code>check_mcp_server</code> but do not have a page here yet.` : ""} A server we do not track has no scan data, which is not a signal either way.</li>
         <li><strong>Read-only.</strong> Each scan sends only <code>initialize</code>, <code>notifications/initialized</code> and <code>tools/list</code>; no tool is ever called and no credentials are ever tried. 10 s timeout, at most 1 retry, one request per host at a time. Daily scans run from GitHub Actions, and some servers block those IP ranges, so "unreachable" or "credentials required" can be about the scanner rather than the server.</li>
         <li><strong>Auth seen.</strong> <i>none</i>: <code>tools/list</code> answered without credentials. <i>OAuth</i>: the server refused (HTTP 401/403), its own <code>WWW-Authenticate</code> challenge pointed to its OAuth protected-resource metadata (RFC 9728), and that published document names an authorization server. We read that one document the server linked to and nothing else. <i>unknown</i>: the server asked for credentials but did not point to such metadata (for example a plain <code>Bearer</code> challenge or an auth error in the response), or it never answered. When a server refuses, its page also shows what it advertised: the <code>WWW-Authenticate</code> scheme and, if present, the authorization server. We never label a server <i>API key</i>, because a refusal does not say which kind of key it wants. Servers scanned before 2026-12-29 were recorded without the scheme and stay <i>unknown</i> until their next scan.</li>
         <li><strong>HTTP status.</strong> The status code of the last HTTP response in the latest scan (for example 200, or 401 when the server asked for credentials). Absent when no HTTP response came back (DNS failure, timeout, refused connection).</li>
@@ -282,7 +319,7 @@ ${sourceLine(idx.latestScan)}
     </div>`;
   return layout({
     title: "MCP servers: scan facts · Frontier Builder",
-    description: `Read-only scan facts for ${idx.servers.length} remote MCP servers from the official MCP Registry: auth seen, tool count, write/delete-type tools, suspicious-text rule hits and recent tool changes. No scores.`,
+    description: `Read-only scan facts for ${fmt(cov.total)} remote MCP servers from the official MCP Registry (${fmt(idx.servers.length)} with their own page): auth seen, tool count, write/delete-type tools, suspicious-text rule hits and recent tool changes. No scores.`,
     path: BASE_PATH,
     noindex: false,
     body,
@@ -320,10 +357,12 @@ export async function build(full, root) {
     await mkdir(join(dir, s.slug), { recursive: true });
     await writeFile(join(dir, s.slug, "index.html"), serverPage(s));
   }
-  await writeFile(join(dir, "index.html"), indexPage(idx));
+  await writeFile(join(dir, "index.html"), indexPage(full));
+  await mkdir(join(root, "data"), { recursive: true });
+  await writeFile(join(root, SUMMARY_PATH), `${JSON.stringify(summary(full), null, 2)}\n`);
   const smPath = join(root, "sitemap.xml");
   await writeFile(smPath, updateSitemap(await readFile(smPath, "utf8"), idx));
-  return { pages: idx.servers.length, indexable: idx.servers.filter(isIndexable).length };
+  return { pages: idx.servers.length, indexable: idx.servers.filter(isIndexable).length, tracked: coverage(full).total };
 }
 
 async function main() {
@@ -333,7 +372,7 @@ async function main() {
     : await (async () => { const r = await fetch(SERVERS_URL); if (!r.ok) throw new Error(`${SERVERS_URL}: HTTP ${r.status}`); return r.json(); })();
   const root = join(dirname(fileURLToPath(import.meta.url)), "..");
   const res = await build(idx, root);
-  console.log(`mcp servers: ${res.pages} pages (${res.indexable} indexable), latest scan ${idx.latestScan}`);
+  console.log(`mcp servers: ${res.tracked} tracked, ${res.pages} pages (${res.indexable} indexable), latest scan ${idx.latestScan}`);
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

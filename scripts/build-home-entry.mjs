@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Regenerate the homepage entry row (index.html, between the home-entry markers) from the data files:
-//   - MCP server count      directories under mcp/servers/ (one page per scanned server)
+//   - MCP server count      serversTracked in data/mcp-servers.json (written by scripts/build-mcp-servers.mjs from
+//                           servers.json; same count as check_mcp_server's servers_tracked, source: official MCP Registry)
 //   - latest deep test      newest entry in data/deep-tests/*.json (by date, then id)
 //   - confirmed radar count entries in data/radar.json with tier "confirmed"
 //   - next deadline         first entry in data/deadlines.json dated on/after the as-of day
@@ -11,7 +12,7 @@
 // to re-run this script; the daily refresh rewrites the block from the data files.
 // As-of defaults to window.from in data/deadlines.json (moved forward by the daily refresh).
 // No numbers are typed by hand.
-import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 
 const HOME = 'index.html';
 const CHECK = process.argv.includes('--check');
@@ -26,9 +27,10 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 const human = (d) => `${MONTHS[Number(d.slice(5, 7)) - 1]} ${Number(d.slice(8, 10))}, ${d.slice(0, 4)}`;
 const fmt = (n) => n.toLocaleString('en-US');
 
-// Server count
-const servers = readdirSync('mcp/servers').filter((f) => statSync(`mcp/servers/${f}`).isDirectory()).length;
-if (!servers) fail('no server pages under mcp/servers/');
+// Server count (all tracked servers, not only the ones with a page)
+const mcp = json('data/mcp-servers.json');
+const servers = mcp.serversTracked;
+if (!Number.isInteger(servers) || servers <= 0) fail('data/mcp-servers.json: serversTracked must be a positive integer');
 
 // Latest deep test
 const tests = readdirSync('data/deep-tests').filter((f) => f.endsWith('.json')).map((f) => json(`data/deep-tests/${f}`));
@@ -66,7 +68,7 @@ const card = (href, label, value, detail) => [
 const block = [
   START,
   `      <nav class="entries" aria-label="Start here">`,
-  card('/mcp/servers/', 'Check an MCP server', `${fmt(servers)} servers`, 'Auth, write tools and recent changes per server'),
+  card('/mcp/servers/', 'Check an MCP server', `${fmt(servers)} servers`, 'From the official MCP Registry: auth, write tools, recent changes'),
   card(`/deep-tests/${dt.id}/`, 'Latest deep test', `${dtNum ? `#${dtNum} ` : ''}${dtName}`, `Published ${human(dt.date)}`),
   card('/radar/', 'Pitfall radar', `${fmt(confirmed)} confirmed`, 'Pitfalls with a linked public source'),
   next

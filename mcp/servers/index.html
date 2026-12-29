@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>MCP servers: scan facts · Frontier Builder</title>
-  <meta name="description" content="Read-only scan facts for 1000 remote MCP servers from the official MCP Registry: auth seen, tool count, write/delete-type tools, suspicious-text rule hits and recent tool changes. No scores.">
+  <meta name="description" content="Read-only scan facts for 6,986 remote MCP servers from the official MCP Registry (1,000 with their own page): auth seen, tool count, write/delete-type tools, suspicious-text rule hits and recent tool changes. No scores.">
   <meta name="theme-color" content="#07090E">
   <link rel="canonical" href="https://frontierbuilder.ai/mcp/servers/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
   <meta property="og:site_name" content="Frontier Builder">
   <meta property="og:type" content="website">
   <meta property="og:title" content="MCP servers: scan facts · Frontier Builder">
-  <meta property="og:description" content="Read-only scan facts for 1000 remote MCP servers from the official MCP Registry: auth seen, tool count, write/delete-type tools, suspicious-text rule hits and recent tool changes. No scores.">
+  <meta property="og:description" content="Read-only scan facts for 6,986 remote MCP servers from the official MCP Registry (1,000 with their own page): auth seen, tool count, write/delete-type tools, suspicious-text rule hits and recent tool changes. No scores.">
   <meta property="og:url" content="https://frontierbuilder.ai/mcp/servers/">
   <link rel="stylesheet" href="/styles.css?v=d4f4678c">
   <link rel="stylesheet" href="/tools/mcp-drift/drift.css?v=1">
@@ -42,7 +42,7 @@
     <header class="article-head">
       <p class="eyebrow"><a href="/tools/">Tools</a> · MCP servers · data updated daily · English only</p>
       <h1>MCP servers: scan facts</h1>
-      <p class="article-meta">One page per remote MCP server that Frontier Builder's read-only scanner has looked at: 1000 servers from a fixed random sample of the official MCP Registry (2026-12-19), 603 of them re-scanned daily. Each page lists what we observed: last scan, auth seen, HTTP status, latency, 7-day uptime, tool count, write- and delete-type tools, suspicious-text rule hits and recent tool changes. Facts only, no scores or ratings. Agents can query the same data over MCP: <code>check_mcp_server</code> at <code>https://mcp.frontierbuilder.ai/mcp</code>.</p>
+      <p class="article-meta">Frontier Builder's read-only scanner tracks 6,986 remote MCP servers listed in the official MCP Registry. This list has one page per server from a fixed random sample of the registry (2026-12-19): 1,000 servers, 603 of them re-scanned daily. The other 5,986 are on the registry-wide daily scan and have no page yet; agents can look them up over MCP. Each page lists what we observed: last scan, auth seen, HTTP status, latency, 7-day uptime, tool count, write- and delete-type tools, suspicious-text rule hits and recent tool changes. Facts only, no scores or ratings. Agents can query the same data over MCP: <code>check_mcp_server</code> at <code>https://mcp.frontierbuilder.ai/mcp</code>.</p>
     </header>
 
     <section class="md-panel">
@@ -1060,7 +1060,7 @@
       <h2 id="method">Method</h2>
       <ul>
         <li><strong>Data source.</strong> The official MCP Registry (<a href="https://registry.modelcontextprotocol.io">https://registry.modelcontextprotocol.io</a>), public API <code>/v0/servers</code>; we re-scan the listed remote servers that answer without credentials read-only every day.</li>
-        <li><strong>Which servers.</strong> A fixed-seed random sample (seed 20261219) of 1,000 unique remote endpoints from the official MCP Registry, scanned on 2026-12-19 (<a href="/field-tests/003-mcp-audit/">Field Test #003</a>). The servers that answered <code>tools/list</code> without credentials that day are re-scanned every day at 02:00 UTC by the <a href="/tools/mcp-drift/">MCP Schema Drift Radar</a>. The rest were scanned once. A server that is not listed here is not tracked, which is not a signal either way.</li>
+        <li><strong>Which servers.</strong> A fixed-seed random sample (seed 20261219) of 1,000 unique remote endpoints from the official MCP Registry, scanned on 2026-12-19 (<a href="/field-tests/003-mcp-audit/">Field Test #003</a>). The servers that answered <code>tools/list</code> without credentials that day are re-scanned every day at 02:00 UTC by the <a href="/tools/mcp-drift/">MCP Schema Drift Radar</a>. The rest were scanned once. Since 2026-12-29 a registry-wide daily scan also covers remote servers across the whole registry and grows each run (6,000 so far, 6,986 servers tracked in total); those servers can be looked up with <code>check_mcp_server</code> but do not have a page here yet. A server we do not track has no scan data, which is not a signal either way.</li>
         <li><strong>Read-only.</strong> Each scan sends only <code>initialize</code>, <code>notifications/initialized</code> and <code>tools/list</code>; no tool is ever called and no credentials are ever tried. 10 s timeout, at most 1 retry, one request per host at a time. Daily scans run from GitHub Actions, and some servers block those IP ranges, so "unreachable" or "credentials required" can be about the scanner rather than the server.</li>
         <li><strong>Auth seen.</strong> <i>none</i>: <code>tools/list</code> answered without credentials. <i>OAuth</i>: the server refused (HTTP 401/403), its own <code>WWW-Authenticate</code> challenge pointed to its OAuth protected-resource metadata (RFC 9728), and that published document names an authorization server. We read that one document the server linked to and nothing else. <i>unknown</i>: the server asked for credentials but did not point to such metadata (for example a plain <code>Bearer</code> challenge or an auth error in the response), or it never answered. When a server refuses, its page also shows what it advertised: the <code>WWW-Authenticate</code> scheme and, if present, the authorization server. We never label a server <i>API key</i>, because a refusal does not say which kind of key it wants. Servers scanned before 2026-12-29 were recorded without the scheme and stay <i>unknown</i> until their next scan.</li>
         <li><strong>HTTP status.</strong> The status code of the last HTTP response in the latest scan (for example 200, or 401 when the server asked for credentials). Absent when no HTTP response came back (DNS failure, timeout, refused connection).</li>

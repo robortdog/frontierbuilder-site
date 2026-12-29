@@ -5,7 +5,7 @@ import { mkdtemp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { SITEMAP_START, build, esc, factRows, indexPage, pageServers, serverPage, updateSitemap, validate } from "./build-mcp-servers.mjs";
+import { SITEMAP_START, build, coverage, esc, factRows, indexPage, pageServers, serverPage, summary, updateSitemap, validate } from "./build-mcp-servers.mjs";
 
 const srv = (o = {}) => ({
   slug: "com-x-x", name: "X", registryId: "com.x/x", url: "https://x.example/mcp", transport: "streamable-http",
@@ -79,7 +79,7 @@ test("build writes pages and removes pages of servers that left the index", asyn
   await writeFile(join(root, "sitemap.xml"), "<urlset>\n</urlset>\n");
   await mkdir(join(root, "mcp", "servers", "gone"), { recursive: true });
   const res = await build(IDX, root);
-  assert.deepEqual(res, { pages: 2, indexable: 1 });
+  assert.deepEqual(res, { pages: 2, indexable: 1, tracked: 2 });
   assert.ok(existsSync(join(root, "mcp", "servers", "com-x-x", "index.html")));
   assert.ok(!existsSync(join(root, "mcp", "servers", "gone")));
   assert.ok((await readFile(join(root, "sitemap.xml"), "utf8")).includes("com-x-x"));
@@ -136,4 +136,25 @@ test("uptime and latency rows: percentage only with 7 scanned days, median tries
   for (const t of ["what counts as up", "Uptime, last 7 days</strong>", "Latency.", "ubuntu-latest", "not the latency you or your users will see", "never filled in"]) {
     assert.ok(idx.toLowerCase().includes(t.toLowerCase()), t);
   }
+});
+
+test("coverage counts servers.json plus part files, like check_mcp_server's servers_tracked", async () => {
+  const reg = srv({ slug: "com-r-r", name: "R", url: "https://r.example/mcp", scanList: "registry", inSample: true });
+  const idx = { latestScan: "2026-12-29", servers: [srv(), never, reg], parts: { count: 2, path: "servers/part-{n}.json", total: 5986 } };
+  assert.deepEqual(coverage(idx), { total: 5989, cohortDaily: 1, registry: 5987, sampleOnce: 1 });
+  assert.equal(coverage(IDX).total, 2, "no part files: just the servers array");
+  const sum = summary(idx);
+  assert.equal(sum.serversTracked, 5989);
+  assert.equal(sum.serverPages, 3);
+  assert.ok(sum.source.includes("registry.modelcontextprotocol.io"));
+  const html = indexPage(idx);
+  assert.ok(html.includes("tracks 5,989 remote MCP servers listed in the official MCP Registry"));
+  assert.ok(html.includes("The other 5,986 are on the registry-wide daily scan and have no page yet"));
+  assert.ok(html.includes('content="Read-only scan facts for 5,989 remote MCP servers from the official MCP Registry (3 with their own page)'));
+  assert.ok(!indexPage(IDX).includes("registry-wide daily scan also covers"));
+  const root = await mkdtemp(join(tmpdir(), "mcp-sum-"));
+  await writeFile(join(root, "sitemap.xml"), "<urlset>\n</urlset>\n");
+  const r = await build(idx, root);
+  assert.equal(r.tracked, 5989);
+  assert.equal(JSON.parse(await readFile(join(root, "data", "mcp-servers.json"), "utf8")).serversTracked, 5989);
 });
