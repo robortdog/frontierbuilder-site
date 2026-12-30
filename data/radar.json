@@ -1,5 +1,62 @@
 [
   {
+    "id": "2026-12-31-orca-agent-hooks-auto-install",
+    "date": "2026-12-31",
+    "tier": "confirmed",
+    "name": "Orca (agent status hooks)",
+    "url": "https://github.com/stablyai/orca",
+    "source": "GitHub issue stablyai/orca #74335 (open, maintainer reply; Orca 1.4.313 on Windows 11, source checked on v1.4.315 and main)",
+    "source_url": "https://github.com/stablyai/orca/issues/74335",
+    "evidence": "issue",
+    "category": "coding-agent",
+    "pricing": "Open-source (MIT); bring your own agent subscriptions (Claude Code, Codex, etc.)",
+    "pain_points": [
+      "Orca installs status hooks into other coding-agent CLIs without asking: agentStatusHooksEnabled defaults to true, and the reported install had 9 hook commands in ~/.codex/hooks.json and 5 in ~/.gemini/config/hooks.json pointing at Orca scripts",
+      "The standard Windows uninstaller leaves Orca's hook scripts in %USERPROFILE%.orcaagent-hooks and runtime files in %APPDATA%orcaagent-hooks; on macOS, dragging the app to the Trash leaves both the agent config entries and the scripts",
+      "A commenter reports that after the standard uninstall Codex still triggers 9 Orca hooks with hard-coded paths that no longer exist, which produces errors; the maintainer says opt-in consent is tracked separately"
+    ],
+    "workaround": "Check ~/.codex/hooks.json, ~/.claude/settings.json and ~/.gemini/config/hooks.json after installing Orca; turn hooks off in Settings > Agents (or `orca agent hooks off`) if you run those CLIs outside Orca, and remove Orca with the in-app uninstall under Settings > Advanced, then delete the agent-hooks folders by hand.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-31-claude-desktop-sift-fingerprint",
+    "date": "2026-12-31",
+    "tier": "confirmed",
+    "name": "Claude Desktop (Sift fingerprinting)",
+    "url": "https://claude.ai/download",
+    "source": "Public user report on X, own test of Claude Desktop 20.10192.1 on macOS (110K views, 2026-12-30)",
+    "source_url": "https://x.com/kimmonismus/status/2138187152961703945",
+    "evidence": "user-report",
+    "category": "agent-security",
+    "pricing": "Free app; Claude Pro/Max plans",
+    "pain_points": [
+      "In Claude Desktop 20.10192.1 on a Mac, the poster saw 78 parameters sent to s-cdn.anthropic.com via Sift six seconds before the prompt was submitted",
+      "Reported fields include audio and GPU fingerprints, screen resolution, CPU thread count, device memory, time zone, and user and session identifiers",
+      "The poster found 11 successful requests between December 18 and 30; the audio and GPU fingerprints stayed identical across all 11 while session IDs changed"
+    ],
+    "workaround": "Treat Claude Desktop as collecting device fingerprints even after the December device-check test was turned off; on machines where that is not acceptable, use claude.ai in a browser instead.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-31-mcp-registry-version-history-paginated",
+    "date": "2026-12-31",
+    "tier": "confirmed",
+    "name": "MCP Registry API (version history)",
+    "url": "https://registry.modelcontextprotocol.io",
+    "source": "MCP Registry release notes v1.8.63 (2026-12-30) and v1.8.59",
+    "source_url": "https://github.com/modelcontextprotocol/registry/releases/tag/v1.8.63",
+    "evidence": "changelog",
+    "category": "mcp",
+    "pricing": "Free, open source",
+    "pain_points": [
+      "Since v1.8.63, version history on both /v0 and /v0.1 returns at most 100 versions per request, newest first; clients that read one response now get an incomplete history unless they follow metadata.nextCursor",
+      "With more than 100 versions, a first request with include_deleted=true and no explicit limit returns HTTP 422, and older mcp-publisher builds must be upgraded before using status --all-versions",
+      "Since v1.8.59 domain sign-in no longer follows redirects: self-hosted registries must run v1.8.58 or later on all replicas and set MCP_REGISTRY_DOMAIN_AUTH_URL before the CLI update"
+    ],
+    "workaround": "Page through version history with limit=100 and the URL-encoded metadata.nextCursor until it is absent, use /versions/latest for the current version, upgrade mcp-publisher, and use the final HTTPS registry URL for sign-in.",
+    "status": "tracked"
+  },
+  {
     "id": "2026-12-30-perplexity-guardian-low-recall-at-1pct-fpr",
     "date": "2026-12-30",
     "tier": "confirmed",
