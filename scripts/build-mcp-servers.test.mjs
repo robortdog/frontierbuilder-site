@@ -5,7 +5,7 @@ import { mkdtemp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { SITEMAP_START, build, coverage, esc, factRows, indexPage, pageServers, serverPage, summary, updateSitemap, validate } from "./build-mcp-servers.mjs";
+import { SITEMAP_START, build, coverage, duplicateNames, esc, factRows, indexPage, pageServers, pageText, serverLabel, serverPage, summary, updateSitemap, validate } from "./build-mcp-servers.mjs";
 
 const srv = (o = {}) => ({
   slug: "com-x-x", name: "X", registryId: "com.x/x", url: "https://x.example/mcp", transport: "streamable-http",
@@ -171,4 +171,61 @@ test("coverage counts servers.json plus part files, like check_mcp_server's serv
   const r = await build(idx, root);
   assert.equal(r.tracked, 5989);
   assert.equal(JSON.parse(await readFile(join(root, "data", "mcp-servers.json"), "utf8")).serversTracked, 5989);
+});
+
+const ldOf = (html) => JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)[1]);
+
+test("search landing: title, description, H1 and a 2-sentence summary from scan fields only", () => {
+  const html = serverPage(srv({ name: "Acme" }));
+  assert.ok(html.includes("<title>Acme MCP server: auth, tools and changes (scanned 2026-12-27)</title>"));
+  assert.ok(html.includes("<h1>Acme MCP server</h1>"));
+  const d = /<meta name="description" content="([^"]*)"/.exec(html)[1];
+  assert.equal(d, "Acme MCP server at x.example: auth seen: none, 3 tools (2 write/delete-type), 1 tool added and server version changed between 2026-12-19 and 2026-12-27. Read-only scan on 2026-12-27; facts only, no ratings.");
+  const sum = /<p class="md-summary">([^<]*)<\/p>/.exec(html)[1];
+  assert.equal(sum.split(/(?<=\.) (?=[A-Z])/).length, 2);
+  assert.ok(sum.startsWith("Acme is a remote MCP server listed in the official MCP Registry as com.x/x, at x.example."));
+  assert.ok(sum.includes("it listed 3 tools, 2 of them write/delete-type"));
+  const no = pageText(never);
+  assert.equal(no.title, "Y MCP server: auth and scan result (scanned 2026-12-19)");
+  assert.ok(no.summary[1].includes("never answered tools/list"));
+  assert.deepEqual(serverLabel("Foo MCP Server"), { label: "Foo MCP server", plain: false });
+  assert.equal(pageText(srv({ name: "Arclan MCP Registry" })).title, "Arclan MCP Registry: MCP server auth, tools and changes (scanned 2026-12-27)");
+});
+
+test("canonical, method link and the server's MCP Registry entry as source", () => {
+  const html = serverPage(srv());
+  assert.ok(html.includes('<link rel="canonical" href="https://frontierbuilder.ai/mcp/servers/com-x-x/">'));
+  assert.ok(html.includes('How each field is measured: <a href="/mcp/servers/#method">method</a>'));
+  assert.ok(html.includes('<a href="https://registry.modelcontextprotocol.io/v0/servers?search=com.x/x">official MCP Registry</a>'));
+});
+
+test("JSON-LD: WebPage + Dataset with dateModified; no ratings, reviews or scores; script-safe", () => {
+  const ld = ldOf(serverPage(srv()));
+  assert.equal(ld["@type"], "WebPage");
+  assert.equal(ld.dateModified, "2026-12-27");
+  assert.equal(ld.mainEntity["@type"], "Dataset");
+  assert.equal(ld.mainEntity.isBasedOn, "https://registry.modelcontextprotocol.io/v0/servers?search=com.x/x");
+  assert.equal(ld.mainEntity.measurementTechnique, "https://frontierbuilder.ai/mcp/servers/#method");
+  const idxLd = ldOf(indexPage(IDX));
+  assert.equal(idxLd.dateModified, "2026-12-27");
+  for (const html of [serverPage(srv()), serverPage(never), indexPage(IDX)]) {
+    const raw = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)[1];
+    assert.ok(!/"@type":"(Review|AggregateRating|Rating)"|"(review|reviews|aggregateRating|reviewRating|ratingValue|bestRating|score)":/i.test(raw), "facts only: no Review/Rating markup");
+  }
+  const evil = serverPage(srv({ name: "</script><script>alert(1)</script>" }));
+  assert.ok(!evil.includes("</script><script>alert"));
+  assert.equal(ldOf(evil).breadcrumb.itemListElement[2].name, "</script><script>alert(1)</script>");
+});
+
+test("duplicate names get the registry name in the title so titles stay unique", async () => {
+  const a = srv({ slug: "com-a-orbit", name: "Orbit", registryId: "com.a/orbit" });
+  const b = srv({ slug: "com-b-orbit", name: "orbit", registryId: "com.b/orbit" });
+  assert.deepEqual([...duplicateNames([a, b, srv()])], ["orbit"]);
+  const root = await mkdtemp(join(tmpdir(), "mcp-dup-"));
+  await writeFile(join(root, "sitemap.xml"), "<urlset>\n</urlset>\n");
+  await build({ latestScan: "2026-12-27", servers: [a, b] }, root);
+  const ta = /<title>([^<]*)</.exec(await readFile(join(root, "mcp", "servers", "com-a-orbit", "index.html"), "utf8"))[1];
+  const tb = /<title>([^<]*)</.exec(await readFile(join(root, "mcp", "servers", "com-b-orbit", "index.html"), "utf8"))[1];
+  assert.equal(ta, "Orbit MCP server (com.a/orbit): auth, tools and changes (scanned 2026-12-27)");
+  assert.notEqual(ta, tb);
 });

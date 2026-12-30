@@ -159,7 +159,7 @@ export function factRows(s) {
   return rows;
 }
 
-function layout({ title, description, path, noindex, body }) {
+function layout({ title, description, path, noindex, body, jsonLd }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -179,7 +179,7 @@ ${noindex ? '  <meta name="robots" content="noindex">\n' : ""}  <meta name="them
   <meta property="og:url" content="${SITE}${path}">
   <link rel="stylesheet" href="/styles.css?v=${CSS_VERSION}">
   <link rel="stylesheet" href="/tools/mcp-drift/drift.css?v=1">
-</head>
+${jsonLd ? `  <script type="application/ld+json">${ldJson(jsonLd)}</script>\n` : ""}</head>
 <body>
 <!--email_off-->
   <header class="topbar">
@@ -236,17 +236,111 @@ const sourceLine = (scanDate) =>
 
 const NO_CORRECTIONS = { corrections: [], responses: [] };
 
+export const REGISTRY_URL = "https://registry.modelcontextprotocol.io";
+/** The server's entry in the official MCP Registry's public API (search by its registry name). */
+export const registryEntryUrl = (s) => `${REGISTRY_URL}/v0/servers?search=${encodeURIComponent(s.registryId ?? s.name).replace(/%2F/gi, "/")}`;
+
+/** JSON for a <script type="application/ld+json"> block: "<" escaped so a value can never close the script. */
+export const ldJson = (o) => JSON.stringify(o).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
+
+export const hostOf = (url) => { try { return new URL(url).host; } catch { return String(url ?? ""); } };
+
+/**
+ * "<name> MCP server" as people search for it, without doubling "MCP": "Foo" -> "Foo MCP server",
+ * "Foo MCP" / "Foo MCP Server" -> "Foo MCP server"; a name that has "MCP" elsewhere ("Arclan MCP Registry",
+ * "ai.smithery/x-mcp") is kept as is (`plain` true, so callers write "<name>: MCP server ...").
+ */
+export function serverLabel(name) {
+  const n = String(name ?? "").trim();
+  const m = /^(.*\S)\s+mcp(?:\s+server)?$/i.exec(n);
+  if (m) return { label: `${m[1]} MCP server`, plain: false };
+  if (/\bmcp\b/i.test(n)) return { label: n, plain: true };
+  return { label: `${n} MCP server`, plain: false };
+}
+
+const hasTools = (s) => s.toolCount !== null && s.toolCount !== undefined;
+const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
+/** Plain text: "no tool changes between A and B" / "2 tools added and 1 removed between A and B" / ... */
+export function changesText(s) {
+  const r = s.recent;
+  if (!r) return s.tracking === "once" ? "no change history (scanned once)" : "no change history yet (fewer than two successful scans)";
+  const p = [];
+  if (r.added.length) p.push(`${plural(r.added.length, "tool")} added`);
+  if (r.removed.length) p.push(`${p.length ? r.removed.length : plural(r.removed.length, "tool")} removed`);
+  if (r.versionChanged) p.push("server version changed");
+  return `${p.length ? p.join(p.length === 2 ? " and " : ", ").replace(/, (?=[^,]*$)/, ", and ") : "no tool or version changes"} between ${r.from} and ${r.to}`;
+}
+
+/** Title, meta description and the 2-sentence summary, all from scan fields only. */
+export function pageText(s, { disambiguate = false } = {}) {
+  const { label, plain } = serverLabel(s.name);
+  const host = hostOf(s.url);
+  const who = disambiguate ? `${label} (${s.registryId ?? host})` : label;
+  const auth = AUTH_TEXT[s.auth] ?? s.auth;
+  const status = STATUS_TEXT[s.lastStatus] ?? s.lastStatus;
+  const tools = hasTools(s) ? `${plural(s.toolCount, "tool")} (${s.writeTools.length} write/delete-type)` : "tools not seen";
+  const title = s.lastOk
+    ? `${who}${plain ? ": MCP server" : ":"} auth, tools and changes (scanned ${s.lastScanned})`
+    : `${who}${plain ? ": MCP server" : ":"} auth and scan result (scanned ${s.lastScanned})`;
+  const description = `${label} at ${host}: auth seen: ${auth}, ${tools}, ${changesText(s)}. Read-only scan on ${s.lastScanned}; facts only, no ratings.`;
+  const s1 = `${s.name} is a remote MCP server listed in the official MCP Registry ${s.registryId && s.registryId !== s.name ? `as ${s.registryId}` : "under that name"}, at ${host}.`;
+  const s2 = hasTools(s)
+    ? `Our read-only scan on ${s.lastScanned} got: ${status}, auth seen: ${auth}; ${s.lastOk && s.lastOk !== s.lastScanned ? `its last tool list (${s.lastOk}) had` : "it listed"} ${plural(s.toolCount, "tool")}, ${s.writeTools.length} of them write/delete-type by name or annotation, with ${changesText(s)}.`
+    : `Our read-only scan on ${s.lastScanned} got: ${status}, auth seen: ${auth}; it has never answered tools/list to our scanner, so no tools are listed.`;
+  return { label, title, description, summary: [s1, s2] };
+}
+
+/** schema.org: a WebPage (dateModified = scan date) whose main entity is the scan record as a Dataset. Facts only. */
+export function serverJsonLd(s, { title, description }) {
+  const url = `${SITE}${BASE_PATH}${s.slug}/`;
+  const org = { "@type": "Organization", name: "Frontier Builder", url: `${SITE}/` };
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": url,
+    url,
+    name: title,
+    description,
+    inLanguage: "en",
+    dateModified: s.lastScanned,
+    isPartOf: { "@type": "WebSite", name: "Frontier Builder", url: `${SITE}/` },
+    breadcrumb: {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Frontier Builder", item: `${SITE}/` },
+        { "@type": "ListItem", position: 2, name: "MCP servers", item: `${SITE}${BASE_PATH}` },
+        { "@type": "ListItem", position: 3, name: s.name, item: url },
+      ],
+    },
+    mainEntity: {
+      "@type": "Dataset",
+      name: `Scan facts: ${s.name} (${s.registryId ?? hostOf(s.url)})`,
+      description,
+      url,
+      dateModified: s.lastScanned,
+      ...(s.trackedSince ? { temporalCoverage: `${s.trackedSince}/${s.lastScanned}` } : {}),
+      creator: org,
+      publisher: org,
+      isBasedOn: registryEntryUrl(s),
+      measurementTechnique: `${SITE}${METHOD_PATH}`,
+      variableMeasured: ["auth seen", "HTTP status", "tool count", "write/delete-type tools", "suspicious-text rule hits", "recent tool changes"],
+    },
+  };
+}
+
 /** `corrections`: data/corrections.json (validated), for the corrections block. */
-export function serverPage(s, corrections = NO_CORRECTIONS) {
+export function serverPage(s, corrections = NO_CORRECTIONS, opts = {}) {
   const path = `${BASE_PATH}${s.slug}/`;
-  const tools = s.toolCount === null || s.toolCount === undefined ? "tools not seen" : `${s.toolCount} tools, ${s.writeTools.length} write/delete-type`;
-  const description = `Scan facts for the MCP server ${s.name} (${s.url}): last scanned ${s.lastScanned}, auth seen ${AUTH_TEXT[s.auth] ?? s.auth}, ${tools}. From Frontier Builder's read-only scanner.`;
+  const text = pageText(s, opts);
+  const { title, description } = text;
   const rows = factRows(s).map(([k, v]) => `          <tr><th scope="row">${esc(k)}</th><td>${v}</td></tr>`).join("\n");
   const call = JSON.stringify({ server: s.url });
   const body = `    <header class="article-head">
       <p class="eyebrow"><a href="${BASE_PATH}">MCP servers</a> · scan facts · English only</p>
-      <h1>${esc(s.name)}</h1>
-      <p class="article-meta">What Frontier Builder's read-only scanner observed for this remote MCP server. Facts only: no scores or ratings.${s.lastOk ? "" : " This server never answered <code>tools/list</code> to our scanner, so there is little to show."}</p>
+      <h1>${esc(text.label)}</h1>
+      <p class="md-summary">${text.summary.map(esc).join(" ")}</p>
+      <p class="article-meta">What Frontier Builder's read-only scanner observed. Facts only: no scores, ratings or verdicts. How each field is measured: <a href="${METHOD_PATH}">method</a>. Source: this server's entry in the <a href="${esc(registryEntryUrl(s))}">official MCP Registry</a>.</p>
     </header>
 
     <section class="md-panel">
@@ -266,7 +360,7 @@ ${sourceLine(s.lastScanned)}
       <p>The same facts are available over MCP: connect to <code>${MCP_ENDPOINT}</code> (no auth) and call <code>check_mcp_server(${esc(call)})</code>. Claude Code: <code>claude mcp add --transport http frontierbuilder ${MCP_ENDPOINT}</code>.</p>
       <p>How these fields are measured: <a href="${METHOD_PATH}">method</a>. All scanned servers: <a href="${BASE_PATH}">MCP servers</a>. Daily changes across servers: <a href="/tools/mcp-drift/">MCP Schema Drift Radar</a>. Think something here is wrong? <a href="/corrections/">Corrections</a> explains how we check reports and lists every correction.</p>
     </div>`;
-  return layout({ title: `${s.name}: MCP server scan facts · Frontier Builder`, description, path, noindex: !isIndexable(s), body });
+  return layout({ title, description, path, noindex: !isIndexable(s), body, jsonLd: serverJsonLd(s, text) });
 }
 
 export function indexPage(full) {
@@ -326,13 +420,34 @@ ${sourceLine(idx.latestScan)}
         <li>Want a server added? <a href="https://github.com/robortdog/frontierbuilder-mcp/issues">Open an issue</a> or email <a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a>.</li>
       </ul>
     </div>`;
-  return layout({
-    title: "MCP servers: scan facts · Frontier Builder",
-    description: `Read-only scan facts for ${fmt(cov.total)} remote MCP servers from the official MCP Registry (${fmt(idx.servers.length)} with their own page): auth seen, tool count, write/delete-type tools, suspicious-text rule hits and recent tool changes. No scores.`,
-    path: BASE_PATH,
-    noindex: false,
-    body,
-  });
+  const indexDescription = `Read-only scan facts for ${fmt(cov.total)} remote MCP servers from the official MCP Registry (${fmt(idx.servers.length)} with their own page): auth seen, tool count, write/delete-type tools, suspicious-text rule hits and recent tool changes. No scores.`;
+  const indexTitle = "MCP servers: auth, tools and changes for remote MCP servers · Frontier Builder";
+  const url = `${SITE}${BASE_PATH}`;
+  const org = { "@type": "Organization", name: "Frontier Builder", url: `${SITE}/` };
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": url,
+    url,
+    name: indexTitle,
+    description: indexDescription,
+    inLanguage: "en",
+    dateModified: idx.latestScan,
+    isPartOf: { "@type": "WebSite", name: "Frontier Builder", url: `${SITE}/` },
+    mainEntity: {
+      "@type": "Dataset",
+      name: "Frontier Builder MCP server scan facts",
+      description: indexDescription,
+      url,
+      dateModified: idx.latestScan,
+      creator: org,
+      publisher: org,
+      isBasedOn: REGISTRY_URL,
+      measurementTechnique: `${SITE}${METHOD_PATH}`,
+      distribution: { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: SERVERS_URL },
+    },
+  };
+  return layout({ title: indexTitle, description: indexDescription, path: BASE_PATH, noindex: false, body, jsonLd });
 }
 
 export const SITEMAP_START = "  <!-- mcp-servers:start (generated by scripts/build-mcp-servers.mjs) -->";
@@ -367,6 +482,13 @@ export function updateSitemap(xml, full) {
   return text.replace(SLOT, `${block}\n`);
 }
 
+/** Lower-cased names used by more than one page; those titles get the registry name so each stays unique. */
+export function duplicateNames(servers) {
+  const n = new Map();
+  for (const s of servers) { const k = s.name.trim().toLowerCase(); n.set(k, (n.get(k) || 0) + 1); }
+  return new Set([...n].filter(([, c]) => c > 1).map(([k]) => k));
+}
+
 export async function build(full, root) {
   validate(full);
   const idx = pageServers(full);
@@ -380,9 +502,10 @@ export async function build(full, root) {
       if (d.isDirectory() && !keep.has(d.name)) await rm(join(dir, d.name), { recursive: true });
     }
   }
+  const dup = duplicateNames(idx.servers);
   for (const s of idx.servers) {
     await mkdir(join(dir, s.slug), { recursive: true });
-    await writeFile(join(dir, s.slug, "index.html"), serverPage(s, corrections));
+    await writeFile(join(dir, s.slug, "index.html"), serverPage(s, corrections, { disambiguate: dup.has(s.name.trim().toLowerCase()) }));
   }
   await writeFile(join(dir, "index.html"), indexPage(full));
   await mkdir(join(root, "data"), { recursive: true });
