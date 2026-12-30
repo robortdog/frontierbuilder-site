@@ -154,6 +154,19 @@ Owner decision 2026-12-27: not linked from the nav, homepage or /tools/; the pag
 
 After editing run `node scripts/build-corrections.mjs` (rewrites `corrections/index.html` and only the block between the `corrections:start` / `corrections:end` markers in each server page; no servers.json needed). CI runs `--check` and `node --test scripts/build-corrections.test.mjs` (`.github/workflows/corrections-check.yml`); the daily refresh runs it too, and `scripts/build-mcp-servers.mjs` renders the same block on full rebuilds.
 
+## README badge for MCP server maintainers
+
+Owner plan item 89. Every server page under `/mcp/servers/<slug>/` has a "README badge" section with a preview, the Markdown line and a Copy button:
+
+```markdown
+[![Frontier Builder: scanned 2026-12-30 · auth seen: none](https://frontierbuilder.ai/mcp/servers/<slug>/badge.svg)](https://frontierbuilder.ai/mcp/servers/<slug>/)
+```
+
+- `mcp/servers/<slug>/badge.svg` is a static SVG written by `scripts/build-mcp-servers.mjs` next to each page (`badgeSvg`, `badgeMarkdown`), so the daily refresh keeps the date current. No Worker, nothing in frontierbuilder-mcp.
+- Facts only: label "Frontier Builder", value "scanned <lastScanned> · auth seen: <none|OAuth|unknown>". One neutral colour, never a score, rating, colour coding or pass/fail.
+- `_headers` serves it as `image/svg+xml` with `Cache-Control: public, max-age=3600` and `default-src 'none'`. GitHub's image proxy caches it, so the date can lag a few hours.
+- One extra file per page (1,000 today), well under Cloudflare Pages' 20,000-file limit. CI checks every page has a badge.
+
 ## Deploy: GitHub + Cloudflare Pages
 
 1. Create the GitHub repo and push:

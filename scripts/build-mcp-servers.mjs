@@ -4,6 +4,7 @@
 //
 //   mcp/servers/index.html            index of every scanned server + method section (#method)
 //   mcp/servers/<slug>/index.html     one page per server (facts only, plain table)
+//   mcp/servers/<slug>/badge.svg      README badge for the server's maintainer (scan date, auth seen)
 //   sitemap.xml                       block between the mcp-servers markers is rewritten
 //   data/mcp-servers.json             coverage summary (servers tracked, pages, latest scan) for the homepage
 //
@@ -329,6 +330,56 @@ export function serverJsonLd(s, { title, description }) {
   };
 }
 
+// README badge: a static SVG per server, rewritten by every build (so it shows the latest scan date).
+// Facts only: the scan date and the auth we saw. No score, rating, colour coding or pass/fail.
+export const BADGE_FILE = "badge.svg";
+export const BADGE_LABEL = "Frontier Builder";
+export const badgeUrl = (s) => `${SITE}${BASE_PATH}${s.slug}/${BADGE_FILE}`;
+export const badgeValue = (s) => `scanned ${s.lastScanned} · auth seen: ${AUTH_TEXT[s.auth] ?? s.auth}`;
+/** The one line a maintainer pastes into their README. */
+export const badgeMarkdown = (s) => `[![${BADGE_LABEL}: ${badgeValue(s).replace(/[[\]]/g, "")}](${badgeUrl(s)})](${SITE}${BASE_PATH}${s.slug}/)`;
+
+// Approximate advance widths (px) of 11px Verdana, as shields.io-style badges use; textLength pins the
+// rendered width to these numbers, so a different fallback font still fits the box.
+const NARROW = new Set([..."ijlI.,:;|!'()[] "]);
+const WIDE = new Set([..."mwMW@%"]);
+export function textWidth(t) {
+  let w = 0;
+  for (const c of String(t)) w += NARROW.has(c) ? 4 : WIDE.has(c) ? 10 : /[A-Z0-9]/.test(c) ? 7.5 : c === "·" ? 5 : 6.6;
+  return Math.ceil(w);
+}
+
+export function badgeSvg(s) {
+  const label = BADGE_LABEL, value = badgeValue(s);
+  const lw = textWidth(label) + 12, vw = textWidth(value) + 12, w = lw + vw;
+  const title = `${label}: ${value}`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="20" role="img" aria-label="${esc(title)}">
+  <title>${esc(title)}</title>
+  <clipPath id="r"><rect width="${w}" height="20" rx="3" fill="#fff"/></clipPath>
+  <g clip-path="url(#r)">
+    <rect width="${lw}" height="20" fill="#0F1420"/>
+    <rect x="${lw}" width="${vw}" height="20" fill="#334155"/>
+  </g>
+  <g font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11" text-rendering="geometricPrecision">
+    <text x="${lw / 2}" y="14" text-anchor="middle" fill="#22D3EE" textLength="${lw - 12}" lengthAdjust="spacingAndGlyphs">${esc(label)}</text>
+    <text x="${lw + vw / 2}" y="14" text-anchor="middle" fill="#fff" textLength="${vw - 12}" lengthAdjust="spacingAndGlyphs">${esc(value)}</text>
+  </g>
+</svg>
+`;
+}
+
+function badgeSection(s) {
+  const id = "badge-md";
+  return `<section class="md-panel" id="badge">
+      <h2>README badge</h2>
+      <p><img src="${BASE_PATH}${esc(s.slug)}/${BADGE_FILE}" alt="${esc(`${BADGE_LABEL}: ${badgeValue(s)}`)}" height="20"></p>
+      <p>Maintain this server? Paste this line into your README. It shows the date of our latest scan and the auth we saw, and links to this page.</p>
+      <p class="md-url"><code id="${id}">${esc(badgeMarkdown(s))}</code></p>
+      <p><button type="button" class="btn btn-primary btn-sm" data-copy-target="${id}" data-i18n="common.copy" aria-label="Copy badge Markdown">Copy</button></p>
+      <p class="md-cap">The badge states facts only (scan date, auth seen), never a score, rating or pass/fail. It is a static image at <code>${esc(badgeUrl(s))}</code>, regenerated with this page after each daily scan; GitHub caches images for a while, so the date can lag by a few hours. A server that leaves our sample loses its page and its badge. Something wrong? <a href="/corrections/">Corrections</a>.</p>
+    </section>`;
+}
+
 /** `corrections`: data/corrections.json (validated), for the corrections block. */
 export function serverPage(s, corrections = NO_CORRECTIONS, opts = {}) {
   const path = `${BASE_PATH}${s.slug}/`;
@@ -354,6 +405,8 @@ ${sourceLine(s.lastScanned)}
     </section>
 
     ${serverBlock(s, corrections)}
+
+    ${badgeSection(s)}
 
     <div class="prose md-notes">
       <h2>Query this from an agent</h2>
@@ -416,6 +469,7 @@ ${sourceLine(idx.latestScan)}
         <li><strong>Suspicious-text rule hits.</strong> Rule ids that matched tool or parameter descriptions: the medium- and high-severity rules from <a href="/field-tests/003-mcp-audit/">Field Test #003</a> (hidden-instruction tags, "ignore previous instructions", concealment from the user, credential paths, Unicode smuggling, system-prompt references) plus instruction-like phrases such as "always call this tool". A match is a pattern hit, not proof of intent.</li>
         <li><strong>Recent changes.</strong> Tool names in the latest successful <code>tools/list</code> compared with the newest one at least 7 days older (or the oldest we have), plus whether <code>serverInfo.version</code> changed. The two dates compared are shown.</li>
         <li><strong>Data and code.</strong> <a href="${esc(SERVERS_URL)}">servers.json</a> (regenerated daily) · <a href="https://github.com/robortdog/frontierbuilder-mcp/blob/main/audit/src/serverindex.ts">index builder</a> · <a href="https://github.com/robortdog/frontierbuilder-mcp/blob/main/audit/src/checks.ts">classification rules</a>. These pages are rebuilt from servers.json with <code>scripts/build-mcp-servers.mjs</code>, so the scan date on each page shows how fresh it is.</li>
+        <li><strong>README badge.</strong> Every server page has a badge its maintainer can paste into a README: one Markdown line showing "Frontier Builder: scanned &lt;date&gt; · auth seen: &lt;none, OAuth or unknown&gt;" and linking to the page. It is a static SVG regenerated with the pages after each daily scan. It states facts only, never a score, rating or pass/fail, and showing it is not an endorsement.</li>
         <li><strong>Corrections.</strong> Think a fact is wrong? Use <i>Report a correction</i> on the server's page. <a href="/corrections/">Corrections</a> explains how we re-check a report, how maintainers show they own a server (GitHub account in the <code>io.github.&lt;user&gt;</code> registry namespace, a verify file or a README line), and lists every correction with its date and source issue.</li>
         <li>Want a server added? <a href="https://github.com/robortdog/frontierbuilder-mcp/issues">Open an issue</a> or email <a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a>.</li>
       </ul>
@@ -506,6 +560,7 @@ export async function build(full, root) {
   for (const s of idx.servers) {
     await mkdir(join(dir, s.slug), { recursive: true });
     await writeFile(join(dir, s.slug, "index.html"), serverPage(s, corrections, { disambiguate: dup.has(s.name.trim().toLowerCase()) }));
+    await writeFile(join(dir, s.slug, BADGE_FILE), badgeSvg(s));
   }
   await writeFile(join(dir, "index.html"), indexPage(full));
   await mkdir(join(root, "data"), { recursive: true });
