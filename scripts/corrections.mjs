@@ -128,6 +128,8 @@ const FOOTER = `  <footer class="footer">
         <li><a href="/llms.txt">/llms.txt</a></li>
         <li><a href="/guides/">Guides</a></li>
         <li><a href="/corrections/">Corrections</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/support/">Support</a></li>
         <li><a href="https://x.com/robortdog" target="_blank" rel="noopener">X @robortdog</a></li>
       </ul>
     </div>

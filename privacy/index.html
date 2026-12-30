@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy · Frontier Builder</title>
+  <meta name="description" content="What Frontier Builder collects on frontierbuilder.ai and on its read-only MCP server at mcp.frontierbuilder.ai, what it does not collect, who processes it and how long it is kept.">
+  <meta name="theme-color" content="#faf9f5">
+  <link rel="canonical" href="https://frontierbuilder.ai/privacy/">
+  <link rel="icon" href="/favicon.ico?v=t1" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/favicon.svg?v=t1" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=t1">
+  <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Frontier Builder">
+  <meta property="og:site_name" content="Frontier Builder">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Privacy · Frontier Builder">
+  <meta property="og:description" content="What Frontier Builder collects on frontierbuilder.ai and on its read-only MCP server at mcp.frontierbuilder.ai, what it does not collect, who processes it and how long it is kept.">
+  <meta property="og:url" content="https://frontierbuilder.ai/privacy/">
+  <link rel="stylesheet" href="/styles.css?v=nav1229">
+  <link rel="stylesheet" href="/home.css?v=t2">
+  <link rel="stylesheet" href="/corrections/corrections.css?v=1">
+</head>
+<body>
+<!--email_off-->
+  <header>
+      <a class="brand" href="/" aria-label="Frontier Builder home">
+        <img width="82" height="82" src="/favicon.svg?v=t1" alt="">
+        <span class="wordmark">Frontier Builder
+          <span class="brand-tagline">Independent risk data for AI agent tools</span>
+        </span>
+      </a>
+      <nav class="sections" aria-label="Sections">
+        <a href="/mcp/servers/">Servers</a>
+        <a href="/deadlines/">Deadlines</a>
+        <a href="/radar/">Radar</a>
+        <a href="/deep-tests/">Deep Tests</a>
+        <a href="/field-tests/">Field Tests</a>
+        <a href="/weekly/">Weekly</a>
+        <a href="/tools/">Tools</a>
+      </nav>
+  </header>
+  <main>
+    <article class="brief corrections">
+      <p class="kicker">Privacy · English only</p>
+      <h1>Privacy</h1>
+      <p class="lede">This page lists what Frontier Builder collects on the website <a href="https://frontierbuilder.ai">frontierbuilder.ai</a> and on our MCP server at <code>https://mcp.frontierbuilder.ai/mcp</code>, and what we do not collect. It describes the code as it runs today; both repositories are public, so you can check it.</p>
+      <p class="note">Last updated: <time datetime="2026-12-30">2026-12-30</time></p>
+
+      <section aria-labelledby="short-h">
+        <h2 id="short-h">In short</h2>
+        <ul>
+          <li>No accounts, no sign-in, no cookies set by our pages, no advertising or third-party trackers.</li>
+          <li>The website uses Cloudflare Web Analytics, which counts page views without cookies.</li>
+          <li>The MCP server is read-only and needs no account. It counts calls per tool and keeps short-lived request logs (details below).</li>
+          <li>The only personal data we ask for is an email address, and only if you choose to join the Pro waitlist.</li>
+          <li>We do not sell data.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="site-h">
+        <h2 id="site-h">Website (frontierbuilder.ai)</h2>
+        <ul>
+          <li><b>Hosting.</b> The site is static HTML served by Cloudflare Pages. Cloudflare handles each request, including your IP address, to deliver the page. We do not run our own web server and do not keep our own access logs.</li>
+          <li><b>Analytics.</b> Cloudflare Web Analytics adds a small script (<code>static.cloudflareinsights.com/beacon.min.js</code>) to our pages. It reports page views and page load timing to Cloudflare; we see aggregate numbers such as visits per page, referrer, country and browser in the Cloudflare dashboard. It does not set cookies or use local storage.</li>
+          <li><b>No cookies or local storage.</b> Our own scripts (<code>app.js</code> and the tool pages) do not set cookies or write to local storage.</li>
+          <li><b>Search and lookup boxes.</b> The radar search and the server lookup match your text in your browser against data files fetched from this site (for example <code>/data/radar.json</code>); there is no search backend. The radar search box on the home page opens <code>/radar/</code> with your text in the page URL, so that text reaches Cloudflare like any other page request.</li>
+          <li><b>Tools.</b> The <a href="/tools/agent-license/">Agent Driver's License</a> reads your local log files in the browser and uploads nothing; its Content-Security-Policy blocks requests to other sites. The <a href="/tools/mcp-drift/">MCP Schema Drift Radar</a> loads its data from <code>raw.githubusercontent.com</code>, so GitHub receives that request from your browser.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="forms-h">
+        <h2 id="forms-h">Forms you choose to use</h2>
+        <ul>
+          <li><b>Pro waitlist.</b> <i>Join Pro Waitlist</i> links to a form hosted by Tally (<code>tally.so</code>). It asks for one thing: your email address. Tally stores the submission and we can read it in our Tally account. We use the address only to contact you about Frontier Builder Pro. To have it removed, ask through one of the channels on the <a href="/support/">Support</a> page, without posting the address publicly.</li>
+          <li><b>Data corrections and tool submissions.</b> <i>Report a correction</i> and <i>Submit Tool / Pain Point</i> open GitHub issue forms in the public repository <a href="https://github.com/robortdog/frontierbuilder-site">robortdog/frontierbuilder-site</a>. What you write there, and your GitHub username, are public on GitHub. We do not ask for an email address; we reply on the issue. Do not post credentials, tokens or private data. See <a href="/corrections/">Corrections</a>.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="mcp-h">
+        <h2 id="mcp-h">MCP server (mcp.frontierbuilder.ai)</h2>
+        <p>The server is read-only: its tools look up our published data (radar, server scan facts, deadlines) and return it. It needs no account, no API key and no OAuth, and it cannot change anything on your side or ours. It runs as a Cloudflare Worker. Source: <a href="https://github.com/robortdog/frontierbuilder-mcp">robortdog/frontierbuilder-mcp</a>.</p>
+        <p><b>Call counter</b> (<a href="https://github.com/robortdog/frontierbuilder-mcp/blob/main/src/counter.ts"><code>src/counter.ts</code></a>, Cloudflare Workers Analytics Engine). One data point per tool call, and one per <code>initialize</code> handshake from older clients, with only:</p>
+        <ul>
+          <li>the tool name (or <code>initialize</code>);</li>
+          <li>the outcome: <code>ok</code>, <code>not_found</code> or <code>error</code>;</li>
+          <li><code>real</code> or <code>test</code>: <code>test</code> when the request carries our own test marker (header <code>X-FB-Test: 1</code> or <code>?fb_test=1</code>);</li>
+          <li>a coarse client name from the MCP <code>clientInfo.name</code> your client sends, lowercased, with version numbers removed and cut to 32 characters (for example <code>claude-code</code>), or <code>unknown</code>;</li>
+          <li>the time of the call, which Analytics Engine adds.</li>
+        </ul>
+        <p>The counter does not store your IP address, user agent string, client version, session ID or any call argument (no search text, no tool or server names you look up).</p>
+        <p><b>Request logs</b> (Cloudflare Workers Logs, enabled in <a href="https://github.com/robortdog/frontierbuilder-mcp/blob/main/wrangler.jsonc"><code>wrangler.jsonc</code></a>). These are separate from the counter and do contain more:</p>
+        <ul>
+          <li>For each tool call our code writes one log line with the tool name, the lookup text you passed, cut to its first 100 characters (the tool name, server name or URL, search query, category or vendor), what it matched, the number of results and the time taken. For <code>check_tool_description</code> it logs only the length of the text you sent, not the text. For <code>verify_tool_list</code> it logs the number of tools you sent, not the list.</li>
+          <li>For each request Cloudflare also records an invocation log: request URL, method, request headers and connection details Cloudflare attaches (such as country, network/ASN and data center). Headers include your IP address (<code>cf-connecting-ip</code>) and user agent. Cloudflare redacts header values that look like credentials (for example <code>authorization</code> and <code>cookie</code>). Request bodies are not part of the invocation log.</li>
+          <li>Cloudflare keeps Workers Logs for at most 7 days. We read them in the Cloudflare dashboard to debug errors and see which lookups fail; we do not copy them elsewhere.</li>
+        </ul>
+        <p>Do not put secrets in tool arguments or in the server URL.</p>
+      </section>
+
+      <section aria-labelledby="scanner-h">
+        <h2 id="scanner-h">Our scanner</h2>
+        <p>The facts on our <a href="/mcp/servers/">server pages</a> come from a read-only scanner that runs daily on GitHub Actions. It contacts only remote MCP servers that are listed publicly in the official MCP Registry (<a href="https://registry.modelcontextprotocol.io">https://registry.modelcontextprotocol.io</a>). Per server it sends <code>initialize</code>, <code>notifications/initialized</code> and <code>tools/list</code>, nothing else: no tool calls and no credentials. It identifies itself with the User-Agent <code>frontierbuilder-mcp-audit/0.1 (+https://frontierbuilder.ai)</code> and stores the server's public answers (status, advertised auth, tool list, timing). Maintainers can opt a server out through the <a href="https://github.com/robortdog/frontierbuilder-mcp/blob/main/audit/optout.txt">opt-out list</a>, or ask on the <a href="/support/">Support</a> page.</p>
+      </section>
+
+      <section aria-labelledby="who-h">
+        <h2 id="who-h">Who processes data</h2>
+        <ul>
+          <li><b>Cloudflare</b>: website hosting, Web Analytics, the MCP server, its call counter and its logs.</li>
+          <li><b>Tally</b>: the Pro waitlist form.</li>
+          <li><b>GitHub</b>: issue forms, the public repositories, the scanner runs and the drift data files.</li>
+        </ul>
+        <p>Each of them handles data under its own privacy policy.</p>
+      </section>
+
+      <section aria-labelledby="changes-h">
+        <h2 id="changes-h">Changes and questions</h2>
+        <p>When what we collect changes, we update this page and its date. Questions or a request about your data: see <a href="/support/">Support</a>.</p>
+      </section>
+
+      <p class="source">Source: Frontier Builder — <a href="/">https://frontierbuilder.ai</a></p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>Frontier Builder</strong>
+        <p class="muted small" data-i18n="footer.note">Independent, hands-on, no sponsored rankings.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="https://frontierbuilder.ai">frontierbuilder.ai</a></li>
+        <li><a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a></li>
+        <li><a href="/llms.txt">/llms.txt</a></li>
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="/corrections/">Corrections</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/support/">Support</a></li>
+        <li><a href="https://x.com/robortdog" target="_blank" rel="noopener">X @robortdog</a></li>
+      </ul>
+    </div>
+  </footer>
+<!--/email_off-->
+</body>
+</html>
