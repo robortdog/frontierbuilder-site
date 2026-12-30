@@ -142,7 +142,7 @@
 </tbody>
 </table></div>
 <h2 id="s2-why-drift-matters"><a class="anchor" href="#s2-why-drift-matters" aria-hidden="true">#</a>2. Why drift matters</h2>
-<p><a href="https://frontierbuilder.ai/field-tests/003-mcp-audit/">Field Test #003</a> graded servers on one day. <a href="https://frontierbuilder.ai/field-tests/004-ten-mcp-servers/">Field Test #004</a> showed what ten of them cost together. Both treat a server as a fixed thing, and it isn't. The tool list is whatever the server sends at connect time, and three kinds of change slip through without warning:</p>
+<p><a href="https://frontierbuilder.ai/field-tests/003-mcp-audit/">Field Test #003</a> recorded what each server's tool list looked like on one day (tool count, token cost, annotations, suspicious-text hits). <a href="https://frontierbuilder.ai/field-tests/004-ten-mcp-servers/">Field Test #004</a> showed what ten of them cost together. Both treat a server as a fixed thing, and it isn't. The tool list is whatever the server sends at connect time, and three kinds of change slip through without warning:</p>
 <ul>
 <li><strong>Breaking changes.</strong> A tool or parameter disappears, a parameter becomes required, or a type narrows. Agents and saved workflows that worked last week start failing.</li>
 <li><strong>New capabilities.</strong> A read-only server adds <code>delete_*</code>, <code>send_*</code> or <code>buy_*</code>. If you approved the server once, your agent gets those tools without you approving them.</li>
@@ -221,7 +221,7 @@
 </ul>
 <h2 id="s8-honest-limits"><a class="anchor" href="#s8-honest-limits" aria-hidden="true">#</a>8. Honest limits</h2>
 <ul>
-<li><strong>Week 1 is a partial diff.</strong> The 2026-12-19 scan saved metrics per server, not raw tool lists. I could compare tool names, counts, exact payload size, token counts, annotation coverage, per-tool LLM-friendliness scores, write-looking names, suspicious-pattern hits and <code>serverInfo.version</code>. I <strong>could not</strong> compare description wording, individual parameters (added, removed, type, required), per-tool annotation values on existing tools, or <code>outputSchema</code>. So "breaking changes" this week means removed tools (149 on 3 servers) plus the 8 servers that stopped answering. Parameter-level breaks are not counted because they can't be seen.</li>
+<li><strong>Week 1 is a partial diff.</strong> The 2026-12-19 scan saved metrics per server, not raw tool lists. I could compare tool names, counts, exact payload size, token counts, annotation coverage, per-tool description-check results, write-looking names, suspicious-pattern hits and <code>serverInfo.version</code>. I <strong>could not</strong> compare description wording, individual parameters (added, removed, type, required), per-tool annotation values on existing tools, or <code>outputSchema</code>. So "breaking changes" this week means removed tools (149 on 3 servers) plus the 8 servers that stopped answering. Parameter-level breaks are not counted because they can't be seen.</li>
 <li>A payload-size change tells you that text changed, not what changed. Some of it could be generated text such as dates or counts.</li>
 <li>The noise check is two scans a few minutes apart. It rules out per-request randomness (1/581: <code>https://talk2geo.nlp-tlp.org/mcp</code> returned 134 and then 88 tools), not slow daily churn.</li>
 <li>Only open servers: anything behind auth on 12-19 wasn't in the baseline.</li>
@@ -232,7 +232,7 @@
 <ol>
 <li>Baseline: <code>audit/results/2026-12-19/sample-1000/results.json</code> from the #003 scanner. 590 <code>ok</code> servers, minus our own reference server, leaves 589.</li>
 <li>Re-scan: <code>npm run audit:rescan</code> (resumable). Each server receives <code>initialize</code>, <code>notifications/initialized</code> and <code>tools/list</code> (following <code>nextCursor</code>), and nothing else. Raw tool lists (name, title, description, inputSchema, outputSchema, annotations) are saved to <code>audit/results/2026-12-26/drift-scan/snapshots.jsonl.gz</code>.</li>
-<li>Diff: <code>npm run audit:drift -- --base &lt;12-19 results.json&gt; --cur audit/results/2026-12-26/drift-scan</code>. The current side is re-scored with the same <code>checks.ts</code> that produced the 12-19 metrics (unchanged since then), so the scores are comparable.</li>
+<li>Diff: <code>npm run audit:drift -- --base &lt;12-19 results.json&gt; --cur audit/results/2026-12-26/drift-scan</code>. The current side is re-checked with the same <code>checks.ts</code> that produced the 12-19 metrics (unchanged since then), so the results are comparable.</li>
 <li>Noise: a second full pass (<code>--label repeat</code>) the same day, diffed snapshot-to-snapshot.</li>
 </ol>
 <p>Outputs: <code>drift.json</code> (per-server detail plus a <code>comparability</code> section that lists what was and wasn't compared) and <code>drift-summary.md</code>.</p>
