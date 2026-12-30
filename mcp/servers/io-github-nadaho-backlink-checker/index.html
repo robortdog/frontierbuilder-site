@@ -74,6 +74,15 @@
     </section>
     <!-- corrections:end -->
 
+    <section class="md-panel" id="badge">
+      <h2>README badge</h2>
+      <p><img src="/mcp/servers/io-github-nadaho-backlink-checker/badge.svg" alt="Frontier Builder: scanned 2026-12-19 · auth seen: unknown" height="20"></p>
+      <p>Maintain this server? Paste this line into your README. It shows the date of our latest scan and the auth we saw, and links to this page.</p>
+      <p class="md-url"><code id="badge-md">[![Frontier Builder: scanned 2026-12-19 · auth seen: unknown](https://frontierbuilder.ai/mcp/servers/io-github-nadaho-backlink-checker/badge.svg)](https://frontierbuilder.ai/mcp/servers/io-github-nadaho-backlink-checker/)</code></p>
+      <p><button type="button" class="btn btn-primary btn-sm" data-copy-target="badge-md" data-i18n="common.copy" aria-label="Copy badge Markdown">Copy</button></p>
+      <p class="md-cap">The badge states facts only (scan date, auth seen), never a score, rating or pass/fail. It is a static image at <code>https://frontierbuilder.ai/mcp/servers/io-github-nadaho-backlink-checker/badge.svg</code>, regenerated with this page after each daily scan; GitHub caches images for a while, so the date can lag by a few hours. A server that leaves our sample loses its page and its badge. Something wrong? <a href="/corrections/">Corrections</a>.</p>
+    </section>
+
     <div class="prose md-notes">
       <h2>Query this from an agent</h2>
       <p>The same facts are available over MCP: connect to <code>https://mcp.frontierbuilder.ai/mcp</code> (no auth) and call <code>check_mcp_server({&quot;server&quot;:&quot;https://mcp.apify.com/?tools=plainrows/backlink-checker&quot;})</code>. Claude Code: <code>claude mcp add --transport http frontierbuilder https://mcp.frontierbuilder.ai/mcp</code>.</p>

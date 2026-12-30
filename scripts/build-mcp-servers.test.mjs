@@ -5,7 +5,7 @@ import { mkdtemp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { SITEMAP_START, build, coverage, duplicateNames, esc, factRows, indexPage, pageServers, pageText, serverLabel, serverPage, summary, updateSitemap, validate } from "./build-mcp-servers.mjs";
+import { SITEMAP_START, badgeMarkdown, badgeSvg, build, coverage, duplicateNames, esc, factRows, indexPage, pageServers, pageText, serverLabel, serverPage, summary, updateSitemap, validate } from "./build-mcp-servers.mjs";
 
 const srv = (o = {}) => ({
   slug: "com-x-x", name: "X", registryId: "com.x/x", url: "https://x.example/mcp", transport: "streamable-http",
@@ -95,6 +95,8 @@ test("build writes pages and removes pages of servers that left the index", asyn
   const res = await build(IDX, root);
   assert.deepEqual(res, { pages: 2, indexable: 1, tracked: 2 });
   assert.ok(existsSync(join(root, "mcp", "servers", "com-x-x", "index.html")));
+  assert.ok(existsSync(join(root, "mcp", "servers", "com-x-x", "badge.svg")));
+  assert.ok(existsSync(join(root, "mcp", "servers", "com-y-y", "badge.svg")));
   assert.ok(!existsSync(join(root, "mcp", "servers", "gone")));
   assert.ok((await readFile(join(root, "sitemap.xml"), "utf8")).includes("com-x-x"));
 });
@@ -228,4 +230,25 @@ test("duplicate names get the registry name in the title so titles stay unique",
   const tb = /<title>([^<]*)</.exec(await readFile(join(root, "mcp", "servers", "com-b-orbit", "index.html"), "utf8"))[1];
   assert.equal(ta, "Orbit MCP server (com.a/orbit): auth, tools and changes (scanned 2026-12-27)");
   assert.notEqual(ta, tb);
+});
+
+test("README badge: facts only (scan date, auth seen), one Markdown line linking to the page, escaped SVG", () => {
+  assert.equal(
+    badgeMarkdown(srv()),
+    "[![Frontier Builder: scanned 2026-12-27 · auth seen: none](https://frontierbuilder.ai/mcp/servers/com-x-x/badge.svg)](https://frontierbuilder.ai/mcp/servers/com-x-x/)",
+  );
+  assert.ok(!badgeMarkdown(srv()).includes("\n"));
+  const svg = badgeSvg(srv({ auth: "oauth" }));
+  assert.ok(svg.startsWith('<svg xmlns="http://www.w3.org/2000/svg"'));
+  assert.ok(svg.includes("scanned 2026-12-27 · auth seen: OAuth"));
+  assert.ok(!/<script|\son\w+=|href=/i.test(svg));
+  assert.ok(!/\b(score|grade|pass|fail|safe|unsafe|risky|verified|trusted)\b/i.test(svg));
+  const evil = badgeSvg(srv({ lastScanned: "<script>x</script>", auth: '"><a href="javascript:1">' }));
+  assert.ok(!evil.includes("<script>") && !evil.includes('<a href'));
+  const page = serverPage(srv());
+  assert.ok(page.includes('id="badge"'));
+  assert.ok(page.includes('<img src="/mcp/servers/com-x-x/badge.svg"'));
+  assert.ok(page.includes('data-copy-target="badge-md"'));
+  assert.ok(page.includes(esc(badgeMarkdown(srv()))));
+  assert.ok(indexPage(IDX).includes("README badge."));
 });
