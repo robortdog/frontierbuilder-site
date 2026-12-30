@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support and contact · Frontier Builder</title>
+  <meta name="description" content="How to get help with the Frontier Builder MCP server and website: GitHub issues, the data correction form and X @robortdog, and what to include in a report.">
+  <meta name="theme-color" content="#faf9f5">
+  <link rel="canonical" href="https://frontierbuilder.ai/support/">
+  <link rel="icon" href="/favicon.ico?v=t1" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/favicon.svg?v=t1" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=t1">
+  <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Frontier Builder">
+  <meta property="og:site_name" content="Frontier Builder">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Support and contact · Frontier Builder">
+  <meta property="og:description" content="How to get help with the Frontier Builder MCP server and website: GitHub issues, the data correction form and X @robortdog, and what to include in a report.">
+  <meta property="og:url" content="https://frontierbuilder.ai/support/">
+  <link rel="stylesheet" href="/styles.css?v=nav1229">
+  <link rel="stylesheet" href="/home.css?v=t2">
+  <link rel="stylesheet" href="/corrections/corrections.css?v=1">
+</head>
+<body>
+  <header>
+      <a class="brand" href="/" aria-label="Frontier Builder home">
+        <img width="82" height="82" src="/favicon.svg?v=t1" alt="">
+        <span class="wordmark">Frontier Builder
+          <span class="brand-tagline">Independent risk data for AI agent tools</span>
+        </span>
+      </a>
+      <nav class="sections" aria-label="Sections">
+        <a href="/mcp/servers/">Servers</a>
+        <a href="/deadlines/">Deadlines</a>
+        <a href="/radar/">Radar</a>
+        <a href="/deep-tests/">Deep Tests</a>
+        <a href="/field-tests/">Field Tests</a>
+        <a href="/weekly/">Weekly</a>
+        <a href="/tools/">Tools</a>
+      </nav>
+  </header>
+  <main>
+    <article class="brief corrections">
+      <p class="kicker">Support · contact · English only</p>
+      <h1>Support</h1>
+      <p class="lede">Frontier Builder has no accounts to manage and no paid plan yet, so support means: something is broken, a fact is wrong, or you have a question. Pick the channel that fits; all of them are public except X direct messages.</p>
+
+      <section aria-labelledby="mcp-h">
+        <h2 id="mcp-h">MCP server problems</h2>
+        <p>For the MCP server at <code>https://mcp.frontierbuilder.ai/mcp</code> (connection errors, a tool that fails or returns something odd, a feature request), open an issue in <a href="https://github.com/robortdog/frontierbuilder-mcp/issues">robortdog/frontierbuilder-mcp</a>. Please include:</p>
+        <ul>
+          <li>your MCP client and its version (for example Claude Code, Claude Desktop, Cursor);</li>
+          <li>the tool you called and the arguments you sent;</li>
+          <li>what you got back, or the error text, and roughly when (UTC).</li>
+        </ul>
+        <p>The server is read-only and needs no key, so there is never a credential to share. Do not paste tokens or private data into an issue.</p>
+      </section>
+
+      <section aria-labelledby="fact-h">
+        <h2 id="fact-h">A wrong fact on a page</h2>
+        <p>If a server page, the radar or the deadline calendar says something wrong or out of date, use <a href="/corrections/">Corrections</a>. It explains the <a href="https://github.com/robortdog/frontierbuilder-site/issues/new?template=data-correction.yml">Data correction</a> form, how maintainers show they own a server, and what we do with a report. Maintainers who want a server left out of our read-only scan can ask there too, or open an issue in <a href="https://github.com/robortdog/frontierbuilder-mcp/issues">robortdog/frontierbuilder-mcp</a>.</p>
+      </section>
+
+      <section aria-labelledby="site-h">
+        <h2 id="site-h">Website and everything else</h2>
+        <ul>
+          <li>Website bugs or a tool/pain point to suggest: <a href="https://github.com/robortdog/frontierbuilder-site/issues">robortdog/frontierbuilder-site issues</a> (there is a <a href="https://github.com/robortdog/frontierbuilder-site/issues/new?template=submit-tool.yml">Submit Tool / Pain Point</a> form).</li>
+          <li>Anything else, or something you do not want to post publicly, such as removing your email address from the Pro waitlist: <a href="https://x.com/robortdog" target="_blank" rel="noopener">X @robortdog</a> (mentions or direct messages).</li>
+        </ul>
+        <p>What we collect, including from the MCP server: <a href="/privacy/">Privacy</a>.</p>
+      </section>
+
+      <p class="source">Source: Frontier Builder — <a href="/">https://frontierbuilder.ai</a></p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>Frontier Builder</strong>
+        <p class="muted small" data-i18n="footer.note">Independent, hands-on, no sponsored rankings.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="https://frontierbuilder.ai">frontierbuilder.ai</a></li>
+        <li><a href="/llms.txt">/llms.txt</a></li>
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="/corrections/">Corrections</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/support/">Support</a></li>
+        <li><a href="https://x.com/robortdog" target="_blank" rel="noopener">X @robortdog</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

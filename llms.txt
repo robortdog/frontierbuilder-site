@@ -105,4 +105,6 @@ Frontier Builder is an independent site. Field tests report real time spent, rea
 
 - [Submit a tool or pain point](https://github.com/robortdog/frontierbuilder-site/issues/new?template=submit-tool.yml): GitHub issue form with fields aligned to radar.json
 - [Report a data correction](https://frontierbuilder.ai/corrections/): how to report a wrong fact on a server page (GitHub issue form `data-correction.yml`), how maintainers show ownership, and the public corrections log (`/data/corrections.json`)
+- [Privacy](https://frontierbuilder.ai/privacy/): what the website and the MCP server collect (Cloudflare Web Analytics, MCP call counter, Workers Logs) and what they do not
+- [Support](https://frontierbuilder.ai/support/): GitHub issues on robortdog/frontierbuilder-mcp, the corrections form, X @robortdog
 - [Email](mailto:hi@frontierbuilder.ai): hi@frontierbuilder.ai
