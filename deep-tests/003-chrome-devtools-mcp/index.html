@@ -73,9 +73,10 @@
 <li><strong>JavaScript and <code>file:</code> pages are open by default.</strong> <code>evaluate_script</code>, <code>initScript</code> and <code>data:</code> URLs run; a <code>file:///</code> page outside the temp folder opens. <code>--no-javascript-evaluation</code> and <code>--no-file-navigations</code> turn them off.</li>
 <li><strong>Every page is model input.</strong> Hidden text, alt text, placeholders, console logs, response bodies and invisible Unicode reach the agent word for word, with no "untrusted" label. The project's SECURITY.md says so: web content is returned as-is, and the client must guard against prompt injection.</li>
 <li><strong>Three errors look like success.</strong> Starting a trace twice, or stopping a trace or screencast that isn't running, returns "Error: …" text without <code>isError</code>.</li>
-<li><strong>Our static scan graded it C (59/100)</strong> and missed that <code>evaluate_script</code> runs code.</li>
+<li><strong>Our static scan found only <code>readOnlyHint</code> annotations and no suspicious description text</strong> and missed that <code>evaluate_script</code> runs code.</li>
 </ul>
 </blockquote>
+<p><em>2026-12-31: removed letter grades; the scan facts are unchanged.</em></p>
 <hr>
 <h2 id="contents"><a class="anchor" href="#contents" aria-hidden="true">#</a>Contents</h2>
 <ol>
@@ -575,14 +576,14 @@
 </ul>
 <p>Evidence: <a href="results/_injection.json"><code>results/_injection.json</code></a>.</p>
 <h2 id="finding-5-what-our-own-scanner-missed"><a class="anchor" href="#finding-5-what-our-own-scanner-missed" aria-hidden="true">#</a>Finding 5: What our own scanner missed</h2>
-<p>Fed the real tool list, our scanner gives it a <strong>C (58.6/100)</strong>: annotations 6.7, write safety 0, tokens 6. It found no suspicious description text.</p>
+<p>Fed the real tool list (38 tools, about 9.6k tokens), our scanner reports: <strong>only <code>readOnlyHint</code> is set</strong> (12 true, 26 false), with no <code>destructiveHint</code>, <code>openWorldHint</code> or <code>idempotentHint</code> on any tool, and 7 tools flagged write-type by name. It found no suspicious description text.</p>
 <ul>
 <li>It flags 7 tools as write-type by name (<code>close_page</code>, the trace and screencast start/stop pair, <code>set_logpoints</code>, <code>upload_file</code>).</li>
 <li>It misses <code>evaluate_script</code> and <code>navigate_page</code> <code>initScript</code>, which run caller JavaScript. Neither name has an "exec" or "run" keyword.</li>
 <li>It misses six tools that write a file when given a path (<code>take_screenshot</code>, <code>take_snapshot</code>, <code>take_heapsnapshot</code>, <code>get_network_request</code>, <code>performance_stop_trace</code>, <code>lighthouse_audit</code>).</li>
 <li>It misses input tools that can submit forms (<code>click</code>, <code>fill</code>, <code>fill_form</code>, <code>type_text</code>, <code>press_key</code>, <code>drag</code>), the same gap as in #001.</li>
 <li>The server's own guards (the temp-folder limit, the JavaScript and <code>file:</code> flags, URL allow and block lists) can't be seen in a tool list.</li>
-<li>The low annotation score is real: only <code>readOnlyHint</code> is set, plus a non-standard <code>category</code> field.</li>
+<li>The thin annotations are real: only <code>readOnlyHint</code> is set, plus a non-standard <code>category</code> field.</li>
 </ul>
 <p>Evidence: <a href="results/_scan-compare.json"><code>results/_scan-compare.json</code></a>, <a href="results/_static-scan.json"><code>results/_static-scan.json</code></a>.</p>
 <h2 id="a-safer-start-line"><a class="anchor" href="#a-safer-start-line" aria-hidden="true">#</a>A safer start line</h2>

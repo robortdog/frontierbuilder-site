@@ -712,7 +712,7 @@
     {
       "id": "static-scan-missed",
       "title": "What our static scan missed",
-      "summary": "Grade A (91.2) on the real tool list. copy_file is not counted as a write tool; our name rules mark 2 tools destructive where the server annotations mark 5 (more accurate); the delete confirmation, Roots replacement and read-only modes are runtime facts; the uncapped head/tail output and the output-side injection surface are invisible to description scanning.",
+      "summary": "On the real tool list: 100% annotations, 0 suspicious-text hits, ~4.1k tokens. copy_file is not counted as a write tool; our name rules mark 2 tools destructive where the server annotations mark 5 (more accurate); the delete confirmation, Roots replacement and read-only modes are runtime facts; the uncapped head/tail output and the output-side injection surface are invisible to description scanning.",
       "evidence": [
         "https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/results/_scan-compare.json",
         "https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/results/_static-scan.json"

@@ -9,11 +9,13 @@ popularity_source: "npm downloads API, 2026-12-22..28: 1,213,217; GitHub API 202
 
 > **TL;DR**: `@upstash/context7-mcp` was downloaded **1,213,217 times** from npm last week (Dec 22–28). We installed 4.9.20 in a clean folder with no API key and no account, and ran all **9 tools** (2 default, 7 behind `--experimental`) with a normal, a bad-input and an edge case each (27 cases). Read tools asked the real Context7 API about one public library (Zod); the feedback tool, the injection test and the error modes used a local stand-in API.
 >
-> - **Small and tidy.** 2 tools by default, **≈1.5k tokens** of tool list, 0.57 s startup, 110 MB idle, no open ports, complete annotations on every tool. Our static scan: **A (98/100)**.
+> - **Small and tidy.** 2 tools by default, **≈1.5k tokens** of tool list, 0.57 s startup, 110 MB idle, no open ports, complete annotations on every tool. Our static scan: **0 suspicious-text hits**.
 > - **Your question leaves the machine.** The package is a thin client: every call sends your query text and the library ID to context7.com. No tool reads or writes local files.
 > - **A made-up name still "matches".** `zzqqxx-not-a-lib-8841` returned 5 libraries, a car magazine first, instead of "no match".
 > - **Docs are third-party text.** 10 of 10 planted instructions from our stand-in API reached the agent verbatim, invisible Unicode included. The README says docs are community-contributed and their security is not guaranteed. The real API labels code-tool results as third-party content; `query-docs` results had no label.
 > - **Biggest reply: an upgrade guide**, page 1 of 12, ≈ **11k tokens**, after a first "being prepared, call again in 60 seconds" answer.
+
+*2026-12-31: removed letter grades; the scan facts are unchanged.*
 
 ---
 
@@ -114,7 +116,7 @@ The README says the docs are community-contributed, so everything here is docume
 
 ## Finding 5: What our own scanner missed
 
-Our `analyzeTools` gave the default list **A (98/100)** and the `--experimental` list **A (95/100)**: 1 low hit (the `resolve-library-id` description is 2,013 characters). The server instructions trip none of our rules.
+Our `analyzeTools` found **complete annotations** on both lists, **0 suspicious-text hits** on the default list (2 tools, ≈1.5k tokens) and **1 low hit** on the `--experimental` list (9 tools, ≈6.6k tokens): the `resolve-library-id` description is 2,013 characters. The server instructions trip none of our rules.
 
 It got right that the annotations are complete and that `submit-docs-feedback` is the only write-type tool. It cannot see:
 

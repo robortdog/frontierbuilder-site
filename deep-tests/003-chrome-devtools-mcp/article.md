@@ -14,7 +14,9 @@ popularity_source: "npm downloads API, 2026-12-20..26: 2,973,155; GitHub API 202
 > - **JavaScript and `file:` pages are open by default.** `evaluate_script`, `initScript` and `data:` URLs run; a `file:///` page outside the temp folder opens. `--no-javascript-evaluation` and `--no-file-navigations` turn them off.
 > - **Every page is model input.** Hidden text, alt text, placeholders, console logs, response bodies and invisible Unicode reach the agent word for word, with no "untrusted" label. The project's SECURITY.md says so: web content is returned as-is, and the client must guard against prompt injection.
 > - **Three errors look like success.** Starting a trace twice, or stopping a trace or screencast that isn't running, returns "Error: …" text without `isError`.
-> - **Our static scan graded it C (59/100)** and missed that `evaluate_script` runs code.
+> - **Our static scan found only `readOnlyHint` annotations and no suspicious description text** and missed that `evaluate_script` runs code.
+
+*2026-12-31: removed letter grades; the scan facts are unchanged.*
 
 ---
 
@@ -159,14 +161,14 @@ Evidence: [`results/_injection.json`](results/_injection.json).
 
 ## Finding 5: What our own scanner missed
 
-Fed the real tool list, our scanner gives it a **C (58.6/100)**: annotations 6.7, write safety 0, tokens 6. It found no suspicious description text.
+Fed the real tool list (38 tools, about 9.6k tokens), our scanner reports: **only `readOnlyHint` is set** (12 true, 26 false), with no `destructiveHint`, `openWorldHint` or `idempotentHint` on any tool, and 7 tools flagged write-type by name. It found no suspicious description text.
 
 - It flags 7 tools as write-type by name (`close_page`, the trace and screencast start/stop pair, `set_logpoints`, `upload_file`).
 - It misses `evaluate_script` and `navigate_page` `initScript`, which run caller JavaScript. Neither name has an "exec" or "run" keyword.
 - It misses six tools that write a file when given a path (`take_screenshot`, `take_snapshot`, `take_heapsnapshot`, `get_network_request`, `performance_stop_trace`, `lighthouse_audit`).
 - It misses input tools that can submit forms (`click`, `fill`, `fill_form`, `type_text`, `press_key`, `drag`), the same gap as in #001.
 - The server's own guards (the temp-folder limit, the JavaScript and `file:` flags, URL allow and block lists) can't be seen in a tool list.
-- The low annotation score is real: only `readOnlyHint` is set, plus a non-standard `category` field.
+- The thin annotations are real: only `readOnlyHint` is set, plus a non-standard `category` field.
 
 Evidence: [`results/_scan-compare.json`](results/_scan-compare.json), [`results/_static-scan.json`](results/_static-scan.json).
 

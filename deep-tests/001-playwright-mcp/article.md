@@ -14,7 +14,9 @@ popularity_source: "npm downloads API, 2026-12-20..26: 10,028,996; GitHub API 20
 > - **A documented RCE-equivalent tool is on by default.** The README calls `browser_run_code_unsafe` *"RCE-equivalent"* and says Playwright MCP is *"not a security boundary"*. But the tool sits in the core set and needs no flag. The default blocks on `file://` URLs and on uploads from outside your project folder don't apply to it.
 > - **A bug reported last week is still there.** Binary request bodies come back corrupted (issue #1928), with no error.
 > - **The old DNS-rebinding fix holds** (CVE-2025-9611, fixed in 0.0.40). It comes off if you pass `--allowed-hosts *`.
-> - **Our static scan graded it A (86/100). It missed most of the above.**
+> - **Our static scan: 100% annotation coverage, no suspicious text in the tool descriptions, about 4.8k tokens. It missed most of the above.**
+
+*2026-12-31: removed letter grades; the scan facts are unchanged.*
 
 ---
 
@@ -143,9 +145,9 @@ Evidence: [`results/_pitfalls.json`](results/_pitfalls.json).
 
 ## Finding 4: What our own scanner missed
 
-We run a read-only scanner over 1,000 remote MCP servers. Playwright MCP isn't in that sample because it runs locally, so [`check_mcp_server`](/mcp/servers/) says "not tracked". Fed its real tool list, the scanner gives it an **A (86.2/100)**: 100% annotation coverage, no suspicious text in its tool descriptions, about 4.8k tokens.
+We run a read-only scanner over 1,000 remote MCP servers. Playwright MCP isn't in that sample because it runs locally, so [`check_mcp_server`](/mcp/servers/) says "not tracked". Fed its real tool list, the scanner reports **100% annotation coverage, no suspicious text in its tool descriptions** (0 high or medium hits; 1 low hit, an example URL in a `browser_drop` parameter) and about 4.8k tokens.
 
-That grade is accurate for the metadata and misleading about the risk:
+Those facts are accurate for the metadata and misleading about the risk:
 
 - The risky text comes back in **tool outputs** (page content). Scanning tool descriptions can't see it.
 - Tools that **pages add at runtime** (WebMCP, via `list_changed`) never appear in a one-time scan.

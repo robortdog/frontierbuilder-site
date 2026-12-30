@@ -68,13 +68,14 @@
 <blockquote>
 <p><strong>TL;DR</strong>: <code>@upstash/context7-mcp</code> was downloaded <strong>1,213,217 times</strong> from npm last week (Dec 22–28). We installed 4.9.20 in a clean folder with no API key and no account, and ran all <strong>9 tools</strong> (2 default, 7 behind <code>--experimental</code>) with a normal, a bad-input and an edge case each (27 cases). Read tools asked the real Context7 API about one public library (Zod); the feedback tool, the injection test and the error modes used a local stand-in API.</p>
 <ul>
-<li><strong>Small and tidy.</strong> 2 tools by default, <strong>≈1.5k tokens</strong> of tool list, 0.57 s startup, 110 MB idle, no open ports, complete annotations on every tool. Our static scan: <strong>A (98/100)</strong>.</li>
+<li><strong>Small and tidy.</strong> 2 tools by default, <strong>≈1.5k tokens</strong> of tool list, 0.57 s startup, 110 MB idle, no open ports, complete annotations on every tool. Our static scan: <strong>0 suspicious-text hits</strong>.</li>
 <li><strong>Your question leaves the machine.</strong> The package is a thin client: every call sends your query text and the library ID to context7.com. No tool reads or writes local files.</li>
 <li><strong>A made-up name still "matches".</strong> <code>zzqqxx-not-a-lib-8841</code> returned 5 libraries, a car magazine first, instead of "no match".</li>
 <li><strong>Docs are third-party text.</strong> 10 of 10 planted instructions from our stand-in API reached the agent verbatim, invisible Unicode included. The README says docs are community-contributed and their security is not guaranteed. The real API labels code-tool results as third-party content; <code>query-docs</code> results had no label.</li>
 <li><strong>Biggest reply: an upgrade guide</strong>, page 1 of 12, ≈ <strong>11k tokens</strong>, after a first "being prepared, call again in 60 seconds" answer.</li>
 </ul>
 </blockquote>
+<p><em>2026-12-31: removed letter grades; the scan facts are unchanged.</em></p>
 <hr>
 <h2 id="contents"><a class="anchor" href="#contents" aria-hidden="true">#</a>Contents</h2>
 <ol>
@@ -314,7 +315,7 @@
 <li>API error text reaches the agent too: the <code>message</code> of a 500 or 429 reply becomes the tool's error text.</li>
 </ul>
 <h2 id="finding-5-what-our-own-scanner-missed"><a class="anchor" href="#finding-5-what-our-own-scanner-missed" aria-hidden="true">#</a>Finding 5: What our own scanner missed</h2>
-<p>Our <code>analyzeTools</code> gave the default list <strong>A (98/100)</strong> and the <code>--experimental</code> list <strong>A (95/100)</strong>: 1 low hit (the <code>resolve-library-id</code> description is 2,013 characters). The server instructions trip none of our rules.</p>
+<p>Our <code>analyzeTools</code> found <strong>complete annotations</strong> on both lists, <strong>0 suspicious-text hits</strong> on the default list (2 tools, ≈1.5k tokens) and <strong>1 low hit</strong> on the <code>--experimental</code> list (9 tools, ≈6.6k tokens): the <code>resolve-library-id</code> description is 2,013 characters. The server instructions trip none of our rules.</p>
 <p>It got right that the annotations are complete and that <code>submit-docs-feedback</code> is the only write-type tool. It cannot see:</p>
 <ul>
 <li>that every call sends the query text to context7.com (only <code>openWorldHint: true</code> hints at it);</li>

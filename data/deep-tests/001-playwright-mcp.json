@@ -935,8 +935,8 @@
     },
     {
       "id": "static-scan-missed",
-      "title": "Our static scan graded it A (86.2) and missed most of the above",
-      "summary": "analyzeTools on the real tools/list: grade A (86.2), 100% annotations, 0 high/medium suspicious hits, ~4.8k tokens. It cannot see output-side injection, page-added WebMCP tools, that file restrictions do not cover browser_run_code_unsafe, runtime bugs or the default system-Chrome channel. Scanner bugs on our side, fixed 2026-12-28 (robortdog/frontierbuilder-mcp#24): browser_evaluate was not classed as exec, and browser_drop was wrongly classed destructive. After the fix: grade A (85.8), 2 exec tools, 0 destructive.",
+      "title": "Our static scan: 100% annotations, no suspicious description text; it missed most of the above",
+      "summary": "analyzeTools on the real tools/list: 100% annotations, 0 high/medium suspicious hits, ~4.8k tokens. It cannot see output-side injection, page-added WebMCP tools, that file restrictions do not cover browser_run_code_unsafe, runtime bugs or the default system-Chrome channel. Scanner bugs on our side, fixed 2026-12-28 (robortdog/frontierbuilder-mcp#24): browser_evaluate was not classed as exec, and browser_drop was wrongly classed destructive. After the fix: 2 exec tools, 0 destructive.",
       "evidence": [
         "https://frontierbuilder.ai/deep-tests/001-playwright-mcp/results/_scan-compare.json",
         "https://frontierbuilder.ai/deep-tests/001-playwright-mcp/results/_static-scan.json"
