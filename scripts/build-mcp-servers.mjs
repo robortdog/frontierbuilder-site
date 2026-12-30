@@ -343,10 +343,26 @@ export function updateSitemap(xml, full) {
     lines.push(`  <url><loc>${SITE}${BASE_PATH}${s.slug}/</loc><lastmod>${esc(s.lastScanned)}</lastmod></url>`);
   }
   const block = [SITEMAP_START, ...lines, SITEMAP_END].join("\n");
-  const re = /  <!-- mcp-servers:start[^\n]*-->\n[\s\S]*?  <!-- mcp-servers:end -->/;
-  if (re.test(xml)) return xml.replace(re, block);
-  if (!xml.includes("</urlset>")) throw new Error("sitemap.xml: no </urlset>");
-  return xml.replace("</urlset>", `${block}\n</urlset>`);
+  // Work on LF text: a CRLF checkout (Windows, core.autocrlf) used to defeat the marker
+  // regex, so a second block was appended instead of replacing the first.
+  let text = xml.replace(/\r\n/g, "\n");
+  if (!text.includes("</urlset>")) throw new Error("sitemap.xml: no </urlset>");
+  // Drop every generated block (there may be more than one), any hand-written <url> for a
+  // page the block owns, and every later copy of any other URL.
+  const re = /[ \t]*<!-- mcp-servers:start[^\n]*-->\n[\s\S]*?<!-- mcp-servers:end -->[ \t]*\n?/g;
+  const SLOT = "\u0000mcp-servers\u0000";
+  let n = 0;
+  text = text.replace(re, () => (n++ === 0 ? SLOT : ""));
+  const owned = new Set(lines.map((l) => /<loc>([^<]+)<\/loc>/.exec(l)[1]));
+  const seen = new Set();
+  text = text.replace(/[ \t]*<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<\/url>[ \t]*\n?/g, (all, loc) => {
+    if (owned.has(loc) || seen.has(loc)) return "";
+    seen.add(loc);
+    return all;
+  });
+  // Put the block back where the first one was (stable diffs), else before </urlset>.
+  if (!text.includes(SLOT)) text = text.replace("</urlset>", `${SLOT}</urlset>`);
+  return text.replace(SLOT, `${block}\n`);
 }
 
 export async function build(full, root) {

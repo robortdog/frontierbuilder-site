@@ -1,0 +1,24 @@
+# Site-wide SEO checks: sitemap lists each public page once with a lastmod, robots.txt points
+# at it, and every indexable page has its own title and meta description. No secrets needed.
+name: SEO check
+
+on:
+  pull_request:
+    paths: ['**/*.html', 'sitemap.xml', 'robots.txt', 'scripts/check-seo*.mjs', 'scripts/build-mcp-servers.mjs', '.github/workflows/seo-check.yml']
+  push:
+    branches: [main]
+    paths: ['**/*.html', 'sitemap.xml', 'robots.txt', 'scripts/check-seo*.mjs', 'scripts/build-mcp-servers.mjs', '.github/workflows/seo-check.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test scripts/check-seo.test.mjs
+      - run: node scripts/check-seo.mjs
