@@ -1,5 +1,43 @@
 [
   {
+    "id": "2026-12-31-claude-saved-logins-sessions-outlive-removal",
+    "date": "2026-12-31",
+    "tier": "confirmed",
+    "name": "Claude Saved Logins (browser tasks)",
+    "url": "https://support.claude.com/en/articles/19073289-save-logins-so-claude-can-sign-in-for-you",
+    "source": "Claude Help Center, \"Save logins so Claude can sign in for you\"; Claude changelog (beta, 2026-12-18)",
+    "source_url": "https://support.claude.com/en/articles/19073289-save-logins-so-claude-can-sign-in-for-you",
+    "evidence": "docs",
+    "category": "agent-security",
+    "pricing": "Included in Pro, Max and Ultra plans (beta, US only)",
+    "pain_points": [
+      "Removing a saved login deletes the password, site and username but does not sign Claude out of sites where it is already signed in; the cloud browser can stay signed in for up to seven days after it is last used",
+      "Saved logins are only visible and manageable while you are in the US, but scheduled tasks you already approved keep signing in while you are away",
+      "With \"Always allow\", the password is encrypted with a key Anthropic holds, and Claude can sign in and act on the site without confirming with you first"
+    ],
+    "workaround": "Keep the default \"Ask every time\" (passkey) mode, and when you revoke access also sign out of all sessions or change the password on the site itself instead of only removing the saved login.",
+    "status": "tracked"
+  },
+  {
+    "id": "2026-12-31-langsmith-cli-setup-tasks-more-tokens",
+    "date": "2026-12-31",
+    "tier": "confirmed",
+    "name": "LangSmith CLI (agent-first)",
+    "url": "https://github.com/langchain-ai/langsmith-cli",
+    "source": "LangChain blog, \"Building a CLI for coding agents\" (2026-12-17), vendor 15-task benchmark",
+    "source_url": "https://www.langchain.com/blog/building-a-cli-for-coding-agents",
+    "evidence": "research",
+    "category": "devtools",
+    "pricing": "Free, open source (MIT); needs a LangSmith account",
+    "pain_points": [
+      "LangChain reports the named commands used 30-78% fewer tokens than the raw langsmith api command on debugging tasks only",
+      "On the 13 tasks both setups passed, the full CLI was slightly faster but used more tokens on average",
+      "Some setup tasks cost more with the full CLI, up to 9x more for creating an annotation queue"
+    ],
+    "workaround": "Use the named commands (investigate, replay, verify) for debugging, and measure token use on your own setup and configuration tasks before making the full CLI the agent's default path.",
+    "status": "tracked"
+  },
+  {
     "id": "2026-12-31-orca-agent-hooks-auto-install",
     "date": "2026-12-31",
     "tier": "confirmed",
@@ -1088,6 +1126,19 @@
     ],
     "workaround": "Do not auto-approve tools on readOnlyHint alone; pin server versions and review tool-text diffs on every upgrade.",
     "status": "tracked"
+  },
+  {
+    "id": "2026-12-31-workflou",
+    "date": "2026-12-31",
+    "tier": "watch",
+    "name": "workflou",
+    "url": "https://workflou.com",
+    "source": "workflou site; Product Hunt #5 (2026-12-30)",
+    "source_url": "https://www.producthunt.com/products/workflou",
+    "category": "devtools",
+    "pricing": "$15/month online (AI included) or $99 one-time Mac app; no free plan",
+    "claim": "Reads your app's code and shows in plain English what happens when someone signs up or pays.",
+    "status": "new"
   },
   {
     "id": "2026-12-30-invofox-field-provenance",
