@@ -44,14 +44,14 @@
       <p class="kicker">Privacy · English only</p>
       <h1>Privacy</h1>
       <p class="lede">This page lists what Frontier Builder collects on the website <a href="https://frontierbuilder.ai">frontierbuilder.ai</a> and on our MCP server at <code>https://mcp.frontierbuilder.ai/mcp</code>, and what we do not collect. It describes the code as it runs today; both repositories are public, so you can check it.</p>
-      <p class="note">Last updated: <time datetime="2026-12-30">2026-12-30</time></p>
+      <p class="note">Last updated: <time datetime="2026-12-30">2026-12-30</time>. Change on 2026-12-30: the MCP server no longer logs call arguments and keeps no request logs (Workers Logs off); the call counter is unchanged.</p>
 
       <section aria-labelledby="short-h">
         <h2 id="short-h">In short</h2>
         <ul>
           <li>No accounts, no sign-in, no cookies set by our pages, no advertising or third-party trackers.</li>
           <li>The website uses Cloudflare Web Analytics, which counts page views without cookies.</li>
-          <li>The MCP server is read-only and needs no account. It counts calls per tool and keeps short-lived request logs (details below).</li>
+          <li>The MCP server is read-only and needs no account. It counts calls per tool and keeps no request logs (details below).</li>
           <li>The only personal data we ask for is an email address, and only if you choose to join the Pro waitlist.</li>
           <li>We do not sell data.</li>
         </ul>
@@ -88,12 +88,7 @@
           <li>the time of the call, which Analytics Engine adds.</li>
         </ul>
         <p>The counter does not store your IP address, user agent string, client version, session ID or any call argument (no search text, no tool or server names you look up).</p>
-        <p><b>Request logs</b> (Cloudflare Workers Logs, enabled in <a href="https://github.com/robortdog/frontierbuilder-mcp/blob/main/wrangler.jsonc"><code>wrangler.jsonc</code></a>). These are separate from the counter and do contain more:</p>
-        <ul>
-          <li>For each tool call our code writes one log line with the tool name, the lookup text you passed, cut to its first 100 characters (the tool name, server name or URL, search query, category or vendor), what it matched, the number of results and the time taken. For <code>check_tool_description</code> it logs only the length of the text you sent, not the text. For <code>verify_tool_list</code> it logs the number of tools you sent, not the list.</li>
-          <li>For each request Cloudflare also records an invocation log: request URL, method, request headers and connection details Cloudflare attaches (such as country, network/ASN and data center). Headers include your IP address (<code>cf-connecting-ip</code>) and user agent. Cloudflare redacts header values that look like credentials (for example <code>authorization</code> and <code>cookie</code>). Request bodies are not part of the invocation log.</li>
-          <li>Cloudflare keeps Workers Logs for at most 7 days. We read them in the Cloudflare dashboard to debug errors and see which lookups fail; we do not copy them elsewhere.</li>
-        </ul>
+        <p><b>No request logs.</b> Workers Logs, invocation logs, traces and log export (Logpush) are turned off for this Worker (<a href="https://github.com/robortdog/frontierbuilder-mcp/blob/main/wrangler.jsonc"><code>wrangler.jsonc</code></a>), and our code does not log call arguments. So we do not store your IP address, user agent, request headers or what you looked up. Cloudflare still handles each request, including your IP address, to run the Worker and deliver the answer; that is part of serving the traffic, not a record we keep.</p>
         <p>Do not put secrets in tool arguments or in the server URL.</p>
       </section>
 
@@ -105,7 +100,7 @@
       <section aria-labelledby="who-h">
         <h2 id="who-h">Who processes data</h2>
         <ul>
-          <li><b>Cloudflare</b>: website hosting, Web Analytics, the MCP server, its call counter and its logs.</li>
+          <li><b>Cloudflare</b>: website hosting, Web Analytics, the MCP server and its call counter.</li>
           <li><b>Tally</b>: the Pro waitlist form.</li>
           <li><b>GitHub</b>: issue forms, the public repositories, the scanner runs and the drift data files.</li>
         </ul>
