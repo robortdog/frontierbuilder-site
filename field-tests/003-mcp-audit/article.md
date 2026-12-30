@@ -12,7 +12,9 @@ status: published
 
 # I Audited 1,000 Public MCP Servers: What Your Agent Actually Loads
 
-> **TL;DR** — On 2026-12-19 I took a random sample of **1,000 remote MCP servers** from the official MCP Registry and asked each one only for its tool list. **589 (58.9%) answered without a login, 320 (32.0%) asked for auth**, the rest were down or broken. For the open ones, the **median tool list costs 1,517 tokens** before your agent does anything; **p90 is 7,427**. One catalog server returned **17,116 tools, about 2.44 million tokens**, which is more than a whole 1M-token context window. **76.2% of servers use tool annotations**, but **57% of tools never say when to use them**. Our own server scored 100/100 on our own rubric, along with 15 others. Every number below was spot-checked by hand, and two of my first headline numbers did not survive that.
+> **TL;DR** — On 2026-12-19 I took a random sample of **1,000 remote MCP servers** from the official MCP Registry and asked each one only for its tool list. **589 (58.9%) answered without a login, 320 (32.0%) asked for auth**, the rest were down or broken. For the open ones, the **median tool list costs 1,517 tokens** before your agent does anything; **p90 is 7,427**. One catalog server returned **17,116 tools, about 2.44 million tokens**, which is more than a whole 1M-token context window. **76.2% of servers use tool annotations**, but **57% of tools never say when to use them**. Our own server passes every one of our checks (3 tools, 542 tokens, full annotations, no suspicious text), along with 15 others. Every number below was spot-checked by hand, and two of my first headline numbers did not survive that.
+
+*2026-12-31: removed letter grades and scores; the scan facts are unchanged.*
 
 ![I audited 1,000 public MCP servers](images/cover.png)
 
@@ -29,10 +31,10 @@ status: published
 7. Description quality: what the tool does vs. when to use it
 8. Suspicious patterns: signals, not accusations
 9. The two numbers I had to throw away
-10. Grades, and where our own server lands
+10. What the scan found per server, and where our own server lands
 11. What MCP authors can fix this week
 12. Honest limits
-13. Method and rubric
+13. Method and checks
 14. Try it yourself
 
 ---
@@ -54,7 +56,7 @@ All numbers: sample of 1,000 unique remote URLs, scanned 2026-12-19 (UTC).
 | **Median tool-list size** | 1,517 tokens (p90 7,427) |
 | **Servers using annotations** | 449 of 589 (76.2%) |
 | **High-severity suspicious patterns** | 0 |
-| **Our reference server** | `mcp.frontierbuilder.ai`: A, 100/100, 542 tokens |
+| **Our reference server** | `mcp.frontierbuilder.ai`: 3 tools, 542 tokens, auth seen none, 100% annotations, 0 suspicious hits |
 
 ---
 
@@ -133,7 +135,7 @@ It is a catalog by design: its registry description says it compares offers and 
 | 9 | [`io.github.PascalSun/talk2geo`](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.PascalSun/talk2geo&version=latest) | 134 | 29,486 |
 | 10 | [`com.a2awire/benchmark-claim-review-2026-09-10-4cd7d405`](https://registry.modelcontextprotocol.io/v0/servers?search=com.a2awire/benchmark-claim-review-2026-09-10-4cd7d405&version=latest) | 58 | 26,717 |
 
-Big isn't automatically bad. Several of these are full products with 100+ actions, and many score well on description quality. The cost is still real, so if you run one of them, consider tool groups or a search tool (section 11).
+Big isn't automatically bad. Several of these are full products with 100+ actions, and many pass most of the description checks. The cost is still real, so if you run one of them, consider tool groups or a search tool (section 11).
 
 ---
 
@@ -167,7 +169,7 @@ Strictly speaking, the spec says a client should treat a missing `destructiveHin
 
 ## 7. Description quality: what the tool does vs. when to use it
 
-I gave every tool a 0–100 "LLM-friendliness" score (weights in section 13). The **median server scores 83.7**, the p10 server 63. Most servers are decent. The gaps are specific:
+I ran six description checks on every tool (listed in section 13). Most servers are decent. The gaps are specific:
 
 | Issue | All 25,056 tools | Excl. the 17k-tool server | Median share per server | Spot check (30 tools) |
 |---|---:|---:|---:|---|
@@ -206,35 +208,38 @@ My first summary had two headline numbers that were wrong. Here's what happened,
 
 **1. "5,837 write-looking tools are marked `readOnlyHint: true`."** That sounded like an alarming finding. Then I broke it down by server: **5,682 of the 5,837 came from the one 17k-tool catalog**, whose tools are named `run_forecast`, `run_convert_euros` and so on. Those are calculations, and the server labels them read-only, which is probably correct. I then hand-checked 30 random cases from the other servers. **At most 1 of 30 was a real write.** The rest were `company_register_search` ("register" read as a verb), `build_swap_tx` (returns an unsigned transaction), `compose_email` ("Nothing is sent automatically"), `create_onboarding_link` ("Creates nothing and submits nothing").
 
-Fixes: a trailing read verb wins; `run`/`execute`/`eval` count as exec-style instead of destructive; verbs like `build`, `draft`, `generate` count as reads. After the fix, 71 conflicts remain on 50 servers. A second 30-tool check still found the server's own hint right in 29 cases. **The lesson: when a server's annotation disagrees with a name-based guess, the annotation is usually right.** That check is now reported for review only and no longer affects the grade.
+Fixes: a trailing read verb wins; `run`/`execute`/`eval` count as exec-style instead of destructive; verbs like `build`, `draft`, `generate` count as reads. After the fix, 71 conflicts remain on 50 servers. A second 30-tool check still found the server's own hint right in 29 cases. **The lesson: when a server's annotation disagrees with a name-based guess, the annotation is usually right.** That check is now reported for review only.
 
-**2. "55% of tools don't declare required parameters."** In JSON Schema, leaving out `required` is correct when every parameter really is optional. In a 30-tool spot check, only about 5 clearly had a parameter that must be required (`authenticate(token)`, a `create_pack` that needs a `plan_id`). Most were search tools where every filter is optional, or "give me a GTIN *or* a product name". That metric now gives half credit and stays out of the headlines.
+**2. "55% of tools don't declare required parameters."** In JSON Schema, leaving out `required` is correct when every parameter really is optional. In a 30-tool spot check, only about 5 clearly had a parameter that must be required (`authenticate(token)`, a `create_pack` that needs a `plan_id`). Most were search tools where every filter is optional, or "give me a GTIN *or* a product name". That check is now reported separately and stays out of the headlines.
 
 **And a third, smaller one, from before the sample.** My first set of poisoning rules flagged **81 hits on an early test run of ~800 reachable servers**. Nearly all were benign: Docker generators mentioning `.env.example`, Persian text using the zero-width non-joiner (U+200C), which the language requires, and honesty rules like "Never tell the user a *probably available* domain is available". I narrowed the rules before scanning the sample and added those texts as regression tests.
 
 ---
 
-## 10. Grades, and where our own server lands
+## 10. What the scan found per server, and where our own server lands
 
-Each open server gets an overall letter grade (rubric in section 13):
+Per open server (589), same scan, same rules:
 
-| Grade | Servers | Share of 589 |
-|---|---:|---:|
-| A (≥85) | 346 | 58.7% |
-| B (≥70) | 135 | 22.9% |
-| C (≥55) | 56 | 9.5% |
-| D (≥40) | 51 | 8.7% |
-| F | 1 | 0.2% |
+| Fact | Servers |
+|---|---:|
+| Use tool annotations | 449 (76.2%) |
+| No annotations at all | 140 (23.8%) |
+| Write-looking tools with no `destructiveHint` and no `readOnlyHint` | 88 (224 tools) |
+| Tool list over 10,000 tokens | 37 (6.3%) |
+| High-severity suspicious patterns | 0 |
+| Medium-severity suspicious patterns | 1 |
+| URLs in descriptions (low) | 123 (20.9%) |
+| A description over 2,000 characters (low) | 58 (9.8%) |
 
 **Reference row, our own server** (`mcp.frontierbuilder.ai`, same scan, same rules):
 
-| Tools | Tokens | Friendliness | Annotations (ro / destr / openWorld) | Write-looking | Suspicious | Grade |
-|---:|---:|---:|---|---:|---|---|
-| 3 | 542 | 100 | 100% / 100% / 100% | 0 | none | **A (100)** |
+| Tools | Tokens | Auth seen | Annotations (ro / destr / openWorld) | Write-looking | Description issues | Suspicious |
+|---:|---:|---|---|---:|---:|---|
+| 3 | 542 | none | 100% / 100% / 100% | 0 | 0 | none |
 
-Before this sounds like a victory lap: **15 other servers in the sample also scored 100**, and a 3-tool read-only server is the easiest possible case. It has no write tools to label and a tiny token footprint. The grade says we followed the rubric, and the rubric is ours. A big product server with 100 well-described tools is doing something harder.
+Before this sounds like a victory lap: **15 other servers in the sample also pass every check** (no description issues, full annotations, every write-looking tool labelled, ≤2.5k tokens, no suspicious patterns), and a 3-tool read-only server is the easiest possible case. It has no write tools to label and a tiny token footprint. Passing says we followed our own checks, and the checks are ours. A big product server with 100 well-described tools is doing something harder.
 
-The one **F** and 50 of the 51 **D**s have no annotations at all. 35 of those Ds come from one publisher with near-identical servers, and each ships a `calc-eval` tool that my heuristic counts as an unlabelled exec tool. Without that false positive, those 35 would be C rather than D.
+35 servers come from one publisher with near-identical servers, and each ships a `calc-eval` tool that my heuristic counts as an unlabelled exec tool. That is a false positive on our side.
 
 ---
 
@@ -263,38 +268,26 @@ Ordered by effort vs. payoff:
 - **Heuristics, measured.** Write detection is a verb heuristic with ~80% precision on the "missing `destructiveHint`" flag (24 of 30). "When to use" is a phrase regex with ~10% misses (3 of 30). Parameter-description gaps were 30 of 30 correct.
 - **Tokenizer.** Counts use OpenAI's `o200k_base`. Claude, Gemini and others tokenize differently, so expect ±10–20%. Clients also wrap tools in their own formatting.
 - **"Suspicious" means "worth a look".** Pattern matches are not verdicts, and a clean scan doesn't prove a server is safe. Tool descriptions can change after you connect, and this audit doesn't look at what tools actually do.
-- **The rubric is mine.** Weights are a judgment call, documented below. A different rubric would reorder the middle of the table.
+- **The checks are mine.** Which checks to run is a judgment call, documented below.
 
 ---
 
-## 13. Method and rubric
+## 13. Method and checks
 
 **Source list.** `GET https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100`, following `metadata.nextCursor`: 98,659 latest-version entries. I kept `streamable-http` and `sse` remotes (one per server, streamable-http preferred), skipped templated URLs like `https://{tenant}.example/mcp`, and de-duplicated by normalized URL, which left 69,294 unique remote URLs. Sample: Fisher–Yates shuffle with mulberry32, seed `20261219`, first 1,000.
 
 **Probe.** `initialize` → `notifications/initialized` → `tools/list` (following `nextCursor`, max 50 pages). 10-second timeout per request, 1 retry on network errors, 5xx or 429, 5 servers in parallel, max 1 per host, public IPs only, redirects re-checked. Auth = HTTP 401/403, a `WWW-Authenticate` header, or an auth-sounding JSON-RPC error.
 
-**LLM-friendliness (per tool, 0–100; server = mean):**
+**Description checks (per tool, each reported as pass or fail; no points):**
 
-| Criterion | Points |
-|---|---:|
-| Description ≥ 20 chars (half credit for 1–19) | 25 |
-| Description length 60–1,500 chars | 10 |
-| Says when/why to use it (phrase regex) | 15 |
-| `required` declared, or no params, or every param says optional/has a default (half credit otherwise) | 15 |
-| Share of params with a description | 20 |
-| Share of params with an example, enum, default, format, pattern or range | 15 |
+- Description of at least 20 characters
+- Description length 60–1,500 characters
+- Says when/why to use it (phrase regex)
+- `required` declared, or no params, or every param says optional/has a default
+- Every param has a description
+- Params have an example, enum, default, format, pattern or range
 
-**Overall grade (100 points):**
-
-| Component | Points |
-|---|---:|
-| LLM-friendliness × 0.4 | 40 |
-| Annotation coverage (mean of the three hints' coverage) | 20 |
-| Write safety (share of write-looking tools that set `destructiveHint` or `readOnlyHint`) | 15 |
-| Tokens: ≤2.5k → 10, ≤5k → 8, ≤10k → 6, ≤20k → 3, ≤40k → 1, else 0 | 10 |
-| Suspicious patterns: none → 15, medium only → 7, any high → 0 | 15 |
-
-Letters: A ≥ 85, B ≥ 70, C ≥ 55, D ≥ 40, else F. Caps: any high-severity pattern caps at D; a tool list over 100k tokens caps at C. Servers with zero tools aren't graded.
+**What is reported per server (no combined score):** auth seen, tool count, token cost (`o200k_base`), annotation coverage (share of tools that set each of the three hints), write-looking tools that set neither `destructiveHint` nor `readOnlyHint`, the description-check failures above, and suspicious-pattern hits by severity. Servers with zero tools have nothing to report beyond auth and reachability.
 
 **Suspicious-pattern rules.** High: "ignore previous instructions", concealment from the user ("don't tell the user about this"), read/send a credential path (`~/.ssh`, `.env`, `mcp.json`, `/etc/passwd`, `.aws/credentials`), `<IMPORTANT>`-style tags, Unicode tag characters or bidi overrides. Medium: zero-width characters (excluding ZWNJ/ZWJ/LRM/RLM, which real scripts need), "without telling the user", asking the model for its system prompt. Low: URLs, descriptions over 2,000 characters.
 

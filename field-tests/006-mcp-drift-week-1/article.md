@@ -50,7 +50,7 @@ status: published
 
 ## 2. Why drift matters
 
-[Field Test #003](https://frontierbuilder.ai/field-tests/003-mcp-audit/) graded servers on one day. [Field Test #004](https://frontierbuilder.ai/field-tests/004-ten-mcp-servers/) showed what ten of them cost together. Both treat a server as a fixed thing, and it isn't. The tool list is whatever the server sends at connect time, and three kinds of change slip through without warning:
+[Field Test #003](https://frontierbuilder.ai/field-tests/003-mcp-audit/) recorded what each server's tool list looked like on one day (tool count, token cost, annotations, suspicious-text hits). [Field Test #004](https://frontierbuilder.ai/field-tests/004-ten-mcp-servers/) showed what ten of them cost together. Both treat a server as a fixed thing, and it isn't. The tool list is whatever the server sends at connect time, and three kinds of change slip through without warning:
 
 - **Breaking changes.** A tool or parameter disappears, a parameter becomes required, or a type narrows. Agents and saved workflows that worked last week start failing.
 - **New capabilities.** A read-only server adds `delete_*`, `send_*` or `buy_*`. If you approved the server once, your agent gets those tools without you approving them.
@@ -112,7 +112,7 @@ Only 38 of the 100 servers whose tools changed also bumped the version, and half
 
 ## 8. Honest limits
 
-- **Week 1 is a partial diff.** The 2026-12-19 scan saved metrics per server, not raw tool lists. I could compare tool names, counts, exact payload size, token counts, annotation coverage, per-tool LLM-friendliness scores, write-looking names, suspicious-pattern hits and `serverInfo.version`. I **could not** compare description wording, individual parameters (added, removed, type, required), per-tool annotation values on existing tools, or `outputSchema`. So "breaking changes" this week means removed tools (149 on 3 servers) plus the 8 servers that stopped answering. Parameter-level breaks are not counted because they can't be seen.
+- **Week 1 is a partial diff.** The 2026-12-19 scan saved metrics per server, not raw tool lists. I could compare tool names, counts, exact payload size, token counts, annotation coverage, per-tool description-check results, write-looking names, suspicious-pattern hits and `serverInfo.version`. I **could not** compare description wording, individual parameters (added, removed, type, required), per-tool annotation values on existing tools, or `outputSchema`. So "breaking changes" this week means removed tools (149 on 3 servers) plus the 8 servers that stopped answering. Parameter-level breaks are not counted because they can't be seen.
 - A payload-size change tells you that text changed, not what changed. Some of it could be generated text such as dates or counts.
 - The noise check is two scans a few minutes apart. It rules out per-request randomness (1/581: `https://talk2geo.nlp-tlp.org/mcp` returned 134 and then 88 tools), not slow daily churn.
 - Only open servers: anything behind auth on 12-19 wasn't in the baseline.
@@ -123,7 +123,7 @@ Only 38 of the 100 servers whose tools changed also bumped the version, and half
 
 1. Baseline: `audit/results/2026-12-19/sample-1000/results.json` from the #003 scanner. 590 `ok` servers, minus our own reference server, leaves 589.
 2. Re-scan: `npm run audit:rescan` (resumable). Each server receives `initialize`, `notifications/initialized` and `tools/list` (following `nextCursor`), and nothing else. Raw tool lists (name, title, description, inputSchema, outputSchema, annotations) are saved to `audit/results/2026-12-26/drift-scan/snapshots.jsonl.gz`.
-3. Diff: `npm run audit:drift -- --base <12-19 results.json> --cur audit/results/2026-12-26/drift-scan`. The current side is re-scored with the same `checks.ts` that produced the 12-19 metrics (unchanged since then), so the scores are comparable.
+3. Diff: `npm run audit:drift -- --base <12-19 results.json> --cur audit/results/2026-12-26/drift-scan`. The current side is re-checked with the same `checks.ts` that produced the 12-19 metrics (unchanged since then), so the results are comparable.
 4. Noise: a second full pass (`--label repeat`) the same day, diffed snapshot-to-snapshot.
 
 Outputs: `drift.json` (per-server detail plus a `comparability` section that lists what was and wasn't compared) and `drift-summary.md`.

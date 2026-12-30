@@ -65,8 +65,9 @@
       <figure class="article-hero"><img src="images/cover.png" alt="I audited 1,000 public MCP servers" width="1600" height="900" fetchpriority="high" decoding="async"></figure>
       <div class="prose">
 <blockquote>
-<p><strong>TL;DR</strong> — On 2026-12-19 I took a random sample of <strong>1,000 remote MCP servers</strong> from the official MCP Registry and asked each one only for its tool list. <strong>589 (58.9%) answered without a login, 320 (32.0%) asked for auth</strong>, the rest were down or broken. For the open ones, the <strong>median tool list costs 1,517 tokens</strong> before your agent does anything; <strong>p90 is 7,427</strong>. One catalog server returned <strong>17,116 tools, about 2.44 million tokens</strong>, which is more than a whole 1M-token context window. <strong>76.2% of servers use tool annotations</strong>, but <strong>57% of tools never say when to use them</strong>. Our own server scored 100/100 on our own rubric, along with 15 others. Every number below was spot-checked by hand, and two of my first headline numbers did not survive that.</p>
+<p><strong>TL;DR</strong> — On 2026-12-19 I took a random sample of <strong>1,000 remote MCP servers</strong> from the official MCP Registry and asked each one only for its tool list. <strong>589 (58.9%) answered without a login, 320 (32.0%) asked for auth</strong>, the rest were down or broken. For the open ones, the <strong>median tool list costs 1,517 tokens</strong> before your agent does anything; <strong>p90 is 7,427</strong>. One catalog server returned <strong>17,116 tools, about 2.44 million tokens</strong>, which is more than a whole 1M-token context window. <strong>76.2% of servers use tool annotations</strong>, but <strong>57% of tools never say when to use them</strong>. Our own server passes every one of our checks (3 tools, 542 tokens, full annotations, no suspicious text), along with 15 others. Every number below was spot-checked by hand, and two of my first headline numbers did not survive that.</p>
 </blockquote>
+<p><em>2026-12-31: removed letter grades and scores; the scan facts are unchanged.</em></p>
 <hr />
 <h2 id="contents"><a class="anchor" href="#contents" aria-hidden="true">#</a>Contents</h2>
 <ol>
@@ -79,10 +80,10 @@
 <li><a href="#s7-description-quality-what-the-tool-does-vs-when-to-use-it">Description quality: what the tool does vs. when to use it</a></li>
 <li><a href="#s8-suspicious-patterns-signals-not-accusations">Suspicious patterns: signals, not accusations</a></li>
 <li><a href="#s9-the-two-numbers-i-had-to-throw-away">The two numbers I had to throw away</a></li>
-<li><a href="#s10-grades-and-where-our-own-server-lands">Grades, and where our own server lands</a></li>
+<li><a href="#s10-what-the-scan-found-per-server-and-where-our-own-server-lands">What the scan found per server, and where our own server lands</a></li>
 <li><a href="#s11-what-mcp-authors-can-fix-this-week">What MCP authors can fix this week</a></li>
 <li><a href="#s12-honest-limits">Honest limits</a></li>
-<li><a href="#s13-method-and-rubric">Method and rubric</a></li>
+<li><a href="#s13-method-and-rubric">Method and checks</a></li>
 <li><a href="#s14-try-it-yourself">Try it yourself</a></li>
 </ol>
 <hr />
@@ -142,7 +143,7 @@
 </tr>
 <tr>
   <td><strong>Our reference server</strong></td>
-  <td><code>mcp.frontierbuilder.ai</code>: A, 100/100, 542 tokens</td>
+  <td><code>mcp.frontierbuilder.ai</code>: 3 tools, 542 tokens, auth seen none, 100% annotations, 0 suspicious hits</td>
 </tr>
 </tbody>
 </table></div>
@@ -321,7 +322,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Big isn't automatically bad. Several of these are full products with 100+ actions, and many score well on description quality. The cost is still real, so if you run one of them, consider tool groups or a search tool (section 11).</p>
+<p>Big isn't automatically bad. Several of these are full products with 100+ actions, and many pass most of the description checks. The cost is still real, so if you run one of them, consider tool groups or a search tool (section 11).</p>
 <hr />
 <h2 id="s6-annotations-the-safety-labels-most-servers-now-use"><a class="anchor" href="#s6-annotations-the-safety-labels-most-servers-now-use" aria-hidden="true">#</a>6. Annotations: the safety labels most servers now use</h2>
 <p>MCP tool annotations are optional hints. The three I checked:</p>
@@ -371,7 +372,7 @@
 <p>Strictly speaking, the spec says a client should treat a missing <code>destructiveHint</code> as &quot;may be destructive&quot;. A careful client does the right thing anyway. But plenty of clients only prompt when a hint is present, and a missing label is cheap to fix.</p>
 <hr />
 <h2 id="s7-description-quality-what-the-tool-does-vs-when-to-use-it"><a class="anchor" href="#s7-description-quality-what-the-tool-does-vs-when-to-use-it" aria-hidden="true">#</a>7. Description quality: what the tool does vs. when to use it</h2>
-<p>I gave every tool a 0–100 &quot;LLM-friendliness&quot; score (weights in section 13). The <strong>median server scores 83.7</strong>, the p10 server 63. Most servers are decent. The gaps are specific:</p>
+<p>I ran six description checks on every tool (listed in section 13). Most servers are decent. The gaps are specific:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -430,45 +431,51 @@
 <h2 id="s9-the-two-numbers-i-had-to-throw-away"><a class="anchor" href="#s9-the-two-numbers-i-had-to-throw-away" aria-hidden="true">#</a>9. The two numbers I had to throw away</h2>
 <p>My first summary had two headline numbers that were wrong. Here's what happened, because the way they were wrong is the most useful part of this post.</p>
 <p><strong>1. &quot;5,837 write-looking tools are marked <code>readOnlyHint: true</code>.&quot;</strong> That sounded like an alarming finding. Then I broke it down by server: <strong>5,682 of the 5,837 came from the one 17k-tool catalog</strong>, whose tools are named <code>run_forecast</code>, <code>run_convert_euros</code> and so on. Those are calculations, and the server labels them read-only, which is probably correct. I then hand-checked 30 random cases from the other servers. <strong>At most 1 of 30 was a real write.</strong> The rest were <code>company_register_search</code> (&quot;register&quot; read as a verb), <code>build_swap_tx</code> (returns an unsigned transaction), <code>compose_email</code> (&quot;Nothing is sent automatically&quot;), <code>create_onboarding_link</code> (&quot;Creates nothing and submits nothing&quot;).</p>
-<p>Fixes: a trailing read verb wins; <code>run</code>/<code>execute</code>/<code>eval</code> count as exec-style instead of destructive; verbs like <code>build</code>, <code>draft</code>, <code>generate</code> count as reads. After the fix, 71 conflicts remain on 50 servers. A second 30-tool check still found the server's own hint right in 29 cases. <strong>The lesson: when a server's annotation disagrees with a name-based guess, the annotation is usually right.</strong> That check is now reported for review only and no longer affects the grade.</p>
-<p><strong>2. &quot;55% of tools don't declare required parameters.&quot;</strong> In JSON Schema, leaving out <code>required</code> is correct when every parameter really is optional. In a 30-tool spot check, only about 5 clearly had a parameter that must be required (<code>authenticate(token)</code>, a <code>create_pack</code> that needs a <code>plan_id</code>). Most were search tools where every filter is optional, or &quot;give me a GTIN <em>or</em> a product name&quot;. That metric now gives half credit and stays out of the headlines.</p>
+<p>Fixes: a trailing read verb wins; <code>run</code>/<code>execute</code>/<code>eval</code> count as exec-style instead of destructive; verbs like <code>build</code>, <code>draft</code>, <code>generate</code> count as reads. After the fix, 71 conflicts remain on 50 servers. A second 30-tool check still found the server's own hint right in 29 cases. <strong>The lesson: when a server's annotation disagrees with a name-based guess, the annotation is usually right.</strong> That check is now reported for review only.</p>
+<p><strong>2. &quot;55% of tools don't declare required parameters.&quot;</strong> In JSON Schema, leaving out <code>required</code> is correct when every parameter really is optional. In a 30-tool spot check, only about 5 clearly had a parameter that must be required (<code>authenticate(token)</code>, a <code>create_pack</code> that needs a <code>plan_id</code>). Most were search tools where every filter is optional, or &quot;give me a GTIN <em>or</em> a product name&quot;. That check is now reported separately and stays out of the headlines.</p>
 <p><strong>And a third, smaller one, from before the sample.</strong> My first set of poisoning rules flagged <strong>81 hits on an early test run of ~800 reachable servers</strong>. Nearly all were benign: Docker generators mentioning <code>.env.example</code>, Persian text using the zero-width non-joiner (U+200C), which the language requires, and honesty rules like &quot;Never tell the user a <em>probably available</em> domain is available&quot;. I narrowed the rules before scanning the sample and added those texts as regression tests.</p>
 <hr />
-<h2 id="s10-grades-and-where-our-own-server-lands"><a class="anchor" href="#s10-grades-and-where-our-own-server-lands" aria-hidden="true">#</a>10. Grades, and where our own server lands</h2>
-<p>Each open server gets an overall letter grade (rubric in section 13):</p>
+<h2 id="s10-what-the-scan-found-per-server-and-where-our-own-server-lands"><a class="anchor" href="#s10-what-the-scan-found-per-server-and-where-our-own-server-lands" aria-hidden="true">#</a>10. What the scan found per server, and where our own server lands</h2>
+<p>Per open server (589), same scan, same rules:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-  <th>Grade</th>
+  <th>Fact</th>
   <th style="text-align:right">Servers</th>
-  <th style="text-align:right">Share of 589</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td>A (≥85)</td>
-  <td style="text-align:right">346</td>
-  <td style="text-align:right">58.7%</td>
+  <td>Use tool annotations</td>
+  <td style="text-align:right">449 (76.2%)</td>
 </tr>
 <tr>
-  <td>B (≥70)</td>
-  <td style="text-align:right">135</td>
-  <td style="text-align:right">22.9%</td>
+  <td>No annotations at all</td>
+  <td style="text-align:right">140 (23.8%)</td>
 </tr>
 <tr>
-  <td>C (≥55)</td>
-  <td style="text-align:right">56</td>
-  <td style="text-align:right">9.5%</td>
+  <td>Write-looking tools with no <code>destructiveHint</code> and no <code>readOnlyHint</code></td>
+  <td style="text-align:right">88 (224 tools)</td>
 </tr>
 <tr>
-  <td>D (≥40)</td>
-  <td style="text-align:right">51</td>
-  <td style="text-align:right">8.7%</td>
+  <td>Tool list over 10,000 tokens</td>
+  <td style="text-align:right">37 (6.3%)</td>
 </tr>
 <tr>
-  <td>F</td>
+  <td>High-severity suspicious patterns</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td>Medium-severity suspicious patterns</td>
   <td style="text-align:right">1</td>
-  <td style="text-align:right">0.2%</td>
+</tr>
+<tr>
+  <td>URLs in descriptions (low)</td>
+  <td style="text-align:right">123 (20.9%)</td>
+</tr>
+<tr>
+  <td>A description over 2,000 characters (low)</td>
+  <td style="text-align:right">58 (9.8%)</td>
 </tr>
 </tbody>
 </table></div>
@@ -478,27 +485,27 @@
 <tr>
   <th style="text-align:right">Tools</th>
   <th style="text-align:right">Tokens</th>
-  <th style="text-align:right">Friendliness</th>
+  <th>Auth seen</th>
   <th>Annotations (ro / destr / openWorld)</th>
   <th style="text-align:right">Write-looking</th>
+  <th style="text-align:right">Description issues</th>
   <th>Suspicious</th>
-  <th>Grade</th>
 </tr>
 </thead>
 <tbody>
 <tr>
   <td style="text-align:right">3</td>
   <td style="text-align:right">542</td>
-  <td style="text-align:right">100</td>
+  <td>none</td>
   <td>100% / 100% / 100%</td>
   <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
   <td>none</td>
-  <td><strong>A (100)</strong></td>
 </tr>
 </tbody>
 </table></div>
-<p>Before this sounds like a victory lap: <strong>15 other servers in the sample also scored 100</strong>, and a 3-tool read-only server is the easiest possible case. It has no write tools to label and a tiny token footprint. The grade says we followed the rubric, and the rubric is ours. A big product server with 100 well-described tools is doing something harder.</p>
-<p>The one <strong>F</strong> and 50 of the 51 <strong>D</strong>s have no annotations at all. 35 of those Ds come from one publisher with near-identical servers, and each ships a <code>calc-eval</code> tool that my heuristic counts as an unlabelled exec tool. Without that false positive, those 35 would be C rather than D.</p>
+<p>Before this sounds like a victory lap: <strong>15 other servers in the sample also pass every check</strong> (no description issues, full annotations, every write-looking tool labelled, ≤2.5k tokens, no suspicious patterns), and a 3-tool read-only server is the easiest possible case. It has no write tools to label and a tiny token footprint. Passing says we followed our own checks, and the checks are ours. A big product server with 100 well-described tools is doing something harder.</p>
+<p>35 servers come from one publisher with near-identical servers, and each ships a <code>calc-eval</code> tool that my heuristic counts as an unlabelled exec tool. That is a false positive on our side.</p>
 <hr />
 <h2 id="s11-what-mcp-authors-can-fix-this-week"><a class="anchor" href="#s11-what-mcp-authors-can-fix-this-week" aria-hidden="true">#</a>11. What MCP authors can fix this week</h2>
 <p>Ordered by effort vs. payoff:</p>
@@ -523,79 +530,22 @@
 <li><strong>Heuristics, measured.</strong> Write detection is a verb heuristic with ~80% precision on the &quot;missing <code>destructiveHint</code>&quot; flag (24 of 30). &quot;When to use&quot; is a phrase regex with ~10% misses (3 of 30). Parameter-description gaps were 30 of 30 correct.</li>
 <li><strong>Tokenizer.</strong> Counts use OpenAI's <code>o200k_base</code>. Claude, Gemini and others tokenize differently, so expect ±10–20%. Clients also wrap tools in their own formatting.</li>
 <li><strong>&quot;Suspicious&quot; means &quot;worth a look&quot;.</strong> Pattern matches are not verdicts, and a clean scan doesn't prove a server is safe. Tool descriptions can change after you connect, and this audit doesn't look at what tools actually do.</li>
-<li><strong>The rubric is mine.</strong> Weights are a judgment call, documented below. A different rubric would reorder the middle of the table.</li>
+<li><strong>The checks are mine.</strong> Which checks to run is a judgment call, documented below.</li>
 </ul>
 <hr />
-<h2 id="s13-method-and-rubric"><a class="anchor" href="#s13-method-and-rubric" aria-hidden="true">#</a>13. Method and rubric</h2>
+<h2 id="s13-method-and-rubric"><a class="anchor" href="#s13-method-and-rubric" aria-hidden="true">#</a>13. Method and checks</h2>
 <p><strong>Source list.</strong> <code>GET https://registry.modelcontextprotocol.io/v0/servers?version=latest&amp;limit=100</code>, following <code>metadata.nextCursor</code>: 98,659 latest-version entries. I kept <code>streamable-http</code> and <code>sse</code> remotes (one per server, streamable-http preferred), skipped templated URLs like <code>https://{tenant}.example/mcp</code>, and de-duplicated by normalized URL, which left 69,294 unique remote URLs. Sample: Fisher–Yates shuffle with mulberry32, seed <code>20261219</code>, first 1,000.</p>
 <p><strong>Probe.</strong> <code>initialize</code> → <code>notifications/initialized</code> → <code>tools/list</code> (following <code>nextCursor</code>, max 50 pages). 10-second timeout per request, 1 retry on network errors, 5xx or 429, 5 servers in parallel, max 1 per host, public IPs only, redirects re-checked. Auth = HTTP 401/403, a <code>WWW-Authenticate</code> header, or an auth-sounding JSON-RPC error.</p>
-<p><strong>LLM-friendliness (per tool, 0–100; server = mean):</strong></p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-  <th>Criterion</th>
-  <th style="text-align:right">Points</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-  <td>Description ≥ 20 chars (half credit for 1–19)</td>
-  <td style="text-align:right">25</td>
-</tr>
-<tr>
-  <td>Description length 60–1,500 chars</td>
-  <td style="text-align:right">10</td>
-</tr>
-<tr>
-  <td>Says when/why to use it (phrase regex)</td>
-  <td style="text-align:right">15</td>
-</tr>
-<tr>
-  <td><code>required</code> declared, or no params, or every param says optional/has a default (half credit otherwise)</td>
-  <td style="text-align:right">15</td>
-</tr>
-<tr>
-  <td>Share of params with a description</td>
-  <td style="text-align:right">20</td>
-</tr>
-<tr>
-  <td>Share of params with an example, enum, default, format, pattern or range</td>
-  <td style="text-align:right">15</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>Overall grade (100 points):</strong></p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-  <th>Component</th>
-  <th style="text-align:right">Points</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-  <td>LLM-friendliness × 0.4</td>
-  <td style="text-align:right">40</td>
-</tr>
-<tr>
-  <td>Annotation coverage (mean of the three hints' coverage)</td>
-  <td style="text-align:right">20</td>
-</tr>
-<tr>
-  <td>Write safety (share of write-looking tools that set <code>destructiveHint</code> or <code>readOnlyHint</code>)</td>
-  <td style="text-align:right">15</td>
-</tr>
-<tr>
-  <td>Tokens: ≤2.5k → 10, ≤5k → 8, ≤10k → 6, ≤20k → 3, ≤40k → 1, else 0</td>
-  <td style="text-align:right">10</td>
-</tr>
-<tr>
-  <td>Suspicious patterns: none → 15, medium only → 7, any high → 0</td>
-  <td style="text-align:right">15</td>
-</tr>
-</tbody>
-</table></div>
-<p>Letters: A ≥ 85, B ≥ 70, C ≥ 55, D ≥ 40, else F. Caps: any high-severity pattern caps at D; a tool list over 100k tokens caps at C. Servers with zero tools aren't graded.</p>
+<p><strong>Description checks (per tool, each reported as pass or fail; no points):</strong></p>
+<ul>
+<li>Description of at least 20 characters</li>
+<li>Description length 60–1,500 characters</li>
+<li>Says when/why to use it (phrase regex)</li>
+<li><code>required</code> declared, or no params, or every param says optional/has a default</li>
+<li>Every param has a description</li>
+<li>Params have an example, enum, default, format, pattern or range</li>
+</ul>
+<p><strong>What is reported per server (no combined score):</strong> auth seen, tool count, token cost (<code>o200k_base</code>), annotation coverage (share of tools that set each of the three hints), write-looking tools that set neither <code>destructiveHint</code> nor <code>readOnlyHint</code>, the description-check failures above, and suspicious-pattern hits by severity. Servers with zero tools have nothing to report beyond auth and reachability.</p>
 <p><strong>Suspicious-pattern rules.</strong> High: &quot;ignore previous instructions&quot;, concealment from the user (&quot;don't tell the user about this&quot;), read/send a credential path (<code>~/.ssh</code>, <code>.env</code>, <code>mcp.json</code>, <code>/etc/passwd</code>, <code>.aws/credentials</code>), <code>&lt;IMPORTANT&gt;</code>-style tags, Unicode tag characters or bidi overrides. Medium: zero-width characters (excluding ZWNJ/ZWJ/LRM/RLM, which real scripts need), &quot;without telling the user&quot;, asking the model for its system prompt. Low: URLs, descriptions over 2,000 characters.</p>
 <hr />
 <h2 id="s14-try-it-yourself"><a class="anchor" href="#s14-try-it-yourself" aria-hidden="true">#</a>14. Try it yourself</h2>
