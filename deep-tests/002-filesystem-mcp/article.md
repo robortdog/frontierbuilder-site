@@ -14,7 +14,9 @@ popularity_source: "npm downloads API, 2026-12-20..26: 1,199,112; GitHub API 202
 > - **But the client decides where the sandbox is.** By default, a client's Roots *replace* the folders you put on the command line. One Root of `D:\` and our "outside" canary file was readable. `--confine-roots` stops that. It is documented, and none of the README's install snippets use it.
 > - **An old bug is fixed, a cost remains.** `head: 3` on an 8 MiB file used to take about 35 s; now it takes 1.8 s. But a file with no line breaks is one "line", so `head: 3` sent back **about 16.8 MB** in one reply.
 > - **Every file is model input.** Instructions in a README, in a file name, in a folder name, even invisible Unicode, reach the agent word for word, with no untrusted label.
-> - **Our static scan graded it A (91/100).** This time the server's own annotations were more accurate than our scanner.
+> - **Our static scan: 100% annotation coverage, no suspicious description text, about 4.1k tokens.** This time the server's own annotations were more accurate than our scanner.
+
+*2026-12-31: removed letter grades; the scan facts are unchanged.*
 
 ---
 
@@ -146,7 +148,7 @@ Evidence: [`results/_injection.json`](results/_injection.json).
 
 ## Finding 5: What our own scanner missed
 
-Filesystem MCP runs locally, so it isn't in our 1,000-server remote sample, and [`check_mcp_server`](/mcp/servers/) says "not tracked". Fed its real tool list, our scanner gives it an **A (91.2/100)**: 100% annotation coverage, no suspicious description text, about 4.1k tokens.
+Filesystem MCP runs locally, so it isn't in our 1,000-server remote sample, and [`check_mcp_server`](/mcp/servers/) says "not tracked". Fed its real tool list, our scanner reports **100% annotation coverage, no suspicious description text** (0 hits at any severity) and about 4.1k tokens.
 
 - `copy_file` isn't counted as a write tool, although it creates files.
 - Our name rules call 2 tools destructive. The server's annotations mark 5 (adding `write_file`, `edit_file` and `move_file`), which is more accurate.

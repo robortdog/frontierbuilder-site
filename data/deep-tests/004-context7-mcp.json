@@ -450,7 +450,7 @@
     },
     {
       "id": "scan-misses",
-      "title": "Our static scan: A (98) by default, A (95) with --experimental",
+      "title": "Our static scan: complete annotations; 0 suspicious-text hits by default, 1 low with --experimental",
       "summary": "Correct on annotations and the one write-type tool; cannot see the outbound query text, verbatim third-party docs, the alwaysLoad hint, or the timeout/size limits.",
       "kind": "scan comparison"
     }
