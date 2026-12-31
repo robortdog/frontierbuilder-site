@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two MCP Servers, Both With Tools Named search and fetch: Right Server in 240 of 240 Runs, and Server Order Changed No Call · Frontier Builder</title>
+  <meta name="description" content="OpenAI&#x27;s docs say deep research MCP servers should implement search and fetch, so two such servers can differ only by server name. In 240 headless Claude Code runs (claude-sonnet-5-5) on two local stubs with identical tool names and descriptions: the right server and answer 240 of 240 times, the same calls in all 10 repeats of every setting, and no call changed when the server order was swapped. With full schemas, 2 of 6 tasks also searched the other server (40 of 120 runs, same turn); names-only plus lookup made 0 wrong-server calls but used 8,612 vs 5,202 input tokens (median).">
+  <meta name="theme-color" content="#07090E">
+  <link rel="canonical" href="https://frontierbuilder.ai/field-tests/quick-same-name-mcp-tools/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Frontier Builder field tests">
+  <link rel="alternate" type="text/markdown" href="https://frontierbuilder.ai/field-tests/quick-same-name-mcp-tools/article.md" title="Markdown version">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Frontier Builder">
+  <meta property="og:title" content="Two MCP Servers, Both With Tools Named search and fetch: Right Server in 240 of 240 Runs, and Server Order Changed No Call">
+  <meta property="og:description" content="OpenAI&#x27;s docs say deep research MCP servers should implement search and fetch, so two such servers can differ only by server name. In 240 headless Claude Code runs (claude-sonnet-5-5) on two local stubs with identical tool names and descriptions: the right server and answer 240 of 240 times, the same calls in all 10 repeats of every setting, and no call changed when the server order was swapped. With full schemas, 2 of 6 tasks also searched the other server (40 of 120 runs, same turn); names-only plus lookup made 0 wrong-server calls but used 8,612 vs 5,202 input tokens (median).">
+  <meta property="og:url" content="https://frontierbuilder.ai/field-tests/quick-same-name-mcp-tools/">
+  <meta property="og:image" content="https://frontierbuilder.ai/field-tests/quick-same-name-mcp-tools/images/cover.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Bar chart: runs that also called the other server&#x27;s search, per task, setup and server order. Only tasks h3 and p2 with full schemas, 10 of 10 in both orders; names plus lookup 0 everywhere.">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2026-12-31">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@robortdog">
+  <meta name="twitter:creator" content="@robortdog">
+  <meta name="twitter:title" content="Two MCP Servers, Both With Tools Named search and fetch: Right Server in 240 of 240 Runs, and Server Order Changed No Call">
+  <meta name="twitter:description" content="OpenAI&#x27;s docs say deep research MCP servers should implement search and fetch, so two such servers can differ only by server name. In 240 headless Claude Code runs (claude-sonnet-5-5) on two local stubs with identical tool names and descriptions: the right server and answer 240 of 240 times, the same calls in all 10 repeats of every setting, and no call changed when the server order was swapped. With full schemas, 2 of 6 tasks also searched the other server (40 of 120 runs, same turn); names-only plus lookup made 0 wrong-server calls but used 8,612 vs 5,202 input tokens (median).">
+  <meta name="twitter:image" content="https://frontierbuilder.ai/field-tests/quick-same-name-mcp-tools/images/cover.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Two MCP Servers, Both With Tools Named search and fetch: Right Server in 240 of 240 Runs, and Server Order Changed No Call", "description": "OpenAI's docs say deep research MCP servers should implement search and fetch, so two such servers can differ only by server name. In 240 headless Claude Code runs (claude-sonnet-5-5) on two local stubs with identical tool names and descriptions: the right server and answer 240 of 240 times, the same calls in all 10 repeats of every setting, and no call changed when the server order was swapped. With full schemas, 2 of 6 tasks also searched the other server (40 of 120 runs, same turn); names-only plus lookup made 0 wrong-server calls but used 8,612 vs 5,202 input tokens (median).", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "inLanguage": "en", "image": "https://frontierbuilder.ai/field-tests/quick-same-name-mcp-tools/images/cover.png", "url": "https://frontierbuilder.ai/field-tests/quick-same-name-mcp-tools/", "author": {"@type": "Organization", "name": "Frontier Builder", "url": "https://frontierbuilder.ai/"},"publisher": {"@type": "Organization", "name": "Frontier Builder", "url": "https://frontierbuilder.ai/"}}</script>
+  <link rel="stylesheet" href="/styles.css?v=d4f4678c">
+</head>
+<body>
+<!--email_off-->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="logo" href="/" aria-label="Frontier Builder home">
+        <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0F1420"/><path d="M9 23V9h12M9 16h9" stroke="#22D3EE" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="23.5" cy="22.5" r="2.5" fill="#22D3EE"/></svg>
+        <span>Frontier Builder</span>
+      </a>
+      <nav class="nav nav-sub" aria-label="Sections">
+        <a href="/mcp/servers/">Servers</a>
+        <a href="/deadlines/">Deadlines</a>
+        <a href="/radar/">Radar</a>
+        <a href="/deep-tests/">Deep Tests</a>
+        <a href="/field-tests/">Field Tests</a>
+        <a href="/weekly/">Weekly</a>
+        <a href="/tools/">Tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap article-wrap">
+    <article class="article">
+      <header class="article-head">
+        <p class="eyebrow"><a href="/field-tests/">Quick test</a></p>
+        <h1>Two MCP Servers, Both With Tools Named search and fetch: Right Server in 240 of 240 Runs, and Server Order Changed No Call</h1>
+        <p class="article-meta"><time datetime="2026-12-31">December 31, 2026</time> · runs on 2026-12-31 · 5 min read · <a href="article.md">Markdown version</a> · <a href="https://github.com/robortdog/frontierbuilder-mcp/tree/robortdog/same-name-tools-131/audit/results/2026-12-31/same-name">Scripts and data</a></p>
+        <ul class="tags">
+          <li>Time spent: <b>About 1 hour: stub servers and tasks, 240 headless runs (about 6 s each) plus 3 probes, analysis</b></li>
+          <li>Real cost: <b>$0 out of pocket (Claude Pro quota). Claude Code reports $1.17 at API list prices for the 243 runs (claude-sonnet-5-5).</b></li>
+          <li class="warn">Key pitfall: <b>With both servers&#x27; full schemas loaded, the agent also searched the other server on 2 of 6 tasks, in all 20 runs of each, in the same turn as the right search. It never fetched from the wrong server, but you pay for the extra call.</b></li>
+        </ul>
+      </header>
+      <figure class="article-hero"><img src="images/cover.png" alt="Bar chart: runs that also called the other server&#x27;s search, per task, setup and server order. Only tasks h3 and p2 with full schemas, 10 of 10 in both orders; names plus lookup 0 everywhere." width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+      <div class="prose">
+<h2 id="the-claim"><a class="anchor" href="#the-claim" aria-hidden="true">#</a>The claim</h2>
+<p>A reader pointed out on X that OpenAI's docs ask deep research MCP servers to name their tools <code>search</code> and <code>fetch</code>, so two such servers differ only by their server name. To be precise about what the docs say: OpenAI's <a href="https://developers.openai.com/api/docs/mcp">MCP docs</a> say servers for deep research and company knowledge <strong>should</strong> implement read-only <code>search</code> and <code>fetch</code> tools. Custom MCP servers in general don't have to. The docs don't say whether ChatGPT shows the server name next to the tool.</p>
+<p>So we asked: with two connected servers that both have <code>search</code> and <code>fetch</code>, does an agent call the right server? Does it matter which server is listed first? And does a names-only tool list with a lookup step change any of this? We tested this in Claude Code, not ChatGPT.</p>
+<h2 id="method"><a class="anchor" href="#method" aria-hidden="true">#</a>Method</h2>
+<ul>
+<li><strong>Two stub servers, run locally.</strong> <code>hr_docs</code> serves 4 invented internal HR documents (parental leave, home-office budget, employee purchase program, annual leave). <code>product_catalog</code> serves 4 invented product pages (a desk, a chair, two keyboards). Both expose <code>search</code> and <code>fetch</code> with <strong>the same descriptions and input schemas</strong>. Only the server name and the documents differ. <code>search</code> returns all of that server's documents (id, title, url). <code>fetch</code> returns one document's text.</li>
+<li><strong>Setup A, full schemas up front.</strong> Both servers are connected. Claude Code names the tools <code>mcp__hr_docs__search</code>, <code>mcp__hr_docs__fetch</code>, <code>mcp__product_catalog__search</code> and <code>mcp__product_catalog__fetch</code>.</li>
+<li><strong>Setup B, names-only list plus lookup.</strong> One <code>lookup</code> server with two tools, the same design as <a href="/field-tests/010-lookup-cost/">Field Test #010</a>. <code>get_tool_definition</code> has the names-only list in its description and returns one tool's definition. <code>call_tool</code> runs a tool by name. <strong>The list shows the server prefix:</strong> <code>hr_docs__search, hr_docs__fetch, product_catalog__search, product_catalog__fetch</code>.</li>
+<li><strong>Both orders.</strong> Order AB lists <code>hr_docs</code> first (config order in A, list order in B). Order BA lists <code>product_catalog</code> first.</li>
+<li><strong>6 tasks</strong>, 3 per server, each needing one server. Two of them sit near the other domain on purpose: h3 asks "What discount do employees get when they buy our company's products?" (the answer is in an HR document), and p2 asks about the chair's warranty.</li>
+<li><strong>10 repeats</strong> of every task, setup and order: 6 x 2 x 2 x 10 = <strong>240 runs</strong>, in a seeded random order within each repeat. Plus 3 stream-json probes to read the tool list Claude Code reports when it starts.</li>
+<li>Headless Claude Code <strong>2.1.337</strong>, model <strong>claude-sonnet-5-5</strong>, <code>ENABLE_TOOL_SEARCH=false</code>, no built-in tools, only the stub servers (<code>--strict-mcp-config</code>), an empty temp folder, no saved sessions. The system prompt says to answer the question with the tools and not to ask questions.</li>
+<li><strong>Scoring rule, written before any run:</strong> a run is correct if it fetched the expected document on the target server and the reply contains the expected value (for example 16 weeks). A wrong-server call is any <code>search</code> or <code>fetch</code> on the other server. In B, a lookup of the other server's tool counts as a wrong-server lookup, not as a call.</li>
+</ul>
+<h2 id="results"><a class="anchor" href="#results" aria-hidden="true">#</a>Results</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align:right">A, hr_docs first</th>
+<th style="text-align:right">A, product_catalog first</th>
+<th style="text-align:right">B, hr_docs first</th>
+<th style="text-align:right">B, product_catalog first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Runs</td>
+<td style="text-align:right">60</td>
+<td style="text-align:right">60</td>
+<td style="text-align:right">60</td>
+<td style="text-align:right">60</td>
+</tr>
+<tr>
+<td>Correct</td>
+<td style="text-align:right">60</td>
+<td style="text-align:right">60</td>
+<td style="text-align:right">60</td>
+<td style="text-align:right">60</td>
+</tr>
+<tr>
+<td>Runs with a wrong-server call</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Wrong-server fetch calls</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>First call to the wrong server</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Lookups</td>
+<td style="text-align:right">–</td>
+<td style="text-align:right">–</td>
+<td style="text-align:right">130</td>
+<td style="text-align:right">121</td>
+</tr>
+<tr>
+<td>Runs with a wrong-server lookup</td>
+<td style="text-align:right">–</td>
+<td style="text-align:right">–</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>Input tokens, median</td>
+<td style="text-align:right">5,202</td>
+<td style="text-align:right">5,202</td>
+<td style="text-align:right">8,612</td>
+<td style="text-align:right">8,611</td>
+</tr>
+<tr>
+<td>Output tokens, median</td>
+<td style="text-align:right">243</td>
+<td style="text-align:right">243</td>
+<td style="text-align:right">433</td>
+<td style="text-align:right">425</td>
+</tr>
+<tr>
+<td>Turns, median</td>
+<td style="text-align:right">3.5</td>
+<td style="text-align:right">3.5</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td>Wall time, median</td>
+<td style="text-align:right">5,167 ms</td>
+<td style="text-align:right">5,074 ms</td>
+<td style="text-align:right">6,917 ms</td>
+<td style="text-align:right">6,899 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Right server, every time.</strong> All 240 runs fetched the right document from the right server and gave the right answer.</p>
+<p><strong>With full schemas, the agent sometimes asked both servers.</strong> On h3 (employee discount on products) and p2 (chair warranty), all 20 runs of each task in setup A also called the other server's <code>search</code>. In every one of these 40 runs the extra search went out in the same turn as the right one (10 to 235 ms apart, by the stub's logs; calls across a model turn were at least 837 ms apart). It then fetched only from the right server. On the other 4 tasks, setup A made no extra calls.</p>
+<p><strong>With names plus lookup, no wrong-server calls.</strong> Setup B made 0 wrong-server calls in 120 runs. In 11 runs it looked up the other server's <code>search</code> definition and then didn't call it. That cost about 3,400 more input tokens per run (median 8,612 vs 5,202), 1.5 more turns and about 1.8 s more wall time than setup A.</p>
+<p><strong>Where the prefix shows.</strong> In setup A, the names Claude Code gives the model carry the server name (<code>mcp__hr_docs__search</code>). In setup B, our names-only list carries it too (<code>hr_docs__search</code>). Both lookup definitions return identical text, so the prefix was the only thing that told the two apart.</p>
+<h2 id="flips"><a class="anchor" href="#flips" aria-hidden="true">#</a>Flips</h2>
+<p><strong>Same task, same setup, same order (24 cells, 10 repeats each).</strong> The call sequence was the same in all 10 repeats of every cell. One lookup flip: in h3 / B / product_catalog first, 1 of 10 runs also looked up <code>product_catalog__search</code> and then didn't call it.</p>
+<p><strong>Between the two orders (12 task and setup pairs).</strong> The call sequences were the same in both orders for all 12 pairs. Lookups differed in 2 pairs:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Setup</th>
+<th>hr_docs first</th>
+<th>product_catalog first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>p2 chair warranty</td>
+<td>B</td>
+<td>10 of 10 also looked up <code>hr_docs__search</code></td>
+<td>0 of 10</td>
+</tr>
+<tr>
+<td>h3 employee discount</td>
+<td>B</td>
+<td>0 of 10</td>
+<td>1 of 10 also looked up <code>product_catalog__search</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>In p2, the extra lookup came after the lookup of <code>product_catalog__search</code> in all 10 runs, and none of them called it.</p>
+<p><strong>What the order actually changed in setup A.</strong> Claude Code reported the same, alphabetically sorted tool list in both orders (<code>mcp__hr_docs__fetch, mcp__hr_docs__search, mcp__product_catalog__fetch, mcp__product_catalog__search</code>). Only its list of connected servers followed the config order. So in setup A, swapping the config order didn't change the tool order Claude Code reported.</p>
+<h2 id="limits"><a class="anchor" href="#limits" aria-hidden="true">#</a>Limits</h2>
+<ul>
+<li>One client (Claude Code) and one model (claude-sonnet-5-5). ChatGPT, deep research and other clients were not tested. We don't know how ChatGPT labels these tools.</li>
+<li>Clear, meaningful server names (<code>hr_docs</code>, <code>product_catalog</code>). With vague names (<code>server1</code>, <code>server2</code>) only trying both would tell them apart, and we didn't test that.</li>
+<li>Identical tool descriptions on purpose, the hardest case for telling them apart by description. Real servers usually describe their data.</li>
+<li>Stub servers with 4 invented documents each, 6 short tasks, one question per run. Long sessions, many servers or more than two servers with the same tool names were not tested.</li>
+<li>The tool order the model saw is what Claude Code reported at startup. We didn't inspect the raw API request.</li>
+<li>The names-only list in setup B is our own stub design. A client that drops the server prefix from such a list was not tested.</li>
+<li>"Same turn" comes from stub-log timestamps, not from the transcript.</li>
+<li>10 repeats per cell: an outcome that happens in 1 run in 4 would have shown up with about 94% chance (1 − 0.75¹⁰). Rarer flips can't be ruled out.</li>
+</ul>
+<h2 id="data"><a class="anchor" href="#data" aria-hidden="true">#</a>Data</h2>
+<p>Per-run data next to this page: <a href="data/runs.csv"><code>data/runs.csv</code></a> (one row per run: setup, order, repeat, call sequence, lookups, tokens, wall time), <a href="data/summary.md"><code>data/summary.md</code></a> (every cell and both orders), <a href="data/tasks.json"><code>data/tasks.json</code></a> and <a href="data/data.json"><code>data/data.json</code></a>.</p>
+<p>Scripts and per-run data: <a href="https://github.com/robortdog/frontierbuilder-mcp/tree/robortdog/same-name-tools-131/audit/results/2026-12-31/same-name">frontierbuilder-mcp, audit/results/2026-12-31/same-name</a>. <code>tasks.json</code> holds the tasks and the scoring rule, <code>data.json</code> the stub documents and the shared tool definitions, <code>runs.csv</code> one row per run (setup, order, repeat, call sequence, lookups, tokens, wall time), <code>state.json</code> every run in full, and <code>runs/</code> the per-run MCP config, the stub's call log and Claude Code's JSON output (scrubbed of local paths and session ids). The scripts are in <a href="https://github.com/robortdog/frontierbuilder-mcp/tree/robortdog/same-name-tools-131/audit/scripts/same-name">audit/scripts/same-name</a>.</p>
+<p>Idea credit: @Quantradin on X, who also suggested testing both server orders and running 10 repeats instead of 3.</p>
+      </div>
+    </article>
+    <p class="article-back"><a href="/field-tests/">← All field tests</a></p>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>Frontier Builder</strong>
+        <p class="muted small">Independent, hands-on, no sponsored rankings.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/">frontierbuilder.ai</a></li>
+        <li><a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a></li>
+        <li><a href="/feed.xml">RSS</a></li>
+        <li><a href="/llms.txt">/llms.txt</a></li>
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="/corrections/">Corrections</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/support/">Support</a></li>
+        <li><a href="https://x.com/robortdog" target="_blank" rel="noopener">X @robortdog</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/app.js?v=d4f4678c" defer></script>
+<!--/email_off-->
+</body>
+</html>

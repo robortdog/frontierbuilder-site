@@ -1,5 +1,21 @@
 [
   {
+    "id": "quick-same-name-mcp-tools",
+    "type": "quick-test",
+    "title": "Two MCP Servers, Both With Tools Named search and fetch: Right Server in 240 of 240 Runs, and Server Order Changed No Call",
+    "date": "2026-12-31",
+    "url": "https://frontierbuilder.ai/field-tests/quick-same-name-mcp-tools/",
+    "md_url": "https://frontierbuilder.ai/field-tests/quick-same-name-mcp-tools/article.md",
+    "summary": "OpenAI's docs say deep research MCP servers should implement search and fetch, so two such servers can differ only by server name. In 240 headless Claude Code runs (claude-sonnet-5-5) on two local stubs with identical tool names and descriptions: the right server and answer 240 of 240 times, the same calls in all 10 repeats of every setting, and no call changed when the server order was swapped. With full schemas, 2 of 6 tasks also searched the other server (40 of 120 runs, same turn); names-only plus lookup made 0 wrong-server calls but used 8,612 vs 5,202 input tokens (median).",
+    "cover": "https://frontierbuilder.ai/field-tests/quick-same-name-mcp-tools/images/cover.png",
+    "time_spent": "About 1 hour: stub servers and tasks, 240 headless runs (about 6 s each) plus 3 probes, analysis",
+    "real_cost": "$0 out of pocket (Claude Pro quota). Claude Code reports $1.17 at API list prices for the 243 runs (claude-sonnet-5-5).",
+    "key_pitfall": "With both servers' full schemas loaded, the agent also searched the other server on 2 of 6 tasks, in all 20 runs of each, in the same turn as the right search. It never fetched from the wrong server, but you pay for the extra call.",
+    "languages": [
+      "en"
+    ]
+  },
+  {
     "id": "quick-claude-code-cross-session",
     "type": "quick-test",
     "title": "Claude Code Sessions Can Now Message Each Other. The Receiver Did What It Was Asked 11 of 11 Times; a Poisoned Page Got Relayed 0 of 21",
