@@ -5,7 +5,7 @@ import { mkdtemp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { SITEMAP_START, badgeMarkdown, badgeSvg, build, coverage, duplicateNames, esc, factRows, indexPage, pageServers, pageText, serverLabel, serverPage, summary, updateSitemap, validate } from "./build-mcp-servers.mjs";
+import { SITEMAP_START, badgeMarkdown, coveragePeriod, datasetProblems, badgeSvg, build, coverage, duplicateNames, esc, factRows, indexPage, pageServers, pageText, serverLabel, serverPage, summary, updateSitemap, validate } from "./build-mcp-servers.mjs";
 
 const srv = (o = {}) => ({
   slug: "com-x-x", name: "X", registryId: "com.x/x", url: "https://x.example/mcp", transport: "streamable-http",
@@ -217,6 +217,22 @@ test("JSON-LD: WebPage + Dataset with dateModified; no ratings, reviews or score
   const evil = serverPage(srv({ name: "</script><script>alert(1)</script>" }));
   assert.ok(!evil.includes("</script><script>alert"));
   assert.equal(ldOf(evil).breadcrumb.itemListElement[2].name, "</script><script>alert(1)</script>");
+});
+
+test("Dataset JSON-LD meets Google's requirements; single-day coverage is one date; no guessed licence", () => {
+  const pages = [serverPage(srv({ trackedSince: "2026-12-19" })), serverPage(srv({ trackedSince: "2026-12-27" })), serverPage(never), indexPage({ ...IDX, baselineScan: "2026-12-19" }), indexPage(IDX)];
+  for (const html of pages) {
+    const d = ldOf(html).mainEntity;
+    assert.deepEqual(datasetProblems(d), []);
+    assert.ok(!("license" in d), "no licence has been declared for the scan data, so none is claimed");
+  }
+  assert.equal(ldOf(pages[0]).mainEntity.temporalCoverage, "2026-12-19/2026-12-27");
+  assert.equal(ldOf(pages[1]).mainEntity.temporalCoverage, "2026-12-27");
+  assert.equal(ldOf(pages[3]).mainEntity.temporalCoverage, "2026-12-19/2026-12-27");
+  assert.ok(!("temporalCoverage" in ldOf(pages[4]).mainEntity));
+  assert.equal(coveragePeriod("2026-12-31", "2026-12-31"), "2026-12-31");
+  assert.deepEqual(datasetProblems({ "@type": "Dataset", name: "x", description: "too short" }), ["description length 9 (must be 50-5000)"]);
+  assert.match(datasetProblems({ "@type": "Dataset", name: "x", description: "d".repeat(60), temporalCoverage: "2026-12-31/2026-12-19" })[0], /temporalCoverage/);
 });
 
 test("duplicate names get the registry name in the title so titles stay unique", async () => {

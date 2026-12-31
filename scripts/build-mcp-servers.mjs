@@ -292,6 +292,43 @@ export function pageText(s, { disambiguate = false } = {}) {
   return { label, title, description, summary: [s1, s2] };
 }
 
+/** ISO 8601 temporalCoverage: one date when the period is a single day, else "from/to". */
+export const coveragePeriod = (from, to) => (from === to ? to : `${from}/${to}`);
+
+// Dataset markup (Google Dataset structured data: https://developers.google.com/search/docs/appearance/structured-data/dataset).
+// Required: name, description (50-5000 characters). `license` is only recommended, and no licence has been declared for
+// this scan data (the frontierbuilder-mcp MIT licence covers its code, not the drift-data branch), so it is left out on
+// purpose rather than guessed: Google reports this as the non-critical "Missing field 'license' (optional)".
+/** Problems in a Dataset JSON-LD object against Google's Dataset requirements and the formats we emit; [] when fine. */
+export function datasetProblems(d) {
+  const p = [];
+  const iso = /^\d{4}-\d{2}-\d{2}$/;
+  if (d?.["@type"] !== "Dataset") return ["@type is not Dataset"];
+  if (typeof d.name !== "string" || !d.name.trim()) p.push("name missing");
+  const n = typeof d.description === "string" ? d.description.length : 0;
+  if (n < 50 || n > 5000) p.push(`description length ${n} (must be 50-5000)`);
+  if (d.url !== undefined && !/^https:\/\//.test(d.url)) p.push("url not absolute https");
+  if (d.dateModified !== undefined && !iso.test(d.dateModified)) p.push(`dateModified not YYYY-MM-DD: ${d.dateModified}`);
+  if (d.temporalCoverage !== undefined) {
+    const [a, b, ...rest] = String(d.temporalCoverage).split("/");
+    if (rest.length || !iso.test(a) || (b !== undefined && (!iso.test(b) || b <= a))) p.push(`temporalCoverage not a date or a forward YYYY-MM-DD/YYYY-MM-DD period: ${d.temporalCoverage}`);
+  }
+  for (const k of ["creator", "publisher"]) if (d[k] !== undefined && !["Organization", "Person"].includes(d[k]["@type"])) p.push(`${k} is not an Organization or Person`);
+  for (const dl of [d.distribution ?? []].flat()) {
+    if (dl["@type"] !== "DataDownload" || !/^https:\/\//.test(dl.contentUrl ?? "")) p.push("distribution needs a DataDownload with an https contentUrl");
+    if (!dl.encodingFormat) p.push("distribution encodingFormat missing");
+  }
+  if ("license" in d && !/^https:\/\//.test(typeof d.license === "string" ? d.license : d.license?.url ?? "")) p.push("license must be a URL");
+  return p;
+}
+
+/** Fails the build instead of shipping Dataset markup that breaks a Google requirement. */
+function checkedLd(ld) {
+  const p = datasetProblems(ld.mainEntity);
+  if (p.length) throw new Error(`Dataset JSON-LD for ${ld.url}: ${p.join("; ")}`);
+  return ld;
+}
+
 /** schema.org: a WebPage (dateModified = scan date) whose main entity is the scan record as a Dataset. Facts only. */
 export function serverJsonLd(s, { title, description }) {
   const url = `${SITE}${BASE_PATH}${s.slug}/`;
@@ -320,7 +357,7 @@ export function serverJsonLd(s, { title, description }) {
       description,
       url,
       dateModified: s.lastScanned,
-      ...(s.trackedSince ? { temporalCoverage: `${s.trackedSince}/${s.lastScanned}` } : {}),
+      ...(s.trackedSince && s.trackedSince <= s.lastScanned ? { temporalCoverage: coveragePeriod(s.trackedSince, s.lastScanned) } : {}),
       creator: org,
       publisher: org,
       isBasedOn: registryEntryUrl(s),
@@ -413,7 +450,7 @@ ${sourceLine(s.lastScanned)}
       <p>The same facts are available over MCP: connect to <code>${MCP_ENDPOINT}</code> (no auth) and call <code>check_mcp_server(${esc(call)})</code>. Claude Code: <code>claude mcp add --transport http frontierbuilder ${MCP_ENDPOINT}</code>.</p>
       <p>How these fields are measured: <a href="${METHOD_PATH}">method</a>. All scanned servers: <a href="${BASE_PATH}">MCP servers</a>. Daily changes across servers: <a href="/tools/mcp-drift/">MCP Schema Drift Radar</a>. Think something here is wrong? <a href="/corrections/">Corrections</a> explains how we check reports and lists every correction.</p>
     </div>`;
-  return layout({ title, description, path, noindex: !isIndexable(s), body, jsonLd: serverJsonLd(s, text) });
+  return layout({ title, description, path, noindex: !isIndexable(s), body, jsonLd: checkedLd(serverJsonLd(s, text)) });
 }
 
 export function indexPage(full) {
@@ -494,6 +531,7 @@ ${sourceLine(idx.latestScan)}
       description: indexDescription,
       url,
       dateModified: idx.latestScan,
+      ...(typeof idx.baselineScan === "string" && idx.baselineScan <= idx.latestScan ? { temporalCoverage: coveragePeriod(idx.baselineScan, idx.latestScan) } : {}),
       creator: org,
       publisher: org,
       isBasedOn: REGISTRY_URL,
@@ -501,7 +539,7 @@ ${sourceLine(idx.latestScan)}
       distribution: { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: SERVERS_URL },
     },
   };
-  return layout({ title: indexTitle, description: indexDescription, path: BASE_PATH, noindex: false, body, jsonLd });
+  return layout({ title: indexTitle, description: indexDescription, path: BASE_PATH, noindex: false, body, jsonLd: checkedLd(jsonLd) });
 }
 
 export const SITEMAP_START = "  <!-- mcp-servers:start (generated by scripts/build-mcp-servers.mjs) -->";
