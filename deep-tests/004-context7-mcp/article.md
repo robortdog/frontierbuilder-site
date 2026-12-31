@@ -28,7 +28,7 @@ Our daily version check saw a new release, so we re-ran the same 27 cases, the i
 - **Default tool list +233 bytes** (5,939 → 6,172, ≈1.5k tokens): the `query-docs` and `resolve-library-id` descriptions say the same thing in new words (apps, servers, "before any web tool").
 - **New: `get-upgrade-guide` takes an optional `query`** (4.9.21). Searching the Zod 3 → 4 guide for "z.string().email(), error customization" returned only the matching changes, ≈2.6k tokens, against ≈11k tokens for page 1 of the full guide.
 - **Hosted server only** (code read, not tested): 4.9.21 adds a percentage rollout that can give experimental tools to callers of `mcp.context7.com` who did not turn them on (opt out with `?experimental=0`). It needs a key that only the hosted server has; the local stdio package listed the same 2 tools.
-- The hosted endpoint is now in our remote scan: [Context7 server page](https://frontierbuilder.ai/mcp/servers/io-github-upstash-context7/) (2 tools, no auth seen, 0 rule hits).
+- The hosted endpoint `mcp.context7.com` is now in our daily remote scan (`check_mcp_server`: 2 tools, no auth seen, 0 rule hits).
 
 Raw results of the re-test: `results/v4.9.22/`, same file names as the original run.
 

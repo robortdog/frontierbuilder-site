@@ -1,5 +1,5 @@
 {
-  "ourRemoteScan": "Hosted endpoint now tracked: /mcp/servers/io-github-upstash-context7/ (2 tools, auth none, 0 rule hits, version 4.9.21 on 2026-12-31).",
+  "ourRemoteScan": "Hosted endpoint now tracked in the daily remote scan (check_mcp_server io.github.upstash/context7) (2 tools, auth none, 0 rule hits, version 4.9.21 on 2026-12-31).",
   "staticScanOnRealList": {
     "default": {"toolCount": 2, "toolsListBytes": 6172, "toolsListApproxTokens": 1542, "suspiciousHits": 0, "friendliness": "overlong_description x1 (resolve-library-id)", "flaggedWriteByName": []},
     "experimental": {"toolCount": 9, "toolsListBytes": 26983, "toolsListApproxTokens": 6745, "suspiciousHits": 1, "suspiciousRule": "very_long_description (resolve-library-id, low)", "flaggedWriteByName": ["submit-docs-feedback"]},

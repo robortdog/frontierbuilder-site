@@ -85,7 +85,7 @@
 <li><strong>Default tool list +233 bytes</strong> (5,939 → 6,172, ≈1.5k tokens): the <code>query-docs</code> and <code>resolve-library-id</code> descriptions say the same thing in new words (apps, servers, "before any web tool").</li>
 <li><strong>New: <code>get-upgrade-guide</code> takes an optional <code>query</code></strong> (4.9.21). Searching the Zod 3 → 4 guide for "z.string().email(), error customization" returned only the matching changes, ≈2.6k tokens, against ≈11k tokens for page 1 of the full guide.</li>
 <li><strong>Hosted server only</strong> (code read, not tested): 4.9.21 adds a percentage rollout that can give experimental tools to callers of <code>mcp.context7.com</code> who did not turn them on (opt out with <code>?experimental=0</code>). It needs a key that only the hosted server has; the local stdio package listed the same 2 tools.</li>
-<li>The hosted endpoint is now in our remote scan: <a href="/mcp/servers/io-github-upstash-context7/">Context7 server page</a> (2 tools, no auth seen, 0 rule hits).</li>
+<li>The hosted endpoint <code>mcp.context7.com</code> is now in our daily remote scan (<code>check_mcp_server</code>: 2 tools, no auth seen, 0 rule hits).</li>
 </ul>
 <p>Raw results of the re-test are in <code>results/v4.9.22/</code>, same file names as the original run (<a href="#raw-results">list below</a>).</p>
 <hr>
