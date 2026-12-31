@@ -219,20 +219,24 @@ test("JSON-LD: WebPage + Dataset with dateModified; no ratings, reviews or score
   assert.equal(ldOf(evil).breadcrumb.itemListElement[2].name, "</script><script>alert(1)</script>");
 });
 
-test("Dataset JSON-LD meets Google's requirements; single-day coverage is one date; no guessed licence", () => {
+test("Dataset JSON-LD meets Google's requirements; single-day coverage is one date; CC BY 4.0 licence", () => {
   const pages = [serverPage(srv({ trackedSince: "2026-12-19" })), serverPage(srv({ trackedSince: "2026-12-27" })), serverPage(never), indexPage({ ...IDX, baselineScan: "2026-12-19" }), indexPage(IDX)];
   for (const html of pages) {
     const d = ldOf(html).mainEntity;
     assert.deepEqual(datasetProblems(d), []);
-    assert.ok(!("license" in d), "no licence has been declared for the scan data, so none is claimed");
+    assert.equal(d.license, "https://creativecommons.org/licenses/by/4.0/");
   }
   assert.equal(ldOf(pages[0]).mainEntity.temporalCoverage, "2026-12-19/2026-12-27");
   assert.equal(ldOf(pages[1]).mainEntity.temporalCoverage, "2026-12-27");
   assert.equal(ldOf(pages[3]).mainEntity.temporalCoverage, "2026-12-19/2026-12-27");
   assert.ok(!("temporalCoverage" in ldOf(pages[4]).mainEntity));
   assert.equal(coveragePeriod("2026-12-31", "2026-12-31"), "2026-12-31");
-  assert.deepEqual(datasetProblems({ "@type": "Dataset", name: "x", description: "too short" }), ["description length 9 (must be 50-5000)"]);
-  assert.match(datasetProblems({ "@type": "Dataset", name: "x", description: "d".repeat(60), temporalCoverage: "2026-12-31/2026-12-19" })[0], /temporalCoverage/);
+  assert.deepEqual(datasetProblems({ "@type": "Dataset", name: "x", description: "too short", license: "https://creativecommons.org/licenses/by/4.0/" }), ["description length 9 (must be 50-5000)"]);
+  assert.deepEqual(datasetProblems({ "@type": "Dataset", name: "x", description: "d".repeat(60) }), ["license missing or not a URL"]);
+  const idxHtml = indexPage(IDX);
+  assert.ok(idxHtml.includes('<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; credit "Frontier Builder (frontierbuilder.ai)"'));
+  assert.ok(idxHtml.includes("under its own terms, so our licence covers only our scan results"));
+  assert.match(datasetProblems({ "@type": "Dataset", name: "x", description: "d".repeat(60), license: "https://creativecommons.org/licenses/by/4.0/", temporalCoverage: "2026-12-31/2026-12-19" })[0], /temporalCoverage/);
 });
 
 test("duplicate names get the registry name in the title so titles stay unique", async () => {
