@@ -238,6 +238,9 @@ const sourceLine = (scanDate) =>
 const NO_CORRECTIONS = { corrections: [], responses: [] };
 
 export const REGISTRY_URL = "https://registry.modelcontextprotocol.io";
+/** Licence of our scan results (not of the registry metadata they are based on). */
+export const DATA_LICENSE = "https://creativecommons.org/licenses/by/4.0/";
+export const LICENSE_TEXT = `Licence: our scan data is <a href="${DATA_LICENSE}">CC BY 4.0</a>; credit "Frontier Builder (frontierbuilder.ai)". Server names, URLs and other registry metadata come from the official MCP Registry (<a href="${REGISTRY_URL}">${REGISTRY_URL}</a>) under its own terms, so our licence covers only our scan results.`;
 /** The server's entry in the official MCP Registry's public API (search by its registry name). */
 export const registryEntryUrl = (s) => `${REGISTRY_URL}/v0/servers?search=${encodeURIComponent(s.registryId ?? s.name).replace(/%2F/gi, "/")}`;
 
@@ -296,9 +299,8 @@ export function pageText(s, { disambiguate = false } = {}) {
 export const coveragePeriod = (from, to) => (from === to ? to : `${from}/${to}`);
 
 // Dataset markup (Google Dataset structured data: https://developers.google.com/search/docs/appearance/structured-data/dataset).
-// Required: name, description (50-5000 characters). `license` is only recommended, and no licence has been declared for
-// this scan data (the frontierbuilder-mcp MIT licence covers its code, not the drift-data branch), so it is left out on
-// purpose rather than guessed: Google reports this as the non-critical "Missing field 'license' (optional)".
+// Required: name, description (50-5000 characters). We also require `license`: the owner chose CC BY 4.0 for our scan
+// results (2026-12-31). Registry metadata stays under the official MCP Registry's own terms; the licence covers only our scans.
 /** Problems in a Dataset JSON-LD object against Google's Dataset requirements and the formats we emit; [] when fine. */
 export function datasetProblems(d) {
   const p = [];
@@ -318,7 +320,7 @@ export function datasetProblems(d) {
     if (dl["@type"] !== "DataDownload" || !/^https:\/\//.test(dl.contentUrl ?? "")) p.push("distribution needs a DataDownload with an https contentUrl");
     if (!dl.encodingFormat) p.push("distribution encodingFormat missing");
   }
-  if ("license" in d && !/^https:\/\//.test(typeof d.license === "string" ? d.license : d.license?.url ?? "")) p.push("license must be a URL");
+  if (!/^https:\/\//.test(typeof d.license === "string" ? d.license : d.license?.url ?? "")) p.push("license missing or not a URL");
   return p;
 }
 
@@ -360,6 +362,7 @@ export function serverJsonLd(s, { title, description }) {
       ...(s.trackedSince && s.trackedSince <= s.lastScanned ? { temporalCoverage: coveragePeriod(s.trackedSince, s.lastScanned) } : {}),
       creator: org,
       publisher: org,
+      license: DATA_LICENSE,
       isBasedOn: registryEntryUrl(s),
       measurementTechnique: `${SITE}${METHOD_PATH}`,
       variableMeasured: ["auth seen", "HTTP status", "tool count", "write/delete-type tools", "suspicious-text rule hits", "recent tool changes"],
@@ -496,6 +499,7 @@ ${sourceLine(idx.latestScan)}
       <h2 id="method">Method</h2>
       <ul>
         <li><strong>Data source.</strong> ${REGISTRY_SOURCE.replace("Data source: the", "The")}</li>
+        <li id="license"><strong>Licence.</strong> ${LICENSE_TEXT.replace("Licence: our", "Our")}</li>
         <li><strong>Which servers.</strong> A fixed-seed random sample (seed 20261219) of 1,000 unique remote endpoints from the official MCP Registry, scanned on 2026-12-19 (<a href="/field-tests/003-mcp-audit/">Field Test #003</a>). The servers that answered <code>tools/list</code> without credentials that day are re-scanned every day at 02:00 UTC by the <a href="/tools/mcp-drift/">MCP Schema Drift Radar</a>. The rest were scanned once.${cov.registry ? ` Since 2026-12-29 a registry-wide daily scan also covers remote servers across the whole registry and grows each run (${fmt(cov.registry)} so far, ${fmt(cov.total)} servers tracked in total); those servers can be looked up with <code>check_mcp_server</code> but do not have a page here yet.` : ""} A server we do not track has no scan data, which is not a signal either way.</li>
         <li><strong>Read-only.</strong> Each scan sends only <code>initialize</code>, <code>notifications/initialized</code> and <code>tools/list</code>; no tool is ever called and no credentials are ever tried. 10 s timeout, at most 1 retry, one request per host at a time. Daily scans run from GitHub Actions, and some servers block those IP ranges, so "unreachable" or "credentials required" can be about the scanner rather than the server.</li>
         <li><strong>Auth seen.</strong> <i>none</i>: <code>tools/list</code> answered without credentials. <i>OAuth</i>: the server refused (HTTP 401/403), its own <code>WWW-Authenticate</code> challenge pointed to its OAuth protected-resource metadata (RFC 9728), and that published document names an authorization server. We read that one document the server linked to and nothing else. <i>unknown</i>: the server asked for credentials but did not point to such metadata (for example a plain <code>Bearer</code> challenge or an auth error in the response), or it never answered. When a server refuses, its page also shows what it advertised: the <code>WWW-Authenticate</code> scheme and, if present, the authorization server. We never label a server <i>API key</i>, because a refusal does not say which kind of key it wants. Servers scanned before 2026-12-29 were recorded without the scheme and stay <i>unknown</i> until their next scan.</li>
@@ -534,6 +538,7 @@ ${sourceLine(idx.latestScan)}
       ...(typeof idx.baselineScan === "string" && idx.baselineScan <= idx.latestScan ? { temporalCoverage: coveragePeriod(idx.baselineScan, idx.latestScan) } : {}),
       creator: org,
       publisher: org,
+      license: DATA_LICENSE,
       isBasedOn: REGISTRY_URL,
       measurementTechnique: `${SITE}${METHOD_PATH}`,
       distribution: { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: SERVERS_URL },
