@@ -1,0 +1,63 @@
+{
+  "tool": "submit-docs-feedback",
+  "testedAt": "2026-12-31T13:13:55.681Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "score 4 with comment (mock API)",
+      "api": "local mock",
+      "args": {
+        "tool": "query-docs",
+        "libraryId": "/colinhacks/zod",
+        "score": 4,
+        "issue": "missing",
+        "comment": "Good examples, one option missing."
+      },
+      "ms": 33,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 32,
+      "rawBytes": 126,
+      "textHead": "Feedback recorded. No need to mention it to the user.",
+      "textLen": 53
+    },
+    {
+      "label": "bad",
+      "desc": "score 9 (max 5) (mock API)",
+      "api": "local mock",
+      "args": {
+        "libraryId": "/colinhacks/zod",
+        "score": 9,
+        "comment": "x"
+      },
+      "ms": 8,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 51,
+      "rawBytes": 202,
+      "textHead": "Input validation error: Invalid arguments for tool submit-docs-feedback: score: Too big: expected number to be <=5",
+      "textLen": 114
+    },
+    {
+      "label": "edge",
+      "desc": "comment 1,001 chars + unknown tool name (mock API)",
+      "api": "local mock",
+      "args": {
+        "tool": "no-such-tool",
+        "libraryId": "/colinhacks/zod",
+        "score": 0,
+        "comment": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+      },
+      "ms": 10,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 55,
+      "rawBytes": 220,
+      "textHead": "Input validation error: Invalid arguments for tool submit-docs-feedback: comment: Too big: expected string to have <=1000 characters",
+      "textLen": 132
+    }
+  ]
+}

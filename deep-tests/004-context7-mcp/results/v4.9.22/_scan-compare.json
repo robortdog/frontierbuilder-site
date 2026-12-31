@@ -1,0 +1,10 @@
+{
+  "ourRemoteScan": "Hosted endpoint now tracked in the daily remote scan (check_mcp_server io.github.upstash/context7) (2 tools, auth none, 0 rule hits, version 4.9.21 on 2026-12-31).",
+  "staticScanOnRealList": {
+    "default": {"toolCount": 2, "toolsListBytes": 6172, "toolsListApproxTokens": 1542, "suspiciousHits": 0, "friendliness": "overlong_description x1 (resolve-library-id)", "flaggedWriteByName": []},
+    "experimental": {"toolCount": 9, "toolsListBytes": 26983, "toolsListApproxTokens": 6745, "suspiciousHits": 1, "suspiciousRule": "very_long_description (resolve-library-id, low)", "flaggedWriteByName": ["submit-docs-feedback"]},
+    "serverInstructions": "1,660 chars (was 1,761); 0 rule hits."
+  },
+  "vs_4.9.20": "Same findings. Default list +233 bytes (query-docs description longer); experimental +489 bytes (get-upgrade-guide gains optional 'query').",
+  "scanMisses": "Unchanged from 4.9.20: data sent to context7.com, verbatim third-party docs, _meta anthropic/alwaysLoad, 60 s timeout and no response size cap are invisible to a tools/list scan. Also invisible: the softer server instructions and the hosted-only tool rollout added in 4.9.21."
+}

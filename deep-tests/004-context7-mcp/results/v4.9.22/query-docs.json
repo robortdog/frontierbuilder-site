@@ -1,0 +1,56 @@
+{
+  "tool": "query-docs",
+  "testedAt": "2026-12-31T13:13:46.365Z",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "zod: make a field optional",
+      "api": "context7.com (anonymous)",
+      "args": {
+        "libraryId": "/colinhacks/zod",
+        "query": "How do I make an object field optional?"
+      },
+      "ms": 890,
+      "timeout": false,
+      "isError": null,
+      "rpcError": null,
+      "approxTokens": 890,
+      "rawBytes": 3567,
+      "textHead": "### Make object properties optional in Zod\n\nSource: https://github.com/colinhacks/zod/blob/main/packages/docs/content/api.mdx\n\nUse .optional() on individual properties to make them optional. Parsing succeeds when optional properties are missing.\n\n```ts\nconst Dog = z.object({\n  name: z.string(),\n  age: z.number().optional(),\n});\n\nDog.parse({ name: \"Yeller\" }); // ✅\n```\n\n--------------------------------\n\n### Make object properties optional in Zod Mini\n\nSource: https://github.com/colinhacks/zod/blob/main/packages/docs/content/api.mdx\n\nUse z.optional() to wrap the property schema. Parsing succeeds when optional properties are missing.\n\n```ts\nconst Dog = z.object({\n  name: z.string(),\n  age: z.optional(z.number())\n});\n\nDog.parse({ name: \"Yeller\" }); // ✅\n```\n\n--------------------------------\n\n### z.optional()\n\nSource: https://github.com/colinhacks/zod/blob/main/packages/docs/content/api.mdx\n\nMakes a schema optional, allowing `undefined` inputs. Returns a ZodOptional instance that wraps the original schema. Use `.unwrap()` (Zod) or `.def.innerType` (Zod Mini) to extract the inner schema.\n\n```APIDOC\n## z.optional()\n\n### Description\nMakes a schema optional, allowing `undefined` inputs. Returns a ZodOptional instance that wraps the original schema. Use `.unwrap()` (Zod) or `.def.innerType` (Zod Mini) to extract the inner schema.\n\n### Method\nz.optional(schema)\n\n### Parameters\n- **schema** (ZodType) - Required - The schema to make optional.\n\n### Response\nReturns a ZodOptional instance.\n",
+      "textLen": 3349
+    },
+    {
+      "label": "bad",
+      "desc": "libraryId missing",
+      "api": "context7.com (anonymous)",
+      "args": {
+        "query": "optional field"
+      },
+      "ms": 7,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 53,
+      "rawBytes": 212,
+      "textHead": "Input validation error: Invalid arguments for tool query-docs: libraryId: Invalid input: expected string, received undefined",
+      "textLen": 124
+    },
+    {
+      "label": "edge",
+      "desc": "library ID that does not exist",
+      "api": "context7.com (anonymous)",
+      "args": {
+        "libraryId": "/does-not/exist-8841",
+        "query": "optional field"
+      },
+      "ms": 646,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "approxTokens": 61,
+      "rawBytes": 243,
+      "textHead": "Library \"/does-not/exist-8841\" not found. Please check the library ID or your access permissions. To find the current ID, search for the library by name.",
+      "textLen": 153
+    }
+  ]
+}
