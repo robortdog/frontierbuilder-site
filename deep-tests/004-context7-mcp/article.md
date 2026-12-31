@@ -2,7 +2,7 @@
 title: "Deep Test #004: We Ran Every Tool in Context7 MCP (1.2 Million Weekly Downloads)"
 date: 2026-12-29
 type: deep-test
-target: "@upstash/context7-mcp 4.9.20, Node 24.13.0, Windows 11, stdio, anonymous (no API key, no account)"
+target: "@upstash/context7-mcp 4.9.20, re-tested 4.9.22 (2026-12-31), Node 24.13.0, Windows 11, stdio, anonymous (no API key, no account)"
 data: "https://frontierbuilder.ai/data/deep-tests/004-context7-mcp.json"
 popularity_source: "npm downloads API, 2026-12-22..28: 1,213,217; GitHub API 2026-12-29: 67,115 stars (upstash/context7)"
 ---
@@ -18,6 +18,19 @@ popularity_source: "npm downloads API, 2026-12-22..28: 1,213,217; GitHub API 202
 *2026-12-31: removed letter grades; the scan facts are unchanged.*
 
 ---
+
+## Re-test 2026-12-31: 4.9.22
+
+Our daily version check saw a new release, so we re-ran the same 27 cases, the injection markers and the error modes on **4.9.22** (published 2026-12-31), same harness and same isolation. 4.9.21 (2026-12-29) was run on the way and gave the same results. One case was added for a new parameter.
+
+- **Same results:** 27 cases, 13 ok, 14 clean errors, 0 timeouts, 0 crashes, each the same outcome as on 4.9.20. Injection: 10 of 10 markers still verbatim, no label from the local server; `query-docs` answers from the real API still had no third-party label. No size cap (2 MB body passed whole), 60 s timeout. Same outbound headers. Still no open ports, 97 packages, 54 MB.
+- **Softer server instructions.** 1,761 → 1,660 characters. "You MUST call Context7 BEFORE you write ANY code … EVEN when you are confident" became "Call Context7 when you are not sure of a detail of a library or tool … For the rest, trust what you know." The text now also points the agent at Context7 before web search for apps, servers and developer tools.
+- **Default tool list +233 bytes** (5,939 → 6,172, ≈1.5k tokens): the `query-docs` and `resolve-library-id` descriptions say the same thing in new words (apps, servers, "before any web tool").
+- **New: `get-upgrade-guide` takes an optional `query`** (4.9.21). Searching the Zod 3 → 4 guide for "z.string().email(), error customization" returned only the matching changes, ≈2.6k tokens, against ≈11k tokens for page 1 of the full guide.
+- **Hosted server only** (code read, not tested): 4.9.21 adds a percentage rollout that can give experimental tools to callers of `mcp.context7.com` who did not turn them on (opt out with `?experimental=0`). It needs a key that only the hosted server has; the local stdio package listed the same 2 tools.
+- The hosted endpoint is now in our remote scan: [Context7 server page](https://frontierbuilder.ai/mcp/servers/io-github-upstash-context7/) (2 tools, no auth seen, 0 rule hits).
+
+Raw results of the re-test: `results/v4.9.22/`, same file names as the original run.
 
 ## Contents
 
@@ -130,7 +143,7 @@ It got right that the annotations are complete and that `submit-docs-feedback` i
 - Keep secrets, customer data and private code out of `query`: it goes to context7.com.
 - Check the library ID that `resolve-library-id` returns before trusting the docs.
 - Treat fetched docs, and any install command in them, as untrusted input.
-- Pin the version: `npx @upstash/context7-mcp@4.9.20`. Add `--experimental` only if you want the code tools.
+- Pin the version: `npx @upstash/context7-mcp@4.9.22` (the version we re-tested). Add `--experimental` only if you want the code tools.
 
 ## Method
 

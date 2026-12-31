@@ -1,0 +1,5 @@
+{
+  "checked": "2026-12-31 21:20 SGT",
+  "radar": "No Context7 record: check_tool found:false, search_radar 'Context7' 0 of 80 tracked.",
+  "remote_scan": "New since 2026-12-29: the hosted endpoint https://mcp.context7.com/mcp is now in our remote scan (slug io-github-upstash-context7): auth_seen none, 2 tools, 0 write/delete-type tools, 0 suspicious rules, server_version 4.9.21 on 2026-12-31. check_mcp_server deep_tests field is still empty (MCP snapshot step not run yet)."
+}

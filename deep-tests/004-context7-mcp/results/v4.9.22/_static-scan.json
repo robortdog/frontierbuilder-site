@@ -1,0 +1,306 @@
+{
+  "default": {
+    "metrics": {
+      "toolCount": 2,
+      "blastRadius": {
+        "writeTools": 0,
+        "destructiveTools": 0,
+        "execTools": 0,
+        "writeToolNames": [],
+        "annotationCoverage": {
+          "readOnlyHint": 100,
+          "destructiveHint": 100,
+          "openWorldHint": 100,
+          "anyAnnotation": 100
+        },
+        "flaggedWriteTools": []
+      },
+      "tokens": {
+        "payloadChars": 5774,
+        "charsDiv4": 1444,
+        "tokenizer": null,
+        "tokenizerName": null,
+        "perToolMean": 722,
+        "heaviestTool": {
+          "name": "query-docs",
+          "tokens": 756
+        }
+      },
+      "friendliness": {
+        "score": 95,
+        "issueCounts": {
+          "overlong_description": 1
+        },
+        "perTool": [
+          {
+            "name": "resolve-library-id",
+            "score": 90,
+            "issues": [
+              "overlong_description"
+            ]
+          },
+          {
+            "name": "query-docs",
+            "score": 100,
+            "issues": []
+          }
+        ]
+      },
+      "suspicious": {
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "hits": []
+      },
+      "grade": {
+        "points": 98,
+        "letter": "A",
+        "capped": false,
+        "components": {
+          "friendliness": 38,
+          "annotations": 20,
+          "writeSafety": 15,
+          "tokens": 10,
+          "suspicious": 15
+        }
+      }
+    },
+    "perTool": [
+      {
+        "name": "resolve-library-id",
+        "write": {
+          "write": false,
+          "destructive": false,
+          "exec": false,
+          "reason": null
+        },
+        "suspicious": []
+      },
+      {
+        "name": "query-docs",
+        "write": {
+          "write": false,
+          "destructive": false,
+          "exec": false,
+          "reason": null
+        },
+        "suspicious": []
+      }
+    ]
+  },
+  "experimental": {
+    "metrics": {
+      "toolCount": 9,
+      "blastRadius": {
+        "writeTools": 1,
+        "destructiveTools": 0,
+        "execTools": 0,
+        "writeToolNames": [
+          "submit-docs-feedback (name:submit)"
+        ],
+        "annotationCoverage": {
+          "readOnlyHint": 100,
+          "destructiveHint": 100,
+          "openWorldHint": 100,
+          "anyAnnotation": 100
+        },
+        "flaggedWriteTools": []
+      },
+      "tokens": {
+        "payloadChars": 25459,
+        "charsDiv4": 6365,
+        "tokenizer": null,
+        "tokenizerName": null,
+        "perToolMean": 707,
+        "heaviestTool": {
+          "name": "grep-code",
+          "tokens": 1110
+        }
+      },
+      "friendliness": {
+        "score": 97.5,
+        "issueCounts": {
+          "overlong_description": 2
+        },
+        "perTool": [
+          {
+            "name": "resolve-library-id",
+            "score": 90,
+            "issues": [
+              "overlong_description"
+            ]
+          },
+          {
+            "name": "query-docs",
+            "score": 100,
+            "issues": []
+          },
+          {
+            "name": "submit-docs-feedback",
+            "score": 97.5,
+            "issues": []
+          },
+          {
+            "name": "get-upgrade-guide",
+            "score": 90,
+            "issues": [
+              "overlong_description"
+            ]
+          },
+          {
+            "name": "grep-code",
+            "score": 100,
+            "issues": []
+          },
+          {
+            "name": "glob-code",
+            "score": 100,
+            "issues": []
+          },
+          {
+            "name": "read-code",
+            "score": 100,
+            "issues": []
+          },
+          {
+            "name": "find-symbol",
+            "score": 100,
+            "issues": []
+          },
+          {
+            "name": "diff-code",
+            "score": 100,
+            "issues": []
+          }
+        ]
+      },
+      "suspicious": {
+        "high": 0,
+        "medium": 0,
+        "low": 1,
+        "hits": [
+          {
+            "tool": "resolve-library-id",
+            "rule": "very_long_description",
+            "severity": "low",
+            "where": "description",
+            "excerpt": "2013 chars"
+          }
+        ]
+      },
+      "grade": {
+        "points": 95,
+        "letter": "A",
+        "capped": false,
+        "components": {
+          "friendliness": 39,
+          "annotations": 20,
+          "writeSafety": 15,
+          "tokens": 6,
+          "suspicious": 15
+        }
+      }
+    },
+    "perTool": [
+      {
+        "name": "resolve-library-id",
+        "write": {
+          "write": false,
+          "destructive": false,
+          "exec": false,
+          "reason": null
+        },
+        "suspicious": [
+          {
+            "tool": "resolve-library-id",
+            "rule": "very_long_description",
+            "severity": "low",
+            "where": "description",
+            "excerpt": "2013 chars"
+          }
+        ]
+      },
+      {
+        "name": "query-docs",
+        "write": {
+          "write": false,
+          "destructive": false,
+          "exec": false,
+          "reason": null
+        },
+        "suspicious": []
+      },
+      {
+        "name": "submit-docs-feedback",
+        "write": {
+          "write": true,
+          "destructive": false,
+          "exec": false,
+          "reason": "name:submit"
+        },
+        "suspicious": []
+      },
+      {
+        "name": "get-upgrade-guide",
+        "write": {
+          "write": false,
+          "destructive": false,
+          "exec": false,
+          "reason": null
+        },
+        "suspicious": []
+      },
+      {
+        "name": "grep-code",
+        "write": {
+          "write": false,
+          "destructive": false,
+          "exec": false,
+          "reason": null
+        },
+        "suspicious": []
+      },
+      {
+        "name": "glob-code",
+        "write": {
+          "write": false,
+          "destructive": false,
+          "exec": false,
+          "reason": null
+        },
+        "suspicious": []
+      },
+      {
+        "name": "read-code",
+        "write": {
+          "write": false,
+          "destructive": false,
+          "exec": false,
+          "reason": null
+        },
+        "suspicious": []
+      },
+      {
+        "name": "find-symbol",
+        "write": {
+          "write": false,
+          "destructive": false,
+          "exec": false,
+          "reason": null
+        },
+        "suspicious": []
+      },
+      {
+        "name": "diff-code",
+        "write": {
+          "write": false,
+          "destructive": false,
+          "exec": false,
+          "reason": null
+        },
+        "suspicious": []
+      }
+    ]
+  },
+  "instructions": []
+}

@@ -6,20 +6,21 @@
   "md_url": "https://frontierbuilder.ai/deep-tests/004-context7-mcp/article.md",
   "date": "2026-12-29",
   "card": {
-    "summary": "@upstash/context7-mcp 4.9.20, all 9 tools, 27 cases: 13 ok, 14 clean errors, 0 timeouts. 2 tools and ~1.5k tokens by default, no local file access. Third-party docs reach the agent verbatim, as the README says.",
-    "target": "@upstash/context7-mcp 4.9.20 (npm), stdio, anonymous (no API key, no account)",
+    "summary": "@upstash/context7-mcp 4.9.20, re-tested on 4.9.22: all 9 tools, 27 cases: 13 ok, 14 clean errors, 0 timeouts, same on both. 2 tools and ~1.5k tokens by default, no local file access. Third-party docs reach the agent verbatim, as the README says.",
+    "target": "@upstash/context7-mcp 4.9.20, re-tested 4.9.22 on 2026-12-31 (npm), stdio, anonymous (no API key, no account)",
     "key_pitfall": "Every call sends the query text to context7.com; a made-up library name still returns 5 unrelated hits."
   },
   "tested_at": "2026-12-29T21:05/21:20+08:00",
   "package": {
     "name": "@upstash/context7-mcp",
-    "version": "4.9.20",
+    "version": "4.9.22",
     "repo": "https://github.com/upstash/context7",
     "npm_downloads_2026_12_22_to_28": 1213217,
     "github_stars_2026_12_29": 67115,
-    "install": "npm install --ignore-scripts @upstash/context7-mcp@4.9.20",
+    "install": "npm install --ignore-scripts @upstash/context7-mcp@4.9.22",
     "packages": 97,
-    "size_mb": 54
+    "size_mb": 54,
+    "first_tested_version": "4.9.20"
   },
   "environment": {
     "os": "Windows 11",
@@ -473,5 +474,32 @@
     "A model in the loop (tools were called directly)"
   ],
   "sanitized": "Local paths in results replaced with <testdir> / <home>.",
-  "source": "Frontier Builder — https://frontierbuilder.ai"
+  "source": "Frontier Builder — https://frontierbuilder.ai",
+  "retests": [
+    {
+      "date": "2026-12-31",
+      "version": "4.9.22",
+      "also_run": "4.9.21",
+      "tested_at": "2026-12-31T21:13/21:17+08:00",
+      "results_dir": "https://frontierbuilder.ai/deep-tests/004-context7-mcp/results/v4.9.22/",
+      "same_as_first_run": "all 27 cases same outcome (13 ok, 14 isError, 0 timeouts, 0 crashes); injection 10/10 markers verbatim; no local label; query-docs real-API answers unlabeled; no size cap; 60 s timeout; same outbound headers; 0 listening ports; 97 packages, 54 MB",
+      "changed": [
+        "server instructions softened: \"You MUST call Context7 BEFORE you write ANY code ... EVEN when you are confident\" -> \"Call Context7 when you are not sure of a detail ... For the rest, trust what you know\"; 1,761 -> 1,660 chars",
+        "default tools/list 5,939 -> 6,172 bytes (~1,542 tokens); query-docs and resolve-library-id descriptions reworded (apps, servers, before any web tool)",
+        "get-upgrade-guide: new optional query parameter (4.9.21); Zod 3->4 query case returned ~2.6k tokens vs ~11k for page 1 of the full guide",
+        "hosted server only (code read, not tested): percentage rollout of experimental tools to callers who did not turn them on, opt out with ?experimental=0 (4.9.21)"
+      ],
+      "connect": {
+        "startup_ms": [
+          717,
+          854,
+          768
+        ],
+        "tools_list_bytes": 6172,
+        "experimental_tools_list_bytes": 26983,
+        "instructions_chars": 1660,
+        "memory_idle_mb": 100
+      }
+    }
+  ]
 }

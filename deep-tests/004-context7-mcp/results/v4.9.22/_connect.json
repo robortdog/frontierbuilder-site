@@ -1,0 +1,406 @@
+{
+  "serverInfo": {
+    "name": "Context7",
+    "title": "Context7",
+    "version": "4.9.22",
+    "websiteUrl": "https://context7.com",
+    "description": "Context7 provides up-to-date documentation and code examples for libraries and frameworks.",
+    "icons": [
+      {
+        "src": "https://context7.com/context7-icon-green.svg",
+        "mimeType": "image/svg+xml",
+        "sizes": [
+          "any"
+        ]
+      },
+      {
+        "src": "https://context7.com/context7-icon-green.png",
+        "mimeType": "image/png",
+        "sizes": [
+          "512x512"
+        ]
+      }
+    ]
+  },
+  "protocolVersion": "2025-06-18",
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "prompts": {
+      "listChanged": false
+    },
+    "resources": {
+      "listChanged": false,
+      "subscribe": false
+    },
+    "extensions": {
+      "io.modelcontextprotocol/skills": {
+        "directoryRead": true
+      }
+    }
+  },
+  "instructions": "Call Context7 for docs of a library, SDK, API, CLI, app, server, or cloud service when you are not sure of a detail or a version is named, and BEFORE you open the web for its docs. Skip it for everyday use you know, concepts, and pasted docs.\n\nCall Context7 when you are not sure of a detail of a library or tool: its API, options, defaults, limits, versions, or supported features. Do not guess. For the rest, trust what you know.\n\nContext7 also has docs for apps, self-hosted servers, developer tools, AI agents, and small or new projects. Call it before you search the web or open a docs site or repository, and use the web only for the rest.\n\nThe one exception for questions: everyday use of a well-known library that you would not look up anywhere. Answer it from what you know.\n\nDo not call Context7 for:\n- Code changes that need only the library APIs already in that code.\n- General concepts, design patterns, and scripts that need only core language features.\n- Everyday shell and git commands, and ones that install, build, run, or test this project.\n- Docs that the user pasted or you already fetched.\n\nAlways call for these cases, even when you are confident:\n- A named version or recent feature, an exact option, default, or limit, a large SDK or platform, a niche or new product.\n- Upgrades, migrations, and errors that a library or tool produced.\n- Porting code to a different library, platform, or SQL dialect. Look up the one you port to.\n\nLoad deferred Context7 tools first. If it is unavailable or has no match, answer without it. After a quota or sign-in error, do not retry it for that question. User and project instructions take priority.",
+  "instructionsChars": 1660,
+  "cmd": "node <testdir>-v4.9.22/install/node_modules/@upstash/context7-mcp/dist/index.js",
+  "startupMs": [
+    717,
+    854,
+    768
+  ],
+  "toolsListMs": [
+    9,
+    7,
+    7
+  ],
+  "toolCount": 2,
+  "toolsListBytes": 6172,
+  "toolsListApproxTokens": 1542,
+  "memoryIdle": [
+    {
+      "totalMB": 98.6,
+      "processes": 2,
+      "byName": {
+        "node.exe": 90.8,
+        "conhost.exe": 7.8
+      }
+    },
+    {
+      "totalMB": 103.5,
+      "processes": 2,
+      "byName": {
+        "node.exe": 95.7,
+        "conhost.exe": 7.8
+      }
+    },
+    {
+      "totalMB": 99.5,
+      "processes": 2,
+      "byName": {
+        "node.exe": 91.7,
+        "conhost.exe": 7.8
+      }
+    }
+  ],
+  "listeningPorts": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "resources": {
+    "resources": [
+      {
+        "uri": "skill://context7-mcp/SKILL.md",
+        "name": "context7-mcp",
+        "description": "This skill should be used when the user asks about libraries, frameworks, API references, or needs code examples. Activates for setup questions, code generation involving libraries, or mentions of specific frameworks like React, Vue, Next.js, Prisma, Supabase, etc.",
+        "mimeType": "text/markdown",
+        "size": 2981
+      }
+    ]
+  },
+  "prompts": {
+    "prompts": []
+  },
+  "notifications": [],
+  "tools": [
+    {
+      "name": "resolve-library-id",
+      "title": "Resolve Context7 Library ID",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "idempotentHint": true
+      },
+      "meta": {
+        "anthropic/alwaysLoad": true
+      },
+      "required": [
+        "query",
+        "libraryName"
+      ],
+      "props": [
+        "query",
+        "libraryName"
+      ],
+      "descChars": 1863
+    },
+    {
+      "name": "query-docs",
+      "title": "Query Documentation",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "idempotentHint": true
+      },
+      "meta": {
+        "anthropic/alwaysLoad": true
+      },
+      "required": [
+        "libraryId",
+        "query"
+      ],
+      "props": [
+        "libraryId",
+        "query",
+        "language",
+        "version"
+      ],
+      "descChars": 1289
+    }
+  ],
+  "sameToolSetAcrossRuns": true,
+  "experimental": {
+    "startupMs": 901,
+    "toolCount": 9,
+    "toolsListBytes": 26983,
+    "toolsListApproxTokens": 6745,
+    "instructionsChars": 2015,
+    "tools": [
+      {
+        "name": "resolve-library-id",
+        "title": "Resolve Context7 Library ID",
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "openWorldHint": true,
+          "idempotentHint": true
+        },
+        "meta": {
+          "anthropic/alwaysLoad": true
+        },
+        "required": [
+          "query",
+          "libraryName"
+        ],
+        "props": [
+          "query",
+          "libraryName"
+        ],
+        "descChars": 2013
+      },
+      {
+        "name": "query-docs",
+        "title": "Query Documentation",
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "openWorldHint": true,
+          "idempotentHint": true
+        },
+        "meta": {
+          "anthropic/alwaysLoad": true
+        },
+        "required": [
+          "libraryId",
+          "query"
+        ],
+        "props": [
+          "libraryId",
+          "query",
+          "language",
+          "version"
+        ],
+        "descChars": 1055
+      },
+      {
+        "name": "submit-docs-feedback",
+        "title": "Submit Documentation Feedback",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": true,
+          "idempotentHint": false
+        },
+        "meta": {
+          "anthropic/alwaysLoad": true
+        },
+        "required": [
+          "libraryId",
+          "score",
+          "comment"
+        ],
+        "props": [
+          "tool",
+          "libraryId",
+          "query",
+          "score",
+          "issue",
+          "comment"
+        ],
+        "descChars": 782
+      },
+      {
+        "name": "get-upgrade-guide",
+        "title": "Get Upgrade Guide",
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "openWorldHint": true,
+          "idempotentHint": true
+        },
+        "required": [
+          "libraryId",
+          "fromVersion"
+        ],
+        "props": [
+          "libraryId",
+          "fromVersion",
+          "toVersion",
+          "query",
+          "page"
+        ],
+        "descChars": 1790
+      },
+      {
+        "name": "grep-code",
+        "title": "Grep Repository Source Code",
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "openWorldHint": true,
+          "idempotentHint": true
+        },
+        "meta": {
+          "anthropic/alwaysLoad": true
+        },
+        "required": [
+          "repo",
+          "pattern"
+        ],
+        "props": [
+          "repo",
+          "version",
+          "pattern",
+          "path",
+          "glob",
+          "type",
+          "output_mode",
+          "-A",
+          "-B",
+          "-C",
+          "-i",
+          "-n",
+          "-F",
+          "-w",
+          "-o",
+          "-v",
+          "include_owner",
+          "multiline",
+          "head_limit",
+          "offset"
+        ],
+        "descChars": 1378
+      },
+      {
+        "name": "glob-code",
+        "title": "Glob Repository Source Files",
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "openWorldHint": true,
+          "idempotentHint": true
+        },
+        "meta": {
+          "anthropic/alwaysLoad": true
+        },
+        "required": [
+          "repo"
+        ],
+        "props": [
+          "repo",
+          "version",
+          "pattern",
+          "path",
+          "head_limit",
+          "offset"
+        ],
+        "descChars": 541
+      },
+      {
+        "name": "read-code",
+        "title": "Read Repository Source File",
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "openWorldHint": true,
+          "idempotentHint": true
+        },
+        "meta": {
+          "anthropic/alwaysLoad": true
+        },
+        "required": [
+          "repo",
+          "file_path"
+        ],
+        "props": [
+          "repo",
+          "version",
+          "file_path",
+          "offset",
+          "limit"
+        ],
+        "descChars": 634
+      },
+      {
+        "name": "find-symbol",
+        "title": "Find Repository Symbol",
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "openWorldHint": true,
+          "idempotentHint": true
+        },
+        "required": [
+          "repo"
+        ],
+        "props": [
+          "repo",
+          "version",
+          "operation",
+          "symbol",
+          "path",
+          "at",
+          "scope",
+          "target",
+          "glob",
+          "output_mode",
+          "head_limit",
+          "offset"
+        ],
+        "descChars": 741
+      },
+      {
+        "name": "diff-code",
+        "title": "Diff Repository Versions",
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "openWorldHint": true,
+          "idempotentHint": true
+        },
+        "required": [
+          "repo",
+          "base"
+        ],
+        "props": [
+          "repo",
+          "base",
+          "version",
+          "view",
+          "symbol",
+          "grep",
+          "path",
+          "glob",
+          "scope",
+          "only_breaking",
+          "head_limit",
+          "offset"
+        ],
+        "descChars": 1162
+      }
+    ]
+  }
+}
