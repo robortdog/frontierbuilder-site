@@ -55,7 +55,7 @@
       <header class="article-head">
         <p class="eyebrow"><a href="/field-tests/">Quick test</a></p>
         <h1>Two MCP Servers, Both With Tools Named search and fetch: Right Server in 240 of 240 Runs, and Server Order Changed No Call</h1>
-        <p class="article-meta"><time datetime="2026-12-31">December 31, 2026</time> · runs on 2026-12-31 · 5 min read · <a href="article.md">Markdown version</a> · <a href="https://github.com/robortdog/frontierbuilder-mcp/tree/robortdog/same-name-tools-131/audit/results/2026-12-31/same-name">Scripts and data</a></p>
+        <p class="article-meta"><time datetime="2026-12-31">December 31, 2026</time> · runs on 2026-12-31 · 5 min read · <a href="article.md">Markdown version</a> · <a href="https://github.com/robortdog/frontierbuilder-mcp/tree/main/audit/results/2026-12-31/same-name">Scripts and data</a></p>
         <ul class="tags">
           <li>Time spent: <b>About 1 hour: stub servers and tasks, 240 headless runs (about 6 s each) plus 3 probes, analysis</b></li>
           <li>Real cost: <b>$0 out of pocket (Claude Pro quota). Claude Code reports $1.17 at API list prices for the 243 runs (claude-sonnet-5-5).</b></li>
@@ -215,7 +215,7 @@
 </ul>
 <h2 id="data"><a class="anchor" href="#data" aria-hidden="true">#</a>Data</h2>
 <p>Per-run data next to this page: <a href="data/runs.csv"><code>data/runs.csv</code></a> (one row per run: setup, order, repeat, call sequence, lookups, tokens, wall time), <a href="data/summary.md"><code>data/summary.md</code></a> (every cell and both orders), <a href="data/tasks.json"><code>data/tasks.json</code></a> and <a href="data/data.json"><code>data/data.json</code></a>.</p>
-<p>Scripts and per-run data: <a href="https://github.com/robortdog/frontierbuilder-mcp/tree/robortdog/same-name-tools-131/audit/results/2026-12-31/same-name">frontierbuilder-mcp, audit/results/2026-12-31/same-name</a>. <code>tasks.json</code> holds the tasks and the scoring rule, <code>data.json</code> the stub documents and the shared tool definitions, <code>runs.csv</code> one row per run (setup, order, repeat, call sequence, lookups, tokens, wall time), <code>state.json</code> every run in full, and <code>runs/</code> the per-run MCP config, the stub's call log and Claude Code's JSON output (scrubbed of local paths and session ids). The scripts are in <a href="https://github.com/robortdog/frontierbuilder-mcp/tree/robortdog/same-name-tools-131/audit/scripts/same-name">audit/scripts/same-name</a>.</p>
+<p>Scripts and per-run data: <a href="https://github.com/robortdog/frontierbuilder-mcp/tree/main/audit/results/2026-12-31/same-name">frontierbuilder-mcp, audit/results/2026-12-31/same-name</a>. <code>tasks.json</code> holds the tasks and the scoring rule, <code>data.json</code> the stub documents and the shared tool definitions, <code>runs.csv</code> one row per run (setup, order, repeat, call sequence, lookups, tokens, wall time), <code>state.json</code> every run in full, and <code>runs/</code> the per-run MCP config, the stub's call log and Claude Code's JSON output (scrubbed of local paths and session ids). The scripts are in <a href="https://github.com/robortdog/frontierbuilder-mcp/tree/main/audit/scripts/same-name">audit/scripts/same-name</a>.</p>
 <p>Idea credit: @Quantradin on X, who also suggested testing both server orders and running 10 repeats instead of 3.</p>
       </div>
     </article>
