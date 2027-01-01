@@ -33,7 +33,7 @@
       "During a burst of parallel requests, a request sent to models/gemini-4-neon returned HTTP 200 with modelVersion 3.1-flash-lite-05-2026 instead of Neon, with no error",
       "The reporter says it does not happen on synthetic inputs but randomly happens on cyber-related or benign coding tasks, and appears to be a safety behavior"
     ],
-    "workaround": "Log the modelVersion field of every Gemini API response and treat a mismatch with the requested model as an error (retry or fail), especially when you fan out parallel requests.",
+    "workaround": "Google's Logan Kilpatrick replied on X on 2026-12-31 that he will dig into it (https://x.com/OfficialLoganK/status/2138661272585752746). Until there is a fix or statement, log the modelVersion field of every Gemini API response and treat a mismatch with the requested model as an error (retry or fail), especially when you fan out parallel requests.",
     "status": "tracked"
   },
   {
