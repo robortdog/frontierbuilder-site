@@ -48,6 +48,19 @@
       <p class="article-meta">Frontier Builder's read-only scanner tracks 75,027 remote MCP servers listed in the official MCP Registry. This list has one page per server from a fixed random sample of the registry (2026-12-19): 1,000 servers, 966 of them re-scanned daily. The other 74,027 are on the registry-wide daily scan and have no page yet; agents can look them up over MCP. Each page lists what we observed: last scan, auth seen, HTTP status, latency, 7-day uptime, tool count, write- and delete-type tools, suspicious-text rule hits and recent tool changes. Facts only, no scores or ratings. Agents can query the same data over MCP: <code>check_mcp_server</code> at <code>https://mcp.frontierbuilder.ai/mcp</code>.</p>
     </header>
 
+    <section class="md-panel" id="lists">
+      <h2>Lists</h2>
+      <ul class="md-timeline">
+        <li><a href="/mcp/servers/with-delete-tools/">MCP servers with delete-type tools seen</a></li>
+        <li><a href="/mcp/servers/with-write-tools/">MCP servers with write or delete-type tools seen</a></li>
+        <li><a href="/mcp/servers/oauth/">MCP servers that ask for OAuth</a></li>
+        <li><a href="/mcp/servers/no-auth-seen/">MCP servers that answered without credentials</a></li>
+        <li><a href="/mcp/servers/changed-this-week/">MCP servers whose tools changed this week</a></li>
+        <li><a href="/mcp/servers/down/">MCP servers that failed several daily scans in a row</a></li>
+      </ul>
+      <p class="md-cap">Each list has a one-sentence definition, the count and a table linking to the server pages; rebuilt with the daily scan. Today's numbers across every tracked server: <a href="/state/">State of remote MCP servers</a>.</p>
+    </section>
+
     <section class="md-panel">
       <h2>All scanned servers</h2>
       <div class="md-scroll"><table>

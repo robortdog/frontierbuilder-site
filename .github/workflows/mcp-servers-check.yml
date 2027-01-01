@@ -25,9 +25,9 @@ jobs:
           n=$(ls mcp/servers/*/index.html | wc -l)
           m=$(grep -l 'href="/mcp/servers/#method"' mcp/servers/*/index.html | xargs grep -l 'Source: Frontier Builder' | wc -l)
           echo "pages=$n with-footer=$m"; test "$n" -gt 0; test "$n" = "$m"
-      - name: Every page has a README badge
+      - name: Every server page has a README badge (list pages, marked data-server-list, have none)
         run: |
-          n=$(ls mcp/servers/*/index.html | wc -l)
+          n=$(grep -L 'data-server-list=' mcp/servers/*/index.html | wc -l)
           b=$(ls mcp/servers/*/badge.svg | wc -l)
           echo "pages=$n badges=$b"; test "$n" = "$b"
-          grep -L 'id="badge"' mcp/servers/*/index.html | grep -v '^mcp/servers/index.html$' && exit 1 || true
+          grep -L 'data-server-list=' mcp/servers/*/index.html | xargs grep -L 'id="badge"' | grep -v '^mcp/servers/index.html$' && exit 1 || true

@@ -17,7 +17,7 @@ import { existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { DATA_PATH as CORRECTIONS_DATA, serverBlock, validateCorrections } from "./corrections.mjs";
-import { changesHtml, historyFor, historyHtml, loadHistory, scanJson } from "./scan-history.mjs";
+import { changesHtml, historyFor, historyHtml, loadHistory, runLabel, scanJson } from "./scan-history.mjs";
 
 export const SCAN_FILE = "scan.json";
 
@@ -510,6 +510,14 @@ export function indexPage(full) {
       <p class="article-meta">Frontier Builder's read-only scanner tracks ${fmt(cov.total)} remote MCP servers listed in the official MCP Registry. This list has one page per server from a fixed random sample of the registry (2026-12-19): ${fmt(idx.servers.length)} servers, ${fmt(daily)} of them re-scanned daily${others > 0 ? `. The other ${fmt(others)} are on the registry-wide daily scan and have no page yet; agents can look them up over MCP` : ""}. Each page lists what we observed: last scan, auth seen, HTTP status, latency, 7-day uptime, tool count, write- and delete-type tools, suspicious-text rule hits and recent tool changes. Facts only, no scores or ratings. Agents can query the same data over MCP: <code>check_mcp_server</code> at <code>${MCP_ENDPOINT}</code>.</p>
     </header>
 
+    <section class="md-panel" id="lists">
+      <h2>Lists</h2>
+      <ul class="md-timeline">
+${LISTS.map((l) => `        <li><a href="${BASE_PATH}${l.slug}/">${esc(l.name)}</a></li>`).join("\n")}
+      </ul>
+      <p class="md-cap">Each list has a one-sentence definition, the count and a table linking to the server pages; rebuilt with the daily scan. Today's numbers across every tracked server: <a href="/state/">State of remote MCP servers</a>.</p>
+    </section>
+
     <section class="md-panel">
       <h2>All scanned servers</h2>
       <div class="md-scroll"><table>
@@ -580,6 +588,7 @@ export const SITEMAP_END = "  <!-- mcp-servers:end -->";
 export function updateSitemap(xml, full) {
   const idx = pageServers(full);
   const lines = [`  <url><loc>${SITE}${BASE_PATH}</loc><lastmod>${esc(idx.latestScan)}</lastmod></url>`];
+  for (const l of LISTS) lines.push(`  <url><loc>${SITE}${BASE_PATH}${l.slug}/</loc><lastmod>${esc(idx.latestScan)}</lastmod></url>`);
   for (const s of [...idx.servers].filter(isIndexable).sort((a, b) => a.slug.localeCompare(b.slug))) {
     lines.push(`  <url><loc>${SITE}${BASE_PATH}${s.slug}/</loc><lastmod>${esc(s.lastScanned)}</lastmod></url>`);
   }
@@ -622,11 +631,12 @@ export async function build(full, root, hist = null) {
   const dir = join(root, "mcp", "servers");
   // Drop pages for servers that left the index.
   if (existsSync(dir)) {
-    const keep = new Set(idx.servers.map((s) => s.slug));
+    const keep = new Set([...idx.servers.map((s) => s.slug), ...LIST_SLUGS]);
     for (const d of await readdir(dir, { withFileTypes: true })) {
       if (d.isDirectory() && !keep.has(d.name)) await rm(join(dir, d.name), { recursive: true });
     }
   }
+  for (const s of idx.servers) if (LIST_SLUGS.has(s.slug)) throw new Error(`server slug ${s.slug} collides with a list page`);
   const dup = duplicateNames(idx.servers);
   for (const s of idx.servers) {
     await mkdir(join(dir, s.slug), { recursive: true });
@@ -636,11 +646,180 @@ export async function build(full, root, hist = null) {
     await writeFile(join(dir, s.slug, BADGE_FILE), badgeSvg(s));
   }
   await writeFile(join(dir, "index.html"), indexPage(full));
+  const lists = await buildLists(full, dir, hist);
   await mkdir(join(root, "data"), { recursive: true });
   await writeFile(join(root, SUMMARY_PATH), `${JSON.stringify(summary(full), null, 2)}\n`);
   const smPath = join(root, "sitemap.xml");
   await writeFile(smPath, updateSitemap(await readFile(smPath, "utf8"), idx));
-  return { pages: idx.servers.length, indexable: idx.servers.filter(isIndexable).length, tracked: coverage(full).total };
+  return { pages: idx.servers.length, indexable: idx.servers.filter(isIndexable).length, tracked: coverage(full).total, lists };
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Filtered lists (/mcp/servers/<list>/): indexable, data-first pages over the servers that have a page here.
+// Each: one-sentence definition, count, a table linking to the server pages, last updated date. Facts we hold only;
+// neutral wording ("write or delete-type tools seen", never "dangerous").
+
+/** A server counts as down on /down/ only after this many daily scans in a row failed (error or unreachable). */
+export const DOWN_MIN_DAYS = 3;
+const FAILED = new Set(["error", "unreachable"]);
+
+/**
+ * Consecutive failed daily scans, newest first. Daily drift cohort: from the per-day records (a day the server was not
+ * in the scan ends the streak). Registry-wide list: only the 7-day summary is kept, so a streak is counted only when
+ * every scanned day of the last 7 failed. null when the latest scan did not fail. HTTP 429 (rate limited) is not a failure.
+ */
+export function downStreak(s, history) {
+  // HTTP 429 means the host rate-limited our scanner: it answered, so it never counts as a failed day.
+  if (!FAILED.has(s.lastStatus) || s.httpStatus === 429 || /HTTP 429/.test(s.lastStatusDetail ?? "")) return null;
+  if (history?.tracked) {
+    let days = 0, since = null;
+    for (const d of [...history.days].reverse()) {
+      if (!d.inScan || !FAILED.has(d.status) || d.httpStatus === 429) break;
+      days++; since = d.date;
+    }
+    return days ? { days, since, basis: "daily records" } : null;
+  }
+  const u = s.uptime7d;
+  if (u && u.daysScanned > 0 && u.daysUp === 0) return { days: u.daysScanned, since: null, basis: `all ${u.daysScanned} scanned day${u.daysScanned === 1 ? "" : "s"} ${u.from} to ${u.to}` };
+  return null;
+}
+
+/** Tool-list change events of the last 7 days: runs whose previous scan is inside the week, server answered, something changed. */
+export function weekChanges(s, hist, latest) {
+  if (!hist) return [];
+  const start = new Date(Date.parse(`${latest}T00:00:00Z`) - 7 * 864e5).toISOString().slice(0, 10);
+  return hist.events
+    .filter((e) => e.url === s.url && e.status === "ok" && Object.keys(e.kinds ?? {}).length && String(e.prev).slice(0, 10) >= start && String(e.run).slice(0, 10) <= latest)
+    .sort((a, b) => (a.run < b.run ? 1 : -1));
+}
+
+const serverCell = (s) => `<a href="${BASE_PATH}${s.slug}/">${esc(s.name)}</a><br><code class="md-url">${esc(s.url)}</code>`;
+const toolNames = (xs, max = 5) => (xs.length ? names(xs, max) : "—");
+const kindsText = (evs) => {
+  const k = {};
+  for (const e of evs) for (const [n, c] of Object.entries(e.kinds ?? {})) k[n] = (k[n] ?? 0) + c;
+  return Object.entries(k).sort((a, b) => b[1] - a[1]).map(([n, c]) => `${esc(n.replace(/_/g, " "))} ${c}`).join(", ");
+};
+
+export const LISTS = [
+  {
+    slug: "with-delete-tools",
+    name: "MCP servers with delete-type tools seen",
+    definition: "Servers whose last tool list had at least one delete-type tool: a tool marked <code>destructiveHint: true</code> by the server or named with a destructive verb (delete, remove, cancel, transfer…).",
+    match: (s) => hasTools(s) && s.destructiveTools.length > 0,
+    head: ["Server", "Delete-type tools", "Tools", "Last tool list"],
+    row: (s) => [serverCell(s), `${s.destructiveTools.length}: ${toolNames(s.destructiveTools)}`, esc(s.toolCount), esc(s.lastOk ?? "—")],
+  },
+  {
+    slug: "with-write-tools",
+    name: "MCP servers with write or delete-type tools seen",
+    definition: "Servers whose last tool list had at least one write-type tool: marked <code>readOnlyHint: false</code> or <code>destructiveHint: true</code> by the server, or named or described with a write verb (create, update, send, delete…).",
+    match: (s) => hasTools(s) && s.writeTools.length > 0,
+    head: ["Server", "Write/delete-type tools", "Tools", "Last tool list"],
+    row: (s) => [serverCell(s), `${s.writeTools.length}: ${toolNames(s.writeTools)}`, esc(s.toolCount), esc(s.lastOk ?? "—")],
+  },
+  {
+    slug: "oauth",
+    name: "MCP servers that ask for OAuth",
+    definition: "Servers that refused our scanner without credentials and whose <code>WWW-Authenticate</code> challenge pointed to published OAuth protected-resource metadata (RFC 9728) naming an authorization server.",
+    match: (s) => s.auth === "oauth",
+    head: ["Server", "What the server advertised", "Last scanned", "Result"],
+    row: (s) => [serverCell(s), esc(s.authScheme ?? "—"), esc(s.lastScanned), esc(STATUS_TEXT[s.lastStatus]?.split(" (")[0] ?? s.lastStatus)],
+  },
+  {
+    slug: "no-auth-seen",
+    name: "MCP servers that answered without credentials",
+    definition: "Servers whose latest scan got a <code>tools/list</code> answer without any credentials (auth seen: none).",
+    match: (s) => s.auth === "none" && s.lastStatus === "ok",
+    head: ["Server", "Tools", "Write/delete-type", "Last scanned"],
+    row: (s) => [serverCell(s), esc(s.toolCount ?? "—"), hasTools(s) ? `${s.writeTools.length} (${s.destructiveTools.length})` : "—", esc(s.lastScanned)],
+  },
+  {
+    slug: "changed-this-week",
+    name: "MCP servers whose tools changed this week",
+    definition: "Servers in the daily drift re-scan whose tool list changed (tools, parameters, descriptions, annotations or server version) in a daily run whose previous scan was within the last 7 days.",
+    needs: "history",
+    match: (s, c) => weekChanges(s, c.hist, c.latest).length > 0,
+    head: ["Server", "Runs with a change", "What changed", "Tools added / removed"],
+    row: (s, c) => {
+      const evs = weekChanges(s, c.hist, c.latest);
+      const add = evs.reduce((a, e) => a + (e.added ?? 0), 0), rem = evs.reduce((a, e) => a + (e.removed ?? 0), 0);
+      return [serverCell(s), evs.map((e) => esc(runLabel(e.run))).join(", "), kindsText(evs), `+${add} / −${rem}`];
+    },
+  },
+  {
+    slug: "down",
+    name: "MCP servers that failed several daily scans in a row",
+    definition: `Servers whose last ${DOWN_MIN_DAYS} or more daily scans in a row got no answer (DNS, timeout, connection error) or an HTTP or protocol error (HTTP 429, rate limiting of our scanner, does not count).`,
+    needs: "history",
+    note: "This lists what our scanner saw, nothing more. Our scans run from GitHub Actions and some hosts block those IP ranges, so a server here may work for you; servers also come back. A server leaves this list after its next answered scan.",
+    match: (s, c) => (downStreak(s, historyFor(s, c.hist))?.days ?? 0) >= DOWN_MIN_DAYS,
+    head: ["Server", "Failed scans in a row", "Latest result", "Last answered"],
+    row: (s, c) => {
+      const d = downStreak(s, historyFor(s, c.hist));
+      return [serverCell(s), `${d.days}${d.since ? ` (since ${esc(d.since)})` : ` (${esc(d.basis)})`}`, `${esc(STATUS_TEXT[s.lastStatus] ?? s.lastStatus)}${s.lastStatusDetail ? ` (<code>${esc(s.lastStatusDetail)}</code>)` : ""}`, esc(s.lastOk ?? "never")];
+    },
+  },
+];
+export const LIST_SLUGS = new Set(LISTS.map((l) => l.slug));
+export const LIST_MARKER = 'data-server-list';
+
+/** Rows of one list: servers with a page that match, sorted by name. */
+export function listRows(def, full, ctx) {
+  return pageServers(full).servers.filter((s) => def.match(s, ctx)).sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }) || a.slug.localeCompare(b.slug));
+}
+
+const listNav = (cur) => LISTS.map((l) => (l.slug === cur ? `<b>${esc(l.name.replace(/^MCP servers /, ""))}</b>` : `<a href="${BASE_PATH}${l.slug}/">${esc(l.name.replace(/^MCP servers /, ""))}</a>`)).join(" · ");
+
+export function listPage(def, rows, full, ctx) {
+  const path = `${BASE_PATH}${def.slug}/`;
+  const n = rows.length, total = pageServers(full).servers.length;
+  const updated = full.latestScan;
+  const plain = def.definition.replace(/<[^>]+>/g, "");
+  const title = `${def.name}: ${fmt(n)} of ${fmt(total)} (updated ${updated}) · Frontier Builder`;
+  const description = `${fmt(n)} of the ${fmt(total)} remote MCP servers with a Frontier Builder page. ${plain} From our daily read-only scan of the official MCP Registry; facts only, no scores.`.slice(0, 300);
+  const table = n
+    ? `      <div class="md-scroll"><table>
+        <thead><tr>${def.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
+        <tbody>
+${rows.map((s) => `          <tr>${def.row(s, ctx).map((c) => `<td>${c}</td>`).join("")}</tr>`).join("\n")}
+        </tbody>
+      </table></div>`
+    : "      <p>No server matches today.</p>";
+  const body = `    <header class="article-head" ${LIST_MARKER}="${esc(def.slug)}">
+      <p class="eyebrow"><a href="${BASE_PATH}">MCP servers</a> · list · updated daily · English only</p>
+      <h1>${esc(def.name)}</h1>
+      <p class="md-summary">${def.definition}</p>
+      <p class="article-meta"><b>${fmt(n)}</b> of the ${fmt(total)} servers with a page here. Last updated: <time datetime="${esc(updated)}">${esc(updated)}</time>. Server names and URLs come from the <a href="${REGISTRY_URL}">official MCP Registry</a>; the facts are our read-only scan (<a href="${METHOD_PATH}">method</a>).</p>
+${def.note ? `      <p class="md-note">${esc(def.note)}</p>\n` : ""}    </header>
+
+    <section class="md-panel">
+      <h2>${fmt(n)} server${n === 1 ? "" : "s"}</h2>
+${table}
+${sourceLine(updated)}
+      <p class="md-cap">${LICENSE_TEXT}</p>
+    </section>
+
+    <div class="prose md-notes">
+      <h2>Other lists</h2>
+      <p>${listNav(def.slug)}</p>
+      <p>Covers the ${fmt(total)} servers that have a page (a fixed random sample of the registry, 2026-12-19); the registry-wide scan of ${fmt(coverage(full).total)} servers is summarised on <a href="/state/">State of remote MCP servers</a> and queryable with <a href="/check/">Check</a>. Something wrong? <a href="/corrections/">Corrections</a>.</p>
+    </div>`;
+  return layout({ title, description, path, noindex: false, body });
+}
+
+/** Writes every list page. Lists that need the daily history are left as they are when it is unavailable. */
+export async function buildLists(full, dir, hist) {
+  const ctx = { hist, latest: full.latestScan };
+  const out = {};
+  for (const def of LISTS) {
+    if (def.needs === "history" && !hist) continue;
+    const rows = listRows(def, full, ctx);
+    await mkdir(join(dir, def.slug), { recursive: true });
+    await writeFile(join(dir, def.slug, "index.html"), listPage(def, rows, full, ctx));
+    out[def.slug] = rows.length;
+  }
+  return out;
 }
 
 async function main() {
@@ -654,7 +833,7 @@ async function main() {
   try { hist = await loadHistory({ dir: process.env.DRIFT_DIR || undefined }); }
   catch (e) { console.warn(`scan history unavailable, pages built without it: ${e.message}`); }
   const res = await build(idx, root, hist);
-  console.log(`mcp servers: ${res.tracked} tracked, ${res.pages} pages (${res.indexable} indexable), latest scan ${idx.latestScan}`);
+  console.log(`mcp servers: ${res.tracked} tracked, ${res.pages} pages (${res.indexable} indexable), latest scan ${idx.latestScan}; lists ${JSON.stringify(res.lists)}`);
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
