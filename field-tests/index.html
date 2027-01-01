@@ -56,6 +56,18 @@
       </div>
       <div class="grid">
         <article class="card">
+          <a class="card-cover" href="/field-tests/quick-mcp-canary-egress/" tabindex="-1" aria-hidden="true"><img src="/field-tests/quick-mcp-canary-egress/images/cover.png" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
+          <p class="label">Quick test · <time datetime="2027-01-01">2027-01-01</time></p>
+          <h3><a href="/field-tests/quick-mcp-canary-egress/">We Planted 7 Fake Secrets for 6 Official MCP Servers. 0 Left the Machine</a></h3>
+          <p>Codex Desktop sent raw Git diffs with analytics off; we asked what MCP servers send. We planted 7 synthetic secrets in a fake project and ran 6 official MCP servers (filesystem, memory, git, fetch, Context7, Chrome DevTools MCP) with default settings and with each documented opt-out: 13 runs, 84 proxied requests, 0 canary hits, 0 connections around the proxy. filesystem, memory and git made no requests. Chrome DevTools MCP's usage statistics and update check (documented, no page content) dropped to 0 with its opt-out flags; fetch's one-time npm install and Context7's docs lookups are documented too.</p>
+          <ul class="tags">
+            <li>Time spent: <b>13 runs of 73.7 to 84.0 s each</b></li>
+            <li>Real cost: <b>$0 (no model calls, no account)</b></li>
+            <li class="warn">Key pitfall: <b>Chrome DevTools MCP sends usage statistics and an update check by default (documented, no page content); its opt-out flags stopped both</b></li>
+          </ul>
+          <a class="more" href="/field-tests/quick-mcp-canary-egress/">Read →</a>
+        </article>
+        <article class="card">
           <a class="card-cover" href="/field-tests/quick-same-name-mcp-tools/" tabindex="-1" aria-hidden="true"><img src="/field-tests/quick-same-name-mcp-tools/images/cover.png" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
           <p class="label">Quick test · <time datetime="2026-12-31">2026-12-31</time></p>
           <h3><a href="/field-tests/quick-same-name-mcp-tools/">Two MCP Servers, Both With Tools Named search and fetch: Right Server in 240 of 240 Runs, and Server Order Changed No Call</a></h3>
