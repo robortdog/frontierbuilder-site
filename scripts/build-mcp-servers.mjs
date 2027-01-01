@@ -22,6 +22,7 @@ import { fileURLToPath } from "node:url";
 import { DATA_PATH as CORRECTIONS_DATA, serverBlock, validateCorrections } from "./corrections.mjs";
 import { changesHtml, historyFor, historyHtml, loadHistory, runLabel, scanJson } from "./scan-history.mjs";
 import { FEED_FILE, serverFeed } from "./server-feed.mjs";
+import { loadPackages, packagesFor, packagesHtml, registryIdsOf } from "./packages.mjs";
 
 export const SCAN_FILE = "scan.json";
 
@@ -485,7 +486,7 @@ ${sourceLine(s.lastScanned)}
 
 ${historyHtml(s, opts.history)}
 ${changesHtml(opts.history)}
-
+${packagesHtml(packagesFor(s, opts.packages), opts.packages)}
     ${serverBlock(s, corrections)}
 
     ${badgeSection(s)}
@@ -562,6 +563,7 @@ ${sourceLine(idx.latestScan)}
         <li><strong>Recent changes.</strong> Tool names in the latest successful <code>tools/list</code> compared with the newest one at least 7 days older (or the oldest we have), plus whether <code>serverInfo.version</code> changed. The two dates compared are shown.</li>
         <li><strong>Data and code.</strong> <a href="${esc(SERVERS_URL)}">servers.json</a> (regenerated daily) · <a href="https://github.com/robortdog/frontierbuilder-mcp/blob/main/audit/src/serverindex.ts">index builder</a> · <a href="https://github.com/robortdog/frontierbuilder-mcp/blob/main/audit/src/checks.ts">classification rules</a>. These pages are rebuilt from servers.json with <code>scripts/build-mcp-servers.mjs</code>, so the scan date on each page shows how fresh it is.</li>
         <li><strong>README badge.</strong> Every server page has a badge its maintainer can paste into a README: one Markdown line showing "Frontier Builder: scanned &lt;date&gt; · auth seen: &lt;none, OAuth or unknown&gt;" and linking to the page. It is a static SVG regenerated with the pages after each daily scan. It states facts only, never a score, rating or pass/fail, and showing it is not an endorsement.</li>
+        <li id="packages"><strong>Packages (npm / PyPI).</strong> When a server's entry in the <a href="https://registry.modelcontextprotocol.io">official MCP Registry</a> also lists an npm or PyPI package, its page shows what the <a href="https://registry.npmjs.org">npm registry</a> or the <a href="https://pypi.org">PyPI JSON API</a> reports for it: latest version and its date, releases in the last 90 days, maintainers or owners, the account that published the latest version (npm, with trusted publishing if used), owner or publisher changes seen between our reads, the install command derived from the registry entry (never run by us) and the repository. Read with plain GET requests by the <a href="https://github.com/robortdog/frontierbuilder-mcp/blob/main/.github/workflows/packages.yml">package profiles workflow</a>; data in <a href="https://raw.githubusercontent.com/robortdog/frontierbuilder-mcp/drift-data/latest/packages.json">packages.json</a> and its <code>latest/packages/part-NNN.json</code> files. Facts only, no score or rating; a package we have not read yet is not shown.</li>
         <li id="claim"><strong>Claim your server.</strong> Every server page has a line <i>Is this your server? Claim it</i>. It opens a public GitHub issue form in our site repository (no account with us, no email collected by us) where a maintainer can send corrections, get the README badge snippet, and follow the server's tool changes through its RSS feed at <code>/mcp/servers/&lt;slug&gt;/${FEED_FILE}</code> (one item per daily run with a tool-list change; servers outside the daily drift re-scan have an empty feed). <a href="/corrections/#claim">How claims work</a>.</li>
         <li><strong>Corrections.</strong> Think a fact is wrong? Use <i>Report a correction</i> on the server's page. <a href="/corrections/">Corrections</a> explains how we re-check a report, how maintainers show they own a server (GitHub account in the <code>io.github.&lt;user&gt;</code> registry namespace, a verify file or a README line), and lists every correction with its date and source issue.</li>
         <li>Want a server added? <a href="https://github.com/robortdog/frontierbuilder-mcp/issues">Open an issue</a> or email <a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a>.</li>
@@ -642,8 +644,11 @@ export function duplicateNames(servers) {
   return new Set([...n].filter(([, c]) => c > 1).map(([k]) => k));
 }
 
-/** `hist`: loadHistory() result (daily index files + timeline events), or null when unavailable. */
-export async function build(full, root, hist = null) {
+/**
+ * `hist`: loadHistory() result (daily index files + timeline events), or null when unavailable.
+ * `pk`: loadPackages() result (npm / PyPI package facts by registry ID), or null when unavailable.
+ */
+export async function build(full, root, hist = null, pk = null) {
   validate(full);
   const idx = pageServers(full);
   const cp = join(root, CORRECTIONS_DATA);
@@ -661,7 +666,7 @@ export async function build(full, root, hist = null) {
   for (const s of idx.servers) {
     await mkdir(join(dir, s.slug), { recursive: true });
     const history = historyFor(s, hist);
-    await writeFile(join(dir, s.slug, "index.html"), serverPage(s, corrections, { disambiguate: dup.has(s.name.trim().toLowerCase()), history }));
+    await writeFile(join(dir, s.slug, "index.html"), serverPage(s, corrections, { disambiguate: dup.has(s.name.trim().toLowerCase()), history, packages: pk }));
     await writeFile(join(dir, s.slug, SCAN_FILE), `${JSON.stringify(scanJson(s, history, { site: SITE, license: `CC BY 4.0 (${DATA_LICENSE})`, registry: REGISTRY_URL }), null, 2)}\n`);
     await writeFile(join(dir, s.slug, BADGE_FILE), badgeSvg(s));
     await writeFile(join(dir, s.slug, FEED_FILE), serverFeed(s, history && history.tracked ? history.events : null));
@@ -980,7 +985,11 @@ async function main() {
   let hist = null;
   try { hist = await loadHistory({ dir: process.env.DRIFT_DIR || undefined }); }
   catch (e) { console.warn(`scan history unavailable, pages built without it: ${e.message}`); }
-  const res = await build(idx, root, hist);
+  // npm / PyPI package facts (frontierbuilder-mcp packages.yml). Pages still build without them.
+  let pk = null;
+  try { pk = await loadPackages(pageServers(idx).servers.flatMap(registryIdsOf), { dir: process.env.DRIFT_DIR || undefined }); }
+  catch (e) { console.warn(`package profiles unavailable, pages built without them: ${e.message}`); }
+  const res = await build(idx, root, hist, pk);
   console.log(`mcp servers: ${res.tracked} tracked, ${res.pages} pages (${res.indexable} indexable), latest scan ${idx.latestScan}; lists ${JSON.stringify(res.lists)}`);
 }
 

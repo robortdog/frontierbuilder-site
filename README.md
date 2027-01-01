@@ -203,6 +203,10 @@ The block between `// shared:start` and `// shared:end` in `check/mcp-config.js`
 
 `weekly/feed.xml` (RSS 2.0, absolute URLs) has one item per issue card on `weekly/index.html`, which stays the only place an issue is added. After adding a card (newest first: `<article class="card">` with an `<h3><a>` title, a `<time datetime>` in the label and a summary `<p>`), run `node scripts/build-weekly-feed.mjs`; it rewrites the feed and the feed's `sitemap.xml` entry (lastmod = newest issue). CI (`.github/workflows/weekly-feed-check.yml`) runs `--check`, the tests (`node --test scripts/build-weekly-feed.test.mjs`) and an XML parse. The weekly page links the feed in its `<head>` and body; `llms.txt` and `index.json` list it too.
 
+## Package facts on server pages
+
+`scripts/packages.mjs` adds a "Packages (npm / PyPI)" section to a server page when the server's official MCP Registry entry also lists an npm or PyPI package that frontierbuilder-mcp's package profiles workflow (`.github/workflows/packages.yml`, daily) has read. `scripts/build-mcp-servers.mjs` loads `drift-data/latest/packages.json` and only the `latest/packages/part-NNN.json` files its servers hash to (part = FNV-1a of the lowercased registry ID, same as `registryIdPart` in frontierbuilder-mcp `src/packages.ts`); with `DRIFT_DIR` set it reads a local drift-data checkout instead. Facts only, as reported by the MCP Registry and npm / PyPI (latest version and date, 90-day release count, maintainers, publisher, owner changes seen, install command, repository), each section citing those sources; no score or rating. If the manifest is missing, pages build without the section. Method text: `/mcp/servers/#packages`. Tests: `node --test scripts/packages.test.mjs`.
+
 ## Deep Tests
 
 `deep-tests/index.html` and the homepage "Deep Tests" section are generated from `data/deep-tests/*.json` (newest first, homepage shows the latest 3). Each JSON needs `id` (`NNN-slug`, same as the file name), `title`, `url`, `date` and `card.summary`, `card.target`, `card.key_pitfall`. After adding one, run `node scripts/build-deep-tests.mjs`; CI (`--check`) fails until you do, and the daily refresh also runs it.
