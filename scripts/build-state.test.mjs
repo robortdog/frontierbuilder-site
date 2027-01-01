@@ -55,6 +55,15 @@ test("today's shares come from scan-stats and add up", () => {
   assert.equal(st.reprobe, REPROBE);
 });
 
+test("payment_required: counted and tiled only when present", () => {
+  const none = stateData(stats, files);
+  assert.equal(none.status.paymentRequired.count, 0);
+  assert.doesNotMatch(statePage(none), /ask for payment/);
+  const withPay = stateData({ ...stats, latestStatus: { ...stats.latestStatus, paymentRequired: 10 } }, files);
+  assert.equal(withPay.status.paymentRequired.pct, 1);
+  assert.match(statePage(withPay), /ask for payment, HTTP 402 with a payment offer \(10\)/);
+});
+
 test("this week: only runs whose previous scan is inside the 7 days; unique servers; status-only events left out", () => {
   const c = stateData(stats, files).changesThisWeek;
   assert.equal(c.runs, 3);

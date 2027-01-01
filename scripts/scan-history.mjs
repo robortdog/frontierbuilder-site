@@ -16,6 +16,7 @@ const esc = (s) =>
 const STATUS_TEXT = {
   ok: "tools/list answered",
   auth_required: "credentials required",
+  payment_required: "payment required",
   unreachable: "unreachable",
   error: "error (HTTP or protocol)",
 };

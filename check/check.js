@@ -60,6 +60,7 @@
   var STATUS_TEXT = {
     ok: 'tools/list answered',
     auth_required: 'credentials required',
+    payment_required: 'payment required (HTTP 402 with a payment offer)',
     unreachable: 'unreachable (DNS, timeout or connection error)',
     error: 'error (HTTP or protocol error)'
   };

@@ -105,7 +105,8 @@ export function stateData(stats, { timeline, registry, expand }) {
     scanStatus: Object.keys(expand).filter((d) => d <= latest).sort().map((d) => {
       const c = expand[d].counts ?? {};
       const row = { date: d, ok: c.ok ?? 0, authRequired: c.auth_required ?? 0, error: c.error ?? 0, unreachable: c.unreachable ?? 0 };
-      return { ...row, scanned: row.ok + row.authRequired + row.error + row.unreachable, source: `${DRIFT_BASE}expand/runs/${d}.json` };
+      // payment_required (HTTP 402 with a payment offer) from 2027-01-02 on: counted in scanned, no own series (a handful a day).
+      return { ...row, scanned: row.ok + row.authRequired + row.error + row.unreachable + (c.payment_required ?? 0), source: `${DRIFT_BASE}expand/runs/${d}.json` };
     }),
     toolChanges: [...new Set(runs.filter((r) => r.mode !== "metrics-only").map((r) => r.run.slice(0, 10)))].sort().map((d) => {
       const rs = runs.filter((r) => r.mode !== "metrics-only" && r.run.slice(0, 10) === d);
@@ -129,6 +130,7 @@ export function stateData(stats, { timeline, registry, expand }) {
       login: { count: l.credentialsRequired, pct: pct(l.credentialsRequired, tracked) },
       loginOAuth: { count: l.credentialsRequiredByAuth?.oauth ?? 0, pct: pct(l.credentialsRequiredByAuth?.oauth ?? 0, tracked) },
       loginOther: { count: l.credentialsRequired - (l.credentialsRequiredByAuth?.oauth ?? 0), pct: pct(l.credentialsRequired - (l.credentialsRequiredByAuth?.oauth ?? 0), tracked) },
+      paymentRequired: { count: l.paymentRequired ?? 0, pct: pct(l.paymentRequired ?? 0, tracked) },
       error: { count: l.error, pct: pct(l.error, tracked) },
       unreachable: { count: l.unreachable, pct: pct(l.unreachable, tracked) },
       down: { count: l.error + l.unreachable, pct: pct(l.error + l.unreachable, tracked) },
@@ -169,6 +171,7 @@ export function stateData(stats, { timeline, registry, expand }) {
       tracked: "Remote servers from the registry that our daily read-only scan tracks (initialize and tools/list only, no credentials).",
       answered: "Latest scan: tools/list answered without credentials.",
       login: "Latest scan: HTTP 401/403 or an auth error before tools/list. OAuth = the challenge led to published OAuth protected-resource metadata (RFC 9728); other = any other refusal.",
+      paymentRequired: "Latest scan: HTTP 402 with a payment offer for the caller (for example x402). Nothing is paid; a 402 from a hosting platform that disabled the project counts as error.",
       error: "Latest scan: an HTTP or protocol error (for example HTTP 5xx or a reply that is not MCP).",
       unreachable: "Latest scan: no answer (DNS failure, timeout or connection error).",
       writeTools: "Servers whose last tool list has at least one write-type tool (by the server's annotations or a write verb in the name or description). Delete-type is the subset with destructiveHint or a destructive verb.",
@@ -392,7 +395,7 @@ ${tile(fmt(st.registry.remote), "of them list a remote endpoint", st.registry.so
 ${tile(fmt(st.tracked.servers), "remote servers we track", st.tracked.source, `${src(st.tracked.data, "servers.json")}`)}
 ${tile(`${s.answered.pct.toFixed(1)}%`, `answer tools/list without login (${fmt(s.answered.count)})`, s.source)}
 ${tile(`${s.login.pct.toFixed(1)}%`, `ask for login (${fmt(s.login.count)})`, s.source, `OAuth ${s.loginOAuth.pct.toFixed(1)}% (${fmt(s.loginOAuth.count)}) · other ${s.loginOther.pct.toFixed(1)}% (${fmt(s.loginOther.count)})`)}
-${tile(`${s.error.pct.toFixed(1)}%`, `error (${fmt(s.error.count)})`, s.source)}
+${s.paymentRequired?.count ? tile(`${s.paymentRequired.pct.toFixed(1)}%`, `ask for payment, HTTP 402 with a payment offer (${fmt(s.paymentRequired.count)})`, s.source) + "\n" : ""}${tile(`${s.error.pct.toFixed(1)}%`, `error (${fmt(s.error.count)})`, s.source)}
 ${tile(`${s.unreachable.pct.toFixed(1)}%`, `unreachable (${fmt(s.unreachable.count)})`, s.source)}
 ${tile(fmt(t.withWriteTools.count), `servers with write-type tools seen (${t.withWriteTools.pct.toFixed(1)}% of ${fmt(t.toolListSeen)} with a tool list)`, t.source)}
 ${t.withDeleteTools ? tile(fmt(t.withDeleteTools.count), `with delete-type tools seen (${t.withDeleteTools.pct.toFixed(1)}%)`, t.source) : ""}
