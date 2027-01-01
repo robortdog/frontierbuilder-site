@@ -18,7 +18,7 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { datasetProblems, ldJson } from "./build-mcp-servers.mjs";
+import { REPROBE, datasetProblems, ldJson } from "./build-mcp-servers.mjs";
 import { renderCard, pngSize, W as OG_W, H as OG_H } from "./og-image.mjs";
 
 export const SITE = "https://frontierbuilder.ai";
@@ -34,21 +34,8 @@ const CSS_VERSION = "d4f4678c";
 export const BEACON_VERSION = "1";
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
-/**
- * One-off re-probe of the 2027-01-01 run's error/unreachable servers (frontierbuilder-mcp PR #66). A fixed fact about
- * that day, shown next to today's error and unreachable shares; not recomputed daily.
- */
-export const REPROBE = {
-  date: "2027-01-01",
-  sampled: 100,
-  population: 6292,
-  reallyDown: 93,
-  runProbed: 69842,
-  reportedPct: 9.0,
-  estimatePct: 8.4,
-  interval95: "7.8–8.7%",
-  source: "https://github.com/robortdog/frontierbuilder-mcp/blob/main/reports/2027-01-01-error-sample.md",
-};
+/** One-off re-probe of the 2027-01-01 run's error/unreachable servers; defined next to the /down/ list that also cites it. */
+export { REPROBE };
 
 export const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -404,7 +391,7 @@ ${n ? tile(`+${fmt(n.entries)}`, `new registry entries this week (${esc(n.from)}
       </ul>
       <p class="md-cap"><b>Down, re-checked.</b> Error and unreachable together are ${s.down.pct.toFixed(1)}% (${fmt(s.down.count)}) of tracked servers in the latest scan. On ${esc(r.date)} we re-probed a random sample of ${r.sampled} of that day's ${fmt(r.population)} error/unreachable servers one by one: ${r.reallyDown} were really down (DNS, TLS, refused, persistent timeout, 5xx, 404/410, hosting disabled). That puts about ${r.estimatePct}% of the ${fmt(r.runProbed)} servers probed that day really down (95% interval ${esc(r.interval95)}), against ${r.reportedPct}% reported by the scan. ${src(r.source, "Re-probe write-up")}.</p>
       <p class="md-cap">Shares are of all ${fmt(st.tracked.servers)} tracked servers, each by its latest scan. Our scanner runs from GitHub Actions; a server that blocks those IP ranges shows as unreachable or asking for login even if it works for you. Write- and delete-type are a name/annotation classification, not a test of what a tool does. <a href="${esc(st.method)}">Method</a>.</p>
-      <p class="md-cap">Server-by-server lists (servers with a page): <a href="/mcp/servers/with-delete-tools/">delete-type tools seen</a> · <a href="/mcp/servers/with-write-tools/">write or delete-type tools seen</a> · <a href="/mcp/servers/oauth/">ask for OAuth</a> · <a href="/mcp/servers/no-auth-seen/">answered without credentials</a> · <a href="/mcp/servers/changed-this-week/">tools changed this week</a> · <a href="/mcp/servers/down/">failed several scans in a row</a>.</p>
+      <p class="md-cap">Server-by-server lists (servers with a page): <a href="/mcp/servers/with-delete-tools/">delete-type tools seen</a> · <a href="/mcp/servers/with-write-tools/">write or delete-type tools seen</a> · <a href="/mcp/servers/oauth/">ask for OAuth</a> · <a href="/mcp/servers/no-auth-seen/">answered without credentials</a> · <a href="/mcp/servers/changed-this-week/">tools changed this week</a> · <a href="/mcp/servers/down/">did not answer 7 days in a row (weekly)</a>.</p>
     </section>
 
     <section class="md-panel" aria-labelledby="st-registry">

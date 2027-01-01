@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>MCP servers that did not answer for 7 days in a row (weekly) · Frontier Builder</title>
+    <link>https://frontierbuilder.ai/mcp/servers/down/</link>
+    <atom:link href="https://frontierbuilder.ai/mcp/servers/down/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Weekly list of remote MCP servers (from the official MCP Registry, with a Frontier Builder page) that got no answer or an HTTP/protocol error on 7+ daily read-only scans in a row. Facts only; servers leave the list once they answer.</description>
+    <language>en</language>
+    <lastBuildDate>Fri, 01 Jan 2027 03:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Week 2026-W53: 2 MCP servers did not answer for 7 days in a row</title>
+      <link>https://frontierbuilder.ai/mcp/servers/down/</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/down/#2026-W53</guid>
+      <pubDate>Fri, 01 Jan 2027 03:00:00 GMT</pubDate>
+      <description>2 servers with a Frontier Builder page did not answer our daily scan for 7+ days in a row as of 2027-01-01. com.textforagents/remote-skill-census-verification (https://textforagents.com/products/remote-skill-census-verification/mcp): first seen down on or before 2026-12-26, last answered 2026-12-19; Trust Does Not Transfer - Change-of-Control Re-Attestation (https://textforagents.com/products/change-of-control-re-attestation/mcp): first seen down on or before 2026-12-26, last answered 2026-12-19. Servers leave the list once they answer; some hosts block our scanner. Re-probe method (93 of 100 really down): https://github.com/robortdog/frontierbuilder-mcp/blob/main/reports/2027-01-01-error-sample.md. Server names and URLs: the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+  </channel>
+</rss>

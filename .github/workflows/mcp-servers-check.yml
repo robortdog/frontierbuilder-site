@@ -3,10 +3,10 @@ name: MCP server pages check
 
 on:
   pull_request:
-    paths: ['scripts/jsonld.test.mjs', 'scripts/build-mcp-servers*.mjs', 'scripts/scan-history*.mjs', 'scripts/corrections.mjs', 'data/corrections.json', 'mcp/**', 'sitemap.xml']
+    paths: ['scripts/jsonld.test.mjs', 'scripts/build-mcp-servers*.mjs', 'scripts/scan-history*.mjs', 'scripts/corrections.mjs', 'data/corrections.json', 'data/mcp-servers-down.json', 'mcp/**', 'sitemap.xml']
   push:
     branches: [main]
-    paths: ['scripts/jsonld.test.mjs', 'scripts/build-mcp-servers*.mjs', 'scripts/scan-history*.mjs', 'scripts/corrections.mjs', 'data/corrections.json', 'mcp/**', 'sitemap.xml']
+    paths: ['scripts/jsonld.test.mjs', 'scripts/build-mcp-servers*.mjs', 'scripts/scan-history*.mjs', 'scripts/corrections.mjs', 'data/corrections.json', 'data/mcp-servers-down.json', 'mcp/**', 'sitemap.xml']
 
 permissions:
   contents: read
@@ -31,3 +31,17 @@ jobs:
           b=$(ls mcp/servers/*/badge.svg | wc -l)
           echo "pages=$n badges=$b"; test "$n" = "$b"
           grep -L 'data-server-list=' mcp/servers/*/index.html | xargs grep -L 'id="badge"' | grep -v '^mcp/servers/index.html$' && exit 1 || true
+      - name: Weekly /down/ list has its feed, data file and matching count
+        run: |
+          test -f mcp/servers/down/feed.xml
+          node -e '
+            const fs = require("fs");
+            const d = JSON.parse(fs.readFileSync("data/mcp-servers-down.json", "utf8"));
+            const html = fs.readFileSync("mcp/servers/down/index.html", "utf8");
+            const feed = fs.readFileSync("mcp/servers/down/feed.xml", "utf8");
+            const rows = html.split("<tr><td><a href=\"/mcp/servers/").length - 1;
+            console.log(`minDays=${d.minDays} current=${d.current.length} rows=${rows} editions=${d.editions.length}`);
+            if (d.minDays !== 7 || rows !== d.current.length || !d.editions.length) process.exit(1);
+            if ((feed.match(/<item>/g) ?? []).length !== d.editions.length) process.exit(1);
+            if (!html.includes("registry.modelcontextprotocol.io") || !html.includes(d.reprobe.source)) process.exit(1);
+          '
