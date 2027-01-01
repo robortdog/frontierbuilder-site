@@ -22,8 +22,8 @@ jobs:
           node-version: 22
       - run: node --test scripts/build-corrections.test.mjs
       - run: node scripts/build-corrections.mjs --check
-      - name: Every server page has a Report a correction link
+      - name: Every server page has a Report a correction link (list pages, marked data-server-list, are not server pages)
         run: |
-          n=$(ls mcp/servers/*/index.html | wc -l)
+          n=$(grep -L 'data-server-list=' mcp/servers/*/index.html | wc -l)
           m=$(grep -l 'issues/new?template=data-correction.yml' mcp/servers/*/index.html | wc -l)
           echo "pages=$n with-link=$m"; test "$n" -gt 0; test "$n" = "$m"

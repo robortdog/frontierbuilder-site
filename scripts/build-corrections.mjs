@@ -23,7 +23,8 @@ export async function loadCorrections(root) {
 export async function plan(root) {
   const data = await loadCorrections(root);
   const dir = join(root, "mcp", "servers");
-  const slugs = existsSync(dir) ? (await readdir(dir, { withFileTypes: true })).filter((d) => d.isDirectory()).map((d) => d.name) : [];
+  // Server pages only: each has its scan.json next to it (list pages such as /mcp/servers/oauth/ do not).
+  const slugs = existsSync(dir) ? (await readdir(dir, { withFileTypes: true })).filter((d) => d.isDirectory() && existsSync(join(dir, d.name, "scan.json"))).map((d) => d.name) : [];
   const pages = new Set(slugs);
   for (const e of [...data.corrections, ...data.responses]) {
     if (e.slug && !pages.has(e.slug)) throw new Error(`${DATA_PATH}: no server page for slug ${e.slug}`);

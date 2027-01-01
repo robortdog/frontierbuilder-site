@@ -98,6 +98,10 @@ test("plan: writes the page, rewrites blocks, refuses unknown slugs and pages wi
   await mkdir(join(root, "data"), { recursive: true });
   await mkdir(join(root, "mcp", "servers", "io-github-acme-weather"), { recursive: true });
   await writeFile(join(root, "mcp", "servers", "io-github-acme-weather", "index.html"), serverPage(srv(), EMPTY));
+  await writeFile(join(root, "mcp", "servers", "io-github-acme-weather", "scan.json"), "{}");
+  // a list page (no scan.json) is not a server page and is left alone
+  await mkdir(join(root, "mcp", "servers", "oauth"), { recursive: true });
+  await writeFile(join(root, "mcp", "servers", "oauth", "index.html"), "<h1>MCP servers that ask for OAuth</h1>");
   await writeFile(join(root, "data", "corrections.json"), JSON.stringify(DATA));
   const files = await plan(root);
   assert.equal(files.length, 2);
