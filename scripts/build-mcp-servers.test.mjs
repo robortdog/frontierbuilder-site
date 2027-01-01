@@ -5,7 +5,7 @@ import { mkdtemp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { SITEMAP_START, badgeMarkdown, coveragePeriod, datasetProblems, badgeSvg, build, coverage, duplicateNames, esc, factRows, indexPage, isIndexable, pageServers, pageText, serverLabel, serverPage, summary, updateSitemap, validate } from "./build-mcp-servers.mjs";
+import { DOWN_MIN_DAYS, LISTS, LIST_SLUGS, buildLists, downStreak, listPage, listRows, weekChanges, SITEMAP_START, badgeMarkdown, coveragePeriod, datasetProblems, badgeSvg, build, coverage, duplicateNames, esc, factRows, indexPage, isIndexable, pageServers, pageText, serverLabel, serverPage, summary, updateSitemap, validate } from "./build-mcp-servers.mjs";
 
 const srv = (o = {}) => ({
   slug: "com-x-x", name: "X", registryId: "com.x/x", url: "https://x.example/mcp", transport: "streamable-http",
@@ -94,7 +94,8 @@ test("build writes pages and removes pages of servers that left the index", asyn
   await writeFile(join(root, "sitemap.xml"), "<urlset>\n</urlset>\n");
   await mkdir(join(root, "mcp", "servers", "gone"), { recursive: true });
   const res = await build(IDX, root);
-  assert.deepEqual(res, { pages: 2, indexable: 1, tracked: 2 });
+  assert.deepEqual(res, { pages: 2, indexable: 1, tracked: 2, lists: { "with-delete-tools": 1, "with-write-tools": 1, oauth: 0, "no-auth-seen": 1 } });
+  assert.ok(existsSync(join(root, "mcp", "servers", "with-delete-tools", "index.html")));
   assert.ok(existsSync(join(root, "mcp", "servers", "com-x-x", "index.html")));
   assert.ok(existsSync(join(root, "mcp", "servers", "com-x-x", "badge.svg")));
   assert.ok(existsSync(join(root, "mcp", "servers", "com-y-y", "badge.svg")));
@@ -287,4 +288,59 @@ test("indexing threshold: daily, answered on 2+ of 7 days, tool list or identifi
   assert.equal(isIndexable(never), false, "scanned once");
   assert.equal(isIndexable(srv({ tracking: "once", uptime7d: up(7) })), false);
   assert.ok(serverPage(srv({ ...oauth, uptime7d: up(3) })).indexOf("noindex") === -1);
+});
+
+const day = (date, status, o = {}) => ({ date, inScan: true, status, httpStatus: status === "ok" ? 200 : null, ...o });
+
+test("down: only after DOWN_MIN_DAYS failed daily scans in a row; HTTP 429 and gaps end the streak", () => {
+  const down = srv({ lastStatus: "unreachable", lastStatusDetail: "timeout" });
+  const h = (days) => ({ tracked: true, days, events: [] });
+  assert.deepEqual(downStreak(down, h([day("2026-12-24", "ok"), day("2026-12-25", "error"), day("2026-12-26", "error"), day("2026-12-27", "unreachable")])), { days: 3, since: "2026-12-25", basis: "daily records" });
+  assert.equal(downStreak(down, h([day("2026-12-25", "error"), { date: "2026-12-26", inScan: false }, day("2026-12-27", "error")])).days, 1);
+  assert.equal(downStreak(down, h([day("2026-12-25", "error"), day("2026-12-26", "error", { httpStatus: 429 }), day("2026-12-27", "error")])).days, 1);
+  assert.equal(downStreak(srv({ lastStatus: "error", httpStatus: 429 }), h([day("2026-12-27", "error")])), null);
+  assert.equal(downStreak(srv(), h([day("2026-12-27", "ok")])), null);
+  // registry-wide list: 7-day summary only, every scanned day failed
+  const reg = srv({ lastStatus: "error", uptime7d: { from: "2026-12-21", to: "2026-12-27", daysScanned: 4, daysUp: 0, pct: null } });
+  assert.equal(downStreak(reg, null).days, 4);
+  assert.ok(DOWN_MIN_DAYS >= 3);
+});
+
+test("changed this week: tool-list change events whose previous scan is inside the 7 days", () => {
+  const s = srv();
+  const ev = (run, prev, o = {}) => ({ run, prev, url: s.url, status: "ok", kinds: { tool_added: 1 }, added: 1, removed: 0, ...o });
+  const hist = { runs: [], index: {}, events: [ev("2026-12-27", "2026-12-26"), ev("2026-12-21", "2026-12-19"), ev("2026-12-26", "2026-12-25", { status: "error", kinds: {} })] };
+  assert.deepEqual(weekChanges(s, hist, "2026-12-27").map((e) => e.run), ["2026-12-27"]);
+  const def = LISTS.find((l) => l.slug === "changed-this-week");
+  assert.deepEqual(listRows(def, IDX, { hist, latest: "2026-12-27" }).map((x) => x.slug), ["com-x-x"]);
+});
+
+test("list pages: definition, count, table linking to server pages, updated date, method, registry, neutral words", () => {
+  for (const def of LISTS) {
+    const ctx = { hist: { runs: [], index: {}, events: [] }, latest: IDX.latestScan };
+    const html = listPage(def, listRows(def, IDX, ctx), IDX, ctx);
+    assert.match(html, /<h1>MCP servers /);
+    assert.match(html, /<b>\d+<\/b> of the 2 servers with a page here/);
+    assert.match(html, /Last updated: <time datetime="2026-12-27">/);
+    assert.ok(html.includes('href="/mcp/servers/#method"') && html.includes("Source: Frontier Builder"));
+    assert.ok(html.includes('href="https://registry.modelcontextprotocol.io"'));
+    assert.ok(!/noindex/.test(html));
+    assert.doesNotMatch(html.replace(/<code>[^<]*<\/code>/g, ""), /(dangerous|unsafe|risky|score|rating|bad)/i);
+  }
+  const del = LISTS.find((l) => l.slug === "with-delete-tools");
+  assert.ok(listPage(del, listRows(del, IDX, {}), IDX, {}).includes('<a href="/mcp/servers/com-x-x/">X</a>'));
+  for (const s of LIST_SLUGS) assert.match(s, /^[a-z0-9]+(-[a-z0-9]+)*$/);
+});
+
+const EMPTY_SITEMAP = ["<urlset>", "</urlset>", ""].join("\n");
+
+test("list pages are in the sitemap and a server slug may not collide with one", async () => {
+  const xml = updateSitemap(EMPTY_SITEMAP, IDX);
+  for (const l of LISTS) assert.ok(xml.includes(`<loc>https://frontierbuilder.ai/mcp/servers/${l.slug}/</loc>`));
+  const root = await mkdtemp(join(tmpdir(), "mcp-lists-"));
+  await writeFile(join(root, "sitemap.xml"), EMPTY_SITEMAP);
+  await assert.rejects(build({ latestScan: "2026-12-27", servers: [srv({ slug: "oauth" })] }, root), /collides/);
+  const out = await buildLists(IDX, join(root, "x"), null);
+  assert.equal(out["changed-this-week"], undefined);
+  assert.equal(out["down"], undefined);
 });
