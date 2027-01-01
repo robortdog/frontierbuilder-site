@@ -73,6 +73,9 @@
 /app.js
   Cache-Control: public, max-age=300
 
+/beacon.js
+  Cache-Control: public, max-age=300
+
 /field-tests/005-boris-cherny-claude-code-workflow/field-test-005-data/*.ts
   Content-Type: text/plain; charset=utf-8
 

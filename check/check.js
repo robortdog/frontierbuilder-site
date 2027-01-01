@@ -223,7 +223,7 @@
     ]);
   }
 
-  async function run(rawValue, fromUrl) {
+  async function run(rawValue, fromUrl, source) {
     var clean = sanitizeServerInput(rawValue);
     var my = ++seq;
     out.replaceChildren();
@@ -232,6 +232,8 @@
       return;
     }
     input.value = clean.value;
+    // Usage count (beacon.js): only the fixed source label, never the value.
+    if (root.FBBeacon) root.FBBeacon.send('check_search', source);
     // Shareable link with the cleaned value only (a pasted token never stays in the address bar).
     try { history.replaceState(null, '', '/check/?q=' + encodeURIComponent(clean.value)); } catch (e) { /* file:// or sandboxed */ }
     var sent = clean.removed.length ? ' Removed before sending: ' + clean.removed.join(', ') + '.' : '';
@@ -253,11 +255,11 @@
     }
   }
 
-  form.addEventListener('submit', function (ev) { ev.preventDefault(); run(input.value, false); });
+  form.addEventListener('submit', function (ev) { ev.preventDefault(); run(input.value, false, 'form'); });
   document.querySelectorAll('[data-check-example]').forEach(function (b) {
-    b.addEventListener('click', function () { input.value = b.getAttribute('data-check-example'); run(input.value, false); });
+    b.addEventListener('click', function () { input.value = b.getAttribute('data-check-example'); run(input.value, false, 'example'); });
   });
   var q = new URLSearchParams(location.search).get('q');
-  if (q) run(q, true);
+  if (q) run(q, true, 'link');
   else try { if (location.search) history.replaceState(null, '', '/check/'); } catch (e) { /* ignore */ }
 })(this);

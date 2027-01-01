@@ -31,6 +31,7 @@ export const STATE_HTML = "state/index.html";
 export const DOWNLOADS_PATH = "/downloads/";
 export const DOWNLOADS_HTML = "downloads/index.html";
 const CSS_VERSION = "d4f4678c";
+export const BEACON_VERSION = "1";
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
 /**
@@ -249,7 +250,7 @@ function shell({ title, description, path, body, jsonLd = null, head = "", css =
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://mcp.frontierbuilder.ai; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <meta name="theme-color" content="#07090E">
@@ -312,6 +313,7 @@ ${body}
     </div>
   </footer>
   <script src="/app.js?v=${CSS_VERSION}" defer></script>
+  <script src="/beacon.js?v=${BEACON_VERSION}" defer></script>
 <!--/email_off-->
 </body>
 </html>

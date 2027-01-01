@@ -46,13 +46,14 @@
       <p class="kicker">Privacy · English only</p>
       <h1>Privacy</h1>
       <p class="lede">This page lists what Frontier Builder collects on the website <a href="https://frontierbuilder.ai">frontierbuilder.ai</a> and on our MCP server at <code>https://mcp.frontierbuilder.ai/mcp</code>, and what we do not collect. It describes the code as it runs today; both repositories are public, so you can check it.</p>
-      <p class="note">Last updated: <time datetime="2027-01-01">2027-01-01</time>. Change on 2027-01-01: the call counter also records the client's major.minor version and a fixed User-Agent family label (not the User-Agent string), to see which kinds of clients call the MCP server. Also on 2027-01-01: added the <a href="/check/">/check/</a> page (sends only the cleaned server name or URL to our MCP server). Change on 2026-12-30: the MCP server no longer logs call arguments and keeps no request logs (Workers Logs off); the call counter is unchanged.</p>
+      <p class="note">Last updated: <time datetime="2027-01-01">2027-01-01</time>. Change on 2027-01-01: added a usage count of /check/ lookups and data download clicks (<a href="#usage">fixed labels only, no search text, no IP</a>). Also on 2027-01-01: the call counter records the client's major.minor version and a fixed User-Agent family label (not the User-Agent string), to see which kinds of clients call the MCP server. Also on 2027-01-01: added the <a href="/check/">/check/</a> page (sends only the cleaned server name or URL to our MCP server). Change on 2026-12-30: the MCP server no longer logs call arguments and keeps no request logs (Workers Logs off); the call counter is unchanged.</p>
 
       <section aria-labelledby="short-h">
         <h2 id="short-h">In short</h2>
         <ul>
           <li>No accounts, no sign-in, no cookies set by our pages, no advertising or third-party trackers.</li>
           <li>The website uses Cloudflare Web Analytics, which counts page views without cookies.</li>
+          <li>We count /check/ lookups and data download clicks as fixed labels only: never what you searched, never your IP (<a href="#usage">details</a>).</li>
           <li>The MCP server is read-only and needs no account. It counts calls per tool and keeps no request logs (details below).</li>
           <li>The only personal data we ask for is an email address, and only if you choose to join the Pro waitlist.</li>
           <li>We do not sell data.</li>
@@ -69,6 +70,17 @@
           <li><b>Tools.</b> The <a href="/tools/agent-license/">Agent Driver's License</a> reads your local log files in the browser and uploads nothing; its Content-Security-Policy blocks requests to other sites. The <a href="/tools/mcp-drift/">MCP Schema Drift Radar</a> loads its data from <code>raw.githubusercontent.com</code>, so GitHub receives that request from your browser.</li>
           <li><b>Check an MCP server.</b> <a href="/check/">/check/</a> (and the check box on the home page, which opens it) first removes credentials (<code>user:password@</code>), the query string and the fragment from what you typed, in your browser. It then sends only that cleaned name or URL, as one <code>check_mcp_server</code> call, to our MCP server at <code>mcp.frontierbuilder.ai</code> (see below: counted, not logged). After the check, the page address shows <code>/check/?q=</code> with the cleaned value, so a link you share carries no token. If you open a <code>/check/?q=</code> link, its text reaches Cloudflare like any other page request.</li>
         </ul>
+      </section>
+
+      <section aria-labelledby="usage-h" id="usage">
+        <h2 id="usage-h">Usage counts: /check/ lookups and downloads</h2>
+        <p>To see whether the lookup and the data files are used, a small script (<a href="/beacon.js"><code>/beacon.js</code></a>) on <a href="/check/">/check/</a>, <a href="/state/">/state/</a>, <a href="/downloads/">/downloads/</a> and the <a href="/mcp/servers/">server pages</a> sends one short message to <code>https://mcp.frontierbuilder.ai/event</code> when:</p>
+        <ul>
+          <li><b>a /check/ lookup runs</b>: the message is <code>{"e":"check_search","s":"form"}</code>, with <code>s</code> one of <code>form</code> (you typed and pressed Check), <code>example</code> (an example button) or <code>link</code> (you opened a <code>/check/?q=</code> link). What you looked up is not in the message.</li>
+          <li><b>you click a link to one of our data files</b>: the message is <code>{"e":"download","f":"servers-csv"}</code>, with <code>f</code> one of <code>state-json</code>, <code>scan-stats-json</code>, <code>servers-csv</code>, <code>servers-json</code>, <code>servers-index-json</code>, <code>timeline-json</code>, <code>drift-json</code>, <code>scan-json</code> (a server page's raw data, without saying which server), <code>radar-json</code> or <code>deadlines-json</code>.</li>
+        </ul>
+        <p>The receiver (<a href="https://github.com/robortdog/frontierbuilder-mcp/blob/main/src/events.ts"><code>src/events.ts</code></a>) accepts only those fixed labels (anything else is counted as <code>other</code>) and adds one data point to the same counter as the MCP calls, with only: the event (<code>site_check_search</code> or <code>site_download</code>), the label, <code>real</code> or <code>test</code> (<code>real</code> only when the browser reports the page origin as <code>https://frontierbuilder.ai</code>; preview builds and local copies count as <code>test</code>), the client name <code>site</code>, a fixed User-Agent family label (usually <code>browser</code>; never the User-Agent string) and the time, which Analytics Engine adds.</p>
+        <p>Not stored: what you searched, the page URL, the referrer, your IP address, the full User-Agent, cookies or any ID. The script sets no cookies and uses no local storage, and request logs are off for this Worker (see below). We look only at totals per event and label. If the message is blocked (for example by a content blocker), nothing else happens; the page works the same.</p>
       </section>
 
       <section aria-labelledby="forms-h">
