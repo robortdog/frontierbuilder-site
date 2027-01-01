@@ -5,7 +5,7 @@ import { mkdtemp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { SITEMAP_START, badgeMarkdown, coveragePeriod, datasetProblems, badgeSvg, build, coverage, duplicateNames, esc, factRows, indexPage, pageServers, pageText, serverLabel, serverPage, summary, updateSitemap, validate } from "./build-mcp-servers.mjs";
+import { SITEMAP_START, badgeMarkdown, coveragePeriod, datasetProblems, badgeSvg, build, coverage, duplicateNames, esc, factRows, indexPage, isIndexable, pageServers, pageText, serverLabel, serverPage, summary, updateSitemap, validate } from "./build-mcp-servers.mjs";
 
 const srv = (o = {}) => ({
   slug: "com-x-x", name: "X", registryId: "com.x/x", url: "https://x.example/mcp", transport: "streamable-http",
@@ -13,6 +13,7 @@ const srv = (o = {}) => ({
   authEvidence: "tools/list answered without credentials on 2026-12-27", toolCount: 3,
   writeTools: ["create_a", "delete_b"], destructiveTools: ["delete_b"], suspiciousRules: [],
   recent: { from: "2026-12-19", to: "2026-12-27", added: ["create_a"], removed: [], versionFrom: "1", versionTo: "2", versionChanged: true },
+  uptime7d: { from: "2026-12-21", to: "2026-12-27", daysScanned: 7, daysUp: 7, pct: 100 },
   ...o,
 });
 const never = srv({
@@ -30,7 +31,7 @@ test("escapes untrusted text everywhere", () => {
   assert.equal(esc(`<&"'>`), "&lt;&amp;&quot;&#39;&gt;");
 });
 
-test("server page: facts, method link, source line; noindex only without a successful scan", () => {
+test("server page: facts, method link, source line; noindex below the indexing threshold", () => {
   const ok = serverPage(srv());
   assert.ok(ok.includes("Write/delete-type tools</th><td>2: <code>create_a</code>, <code>delete_b</code>"));
   assert.ok(ok.includes("server version changed"));
@@ -145,7 +146,7 @@ test("uptime and latency rows: percentage only with 7 scanned days, median tries
   const few = serverPage(srv({ uptime7d: { from: "2026-12-23", to: "2026-12-29", daysScanned: 3, daysUp: 2, pct: null } }));
   assert.ok(few.includes("Answered on 2 of 3 scanned days (2026-12-23 to 2026-12-29); only 3 of 7 days scanned so far, so no percentage yet"));
   assert.ok(!few.replace(/href="[^"]*"/g, "").includes("%"), "no percentage outside link URLs");
-  assert.ok(serverPage(srv()).includes("Uptime, last 7 days</th><td>Not available yet"));
+  assert.ok(serverPage(srv({ uptime7d: undefined })).includes("Uptime, last 7 days</th><td>Not available yet"));
   assert.ok(!serverPage(never).includes("Uptime, last 7 days"), "scanned-once servers have no uptime row");
   assert.ok(serverPage(srv({ initializeMs: 300 })).includes("initialize 300 ms (1 try on 2026-12-27"));
   const idx = indexPage(IDX);
@@ -271,4 +272,19 @@ test("README badge: facts only (scan date, auth seen), one Markdown line linking
   assert.ok(page.includes('data-copy-target="badge-md"'));
   assert.ok(page.includes(esc(badgeMarkdown(srv()))));
   assert.ok(indexPage(IDX).includes("README badge."));
+});
+
+test("indexing threshold: daily, answered on 2+ of 7 days, tool list or identified OAuth", () => {
+  const up = (n) => ({ from: "2026-12-25", to: "2026-12-31", daysScanned: 7, daysUp: n, pct: null });
+  const oauth = { lastStatus: "auth_required", lastOk: null, toolCount: null, auth: "oauth", writeTools: [], destructiveTools: [], recent: null };
+  assert.equal(isIndexable(srv()), true);
+  assert.equal(isIndexable(srv({ uptime7d: up(2) })), true);
+  assert.equal(isIndexable(srv({ uptime7d: up(1) })), false, "tool list but only one answered day");
+  assert.equal(isIndexable(srv({ uptime7d: undefined })), false, "no daily history");
+  assert.equal(isIndexable(srv({ ...oauth, uptime7d: up(2) })), true, "OAuth refusal with published metadata");
+  assert.equal(isIndexable(srv({ ...oauth, auth: "unknown", uptime7d: up(5) })), false, "refusal, auth not identified");
+  assert.equal(isIndexable(srv({ ...oauth, auth: "unknown", lastStatus: "unreachable", uptime7d: up(0) })), false, "unreachable");
+  assert.equal(isIndexable(never), false, "scanned once");
+  assert.equal(isIndexable(srv({ tracking: "once", uptime7d: up(7) })), false);
+  assert.ok(serverPage(srv({ ...oauth, uptime7d: up(3) })).indexOf("noindex") === -1);
 });
