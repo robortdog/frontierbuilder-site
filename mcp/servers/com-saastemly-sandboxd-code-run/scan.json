@@ -6,7 +6,7 @@
     "url": "https://sandboxd-code-run.saastemly.com/mcp",
     "transport": "streamable-http",
     "tracking": "daily",
-    "lastScanned": "2026-12-31",
+    "lastScanned": "2027-01-01",
     "lastStatus": "unreachable",
     "lastStatusDetail": "dns: ENOTFOUND",
     "lastOk": null,
@@ -26,7 +26,7 @@
     "uptime7d": {
       "from": "2026-12-26",
       "to": "2027-01-01",
-      "daysScanned": 1,
+      "daysScanned": 2,
       "daysUp": 0,
       "pct": null
     }

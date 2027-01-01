@@ -5,8 +5,8 @@
     "registryId": "ai.tessen/grader",
     "url": "https://tessen.ai/api/mcp",
     "transport": "streamable-http",
-    "tracking": "once",
-    "lastScanned": "2026-12-19",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
     "lastStatus": "error",
     "lastStatusDetail": "initialize: HTTP 503 <html><head> <meta http-equiv=\"content-type\" content=\"text/html;charset=utf-8\"> <title>503 Server Error</title> </head> <body text=#000000 ",
     "lastOk": null,
@@ -19,9 +19,18 @@
     "recent": null,
     "snapshot": "none",
     "toolNames": [],
-    "scanList": "cohort",
+    "scanList": "registry",
     "inSample": true,
-    "trackedSince": "2026-12-19"
+    "trackedSince": "2027-01-01",
+    "reachable": true,
+    "httpStatus": 503,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 1,
+      "daysUp": 0,
+      "pct": null
+    }
   },
   "dailyHistory": null,
   "toolChangeEvents": null,

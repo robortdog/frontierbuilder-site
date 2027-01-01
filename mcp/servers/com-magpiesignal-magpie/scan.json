@@ -6,7 +6,7 @@
     "url": "https://api.magpiesignal.com/mcp",
     "transport": "streamable-http",
     "tracking": "daily",
-    "lastScanned": "2026-12-31",
+    "lastScanned": "2027-01-01",
     "lastStatus": "error",
     "lastStatusDetail": "initialize: HTTP 410 {\"error\":\"Magpie is paused.\",\"url\":\"https://magpiesignal.com/\"}",
     "lastOk": null,
@@ -27,7 +27,7 @@
     "uptime7d": {
       "from": "2026-12-26",
       "to": "2027-01-01",
-      "daysScanned": 2,
+      "daysScanned": 3,
       "daysUp": 0,
       "pct": null
     }

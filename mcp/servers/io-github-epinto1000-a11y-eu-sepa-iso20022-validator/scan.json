@@ -6,12 +6,12 @@
     "url": "https://eurocomply-data--eu-sepa-iso20022-validator.apify.actor/mcp",
     "transport": "streamable-http",
     "tracking": "daily",
-    "lastScanned": "2026-12-30",
+    "lastScanned": "2027-01-01",
     "lastStatus": "auth_required",
     "lastStatusDetail": "initialize: HTTP 401",
     "lastOk": null,
     "auth": "unknown",
-    "authEvidence": "credentials required on 2026-12-30 (initialize: HTTP 401); advertised: no scheme advertised",
+    "authEvidence": "credentials required on 2027-01-01 (initialize: HTTP 401); advertised: no scheme advertised",
     "toolCount": null,
     "writeTools": [],
     "destructiveTools": [],
@@ -37,8 +37,8 @@
     "uptime7d": {
       "from": "2026-12-26",
       "to": "2027-01-01",
-      "daysScanned": 1,
-      "daysUp": 1,
+      "daysScanned": 2,
+      "daysUp": 2,
       "pct": null
     }
   },

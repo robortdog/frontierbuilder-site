@@ -6,7 +6,7 @@
     "url": "https://02dc90c54d3a27.lhr.life/mcp",
     "transport": "streamable-http",
     "tracking": "daily",
-    "lastScanned": "2026-12-31",
+    "lastScanned": "2027-01-01",
     "lastStatus": "error",
     "lastStatusDetail": "initialize: HTTP 502 <!doctype html> <html> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <title>This tunne",
     "lastOk": null,
@@ -27,7 +27,7 @@
     "uptime7d": {
       "from": "2026-12-26",
       "to": "2027-01-01",
-      "daysScanned": 1,
+      "daysScanned": 2,
       "daysUp": 0,
       "pct": null
     }

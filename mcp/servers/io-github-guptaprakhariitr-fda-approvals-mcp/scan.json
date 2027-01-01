@@ -5,8 +5,8 @@
     "registryId": "io.github.guptaprakhariitr/fda-approvals-mcp",
     "url": "https://fda-approvals-mcp.atlasword.workers.dev/mcp",
     "transport": "streamable-http",
-    "tracking": "once",
-    "lastScanned": "2026-12-19",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
     "lastStatus": "error",
     "lastStatusDetail": "initialize: HTTP 500 {\"type\":\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1101/\",\"title\":\"Error 110",
     "lastOk": null,
@@ -19,9 +19,18 @@
     "recent": null,
     "snapshot": "none",
     "toolNames": [],
-    "scanList": "cohort",
+    "scanList": "registry",
     "inSample": true,
-    "trackedSince": "2026-12-19"
+    "trackedSince": "2027-01-01",
+    "reachable": true,
+    "httpStatus": 500,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 1,
+      "daysUp": 0,
+      "pct": null
+    }
   },
   "dailyHistory": null,
   "toolChangeEvents": null,

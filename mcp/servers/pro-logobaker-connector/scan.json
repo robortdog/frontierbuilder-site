@@ -6,12 +6,12 @@
     "url": "https://api.logobaker.pro/mcp",
     "transport": "streamable-http",
     "tracking": "daily",
-    "lastScanned": "2026-12-31",
+    "lastScanned": "2027-01-01",
     "lastStatus": "auth_required",
     "lastStatusDetail": "initialize: HTTP 401 + WWW-Authenticate",
     "lastOk": null,
     "auth": "oauth",
-    "authEvidence": "credentials required on 2026-12-31 (initialize: HTTP 401 + WWW-Authenticate); advertised: Bearer; OAuth protected-resource metadata lists https://api.logobaker.pro (from the server's own published metadata; no credentials were tried)",
+    "authEvidence": "credentials required on 2027-01-01 (initialize: HTTP 401 + WWW-Authenticate); advertised: Bearer; OAuth protected-resource metadata lists https://api.logobaker.pro (from the server's own published metadata; no credentials were tried)",
     "toolCount": null,
     "writeTools": [],
     "destructiveTools": [],
@@ -38,8 +38,8 @@
     "uptime7d": {
       "from": "2026-12-26",
       "to": "2027-01-01",
-      "daysScanned": 3,
-      "daysUp": 3,
+      "daysScanned": 4,
+      "daysUp": 4,
       "pct": null
     }
   },

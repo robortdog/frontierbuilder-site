@@ -5,8 +5,8 @@
     "registryId": "io.github.MCPVOT/mcpvot",
     "url": "https://mcpvot.xyz/api/mcp",
     "transport": "streamable-http",
-    "tracking": "once",
-    "lastScanned": "2026-12-19",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
     "lastStatus": "unreachable",
     "lastStatusDetail": "dns: ENOTFOUND",
     "lastOk": null,
@@ -19,9 +19,17 @@
     "recent": null,
     "snapshot": "none",
     "toolNames": [],
-    "scanList": "cohort",
+    "scanList": "registry",
     "inSample": true,
-    "trackedSince": "2026-12-19"
+    "trackedSince": "2027-01-01",
+    "reachable": false,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 1,
+      "daysUp": 0,
+      "pct": null
+    }
   },
   "dailyHistory": null,
   "toolChangeEvents": null,

@@ -6,7 +6,7 @@
     "url": "https://shadcn.exchange/mcp",
     "transport": "streamable-http",
     "tracking": "daily",
-    "lastScanned": "2026-12-31",
+    "lastScanned": "2027-01-01",
     "lastStatus": "error",
     "lastStatusDetail": "initialize: HTTP 503 {\"error\": {\"code\": \"503\", \"message\": \"The deployment is currently unavailable\"}}",
     "lastOk": null,
@@ -27,7 +27,7 @@
     "uptime7d": {
       "from": "2026-12-26",
       "to": "2027-01-01",
-      "daysScanned": 1,
+      "daysScanned": 2,
       "daysUp": 0,
       "pct": null
     }

@@ -1,18 +1,18 @@
 {
   "latestScan": "2027-01-01",
-  "serversTracked": 62416,
+  "serversTracked": 75027,
   "latestStatus": {
-    "answeredToolsList": 36831,
-    "credentialsRequired": 21750,
+    "answeredToolsList": 42929,
+    "credentialsRequired": 25261,
     "credentialsRequiredByAuth": {
-      "oauth": 18879,
-      "unknown": 2871
+      "oauth": 21775,
+      "unknown": 3486
     },
-    "unreachable": 1239,
-    "error": 2596
+    "unreachable": 2372,
+    "error": 4465
   },
-  "toolListSeen": 37056,
-  "toolListWithWriteTools": 14791,
+  "toolListSeen": 43239,
+  "toolListWithWriteTools": 17654,
   "toolChanges": {
     "run": "2027-01-01",
     "previous": "2026-12-31",

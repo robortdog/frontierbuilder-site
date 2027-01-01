@@ -6,7 +6,7 @@
     "url": "https://synapse-lounge.synapse-lounge.workers.dev/mcp",
     "transport": "streamable-http",
     "tracking": "daily",
-    "lastScanned": "2026-12-31",
+    "lastScanned": "2027-01-01",
     "lastStatus": "error",
     "lastStatusDetail": "initialize: HTTP 500 Internal Server Error",
     "lastOk": null,
@@ -27,7 +27,7 @@
     "uptime7d": {
       "from": "2026-12-26",
       "to": "2027-01-01",
-      "daysScanned": 1,
+      "daysScanned": 2,
       "daysUp": 0,
       "pct": null
     }

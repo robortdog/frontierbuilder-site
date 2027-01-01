@@ -1,9 +1,9 @@
 {
-  "latestScan": "2026-12-31",
-  "serversTracked": 62416,
+  "latestScan": "2027-01-01",
+  "serversTracked": 75027,
   "dailyCohort": 589,
-  "registryWide": 61706,
-  "scannedOnce": 121,
+  "registryWide": 74404,
+  "scannedOnce": 34,
   "serverPages": 1000,
   "source": "Official MCP Registry (https://registry.modelcontextprotocol.io), public API /v0/servers",
   "data": "https://raw.githubusercontent.com/robortdog/frontierbuilder-mcp/drift-data/latest/servers.json",

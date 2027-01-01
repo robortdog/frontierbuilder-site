@@ -5,8 +5,8 @@
     "registryId": "io.github.maxi-moss/test-mcp",
     "url": "https://mcp-registry-test-server-513943347567.europe-west1.run.app/mcp",
     "transport": "streamable-http",
-    "tracking": "once",
-    "lastScanned": "2026-12-19",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
     "lastStatus": "error",
     "lastStatusDetail": "initialize: HTTP 404",
     "lastOk": null,
@@ -19,9 +19,18 @@
     "recent": null,
     "snapshot": "none",
     "toolNames": [],
-    "scanList": "cohort",
+    "scanList": "registry",
     "inSample": true,
-    "trackedSince": "2026-12-19"
+    "trackedSince": "2027-01-01",
+    "reachable": true,
+    "httpStatus": 404,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 1,
+      "daysUp": 0,
+      "pct": null
+    }
   },
   "dailyHistory": null,
   "toolChangeEvents": null,
