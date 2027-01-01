@@ -5,7 +5,7 @@ import { mkdtemp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { DOWN_MIN_DAYS, LISTS, LIST_SLUGS, buildLists, downStreak, listPage, listRows, weekChanges, SITEMAP_START, badgeMarkdown, coveragePeriod, datasetProblems, badgeSvg, build, coverage, duplicateNames, esc, factRows, indexPage, isIndexable, pageServers, pageText, serverLabel, serverPage, summary, updateSitemap, validate } from "./build-mcp-servers.mjs";
+import { DOWN_DATA, DOWN_MIN_DAYS, REPROBE, downData, downFeed, isoWeek, LISTS, LIST_SLUGS, buildLists, downStreak, listPage, listRows, weekChanges, SITEMAP_START, badgeMarkdown, coveragePeriod, datasetProblems, badgeSvg, build, coverage, duplicateNames, esc, factRows, indexPage, isIndexable, pageServers, pageText, serverLabel, serverPage, summary, updateSitemap, validate } from "./build-mcp-servers.mjs";
 
 const srv = (o = {}) => ({
   slug: "com-x-x", name: "X", registryId: "com.x/x", url: "https://x.example/mcp", transport: "streamable-http",
@@ -295,7 +295,11 @@ const day = (date, status, o = {}) => ({ date, inScan: true, status, httpStatus:
 test("down: only after DOWN_MIN_DAYS failed daily scans in a row; HTTP 429 and gaps end the streak", () => {
   const down = srv({ lastStatus: "unreachable", lastStatusDetail: "timeout" });
   const h = (days) => ({ tracked: true, days, events: [] });
-  assert.deepEqual(downStreak(down, h([day("2026-12-24", "ok"), day("2026-12-25", "error"), day("2026-12-26", "error"), day("2026-12-27", "unreachable")])), { days: 3, since: "2026-12-25", basis: "daily records" });
+  assert.deepEqual(downStreak(down, h([day("2026-12-23", "auth_required"), day("2026-12-24", "ok"), day("2026-12-25", "error"), day("2026-12-26", "error"), day("2026-12-27", "unreachable")])), { days: 3, since: "2026-12-25", sinceAtLeast: false, basis: "daily records", lastAnswered: "2026-12-24", lastAnsweredBasis: "daily records" });
+  // streak back to the first record: first seen down is "on or before"; last answered falls back to the last tool list
+  const all = downStreak(srv({ lastStatus: "error", lastOk: "2026-12-10" }), h([day("2026-12-26", "error"), day("2026-12-27", "error")]));
+  assert.deepEqual([all.since, all.sinceAtLeast, all.lastAnswered, all.lastAnsweredBasis], ["2026-12-26", true, "2026-12-10", "tools/list"]);
+  assert.equal(downStreak(srv({ lastStatus: "error", lastOk: null }), h([day("2026-12-27", "error")])).lastAnswered, null);
   assert.equal(downStreak(down, h([day("2026-12-25", "error"), { date: "2026-12-26", inScan: false }, day("2026-12-27", "error")])).days, 1);
   assert.equal(downStreak(down, h([day("2026-12-25", "error"), day("2026-12-26", "error", { httpStatus: 429 }), day("2026-12-27", "error")])).days, 1);
   assert.equal(downStreak(srv({ lastStatus: "error", httpStatus: 429 }), h([day("2026-12-27", "error")])), null);
@@ -303,7 +307,54 @@ test("down: only after DOWN_MIN_DAYS failed daily scans in a row; HTTP 429 and g
   // registry-wide list: 7-day summary only, every scanned day failed
   const reg = srv({ lastStatus: "error", uptime7d: { from: "2026-12-21", to: "2026-12-27", daysScanned: 4, daysUp: 0, pct: null } });
   assert.equal(downStreak(reg, null).days, 4);
-  assert.ok(DOWN_MIN_DAYS >= 3);
+  assert.equal(downStreak(reg, null).since, "2026-12-21");
+  assert.equal(DOWN_MIN_DAYS, 7);
+});
+
+const week = (from, n, status = "error") => Array.from({ length: n }, (_, i) => day(new Date(Date.parse(`${from}T00:00:00Z`) + i * 864e5).toISOString().slice(0, 10), status));
+const histOf = (s, days) => ({ runs: days.map((d) => d.date), index: Object.fromEntries(days.map((d) => [d.date, d.inScan ? { [s.url]: { status: d.status, httpStatus: d.httpStatus } } : {}])), events: [] });
+
+test("down list: 7 failed days in a row, first seen down, last answered; 6 days is not enough; leaves once it answers", () => {
+  const s = srv({ lastStatus: "unreachable", lastStatusDetail: "timeout", lastScanned: "2027-01-01", lastOk: "2026-12-20" });
+  const def = LISTS.find((l) => l.slug === "down");
+  const idx = { latestScan: "2027-01-01", servers: [s] };
+  const seven = histOf(s, [day("2026-12-25", "auth_required"), ...week("2026-12-26", 7)]);
+  assert.equal(listRows(def, idx, { hist: seven }).length, 1);
+  assert.equal(listRows(def, idx, { hist: histOf(s, [day("2026-12-26", "ok"), ...week("2026-12-27", 6)]) }).length, 0);
+  assert.equal(listRows(def, { ...idx, servers: [{ ...s, lastStatus: "ok" }] }, { hist: seven }).length, 0, "answered today: off the list");
+  const html = listPage(def, listRows(def, idx, { hist: seven }), idx, { hist: seven, editions: [] });
+  assert.ok(html.includes("<th>First seen down</th><th>Last answered</th>"));
+  assert.ok(html.includes("<td>2026-12-26</td><td>2026-12-25</td><td>7</td>"));
+  assert.ok(html.includes("leave this list automatically once they answer"));
+  assert.ok(html.includes(`${REPROBE.reallyDown} of ${REPROBE.sampled} were really down`) && html.includes(REPROBE.source));
+  assert.ok(html.includes('href="https://registry.modelcontextprotocol.io"'));
+  assert.ok(html.includes('<link rel="alternate" type="application/rss+xml" href="/mcp/servers/down/feed.xml"'));
+  assert.ok(html.includes("weekly list"));
+  assert.doesNotMatch(html, /(dead|broken|abandoned)/i, "neutral wording");
+});
+
+test("down data and feed: one frozen edition per ISO week, newest first, stable RSS", () => {
+  assert.deepEqual(isoWeek("2027-01-01"), { week: "2026-W53", monday: "2026-12-28" });
+  assert.deepEqual(isoWeek("2027-01-04"), { week: "2027-W01", monday: "2027-01-04" });
+  const s = srv({ lastStatus: "error", lastScanned: "2027-01-01" });
+  const h = histOf(s, week("2026-12-26", 7));
+  const d1 = downData(null, [s], { latestScan: "2027-01-01" }, { hist: h });
+  assert.equal(d1.editions.length, 1);
+  assert.deepEqual(d1.current[0], { slug: "com-x-x", name: "X", registryId: "com.x/x", url: "https://x.example/mcp", firstSeenDown: "2026-12-26", firstSeenDownAtLeast: true, lastAnswered: "2026-12-27", lastAnsweredBasis: "tools/list", daysInARow: 7, latestResult: "error" });
+  const d2 = downData(d1, [], { latestScan: "2027-01-03" }, { hist: h });
+  assert.equal(d2.editions.length, 1, "same week: edition frozen");
+  assert.equal(d2.editions[0].count, 1);
+  assert.equal(d2.current.length, 0, "today's list is current");
+  const d3 = downData(d2, [], { latestScan: "2027-01-04" }, { hist: h });
+  assert.deepEqual(d3.editions.map((e) => [e.week, e.count]), [["2027-W01", 0], ["2026-W53", 1]]);
+  const x = downFeed(d3);
+  assert.ok(x.startsWith('<?xml version="1.0" encoding="UTF-8"?>'));
+  assert.equal((x.match(/<item>/g) ?? []).length, 2);
+  assert.ok(x.indexOf("Week 2027-W01") < x.indexOf("Week 2026-W53"));
+  assert.ok(x.includes("first seen down on or before 2026-12-26, last answered 2026-12-27"));
+  assert.ok(x.includes("https://registry.modelcontextprotocol.io") && x.includes(REPROBE.source));
+  assert.equal(downFeed(d3), x);
+  assert.equal(DOWN_DATA, "data/mcp-servers-down.json");
 });
 
 test("changed this week: tool-list change events whose previous scan is inside the 7 days", () => {

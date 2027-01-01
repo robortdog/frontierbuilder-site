@@ -1,0 +1,74 @@
+{
+  "list": "https://frontierbuilder.ai/mcp/servers/down/",
+  "definition": "Servers with a Frontier Builder page whose last 7+ daily scans in a row got no answer or an HTTP/protocol error (HTTP 429 excluded). Servers leave the list once they answer.",
+  "minDays": 7,
+  "updated": "2027-01-01",
+  "source": "Frontier Builder daily read-only scan; server names and URLs from the official MCP Registry (https://registry.modelcontextprotocol.io)",
+  "reprobe": {
+    "date": "2027-01-01",
+    "sampled": 100,
+    "reallyDown": 93,
+    "source": "https://github.com/robortdog/frontierbuilder-mcp/blob/main/reports/2027-01-01-error-sample.md"
+  },
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+  "current": [
+    {
+      "slug": "com-textforagents-remote-skill-census-verification",
+      "name": "com.textforagents/remote-skill-census-verification",
+      "registryId": "com.textforagents/remote-skill-census-verification",
+      "url": "https://textforagents.com/products/remote-skill-census-verification/mcp",
+      "firstSeenDown": "2026-12-26",
+      "firstSeenDownAtLeast": true,
+      "lastAnswered": "2026-12-19",
+      "lastAnsweredBasis": "tools/list",
+      "daysInARow": 7,
+      "latestResult": "unreachable"
+    },
+    {
+      "slug": "com-textforagents-change-of-control-re-attestation",
+      "name": "Trust Does Not Transfer - Change-of-Control Re-Attestation",
+      "registryId": "com.textforagents/change-of-control-re-attestation",
+      "url": "https://textforagents.com/products/change-of-control-re-attestation/mcp",
+      "firstSeenDown": "2026-12-26",
+      "firstSeenDownAtLeast": true,
+      "lastAnswered": "2026-12-19",
+      "lastAnsweredBasis": "tools/list",
+      "daysInARow": 7,
+      "latestResult": "unreachable"
+    }
+  ],
+  "editions": [
+    {
+      "week": "2026-W53",
+      "weekStart": "2026-12-28",
+      "asOf": "2027-01-01",
+      "count": 2,
+      "servers": [
+        {
+          "slug": "com-textforagents-remote-skill-census-verification",
+          "name": "com.textforagents/remote-skill-census-verification",
+          "registryId": "com.textforagents/remote-skill-census-verification",
+          "url": "https://textforagents.com/products/remote-skill-census-verification/mcp",
+          "firstSeenDown": "2026-12-26",
+          "firstSeenDownAtLeast": true,
+          "lastAnswered": "2026-12-19",
+          "lastAnsweredBasis": "tools/list",
+          "daysInARow": 7,
+          "latestResult": "unreachable"
+        },
+        {
+          "slug": "com-textforagents-change-of-control-re-attestation",
+          "name": "Trust Does Not Transfer - Change-of-Control Re-Attestation",
+          "registryId": "com.textforagents/change-of-control-re-attestation",
+          "url": "https://textforagents.com/products/change-of-control-re-attestation/mcp",
+          "firstSeenDown": "2026-12-26",
+          "firstSeenDownAtLeast": true,
+          "lastAnswered": "2026-12-19",
+          "lastAnsweredBasis": "tools/list",
+          "daysInARow": 7,
+          "latestResult": "unreachable"
+        }
+      ]
+    }
+  ]
+}

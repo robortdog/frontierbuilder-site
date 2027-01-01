@@ -8,6 +8,8 @@
 //   mcp/servers/<slug>/feed.xml       RSS feed of the server's tool changes (scripts/server-feed.mjs)
 //   sitemap.xml                       block between the mcp-servers markers is rewritten
 //   data/mcp-servers.json             coverage summary (servers tracked, pages, latest scan) for the homepage
+//   data/mcp-servers-down.json        /down/ list: current rows plus one frozen edition per ISO week
+//   mcp/servers/down/feed.xml         RSS of the weekly /down/ editions
 //
 // Pages below the indexing threshold (see isIndexable) are marked noindex and left out of the sitemap.
 // No dependencies. Usage:
@@ -198,8 +200,7 @@ ${noindex ? '  <meta name="robots" content="noindex">\n' : ""}  <meta name="them
   <link rel="canonical" href="${SITE}${path}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Frontier Builder">
-${feed ? `  <link rel="alternate" type="application/rss+xml" href="${esc(feed.href)}" title="${esc(feed.title)}">
-` : ""}  <meta property="og:site_name" content="Frontier Builder">
+${feed ? `  <link rel="alternate" type="application/rss+xml" href="${esc(feed.href)}" title="${esc(feed.title)}">\n` : ""}  <meta property="og:site_name" content="Frontier Builder">
   <meta property="og:type" content="website">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
@@ -666,7 +667,7 @@ export async function build(full, root, hist = null) {
     await writeFile(join(dir, s.slug, FEED_FILE), serverFeed(s, history && history.tracked ? history.events : null));
   }
   await writeFile(join(dir, "index.html"), indexPage(full));
-  const lists = await buildLists(full, dir, hist);
+  const lists = await buildLists(full, dir, hist, root);
   await mkdir(join(root, "data"), { recursive: true });
   await writeFile(join(root, SUMMARY_PATH), `${JSON.stringify(summary(full), null, 2)}\n`);
   const smPath = join(root, "sitemap.xml");
@@ -679,29 +680,66 @@ export async function build(full, root, hist = null) {
 // Each: one-sentence definition, count, a table linking to the server pages, last updated date. Facts we hold only;
 // neutral wording ("write or delete-type tools seen", never "dangerous").
 
-/** A server counts as down on /down/ only after this many daily scans in a row failed (error or unreachable). */
-export const DOWN_MIN_DAYS = 3;
+/** A server is on /down/ only after this many daily scans in a row failed (error or unreachable): 7, one week. */
+export const DOWN_MIN_DAYS = 7;
 const FAILED = new Set(["error", "unreachable"]);
+
+/**
+ * One-off re-probe of the 2027-01-01 run's error/unreachable servers (frontierbuilder-mcp PR #66): how often "down"
+ * in our scan is really down. A fixed fact about that day; shown on /down/ and /state/ (build-state.mjs re-exports it).
+ */
+export const REPROBE = {
+  date: "2027-01-01",
+  sampled: 100,
+  population: 6292,
+  reallyDown: 93,
+  runProbed: 69842,
+  reportedPct: 9.0,
+  estimatePct: 8.4,
+  interval95: "7.8–8.7%",
+  source: "https://github.com/robortdog/frontierbuilder-mcp/blob/main/reports/2027-01-01-error-sample.md",
+};
 
 /**
  * Consecutive failed daily scans, newest first. Daily drift cohort: from the per-day records (a day the server was not
  * in the scan ends the streak). Registry-wide list: only the 7-day summary is kept, so a streak is counted only when
  * every scanned day of the last 7 failed. null when the latest scan did not fail. HTTP 429 (rate limited) is not a failure.
+ * Also returns when it was first seen down (`since`; `sinceAtLeast` when the streak reaches back past our records, so the
+ * real start is that day or earlier) and the last day it answered (`lastAnswered`: a tool list or a credentials
+ * challenge; `lastAnsweredBasis` "daily records", or "tools/list" when only the last successful tool list is known).
  */
 export function downStreak(s, history) {
   // HTTP 429 means the host rate-limited our scanner: it answered, so it never counts as a failed day.
-  if (!FAILED.has(s.lastStatus) || s.httpStatus === 429 || /HTTP 429/.test(s.lastStatusDetail ?? "")) return null;
+  if (!FAILED.has(s.lastStatus) || s.httpStatus === 429 || /HTTP 429/.test(s.lastStatusDetail ?? "")) return null;
+  const fallback = s.lastOk ? { lastAnswered: s.lastOk, lastAnsweredBasis: "tools/list" } : { lastAnswered: null, lastAnsweredBasis: null };
   if (history?.tracked) {
-    let days = 0, since = null;
-    for (const d of [...history.days].reverse()) {
+    const days = [...history.days].reverse();
+    let n = 0, since = null, i = 0;
+    for (; i < days.length; i++) {
+      const d = days[i];
       if (!d.inScan || !FAILED.has(d.status) || d.httpStatus === 429) break;
-      days++; since = d.date;
+      n++; since = d.date;
     }
-    return days ? { days, since, basis: "daily records" } : null;
+    if (!n) return null;
+    const answered = days.slice(i).find((d) => d.inScan && (!FAILED.has(d.status) || d.httpStatus === 429));
+    const last = answered ? { lastAnswered: answered.date, lastAnsweredBasis: "daily records" } : fallback;
+    return { days: n, since, sinceAtLeast: i === days.length, basis: "daily records", ...last };
   }
   const u = s.uptime7d;
-  if (u && u.daysScanned > 0 && u.daysUp === 0) return { days: u.daysScanned, since: null, basis: `all ${u.daysScanned} scanned day${u.daysScanned === 1 ? "" : "s"} ${u.from} to ${u.to}` };
+  if (u && u.daysScanned > 0 && u.daysUp === 0) {
+    return { days: u.daysScanned, since: u.from, sinceAtLeast: true, basis: `all ${u.daysScanned} scanned day${u.daysScanned === 1 ? "" : "s"} ${u.from} to ${u.to}`, ...fallback };
+  }
   return null;
+}
+
+/** "2027-01-01" -> "2026-W53" (ISO 8601 week) and the Monday that starts it. */
+export function isoWeek(day) {
+  const d = new Date(`${day}T00:00:00Z`);
+  const wd = (d.getUTCDay() + 6) % 7; // Monday 0
+  const thu = new Date(d.getTime() + (3 - wd) * 864e5);
+  const y = thu.getUTCFullYear();
+  const week = 1 + Math.floor((thu - Date.UTC(y, 0, 1)) / 864e5 / 7);
+  return { week: `${y}-W${String(week).padStart(2, "0")}`, monday: new Date(d.getTime() - wd * 864e5).toISOString().slice(0, 10) };
 }
 
 /** Tool-list change events of the last 7 days: runs whose previous scan is inside the week, server answered, something changed. */
@@ -713,6 +751,8 @@ export function weekChanges(s, hist, latest) {
     .sort((a, b) => (a.run < b.run ? 1 : -1));
 }
 
+const downSince = (d) => `${d.sinceAtLeast ? "on or before " : ""}${esc(d.since ?? "—")}`;
+const downLast = (d) => (d.lastAnswered ? `${esc(d.lastAnswered)}${d.lastAnsweredBasis === "tools/list" ? " (last tool list)" : ""}` : "not seen answering");
 const serverCell = (s) => `<a href="${BASE_PATH}${s.slug}/">${esc(s.name)}</a><br><code class="md-url">${esc(s.url)}</code>`;
 const toolNames = (xs, max = 5) => (xs.length ? names(xs, max) : "—");
 const kindsText = (evs) => {
@@ -769,15 +809,18 @@ export const LISTS = [
   },
   {
     slug: "down",
-    name: "MCP servers that failed several daily scans in a row",
-    definition: `Servers whose last ${DOWN_MIN_DAYS} or more daily scans in a row got no answer (DNS, timeout, connection error) or an HTTP or protocol error (HTTP 429, rate limiting of our scanner, does not count).`,
+    name: "MCP servers that did not answer for 7 days in a row",
+    nav: "did not answer 7 days in a row (weekly)",
+    eyebrow: "weekly list · rechecked daily",
+    definition: `Servers whose last ${DOWN_MIN_DAYS} or more daily scans in a row got no answer (DNS, timeout, connection error) or an HTTP or protocol error. A tool list or a credentials challenge counts as an answer; HTTP 429 (rate limiting of our scanner) does not count as a failure.`,
     needs: "history",
-    note: "This lists what our scanner saw, nothing more. Our scans run from GitHub Actions and some hosts block those IP ranges, so a server here may work for you; servers also come back. A server leaves this list after its next answered scan.",
+    feed: { href: `${BASE_PATH}down/feed.xml`, title: "MCP servers that did not answer for 7 days in a row (weekly)" },
+    noteHtml: () => `This lists what our scanner saw, nothing more. Servers leave this list automatically once they answer a daily scan. Our scans run from GitHub Actions and some hosts block those IP ranges, so a server here may work for you. How often "no answer" means really down: on ${REPROBE.date} we re-probed ${REPROBE.sampled} randomly chosen servers from that day's error and unreachable results one by one, and ${REPROBE.reallyDown} of ${REPROBE.sampled} were really down (<a href="${REPROBE.source}">re-probe method and results</a>; summary on <a href="/state/">State of remote MCP servers</a>).`,
     match: (s, c) => (downStreak(s, historyFor(s, c.hist))?.days ?? 0) >= DOWN_MIN_DAYS,
-    head: ["Server", "Failed scans in a row", "Latest result", "Last answered"],
+    head: ["Server", "First seen down", "Last answered", "Days in a row", "Latest result"],
     row: (s, c) => {
       const d = downStreak(s, historyFor(s, c.hist));
-      return [serverCell(s), `${d.days}${d.since ? ` (since ${esc(d.since)})` : ` (${esc(d.basis)})`}`, `${esc(STATUS_TEXT[s.lastStatus] ?? s.lastStatus)}${s.lastStatusDetail ? ` (<code>${esc(s.lastStatusDetail)}</code>)` : ""}`, esc(s.lastOk ?? "never")];
+      return [serverCell(s), downSince(d), downLast(d), `${d.days}${d.basis === "daily records" ? "" : ` (${esc(d.basis)})`}`, `${esc(STATUS_TEXT[s.lastStatus] ?? s.lastStatus)}${s.lastStatusDetail ? ` (<code>${esc(s.lastStatusDetail)}</code>)` : ""}`];
     },
   },
 ];
@@ -789,7 +832,8 @@ export function listRows(def, full, ctx) {
   return pageServers(full).servers.filter((s) => def.match(s, ctx)).sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }) || a.slug.localeCompare(b.slug));
 }
 
-const listNav = (cur) => LISTS.map((l) => (l.slug === cur ? `<b>${esc(l.name.replace(/^MCP servers /, ""))}</b>` : `<a href="${BASE_PATH}${l.slug}/">${esc(l.name.replace(/^MCP servers /, ""))}</a>`)).join(" · ");
+const navName = (l) => l.nav ?? l.name.replace(/^MCP servers /, "");
+const listNav = (cur) => LISTS.map((l) => (l.slug === cur ? `<b>${esc(navName(l))}</b>` : `<a href="${BASE_PATH}${l.slug}/">${esc(navName(l))}</a>`)).join(" · ");
 
 export function listPage(def, rows, full, ctx) {
   const path = `${BASE_PATH}${def.slug}/`;
@@ -807,11 +851,11 @@ ${rows.map((s) => `          <tr>${def.row(s, ctx).map((c) => `<td>${c}</td>`).j
       </table></div>`
     : "      <p>No server matches today.</p>";
   const body = `    <header class="article-head" ${LIST_MARKER}="${esc(def.slug)}">
-      <p class="eyebrow"><a href="${BASE_PATH}">MCP servers</a> · list · updated daily · English only</p>
+      <p class="eyebrow"><a href="${BASE_PATH}">MCP servers</a> · ${esc(def.eyebrow ?? "list · updated daily")} · English only</p>
       <h1>${esc(def.name)}</h1>
       <p class="md-summary">${def.definition}</p>
       <p class="article-meta"><b>${fmt(n)}</b> of the ${fmt(total)} servers with a page here. Last updated: <time datetime="${esc(updated)}">${esc(updated)}</time>. Server names and URLs come from the <a href="${REGISTRY_URL}">official MCP Registry</a>; the facts are our read-only scan (<a href="${METHOD_PATH}">method</a>).</p>
-${def.note ? `      <p class="md-note">${esc(def.note)}</p>\n` : ""}    </header>
+${def.note ? `      <p class="md-note">${esc(def.note)}</p>\n` : ""}${def.noteHtml ? `      <p class="md-note">${def.noteHtml()}</p>\n` : ""}${def.feed ? `      <p class="md-cap">Follow it: <a href="${esc(def.feed.href)}">RSS feed</a>, one edition per week (ISO week, frozen on the first daily rebuild of the week). Data: <a href="/${DOWN_DATA}">/${DOWN_DATA}</a>.</p>\n` : ""}    </header>
 
     <section class="md-panel">
       <h2>${fmt(n)} server${n === 1 ? "" : "s"}</h2>
@@ -819,24 +863,108 @@ ${table}
 ${sourceLine(updated)}
       <p class="md-cap">${LICENSE_TEXT}</p>
     </section>
-
+${ctx?.editions?.length && def.feed ? editionsHtml(ctx.editions) : ""}
     <div class="prose md-notes">
       <h2>Other lists</h2>
       <p>${listNav(def.slug)}</p>
       <p>Covers the ${fmt(total)} servers that have a page (a fixed random sample of the registry, 2026-12-19); the registry-wide scan of ${fmt(coverage(full).total)} servers is summarised on <a href="/state/">State of remote MCP servers</a> and queryable with <a href="/check/">Check</a>. Something wrong? <a href="/corrections/">Corrections</a>.</p>
     </div>`;
-  return layout({ title, description, path, noindex: false, body });
+  return layout({ title, description, path, noindex: false, body, feed: def.feed });
+}
+
+export const DOWN_DATA = "data/mcp-servers-down.json";
+export const DOWN_EDITIONS = 26;
+
+/** One /down/ row as data (for the JSON file and the weekly feed). */
+export function downEntry(s, ctx) {
+  const d = downStreak(s, historyFor(s, ctx.hist));
+  return { slug: s.slug, name: s.name, registryId: s.registryId ?? null, url: s.url, firstSeenDown: d.since, firstSeenDownAtLeast: d.sinceAtLeast, lastAnswered: d.lastAnswered, lastAnsweredBasis: d.lastAnsweredBasis, daysInARow: d.days, latestResult: s.lastStatus };
+}
+
+/**
+ * data/mcp-servers-down.json: today's rows plus one edition per ISO week. An edition is written by the first rebuild
+ * of its week and then left as it is, so the weekly feed does not change under readers. Keeps DOWN_EDITIONS weeks.
+ */
+export function downData(prev, rows, full, ctx) {
+  const current = rows.map((s) => downEntry(s, ctx));
+  const { week, monday } = isoWeek(full.latestScan);
+  const editions = [...(prev?.editions ?? [])];
+  if (!editions.some((e) => e.week === week)) editions.push({ week, weekStart: monday, asOf: full.latestScan, count: current.length, servers: current });
+  editions.sort((a, b) => (a.week < b.week ? 1 : -1));
+  return {
+    list: `${SITE}${BASE_PATH}down/`,
+    definition: `Servers with a Frontier Builder page whose last ${DOWN_MIN_DAYS}+ daily scans in a row got no answer or an HTTP/protocol error (HTTP 429 excluded). Servers leave the list once they answer.`,
+    minDays: DOWN_MIN_DAYS,
+    updated: full.latestScan,
+    source: `Frontier Builder daily read-only scan; server names and URLs from the official MCP Registry (${REGISTRY_URL})`,
+    reprobe: { date: REPROBE.date, sampled: REPROBE.sampled, reallyDown: REPROBE.reallyDown, source: REPROBE.source },
+    license: `Our scan results: CC BY 4.0 (${DATA_LICENSE})`,
+    current,
+    editions: editions.slice(0, DOWN_EDITIONS),
+  };
+}
+
+/** RSS 2.0 of the weekly editions, newest first. Stable: dates come from the data, not the clock. */
+export function downFeed(data) {
+  const link = `${SITE}${BASE_PATH}down/`;
+  const items = data.editions.map((e) => {
+    const lines = e.servers.map((x) => `${x.name} (${x.url}): first seen down ${x.firstSeenDownAtLeast ? "on or before " : ""}${x.firstSeenDown ?? "unknown"}, last answered ${x.lastAnswered ?? "not seen"}`);
+    const desc = `${e.count} server${e.count === 1 ? "" : "s"} with a Frontier Builder page did not answer our daily scan for ${data.minDays}+ days in a row as of ${e.asOf}.${lines.length ? ` ${lines.join("; ")}.` : ""} Servers leave the list once they answer; some hosts block our scanner. Re-probe method (${data.reprobe.reallyDown} of ${data.reprobe.sampled} really down): ${data.reprobe.source}. Server names and URLs: the official MCP Registry, ${REGISTRY_URL}.`;
+    return `    <item>
+      <title>${esc(`Week ${e.week}: ${e.count} MCP server${e.count === 1 ? "" : "s"} did not answer for ${data.minDays} days in a row`)}</title>
+      <link>${link}</link>
+      <guid isPermaLink="false">${esc(`${link}#${e.week}`)}</guid>
+      <pubDate>${new Date(`${e.asOf}T03:00:00Z`).toUTCString()}</pubDate>
+      <description>${esc(desc)}</description>
+    </item>`;
+  });
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>MCP servers that did not answer for 7 days in a row (weekly) · Frontier Builder</title>
+    <link>${link}</link>
+    <atom:link href="${link}feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Weekly list of remote MCP servers (from the official MCP Registry, with a Frontier Builder page) that got no answer or an HTTP/protocol error on ${data.minDays}+ daily read-only scans in a row. Facts only; servers leave the list once they answer.</description>
+    <language>en</language>
+    <lastBuildDate>${new Date(`${data.updated}T03:00:00Z`).toUTCString()}</lastBuildDate>
+${items.length ? `${items.join("\n")}\n` : ""}  </channel>
+</rss>
+`;
+}
+
+function editionsHtml(editions) {
+  return `
+    <section class="md-panel" id="editions">
+      <h2>Weekly editions</h2>
+      <div class="md-scroll"><table>
+        <thead><tr><th>ISO week</th><th>Week starts</th><th>As of</th><th>Servers</th></tr></thead>
+        <tbody>
+${editions.map((e) => `          <tr><td>${esc(e.week)}</td><td>${esc(e.weekStart)}</td><td>${esc(e.asOf)}</td><td>${esc(e.count)}</td></tr>`).join("\n")}
+        </tbody>
+      </table></div>
+      <p class="md-cap">Each edition is the list as of the first daily rebuild of that week; the table above is today's. Every edition, server by server: <a href="${BASE_PATH}down/feed.xml">RSS feed</a> and <a href="/${DOWN_DATA}">/${DOWN_DATA}</a>.</p>
+    </section>
+`;
 }
 
 /** Writes every list page. Lists that need the daily history are left as they are when it is unavailable. */
-export async function buildLists(full, dir, hist) {
+export async function buildLists(full, dir, hist, root = null) {
   const ctx = { hist, latest: full.latestScan };
   const out = {};
   for (const def of LISTS) {
     if (def.needs === "history" && !hist) continue;
     const rows = listRows(def, full, ctx);
     await mkdir(join(dir, def.slug), { recursive: true });
-    await writeFile(join(dir, def.slug, "index.html"), listPage(def, rows, full, ctx));
+    let pageCtx = ctx;
+    if (def.slug === "down" && root) {
+      const dp = join(root, DOWN_DATA);
+      const data = downData(existsSync(dp) ? JSON.parse(await readFile(dp, "utf8")) : null, rows, full, ctx);
+      await mkdir(dirname(dp), { recursive: true });
+      await writeFile(dp, `${JSON.stringify(data, null, 2)}\n`);
+      await writeFile(join(dir, def.slug, "feed.xml"), downFeed(data));
+      pageCtx = { ...ctx, editions: data.editions };
+    }
+    await writeFile(join(dir, def.slug, "index.html"), listPage(def, rows, full, pageCtx));
     out[def.slug] = rows.length;
   }
   return out;
