@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>GoInsider — KR/US/JP Equity &amp; Insider Intelligence: MCP tool changes · Frontier Builder</title>
+    <link>https://frontierbuilder.ai/mcp/servers/kr-goinsider-goinsider/</link>
+    <atom:link href="https://frontierbuilder.ai/mcp/servers/kr-goinsider-goinsider/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Tool changes the Frontier Builder daily read-only scan recorded for GoInsider — KR/US/JP Equity &amp; Insider Intelligence (https://agent.goinsider.kr/mcp): tools added or removed, parameter, description and annotation edits, server version. One item per daily run with a change. Facts only, no scores; a change is a signal, not an accusation.</description>
+    <language>en</language>
+    <lastBuildDate>Fri, 01 Jan 2027 02:00:00 GMT</lastBuildDate>
+    <item>
+      <title>GoInsider — KR/US/JP Equity &amp; Insider Intelligence: 1 breaking change (output schema changed 2, description changed 1, enum values removed 1, enum values added 1)</title>
+      <link>https://frontierbuilder.ai/mcp/servers/kr-goinsider-goinsider/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/kr-goinsider-goinsider/#change-2026-12-27</guid>
+      <pubDate>Sun, 27 Dec 2026 02:00:00 GMT</pubDate>
+      <description>2026-12-26 07:57 UTC → 2026-12-27: 1 breaking change (output schema changed 2, description changed 1, enum values removed 1, enum values added 1). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+    <item>
+      <title>GoInsider — KR/US/JP Equity &amp; Insider Intelligence: edits only (description changed 2, output schema changed 3)</title>
+      <link>https://frontierbuilder.ai/mcp/servers/kr-goinsider-goinsider/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/kr-goinsider-goinsider/#change-2026-12-26.0757</guid>
+      <pubDate>Sat, 26 Dec 2026 07:57:00 GMT</pubDate>
+      <description>2026-12-26 01:37 UTC → 2026-12-26 07:57 UTC: edits only (description changed 2, output schema changed 3). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+    <item>
+      <title>GoInsider — KR/US/JP Equity &amp; Insider Intelligence: 8 tools added: supplychain.nowcast, bio.loe_landscape, governance.red_flags, portfolio.deep_xray, exposure.country, counterparty.check, pharma.pa...</title>
+      <link>https://frontierbuilder.ai/mcp/servers/kr-goinsider-goinsider/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/kr-goinsider-goinsider/#change-2026-12-26</guid>
+      <pubDate>Sat, 26 Dec 2026 02:00:00 GMT</pubDate>
+      <description>2026-12-19 → 2026-12-26: 8 tools added: supplychain.nowcast, bio.loe_landscape, governance.red_flags, portfolio.deep_xray, exposure.country, counterparty.check, pharma.patent_cliff, insider.overhang_radar (tool added 8). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+  </channel>
+</rss>

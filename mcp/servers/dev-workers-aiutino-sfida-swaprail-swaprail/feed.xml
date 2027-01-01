@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>SwapRail: MCP tool changes · Frontier Builder</title>
+    <link>https://frontierbuilder.ai/mcp/servers/dev-workers-aiutino-sfida-swaprail-swaprail/</link>
+    <atom:link href="https://frontierbuilder.ai/mcp/servers/dev-workers-aiutino-sfida-swaprail-swaprail/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Tool changes the Frontier Builder daily read-only scan recorded for SwapRail (https://swaprail.aiutino-sfida.workers.dev/mcp): tools added or removed, parameter, description and annotation edits, server version. One item per daily run with a change. Facts only, no scores; a change is a signal, not an accusation.</description>
+    <language>en</language>
+    <lastBuildDate>Fri, 01 Jan 2027 02:00:00 GMT</lastBuildDate>
+    <item>
+      <title>SwapRail: 1 tool added: swap_encode_validate; 1 breaking change (tool added 1, description changed 1, param became optional 1, param added optional 13, param added required 1)</title>
+      <link>https://frontierbuilder.ai/mcp/servers/dev-workers-aiutino-sfida-swaprail-swaprail/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/dev-workers-aiutino-sfida-swaprail-swaprail/#change-2026-12-31</guid>
+      <pubDate>Thu, 31 Dec 2026 02:00:00 GMT</pubDate>
+      <description>2026-12-30 → 2026-12-31: 1 tool added: swap_encode_validate; 1 breaking change (tool added 1, description changed 1, param became optional 1, param added optional 13, param added required 1). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+    <item>
+      <title>SwapRail: 8 tools added: swap_chains, swap_encode_call, swap_token_prices, swap_token_price, swap_pro_quote, swap_safe_build, swap_credit_pass, swap_credit_balance; 6 new write/delete-type (6 destr...</title>
+      <link>https://frontierbuilder.ai/mcp/servers/dev-workers-aiutino-sfida-swaprail-swaprail/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/dev-workers-aiutino-sfida-swaprail-swaprail/#change-2026-12-27</guid>
+      <pubDate>Sun, 27 Dec 2026 02:00:00 GMT</pubDate>
+      <description>2026-12-26 07:57 UTC → 2026-12-27: 8 tools added: swap_chains, swap_encode_call, swap_token_prices, swap_token_price, swap_pro_quote, swap_safe_build, swap_credit_pass, swap_credit_balance; 6 new write/delete-type (6 destructive-looking): swap_chains, swap_encode_call, swap_token_prices, swap_token_price, swap_credit_pass, swap_credit_balance (tool added 8, description changed 2, param added optional 2). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+  </channel>
+</rss>

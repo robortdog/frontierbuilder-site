@@ -1,6 +1,6 @@
 # Daily refresh of the generated pages, after the MCP drift scan in robortdog/frontierbuilder-mcp
 # (02:00 UTC) has published drift-data/latest/servers.json:
-#   - mcp/servers/** and the sitemap block, rebuilt from servers.json (scripts/build-mcp-servers.mjs)
+#   - mcp/servers/** (pages, badges, per-server tool-change feeds) and the sitemap block, rebuilt from servers.json (scripts/build-mcp-servers.mjs)
 #   - corrections/index.html and the server-page corrections blocks, from data/corrections.json (scripts/build-corrections.mjs)
 #   - state/index.html and data/state.json, the State of remote MCP servers page (scripts/build-state.mjs)
 #   - deadlines/index.html, rebuilt with today's date so "in N days" and "next 30 days" stay right
@@ -105,7 +105,8 @@ jobs:
       - name: Check the output
         if: steps.fetch.outputs.skip != 'true'
         run: |
-          node --test scripts/build-mcp-servers.test.mjs scripts/scan-history.test.mjs
+          node --test scripts/build-mcp-servers.test.mjs scripts/scan-history.test.mjs scripts/server-feed.test.mjs
+          node scripts/server-feed.mjs --check
           node scripts/build-corrections.mjs --check
           node scripts/build-deadlines.mjs --check
           node scripts/build-deep-tests.mjs --check

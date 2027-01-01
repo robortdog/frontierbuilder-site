@@ -3,10 +3,10 @@ name: MCP server pages check
 
 on:
   pull_request:
-    paths: ['scripts/jsonld.test.mjs', 'scripts/build-mcp-servers*.mjs', 'scripts/scan-history*.mjs', 'scripts/corrections.mjs', 'data/corrections.json', 'mcp/**', 'sitemap.xml']
+    paths: ['scripts/jsonld.test.mjs', 'scripts/build-mcp-servers*.mjs', 'scripts/scan-history*.mjs', 'scripts/corrections.mjs', 'scripts/server-feed*.mjs', 'data/corrections.json', 'mcp/**', 'sitemap.xml']
   push:
     branches: [main]
-    paths: ['scripts/jsonld.test.mjs', 'scripts/build-mcp-servers*.mjs', 'scripts/scan-history*.mjs', 'scripts/corrections.mjs', 'data/corrections.json', 'mcp/**', 'sitemap.xml']
+    paths: ['scripts/jsonld.test.mjs', 'scripts/build-mcp-servers*.mjs', 'scripts/scan-history*.mjs', 'scripts/corrections.mjs', 'scripts/server-feed*.mjs', 'data/corrections.json', 'mcp/**', 'sitemap.xml']
 
 permissions:
   contents: read
@@ -19,7 +19,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test scripts/build-mcp-servers.test.mjs scripts/scan-history.test.mjs scripts/jsonld.test.mjs
+      - run: node --test scripts/build-mcp-servers.test.mjs scripts/scan-history.test.mjs scripts/jsonld.test.mjs scripts/server-feed.test.mjs
+      - name: Every server page has its tool-change RSS feed, rebuilt from its scan.json
+        run: node scripts/server-feed.mjs --check
       - name: Every page has a method link and the source line
         run: |
           n=$(ls mcp/servers/*/index.html | wc -l)
@@ -31,3 +33,9 @@ jobs:
           b=$(ls mcp/servers/*/badge.svg | wc -l)
           echo "pages=$n badges=$b"; test "$n" = "$b"
           grep -L 'data-server-list=' mcp/servers/*/index.html | xargs grep -L 'id="badge"' | grep -v '^mcp/servers/index.html$' && exit 1 || true
+      - name: Every server page has the claim line and links its feed
+        run: |
+          n=$(grep -L 'data-server-list=' mcp/servers/*/index.html | grep -v '^mcp/servers/index.html$' | wc -l)
+          c=$(grep -l 'Is this your server?</b>' mcp/servers/*/index.html | xargs grep -l 'issues/new?template=claim-server.yml' | wc -l)
+          f=$(ls mcp/servers/*/feed.xml | wc -l)
+          echo "pages=$n claim=$c feeds=$f"; test "$n" -gt 0; test "$n" = "$c"; test "$n" = "$f"

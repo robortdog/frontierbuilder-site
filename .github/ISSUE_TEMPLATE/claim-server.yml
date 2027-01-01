@@ -1,0 +1,55 @@
+name: Claim your server
+description: Maintain a server listed on Frontier Builder? Claim it to send corrections, get the README badge and follow its tool changes
+title: "[Claim] "
+labels: ["server-claim"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Claim a server that has a page under https://frontierbuilder.ai/mcp/servers/. There is no account with us and we do not collect an email address: this issue is the whole claim, it is public, and we reply here. How claims work: https://frontierbuilder.ai/corrections/#claim
+
+        From a claim you can:
+        - **Send corrections**: list what is wrong below with public evidence. We re-check it with our read-only scan (`initialize` and `tools/list` only) and add a dated correction note to the page.
+        - **Get the README badge**: we post the one-line Markdown badge for your server on this issue. It is also on your server page under "README badge". It shows facts only (scan date, auth seen), never a score.
+        - **Follow changes**: every server page has an RSS feed of that server's tool changes at `https://frontierbuilder.ai/mcp/servers/<slug>/feed.xml`. Add it to any feed reader. We run no email list.
+
+        Server names and URLs on our pages come from the official MCP Registry (https://registry.modelcontextprotocol.io). Do not post credentials, tokens or private data here.
+  - type: input
+    id: server
+    attributes:
+      label: Server
+      description: Server name, registry ID (for example io.github.user/server) or the URL of our page for it.
+      placeholder: e.g. io.github.example/weather-mcp or https://frontierbuilder.ai/mcp/servers/io-github-example-weather-mcp/
+    validations:
+      required: true
+  - type: checkboxes
+    id: wants
+    attributes:
+      label: What you would like
+      options:
+        - label: Send corrections (describe them below)
+        - label: The README badge snippet
+        - label: The RSS feed link for this server's tool changes
+  - type: dropdown
+    id: ownership
+    attributes:
+      label: How you show you maintain it
+      description: Optional for the badge and feed; needed before we show a maintainer response on the page. Details at https://frontierbuilder.ai/corrections/#ownership
+      options:
+        - GitHub account in the server's io.github.<user> registry namespace (this issue is opened from it)
+        - Verify file with this issue's number on the server's domain
+        - README line with this issue's number in the server's repository
+        - Not yet / not needed
+    validations:
+      required: false
+  - type: textarea
+    id: corrections
+    attributes:
+      label: Corrections (optional)
+      description: What the page says, what it should say, and public links that show it (registry entry, changelog, release notes, docs, your server's tools/list output).
+      placeholder: |
+        The page says: ...
+        It should say: ...
+        Evidence: https://...
+    validations:
+      required: false

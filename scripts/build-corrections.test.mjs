@@ -5,7 +5,7 @@ import { mkdtemp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { correctionsPage, forServer, issueUrl, replaceBlock, serverBlock, serverFromPage, validateCorrections } from "./corrections.mjs";
+import { claimUrl, correctionsPage, forServer, issueUrl, replaceBlock, serverBlock, serverFromPage, validateCorrections } from "./corrections.mjs";
 import { plan } from "./build-corrections.mjs";
 import { serverPage } from "./build-mcp-servers.mjs";
 
@@ -121,4 +121,34 @@ test("issue template: Data correction with the required fields and the maintaine
   assert.ok(yml.includes("- label: I maintain this server"));
   assert.ok(yml.includes("https://registry.modelcontextprotocol.io"));
   assert.ok(!/email/i.test(yml));
+});
+
+test("claim: every server block has 'Is this your server? Claim it' linking to the claim form, plus badge and feed links", () => {
+  const u = new URL(claimUrl(srv()));
+  assert.equal(u.origin + u.pathname, "https://github.com/robortdog/frontierbuilder-site/issues/new");
+  assert.equal(u.searchParams.get("template"), "claim-server.yml");
+  assert.equal(u.searchParams.get("title"), "[Claim] Acme <Weather> & Co");
+  assert.equal(u.searchParams.get("server"), "Acme <Weather> & Co | io.github.acme/weather | https://frontierbuilder.ai/mcp/servers/io-github-acme-weather/");
+  const b = serverBlock(srv(), EMPTY);
+  assert.ok(b.includes("<b>Is this your server?</b>"));
+  assert.ok(b.includes(">Claim it</a>"));
+  assert.ok(b.includes("issues/new?template=claim-server.yml"));
+  assert.ok(b.includes('href="#badge"'));
+  assert.ok(b.includes('href="/mcp/servers/io-github-acme-weather/feed.xml"'));
+  assert.ok(b.includes("no email address collected by us"));
+  assert.ok(!b.includes("<Weather>"), "escaped");
+  const page = correctionsPage(EMPTY);
+  assert.ok(page.includes('id="claim"'));
+  assert.ok(page.includes("issues/new?template=claim-server.yml"));
+});
+
+test("issue template: Claim your server asks for no email and no account, covers corrections, badge and feed", async () => {
+  const yml = await readFile(join(ROOT, ".github", "ISSUE_TEMPLATE", "claim-server.yml"), "utf8");
+  assert.ok(/^name: Claim your server$/m.test(yml));
+  for (const id of ["server", "wants", "ownership", "corrections"]) assert.ok(new RegExp(`^    id: ${id}$`, "m").test(yml), id);
+  assert.ok(!/^    id: .*(email|mail|contact)/im.test(yml), "no email or contact field");
+  assert.ok(yml.includes("we do not collect an email address"));
+  assert.ok(yml.includes("README badge") && yml.includes("feed.xml"));
+  assert.ok(yml.includes("https://registry.modelcontextprotocol.io"));
+  assert.ok(/^\s+required: true$/m.test(yml.split("id: server")[1].split("- type:")[0]), "server is required");
 });

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>io.github.cyanheads/art-institute-chicago-mcp-server: MCP tool changes · Frontier Builder</title>
+    <link>https://frontierbuilder.ai/mcp/servers/io-github-cyanheads-art-institute-chicago-mcp-server/</link>
+    <atom:link href="https://frontierbuilder.ai/mcp/servers/io-github-cyanheads-art-institute-chicago-mcp-server/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Tool changes the Frontier Builder daily read-only scan recorded for io.github.cyanheads/art-institute-chicago-mcp-server (https://art-institute-chicago.caseyjhand.com/mcp): tools added or removed, parameter, description and annotation edits, server version. One item per daily run with a change. Facts only, no scores; a change is a signal, not an accusation.</description>
+    <language>en</language>
+    <lastBuildDate>Fri, 01 Jan 2027 02:00:00 GMT</lastBuildDate>
+    <item>
+      <title>io.github.cyanheads/art-institute-chicago-mcp-server: edits only (description changed 5, output schema changed 5, param added optional 8, title changed 2)</title>
+      <link>https://frontierbuilder.ai/mcp/servers/io-github-cyanheads-art-institute-chicago-mcp-server/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/io-github-cyanheads-art-institute-chicago-mcp-server/#change-2026-12-30</guid>
+      <pubDate>Wed, 30 Dec 2026 02:00:00 GMT</pubDate>
+      <description>2026-12-29 14:56 UTC → 2026-12-30: edits only (description changed 5, output schema changed 5, param added optional 8, title changed 2). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+    <item>
+      <title>io.github.cyanheads/art-institute-chicago-mcp-server: 3 tools added: artic_search_catalogues, artic_read_catalogue_section, artic_find_events (tool added 3, description changed 4, output schema cha...</title>
+      <link>https://frontierbuilder.ai/mcp/servers/io-github-cyanheads-art-institute-chicago-mcp-server/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/io-github-cyanheads-art-institute-chicago-mcp-server/#change-2026-12-29</guid>
+      <pubDate>Tue, 29 Dec 2026 02:00:00 GMT</pubDate>
+      <description>2026-12-28 14:30 UTC → 2026-12-29: 3 tools added: artic_search_catalogues, artic_read_catalogue_section, artic_find_events (tool added 3, description changed 4, output schema changed 3, param added optional 3). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+  </channel>
+</rss>

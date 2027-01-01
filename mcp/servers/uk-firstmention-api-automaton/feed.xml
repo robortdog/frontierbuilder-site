@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>uk.firstmention.api/automaton: MCP tool changes · Frontier Builder</title>
+    <link>https://frontierbuilder.ai/mcp/servers/uk-firstmention-api-automaton/</link>
+    <atom:link href="https://frontierbuilder.ai/mcp/servers/uk-firstmention-api-automaton/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Tool changes the Frontier Builder daily read-only scan recorded for uk.firstmention.api/automaton (https://api.firstmention.uk/mcp): tools added or removed, parameter, description and annotation edits, server version. One item per daily run with a change. Facts only, no scores; a change is a signal, not an accusation.</description>
+    <language>en</language>
+    <lastBuildDate>Fri, 01 Jan 2027 02:00:00 GMT</lastBuildDate>
+    <item>
+      <title>uk.firstmention.api/automaton: 1 tool added: pageaudit__peek; 1 tool removed: pageaudit__deadline; 1 new write/delete-type: pageaudit__batch; 48 breaking changes (tool removed 1, tool added 1, desc...</title>
+      <link>https://frontierbuilder.ai/mcp/servers/uk-firstmention-api-automaton/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/uk-firstmention-api-automaton/#change-2027-01-01</guid>
+      <pubDate>Fri, 01 Jan 2027 02:00:00 GMT</pubDate>
+      <description>2026-12-31 → 2027-01-01: 1 tool added: pageaudit__peek; 1 tool removed: pageaudit__deadline; 1 new write/delete-type: pageaudit__batch; 48 breaking changes (tool removed 1, tool added 1, description changed 32, param removed 38, param added optional 12, param became optional 6, became write 1, param added required 9). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+    <item>
+      <title>uk.firstmention.api/automaton: 2 tools added: chainread__portfolio, chainread__tokenreport; 1 tool removed: chainread__ens; 12 breaking changes (tool removed 1, tool added 2, description changed 18...</title>
+      <link>https://frontierbuilder.ai/mcp/servers/uk-firstmention-api-automaton/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/uk-firstmention-api-automaton/#change-2026-12-30</guid>
+      <pubDate>Wed, 30 Dec 2026 02:00:00 GMT</pubDate>
+      <description>2026-12-29 14:56 UTC → 2026-12-30: 2 tools added: chainread__portfolio, chainread__tokenreport; 1 tool removed: chainread__ens; 12 breaking changes (tool removed 1, tool added 2, description changed 18, param removed 11, param added optional 8). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+    <item>
+      <title>uk.firstmention.api/automaton: 1 tool added: agentmath__country; 13 breaking changes (tool added 1, description changed 19, param became required 10, param type changed 3, param added optional 15)</title>
+      <link>https://frontierbuilder.ai/mcp/servers/uk-firstmention-api-automaton/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/uk-firstmention-api-automaton/#change-2026-12-29.1456</guid>
+      <pubDate>Tue, 29 Dec 2026 14:56:00 GMT</pubDate>
+      <description>2026-12-29 → 2026-12-29 14:56 UTC: 1 tool added: agentmath__country; 13 breaking changes (tool added 1, description changed 19, param became required 10, param type changed 3, param added optional 15). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+    <item>
+      <title>uk.firstmention.api/automaton: edits only (description changed 14)</title>
+      <link>https://frontierbuilder.ai/mcp/servers/uk-firstmention-api-automaton/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/uk-firstmention-api-automaton/#change-2026-12-29</guid>
+      <pubDate>Tue, 29 Dec 2026 02:00:00 GMT</pubDate>
+      <description>2026-12-28 14:30 UTC → 2026-12-29: edits only (description changed 14). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+    <item>
+      <title>uk.firstmention.api/automaton: 21 tools added: x402_preflight__batch, x402_preflight__verify, x402_preflight__screen, x402_preflight__doctor, x402index__paycheck, x402index__history, x402index__dem...</title>
+      <link>https://frontierbuilder.ai/mcp/servers/uk-firstmention-api-automaton/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/uk-firstmention-api-automaton/#change-2026-12-28</guid>
+      <pubDate>Mon, 28 Dec 2026 02:00:00 GMT</pubDate>
+      <description>2026-12-27 07:57 UTC → 2026-12-28: 21 tools added: x402_preflight__batch, x402_preflight__verify, x402_preflight__screen, x402_preflight__doctor, x402index__paycheck, x402index__history, x402index__demandreport, x402index__demandreport_json, x402index__demandreport_md, x402index__market; 36 breaking changes (tool added 21, description changed 25, param removed 36, param added optional 21). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+    <item>
+      <title>uk.firstmention.api/automaton: 20 tools added: chainread__batch, chainread__block, chainread__code, chainread__ens, chainread__erc20_transfers, chainread__gas, chainread__multiread, chainread__netw...</title>
+      <link>https://frontierbuilder.ai/mcp/servers/uk-firstmention-api-automaton/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/uk-firstmention-api-automaton/#change-2026-12-27.0757</guid>
+      <pubDate>Sun, 27 Dec 2026 07:57:00 GMT</pubDate>
+      <description>2026-12-27 → 2026-12-27 07:57 UTC: 20 tools added: chainread__batch, chainread__block, chainread__code, chainread__ens, chainread__erc20_transfers, chainread__gas, chainread__multiread, chainread__network, chainread__nonce, chainread__preflight; 16 breaking changes (tool added 20, description changed 17, param removed 11, param added required 5, param became optional 2). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+    <item>
+      <title>uk.firstmention.api/automaton: 1 tool added: agentmath__pkg; 7 breaking changes (tool added 1, description changed 8, param type changed 2, param became optional 6, param removed 5, param added opt...</title>
+      <link>https://frontierbuilder.ai/mcp/servers/uk-firstmention-api-automaton/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/uk-firstmention-api-automaton/#change-2026-12-27</guid>
+      <pubDate>Sun, 27 Dec 2026 02:00:00 GMT</pubDate>
+      <description>2026-12-26 07:57 UTC → 2026-12-27: 1 tool added: agentmath__pkg; 7 breaking changes (tool added 1, description changed 8, param type changed 2, param became optional 6, param removed 5, param added optional 9). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+    <item>
+      <title>uk.firstmention.api/automaton: 11 tools added: agentkit__uptime, agentkit__mcp, agentkit__payheader, agentkit__agentready, agentkit__repairbatch, agentkit__diff, domain_intel__wx, domain_intel__wx_...</title>
+      <link>https://frontierbuilder.ai/mcp/servers/uk-firstmention-api-automaton/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/uk-firstmention-api-automaton/#change-2026-12-26</guid>
+      <pubDate>Sat, 26 Dec 2026 02:00:00 GMT</pubDate>
+      <description>2026-12-19 → 2026-12-26: 11 tools added: agentkit__uptime, agentkit__mcp, agentkit__payheader, agentkit__agentready, agentkit__repairbatch, agentkit__diff, domain_intel__wx, domain_intel__wx_forecast, domain_intel__wx_watch, domain_intel__wx_batch; 145 tools removed: agentkit__tokens, agentkit__fit, agentkit__pkgbatch, agentkit__schemacheck, agentkit__meet, agentkit__cron, basedue__due, basedue__due_batch, basedue__due_alerts, basedue__portfolio; 145 breaking changes (tool added 11, tool removed 145). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+  </channel>
+</rss>
