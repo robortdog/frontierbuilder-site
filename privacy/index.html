@@ -30,6 +30,7 @@
         </span>
       </a>
       <nav class="sections" aria-label="Sections">
+        <a href="/check/">Check</a>
         <a href="/mcp/servers/">Servers</a>
         <a href="/deadlines/">Deadlines</a>
         <a href="/radar/">Radar</a>
@@ -44,7 +45,7 @@
       <p class="kicker">Privacy · English only</p>
       <h1>Privacy</h1>
       <p class="lede">This page lists what Frontier Builder collects on the website <a href="https://frontierbuilder.ai">frontierbuilder.ai</a> and on our MCP server at <code>https://mcp.frontierbuilder.ai/mcp</code>, and what we do not collect. It describes the code as it runs today; both repositories are public, so you can check it.</p>
-      <p class="note">Last updated: <time datetime="2026-12-30">2026-12-30</time>. Change on 2026-12-30: the MCP server no longer logs call arguments and keeps no request logs (Workers Logs off); the call counter is unchanged.</p>
+      <p class="note">Last updated: <time datetime="2027-01-01">2027-01-01</time>. Change on 2027-01-01: added the <a href="/check/">/check/</a> page (sends only the cleaned server name or URL to our MCP server). Change on 2026-12-30: the MCP server no longer logs call arguments and keeps no request logs (Workers Logs off); the call counter is unchanged.</p>
 
       <section aria-labelledby="short-h">
         <h2 id="short-h">In short</h2>
@@ -65,6 +66,7 @@
           <li><b>No cookies or local storage.</b> Our own scripts (<code>app.js</code> and the tool pages) do not set cookies or write to local storage.</li>
           <li><b>Search and lookup boxes.</b> The radar search and the server lookup match your text in your browser against data files fetched from this site (for example <code>/data/radar.json</code>); there is no search backend. The radar search box on the home page opens <code>/radar/</code> with your text in the page URL, so that text reaches Cloudflare like any other page request.</li>
           <li><b>Tools.</b> The <a href="/tools/agent-license/">Agent Driver's License</a> reads your local log files in the browser and uploads nothing; its Content-Security-Policy blocks requests to other sites. The <a href="/tools/mcp-drift/">MCP Schema Drift Radar</a> loads its data from <code>raw.githubusercontent.com</code>, so GitHub receives that request from your browser.</li>
+          <li><b>Check an MCP server.</b> <a href="/check/">/check/</a> first removes credentials (<code>user:password@</code>), the query string and the fragment from what you typed, in your browser. It then sends only that cleaned name or URL, as one <code>check_mcp_server</code> call, to our MCP server at <code>mcp.frontierbuilder.ai</code> (see below: counted, not logged). After the check, the page address shows <code>/check/?q=</code> with the cleaned value, so a link you share carries no token. If you open a <code>/check/?q=</code> link, its text reaches Cloudflare like any other page request.</li>
         </ul>
       </section>
 

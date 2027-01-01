@@ -295,6 +295,11 @@ h2 {
 .brief #waitlist-link {
   background: var(--ink);
 }
+.brief #check-link {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: transparent;
+}
 @media (max-width: 1150px) {
   header { min-height: 78px; flex-wrap: wrap; padding: 12px 0; }
   .brand { font-size: clamp(20px, 6vw, 24px); gap: 10px; }

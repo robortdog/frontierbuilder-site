@@ -1,0 +1,83 @@
+{
+  "name": "Frontier Builder",
+  "url": "https://frontierbuilder.ai/",
+  "description": "Independent risk data for AI agent tools: read-only scans of remote MCP servers from the official MCP Registry, a pain-point radar of reported AI tool pitfalls, deadlines, deep tests and field tests. Facts only, no scores. English only.",
+  "updated": "2027-01-01",
+  "pages": [
+    {
+      "id": "check",
+      "title": "Check an MCP server",
+      "url": "https://frontierbuilder.ai/check/",
+      "description": "Paste an MCP server name, MCP Registry name or remote URL: tracked or not, last scan date, auth seen, write/delete-type tools, tool count, recent tool changes and a link to its server page. Shareable as /check/?q=<name or URL>. Credentials, query string and fragment are removed in the browser before the lookup."
+    },
+    {
+      "id": "mcp-servers",
+      "title": "MCP servers: scan facts",
+      "url": "https://frontierbuilder.ai/mcp/servers/",
+      "description": "One page per scanned remote MCP server, plus the scan method (#method)."
+    },
+    {
+      "id": "deadlines",
+      "title": "AI Tool Deadline Calendar",
+      "url": "https://frontierbuilder.ai/deadlines/",
+      "description": "Dated, officially announced model/API retirements, shutdowns, auth and pricing changes."
+    },
+    {
+      "id": "radar",
+      "title": "Pain-Point Radar",
+      "url": "https://frontierbuilder.ai/radar/",
+      "description": "Reported pitfalls of AI tools, each with its source and evidence type."
+    },
+    {
+      "id": "deep-tests",
+      "title": "Deep Tests",
+      "url": "https://frontierbuilder.ai/deep-tests/",
+      "description": "One popular agent tool at a time, every tool call run, raw results published."
+    },
+    {
+      "id": "field-tests",
+      "title": "Field Tests",
+      "url": "https://frontierbuilder.ai/field-tests/",
+      "description": "Hands-on agent tests with time spent, real cost and key pitfall.",
+      "index": "https://frontierbuilder.ai/field-tests/index.json"
+    },
+    {
+      "id": "weekly",
+      "title": "Weekly MCP Change Report",
+      "url": "https://frontierbuilder.ai/weekly/",
+      "description": "What changed in MCP servers listed in the official MCP Registry, week by week."
+    },
+    {
+      "id": "tools",
+      "title": "Tools",
+      "url": "https://frontierbuilder.ai/tools/",
+      "description": "Lookup tools over our scan data: server check, MCP drift radar, tool-list verify."
+    },
+    {
+      "id": "guides",
+      "title": "Guides",
+      "url": "https://frontierbuilder.ai/guides/",
+      "description": "Essays and how-tos on building agents that act, distilled from the field tests."
+    },
+    {
+      "id": "corrections",
+      "title": "Corrections",
+      "url": "https://frontierbuilder.ai/corrections/",
+      "description": "How to report a wrong fact on a server page, and the public corrections log."
+    }
+  ],
+  "data": [
+    { "url": "https://frontierbuilder.ai/data/radar.json", "description": "Pain-Point Radar entries" },
+    { "url": "https://frontierbuilder.ai/data/deadlines.json", "description": "AI tool deadline calendar" },
+    { "url": "https://frontierbuilder.ai/data/mcp-servers.json", "description": "MCP scan coverage summary (servers tracked, latest scan)" },
+    { "url": "https://frontierbuilder.ai/data/deep-test-versions.json", "description": "Daily registry check of each deep-tested package" },
+    { "url": "https://frontierbuilder.ai/field-tests/index.json", "description": "Field tests and quick tests (article feed)" }
+  ],
+  "mcp": {
+    "endpoint": "https://mcp.frontierbuilder.ai/mcp",
+    "server_card": "https://frontierbuilder.ai/server-cards/frontierbuilder-radar.json",
+    "claude_code_plugin": ["/plugin marketplace add robortdog/frontierbuilder-mcp", "/plugin install frontier-builder@frontierbuilder"]
+  },
+  "llms_txt": "https://frontierbuilder.ai/llms.txt",
+  "source": "Source: Frontier Builder daily scan of the official MCP Registry (https://registry.modelcontextprotocol.io)"
+}

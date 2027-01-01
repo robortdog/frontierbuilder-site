@@ -157,6 +157,7 @@ const html = `<!doctype html>
         <span>Frontier Builder</span>
       </a>
       <nav class="nav nav-sub" aria-label="Sections">
+        <a href="/check/">Check</a>
         <a href="/mcp/servers/">Servers</a>
         <a href="/deadlines/">Deadlines</a>
         <a href="/radar/">Radar</a>
