@@ -193,6 +193,10 @@ Owner plan item 89. Every server page under `/mcp/servers/<slug>/` has a "README
 3. Optional: redirect `www` to the apex. Cloudflare dashboard → the `frontierbuilder.ai` zone → **Rules** → **Redirect Rules** → create a rule: hostname equals `www.frontierbuilder.ai` → dynamic redirect to `concat("https://frontierbuilder.ai", http.request.uri.path)`, status 301, preserve query string.
 4. SSL/TLS is issued automatically; wait until both domains show **Active**.
 
+## Weekly MCP Change Report feed
+
+`weekly/feed.xml` (RSS 2.0, absolute URLs) has one item per issue card on `weekly/index.html`, which stays the only place an issue is added. After adding a card (newest first: `<article class="card">` with an `<h3><a>` title, a `<time datetime>` in the label and a summary `<p>`), run `node scripts/build-weekly-feed.mjs`; it rewrites the feed and the feed's `sitemap.xml` entry (lastmod = newest issue). CI (`.github/workflows/weekly-feed-check.yml`) runs `--check`, the tests (`node --test scripts/build-weekly-feed.test.mjs`) and an XML parse. The weekly page links the feed in its `<head>` and body; `llms.txt` and `index.json` list it too.
+
 ## Deep Tests
 
 `deep-tests/index.html` and the homepage "Deep Tests" section are generated from `data/deep-tests/*.json` (newest first, homepage shows the latest 3). Each JSON needs `id` (`NNN-slug`, same as the file name), `title`, `url`, `date` and `card.summary`, `card.target`, `card.key_pitfall`. After adding one, run `node scripts/build-deep-tests.mjs`; CI (`--check`) fails until you do, and the daily refresh also runs it.

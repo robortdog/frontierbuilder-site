@@ -3,7 +3,7 @@
 //   node scripts/check-seo.mjs [root]
 // Fails when: a sitemap URL appears twice or has no <lastmod>; a public page (an index.html
 // without a robots noindex meta) is missing from sitemap.xml; a noindex page or a URL with
-// no page is listed; robots.txt does not point at the sitemap; two indexable pages share a
+// no page is listed (feed .xml files that exist are allowed); robots.txt does not point at the sitemap; two indexable pages share a
 // <title> or a meta description; or a page has no title or description.
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, relative, sep } from "node:path";
@@ -54,6 +54,8 @@ export function check(root) {
     counts.set(e.loc, (counts.get(e.loc) || 0) + 1);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(e.lastmod)) errors.push(`sitemap: ${e.loc} has no valid <lastmod>`);
     const p = pages.get(e.loc);
+    // Feeds (e.g. /weekly/feed.xml) may be listed too, as long as the file exists.
+    if (!p && /.xml$/.test(e.loc) && e.loc.startsWith(SITE + "/") && existsSync(join(root, e.loc.slice(SITE.length + 1)))) continue;
     if (!p) errors.push(`sitemap: ${e.loc} has no index.html`);
     else if (p.noindex) errors.push(`sitemap: ${e.loc} is noindex`);
   }

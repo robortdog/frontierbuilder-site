@@ -44,7 +44,7 @@ Frontier Builder is an independent site. Field tests report real time spent, rea
 - [Field Tests](https://frontierbuilder.ai/field-tests/): hands-on agent tests tagged with time spent, real cost, and key pitfall
 - [Deep Tests](https://frontierbuilder.ai/deep-tests/): one popular agent tool at a time, every tool call run, raw results published
 - [Guides](https://frontierbuilder.ai/guides/): essays and how-tos on building agents that act, distilled from the field tests
-- [Weekly MCP Change Report](https://frontierbuilder.ai/weekly/): weekly report of what changed in MCP servers listed in the official MCP Registry (https://registry.modelcontextprotocol.io), from our daily read-only scans: tools added or removed, breaking parameter changes, new write/delete-type tools. Issues newest first; next issue 2027-01-02
+- [Weekly MCP Change Report](https://frontierbuilder.ai/weekly/): weekly report of what changed in MCP servers listed in the official MCP Registry (https://registry.modelcontextprotocol.io), from our daily read-only scans: tools added or removed, breaking parameter changes, new write/delete-type tools. Issues newest first; next issue 2027-01-02. RSS feed of the issues: https://frontierbuilder.ai/weekly/feed.xml
 - [Pain-Point Radar](https://frontierbuilder.ai/radar/): browsable, filterable view of the radar data (the home page shows only the newest entries)
 
 ## Deep tests
@@ -75,6 +75,7 @@ Frontier Builder is an independent site. Field tests report real time spent, rea
 - [From Domain to Live MCP in One Day: Building a Site for AI Agents with AI Agents](https://frontierbuilder.ai/field-tests/001-domain-to-mcp/) (2026-12-19): one day from an empty Cloudflare account to a live site, custom inbox and public MCP server; $160 total, 9 pitfalls. [Markdown](https://frontierbuilder.ai/field-tests/001-domain-to-mcp/article.md)
 - [Field tests index (JSON)](https://frontierbuilder.ai/field-tests/index.json): machine-readable list with id, title, date, url, md_url, summary, cover
 - [RSS feed](https://frontierbuilder.ai/feed.xml)
+- [Weekly MCP Change Report RSS feed](https://frontierbuilder.ai/weekly/feed.xml): one item per weekly issue
 
 ## Guides
 
