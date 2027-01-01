@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
   "name": "io.github.robortdog/frontierbuilder-radar",
   "title": "Frontier Builder Radar",
-  "description": "Check AI tools and MCP servers before use: pitfalls, scan facts, tool-list drift, deadlines.",
-  "version": "0.2.0",
+  "description": "Check MCP servers before connecting: auth seen, write/delete tools, tool changes; AI tool pitfalls.",
+  "version": "0.2.1",
   "websiteUrl": "https://frontierbuilder.ai",
   "repository": {
     "url": "https://github.com/robortdog/frontierbuilder-mcp",
