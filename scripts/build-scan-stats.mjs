@@ -35,6 +35,7 @@ export function stats(index, parts, meta) {
       answeredToolsList: status.ok ?? 0,
       credentialsRequired: status.auth_required ?? 0,
       credentialsRequiredByAuth: auth,
+      paymentRequired: status.payment_required ?? 0,
       unreachable: status.unreachable ?? 0,
       error: status.error ?? 0,
     },
@@ -55,6 +56,7 @@ export function stats(index, parts, meta) {
     definitions: {
       serversTracked: "Remote servers listed in the official MCP Registry that our daily read-only scan tracks (same count as check_mcp_server's servers_tracked).",
       credentialsRequired: "Servers whose latest scan got an HTTP 401/403 or an auth error before tools/list (they ask for credentials).",
+      paymentRequired: "Servers whose latest scan got an HTTP 402 with a payment offer for the caller (e.g. x402) before tools/list. Nothing is paid; a 402 from a hosting platform that disabled the project counts as error.",
       toolChanges: "Daily tool-list diff of the servers re-scanned for drift: servers whose tools, parameters, descriptions, annotations or server version changed between the two latest runs.",
     },
     source: "Frontier Builder daily scan of the official MCP Registry (https://registry.modelcontextprotocol.io)",
