@@ -1,0 +1,220 @@
+{
+  "server": {
+    "slug": "io-github-pipeworx-io-search-suggest",
+    "name": "Search Suggest",
+    "registryId": "io.github.pipeworx-io/search-suggest",
+    "url": "https://gateway.pipeworx.io/search-suggest/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "0.1.0",
+    "toolCount": 6,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "0.1.0",
+      "versionTo": "0.1.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "ask_pipeworx",
+      "ask_pipeworx_grounded",
+      "company_facts",
+      "company_register_search",
+      "discover_tools",
+      "search_suggestions"
+    ],
+    "toolsSha": "57a36e3edbda6fb93b8607934eebb90bf431e7a305daf947aec665b8e4a78a81",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 188,
+    "toolsListMs": 545,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 6,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "16fa749f7caedd20ae95f685751f1b639d31ca92a1bacb65bcaa7c8e86e3a00c",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 6,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "16fa749f7caedd20ae95f685751f1b639d31ca92a1bacb65bcaa7c8e86e3a00c",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 6,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "df945b838785a27e158467470a4dd01a4c426ce0f3f34ba5a6e1c05d66c3f941",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 6,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "206592cbedea54baa6e41d139db4082ba204ac237d0ac19688e65ec358b09fc2",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 6,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "bd3e9c810a2c690d336801a31590229510264be6671b2cceb7b77db5dc3d18a6",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 6,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "c93abd60e2b1305689f3be51f00018767ea999af208ad4d46ee4f8f32f347cee",
+      "toolListChanged": true
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 6,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "57a36e3edbda6fb93b8607934eebb90bf431e7a305daf947aec665b8e4a78a81",
+      "toolListChanged": true
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2027-01-01",
+      "previous": "2026-12-31",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 2
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-31",
+      "previous": "2026-12-30",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 2
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-30",
+      "previous": "2026-12-29.1456",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 2
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-29",
+      "previous": "2026-12-28.1430",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 2
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-28",
+      "previous": "2026-12-27.0757",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 2
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/io-github-pipeworx-io-search-suggest/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

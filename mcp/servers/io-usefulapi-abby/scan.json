@@ -1,0 +1,172 @@
+{
+  "server": {
+    "slug": "io-usefulapi-abby",
+    "name": "Abby MCP by usefulapi",
+    "registryId": "io.usefulapi/abby",
+    "url": "https://abby.usefulapi.io/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.3.1",
+    "toolCount": 19,
+    "writeTools": [
+      "abby_create_contact"
+    ],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.2.1",
+      "versionTo": "1.3.1",
+      "versionChanged": true
+    },
+    "unstable": true,
+    "snapshot": "full",
+    "toolNames": [
+      "abby_create_contact",
+      "abby_get_bank_transaction",
+      "abby_get_company",
+      "abby_get_contact",
+      "abby_get_document",
+      "abby_get_opportunity",
+      "abby_get_organization",
+      "abby_get_product",
+      "abby_list_accounting_accounts",
+      "abby_list_contacts",
+      "abby_list_documents",
+      "abby_list_invoice_payments",
+      "abby_list_opportunities",
+      "abby_list_organizations",
+      "abby_list_products",
+      "abby_list_purchases",
+      "abby_list_received_invoices",
+      "abby_list_suppliers",
+      "abby_list_tasks"
+    ],
+    "toolsSha": "7d1c5d35ebcd94a58a39b6f8171df2b81e637f0a84d6729c444c084b2e6d52c7",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 43,
+    "toolsListMs": 42,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 19,
+      "serverVersion": "1.3.0",
+      "toolListSha256": "fdfce1cea753f7f03a46dca8a2188f6ca4317446eaac2013edb87f03960f49db",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 19,
+      "serverVersion": "1.3.0",
+      "toolListSha256": "fdfce1cea753f7f03a46dca8a2188f6ca4317446eaac2013edb87f03960f49db",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 19,
+      "serverVersion": "1.3.0",
+      "toolListSha256": "fdfce1cea753f7f03a46dca8a2188f6ca4317446eaac2013edb87f03960f49db",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 19,
+      "serverVersion": "1.3.0",
+      "toolListSha256": "fdfce1cea753f7f03a46dca8a2188f6ca4317446eaac2013edb87f03960f49db",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 19,
+      "serverVersion": "1.3.0",
+      "toolListSha256": "fdfce1cea753f7f03a46dca8a2188f6ca4317446eaac2013edb87f03960f49db",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 19,
+      "serverVersion": "1.3.0",
+      "toolListSha256": "fdfce1cea753f7f03a46dca8a2188f6ca4317446eaac2013edb87f03960f49db",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 19,
+      "serverVersion": "1.3.1",
+      "toolListSha256": "7d1c5d35ebcd94a58a39b6f8171df2b81e637f0a84d6729c444c084b2e6d52c7",
+      "toolListChanged": true
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2027-01-01",
+      "previous": "2026-12-31",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "annotations_changed": 19
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/io-usefulapi-abby/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

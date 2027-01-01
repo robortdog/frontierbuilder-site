@@ -1,0 +1,150 @@
+{
+  "server": {
+    "slug": "com-myshipdesk-imucet-imu-cet",
+    "name": "MyShipDesk IMU CET",
+    "registryId": "com.myshipdesk.imucet/imu-cet",
+    "url": "https://imucet.myshipdesk.com/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.1.0",
+    "toolCount": 13,
+    "writeTools": [
+      "send_free_mock_tests"
+    ],
+    "destructiveTools": [
+      "send_free_mock_tests"
+    ],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.1.0",
+      "versionTo": "1.1.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "check_imu_eligibility",
+      "fetch",
+      "imu_cet_chapter",
+      "imu_cet_chapter_quiz",
+      "imu_cet_colleges",
+      "imu_cet_exam_facts",
+      "imu_cet_mini_mock",
+      "imu_cet_mini_mock_score",
+      "imu_cet_study_plan",
+      "merchant_navy_sponsorship",
+      "practice_questions",
+      "search",
+      "send_free_mock_tests"
+    ],
+    "toolsSha": "fe56c8acf6c4a40d041bb2cb0387ed29a1af85f8199304ac086c7f80d8863875",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 65,
+    "toolsListMs": 49,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 13,
+      "serverVersion": "1.1.0",
+      "toolListSha256": "fe56c8acf6c4a40d041bb2cb0387ed29a1af85f8199304ac086c7f80d8863875",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 13,
+      "serverVersion": "1.1.0",
+      "toolListSha256": "fe56c8acf6c4a40d041bb2cb0387ed29a1af85f8199304ac086c7f80d8863875",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 13,
+      "serverVersion": "1.1.0",
+      "toolListSha256": "fe56c8acf6c4a40d041bb2cb0387ed29a1af85f8199304ac086c7f80d8863875",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "1.1.0",
+      "toolListSha256": "fe56c8acf6c4a40d041bb2cb0387ed29a1af85f8199304ac086c7f80d8863875",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "1.1.0",
+      "toolListSha256": "fe56c8acf6c4a40d041bb2cb0387ed29a1af85f8199304ac086c7f80d8863875",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "1.1.0",
+      "toolListSha256": "fe56c8acf6c4a40d041bb2cb0387ed29a1af85f8199304ac086c7f80d8863875",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "1.1.0",
+      "toolListSha256": "fe56c8acf6c4a40d041bb2cb0387ed29a1af85f8199304ac086c7f80d8863875",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [],
+  "page": "https://frontierbuilder.ai/mcp/servers/com-myshipdesk-imucet-imu-cet/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

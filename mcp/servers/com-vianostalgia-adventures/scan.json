@@ -1,0 +1,171 @@
+{
+  "server": {
+    "slug": "com-vianostalgia-adventures",
+    "name": "Via Nostalgia",
+    "registryId": "com.vianostalgia/adventures",
+    "url": "https://adventures.vianostalgia.com/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.7.0",
+    "toolCount": 22,
+    "writeTools": [
+      "draw_stamp",
+      "edit_adventure",
+      "edit_trip",
+      "edit_trip_plans",
+      "manage_trip_days",
+      "manage_trip_people",
+      "place_feedback",
+      "trip_extras"
+    ],
+    "destructiveTools": [
+      "edit_adventure",
+      "edit_trip",
+      "edit_trip_plans",
+      "manage_trip_days",
+      "manage_trip_people",
+      "trip_extras"
+    ],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.7.0",
+      "versionTo": "1.7.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "draw_stamp",
+      "edit_adventure",
+      "edit_trip",
+      "edit_trip_plans",
+      "find_adventures",
+      "find_amenities",
+      "find_creators",
+      "find_events",
+      "find_lakes",
+      "find_places",
+      "find_regions",
+      "find_trails",
+      "find_trip_places",
+      "find_volunteer_projects",
+      "get_place",
+      "get_trip",
+      "manage_trip_days",
+      "manage_trip_people",
+      "my_adventures",
+      "my_passport",
+      "place_feedback",
+      "trip_extras"
+    ],
+    "toolsSha": "f9e7084b4dcce733f1bc1e351ef8b4f32240988fb845a77606af52767ba3ddf7",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 36,
+    "toolsListMs": 39,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 22,
+      "serverVersion": "1.7.0",
+      "toolListSha256": "f9e7084b4dcce733f1bc1e351ef8b4f32240988fb845a77606af52767ba3ddf7",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 22,
+      "serverVersion": "1.7.0",
+      "toolListSha256": "f9e7084b4dcce733f1bc1e351ef8b4f32240988fb845a77606af52767ba3ddf7",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 22,
+      "serverVersion": "1.7.0",
+      "toolListSha256": "f9e7084b4dcce733f1bc1e351ef8b4f32240988fb845a77606af52767ba3ddf7",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 22,
+      "serverVersion": "1.7.0",
+      "toolListSha256": "f9e7084b4dcce733f1bc1e351ef8b4f32240988fb845a77606af52767ba3ddf7",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 22,
+      "serverVersion": "1.7.0",
+      "toolListSha256": "f9e7084b4dcce733f1bc1e351ef8b4f32240988fb845a77606af52767ba3ddf7",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 22,
+      "serverVersion": "1.7.0",
+      "toolListSha256": "f9e7084b4dcce733f1bc1e351ef8b4f32240988fb845a77606af52767ba3ddf7",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 22,
+      "serverVersion": "1.7.0",
+      "toolListSha256": "f9e7084b4dcce733f1bc1e351ef8b4f32240988fb845a77606af52767ba3ddf7",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [],
+  "page": "https://frontierbuilder.ai/mcp/servers/com-vianostalgia-adventures/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

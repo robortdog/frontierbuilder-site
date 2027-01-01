@@ -1,0 +1,223 @@
+{
+  "server": {
+    "slug": "io-github-pipeworx-io-arcgis-allegheny",
+    "name": "Arcgis Allegheny",
+    "registryId": "io.github.pipeworx-io/arcgis-allegheny",
+    "url": "https://gateway.pipeworx.io/arcgis-allegheny/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "0.1.0",
+    "toolCount": 9,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "0.1.0",
+      "versionTo": "0.1.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "arcgis_allegheny_count_records",
+      "arcgis_allegheny_layer_info",
+      "arcgis_allegheny_query_layer",
+      "arcgis_allegheny_search_datasets",
+      "ask_pipeworx",
+      "ask_pipeworx_grounded",
+      "company_facts",
+      "company_register_search",
+      "discover_tools"
+    ],
+    "toolsSha": "6a2e7add79fb4edc86cbc5135b491fbd1efafc40c45f828448fca42e0811899b",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 115,
+    "toolsListMs": 147,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 9,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "4c39a694b7d10066825030b98d266af544ff69fe67c14b855dc4d7e64ef9f62a",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 9,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "4c39a694b7d10066825030b98d266af544ff69fe67c14b855dc4d7e64ef9f62a",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 9,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "ef88831f64239eea8f5185d0212e59e5bc18834fcff16133c022cc29540b15c8",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 9,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "c31a3ffc53d2ae0ed563582d1a93209af49832dfb6fca2858773b44354488e08",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 9,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "d97faf03b5822d49c304c58e15a9e0879ff17c1025af0b880fd46e41435da96c",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 9,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "9e895c2efe5dddfb22be1fd9b04ae530c0f0dbb11bff0170e63e4e8c119d52f7",
+      "toolListChanged": true
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 9,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "6a2e7add79fb4edc86cbc5135b491fbd1efafc40c45f828448fca42e0811899b",
+      "toolListChanged": true
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2027-01-01",
+      "previous": "2026-12-31",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 2
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-31",
+      "previous": "2026-12-30",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 2
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-30",
+      "previous": "2026-12-29.1456",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 2
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-29",
+      "previous": "2026-12-28.1430",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 2
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-28",
+      "previous": "2026-12-27.0757",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 2
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/io-github-pipeworx-io-arcgis-allegheny/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

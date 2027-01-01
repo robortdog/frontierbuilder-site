@@ -1,0 +1,223 @@
+{
+  "server": {
+    "slug": "io-github-pipeworx-io-arcgis-washingtoncomn",
+    "name": "Arcgis Washingtoncomn",
+    "registryId": "io.github.pipeworx-io/arcgis-washingtoncomn",
+    "url": "https://gateway.pipeworx.io/arcgis-washingtoncomn/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "0.1.0",
+    "toolCount": 9,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "0.1.0",
+      "versionTo": "0.1.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "arcgis_washingtoncomn_count_records",
+      "arcgis_washingtoncomn_layer_info",
+      "arcgis_washingtoncomn_query_layer",
+      "arcgis_washingtoncomn_search_datasets",
+      "ask_pipeworx",
+      "ask_pipeworx_grounded",
+      "company_facts",
+      "company_register_search",
+      "discover_tools"
+    ],
+    "toolsSha": "d4e2b68d6c0db400a38a61784e0b42aaf70c4c7e337bfd8c6f7366a8579329ab",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 291,
+    "toolsListMs": 284,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 9,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "5975009e43122ef0eb09ff17ced17bdf5cd4c1e061c4cdaa4fc7a6188c58e7a3",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 9,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "5975009e43122ef0eb09ff17ced17bdf5cd4c1e061c4cdaa4fc7a6188c58e7a3",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 9,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "d6d2a30774f8fe4fad15dff2d34260a09d9943df5646fd9fa1c9be56499e1fc9",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 9,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "a579f69b2c5972ba23f3126bdb8e621f6707bd6a0546e6f1816564b85b65b486",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 9,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "a0de191750512d020ce89e49bf368be2cc509a85f27f55ac920d09a4df5d1f75",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 9,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "7a889c95e148aabae21502afcdffcebea60d852a29de5e7a4737d0f0b5f2a024",
+      "toolListChanged": true
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 9,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "d4e2b68d6c0db400a38a61784e0b42aaf70c4c7e337bfd8c6f7366a8579329ab",
+      "toolListChanged": true
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2027-01-01",
+      "previous": "2026-12-31",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 2
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-31",
+      "previous": "2026-12-30",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 2
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-30",
+      "previous": "2026-12-29.1456",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 2
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-29",
+      "previous": "2026-12-28.1430",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 2
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-28",
+      "previous": "2026-12-27.0757",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 2
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/io-github-pipeworx-io-arcgis-washingtoncomn/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

@@ -1,0 +1,176 @@
+{
+  "server": {
+    "slug": "com-cm7brasil-www-mcp",
+    "name": "Portal CM7",
+    "registryId": "com.cm7brasil.www/mcp",
+    "url": "https://www.cm7brasil.com/wp-json/o4ai/v1/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.6.1",
+    "toolCount": 18,
+    "writeTools": [
+      "create_draft",
+      "create_post",
+      "set_featured_image",
+      "set_post_seo",
+      "update_post",
+      "upload_media",
+      "wp_rest_request"
+    ],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.4.2",
+      "versionTo": "1.6.1",
+      "versionChanged": true
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "create_draft",
+      "create_post",
+      "get_content",
+      "get_my_permissions",
+      "get_my_post",
+      "get_post_seo",
+      "get_site_info",
+      "list_my_posts",
+      "list_recent",
+      "list_terms",
+      "search_content",
+      "set_featured_image",
+      "set_post_seo",
+      "update_post",
+      "upload_media",
+      "wp_describe_route",
+      "wp_list_routes",
+      "wp_rest_request"
+    ],
+    "toolsSha": "c5e207b66afa202cf5104e6b527045abd98cc2803ec266bfc1948e928ebb1e10",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 149,
+    "toolsListMs": 153,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 18,
+      "serverVersion": "1.6.1",
+      "toolListSha256": "c5e207b66afa202cf5104e6b527045abd98cc2803ec266bfc1948e928ebb1e10",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 18,
+      "serverVersion": "1.6.1",
+      "toolListSha256": "c5e207b66afa202cf5104e6b527045abd98cc2803ec266bfc1948e928ebb1e10",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 18,
+      "serverVersion": "1.6.1",
+      "toolListSha256": "c5e207b66afa202cf5104e6b527045abd98cc2803ec266bfc1948e928ebb1e10",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 18,
+      "serverVersion": "1.6.1",
+      "toolListSha256": "c5e207b66afa202cf5104e6b527045abd98cc2803ec266bfc1948e928ebb1e10",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 18,
+      "serverVersion": "1.6.1",
+      "toolListSha256": "c5e207b66afa202cf5104e6b527045abd98cc2803ec266bfc1948e928ebb1e10",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 18,
+      "serverVersion": "1.6.1",
+      "toolListSha256": "c5e207b66afa202cf5104e6b527045abd98cc2803ec266bfc1948e928ebb1e10",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 18,
+      "serverVersion": "1.6.1",
+      "toolListSha256": "c5e207b66afa202cf5104e6b527045abd98cc2803ec266bfc1948e928ebb1e10",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "text_or_schema_edited": 1
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/com-cm7brasil-www-mcp/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

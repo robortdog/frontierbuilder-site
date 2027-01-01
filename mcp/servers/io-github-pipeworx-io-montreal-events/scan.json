@@ -1,0 +1,220 @@
+{
+  "server": {
+    "slug": "io-github-pipeworx-io-montreal-events",
+    "name": "Montreal Events",
+    "registryId": "io.github.pipeworx-io/montreal-events",
+    "url": "https://gateway.pipeworx.io/montreal-events/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "0.1.0",
+    "toolCount": 6,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "0.1.0",
+      "versionTo": "0.1.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "ask_pipeworx",
+      "ask_pipeworx_grounded",
+      "company_facts",
+      "company_register_search",
+      "discover_tools",
+      "montreal_events_events"
+    ],
+    "toolsSha": "4a921f8ea7f01af9ff0bc173f7855daec298bcdebaef1ad17cca238e73d04910",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 40,
+    "toolsListMs": 139,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 6,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "a8614db3e2ca777aa56b0553f932fe9f6b32ac8cc3cb4e7b28be7d9dfed6e6f6",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 6,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "a8614db3e2ca777aa56b0553f932fe9f6b32ac8cc3cb4e7b28be7d9dfed6e6f6",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 6,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "c5b1fe3d61692754cb553fb40fb30dbc736cacd8b875f8b2606b6d995ce052c5",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 6,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "3549620a8953ad40bd47543703eee1eeaa967ca70141295b9e523baa353a0a54",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 6,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "bae35539cd0431ed67182cf739aa7ba8d1a79165b741c36b2f9cd457e739b3cf",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 6,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "739e34d08695b46cf163ece139338f6f78f3e22204be863a3165c64029208b22",
+      "toolListChanged": true
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 6,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "4a921f8ea7f01af9ff0bc173f7855daec298bcdebaef1ad17cca238e73d04910",
+      "toolListChanged": true
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2027-01-01",
+      "previous": "2026-12-31",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 2
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-31",
+      "previous": "2026-12-30",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 2
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-30",
+      "previous": "2026-12-29.1456",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 2
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-29",
+      "previous": "2026-12-28.1430",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 2
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-28",
+      "previous": "2026-12-27.0757",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 2
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/io-github-pipeworx-io-montreal-events/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

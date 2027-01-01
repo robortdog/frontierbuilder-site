@@ -1,0 +1,41 @@
+{
+  "server": {
+    "slug": "com-magpiesignal-magpie",
+    "name": "Magpie Signal",
+    "registryId": "com.magpiesignal/magpie",
+    "url": "https://api.magpiesignal.com/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2026-12-31",
+    "lastStatus": "error",
+    "lastStatusDetail": "initialize: HTTP 410 {\"error\":\"Magpie is paused.\",\"url\":\"https://magpiesignal.com/\"}",
+    "lastOk": null,
+    "auth": "unknown",
+    "authEvidence": "not determined (server never answered)",
+    "toolCount": null,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": null,
+    "snapshot": "none",
+    "toolNames": [],
+    "scanList": "registry",
+    "inSample": true,
+    "trackedSince": "2026-12-30",
+    "reachable": true,
+    "httpStatus": 410,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 2,
+      "daysUp": 0,
+      "pct": null
+    }
+  },
+  "dailyHistory": null,
+  "toolChangeEvents": null,
+  "page": "https://frontierbuilder.ai/mcp/servers/com-magpiesignal-magpie/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

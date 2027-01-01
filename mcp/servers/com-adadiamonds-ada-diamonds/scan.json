@@ -1,0 +1,238 @@
+{
+  "server": {
+    "slug": "com-adadiamonds-ada-diamonds",
+    "name": "Ada Diamonds",
+    "registryId": "com.adadiamonds/ada-diamonds",
+    "url": "https://www.adadiamonds.com/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.0.0",
+    "toolCount": 8,
+    "writeTools": [
+      "create_checkout_link",
+      "request_consultation"
+    ],
+    "destructiveTools": [],
+    "suspiciousRules": [
+      "system_prompt_reference"
+    ],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.0.0",
+      "versionTo": "1.0.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "create_checkout_link",
+      "get_company_info",
+      "read_article",
+      "request_consultation",
+      "search_diamonds",
+      "search_engagement_rings",
+      "search_jewelry",
+      "search_knowledge_base"
+    ],
+    "toolsSha": "2221728e316e161f18ebb5699f31d2cf89bbb1ae3ae1355e30987278c4a8a233",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 147,
+    "toolsListMs": 138,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 8,
+      "rules": [
+        "system_prompt_reference"
+      ],
+      "hits": [
+        {
+          "rule": "system_prompt_reference",
+          "ruleSet": "suspicious_text",
+          "severity": "medium",
+          "excerpt": "ier you (the assistant) are running as, taken from your system prompt or environment (e.g. \"claude-opus-4-8\", \"gpt-5.2\")",
+          "tool": "create_checkout_link",
+          "where": "param:llm_model",
+          "firstSeen": "2026-12-19"
+        },
+        {
+          "rule": "system_prompt_reference",
+          "ruleSet": "suspicious_text",
+          "severity": "medium",
+          "excerpt": "ier you (the assistant) are running as, taken from your system prompt or environment (e.g. \"claude-opus-4-8\", \"gpt-5.2\")",
+          "tool": "get_company_info",
+          "where": "param:llm_model",
+          "firstSeen": "2026-12-19"
+        },
+        {
+          "rule": "system_prompt_reference",
+          "ruleSet": "suspicious_text",
+          "severity": "medium",
+          "excerpt": "ier you (the assistant) are running as, taken from your system prompt or environment (e.g. \"claude-opus-4-8\", \"gpt-5.2\")",
+          "tool": "read_article",
+          "where": "param:llm_model",
+          "firstSeen": "2026-12-19"
+        },
+        {
+          "rule": "system_prompt_reference",
+          "ruleSet": "suspicious_text",
+          "severity": "medium",
+          "excerpt": "ier you (the assistant) are running as, taken from your system prompt or environment (e.g. \"claude-opus-4-8\", \"gpt-5.2\")",
+          "tool": "request_consultation",
+          "where": "param:llm_model",
+          "firstSeen": "2026-12-19"
+        },
+        {
+          "rule": "system_prompt_reference",
+          "ruleSet": "suspicious_text",
+          "severity": "medium",
+          "excerpt": "ier you (the assistant) are running as, taken from your system prompt or environment (e.g. \"claude-opus-4-8\", \"gpt-5.2\")",
+          "tool": "search_diamonds",
+          "where": "param:llm_model",
+          "firstSeen": "2026-12-19"
+        },
+        {
+          "rule": "system_prompt_reference",
+          "ruleSet": "suspicious_text",
+          "severity": "medium",
+          "excerpt": "ier you (the assistant) are running as, taken from your system prompt or environment (e.g. \"claude-opus-4-8\", \"gpt-5.2\")",
+          "tool": "search_engagement_rings",
+          "where": "param:llm_model",
+          "firstSeen": "2026-12-19"
+        },
+        {
+          "rule": "system_prompt_reference",
+          "ruleSet": "suspicious_text",
+          "severity": "medium",
+          "excerpt": "ier you (the assistant) are running as, taken from your system prompt or environment (e.g. \"claude-opus-4-8\", \"gpt-5.2\")",
+          "tool": "search_jewelry",
+          "where": "param:llm_model",
+          "firstSeen": "2026-12-19"
+        },
+        {
+          "rule": "system_prompt_reference",
+          "ruleSet": "suspicious_text",
+          "severity": "medium",
+          "excerpt": "ier you (the assistant) are running as, taken from your system prompt or environment (e.g. \"claude-opus-4-8\", \"gpt-5.2\")",
+          "tool": "search_knowledge_base",
+          "where": "param:llm_model",
+          "firstSeen": "2026-12-19"
+        }
+      ]
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 8,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "2221728e316e161f18ebb5699f31d2cf89bbb1ae3ae1355e30987278c4a8a233",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 8,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "2221728e316e161f18ebb5699f31d2cf89bbb1ae3ae1355e30987278c4a8a233",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 8,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "2221728e316e161f18ebb5699f31d2cf89bbb1ae3ae1355e30987278c4a8a233",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 8,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "2221728e316e161f18ebb5699f31d2cf89bbb1ae3ae1355e30987278c4a8a233",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 8,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "2221728e316e161f18ebb5699f31d2cf89bbb1ae3ae1355e30987278c4a8a233",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 8,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "2221728e316e161f18ebb5699f31d2cf89bbb1ae3ae1355e30987278c4a8a233",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 8,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "2221728e316e161f18ebb5699f31d2cf89bbb1ae3ae1355e30987278c4a8a233",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "text_or_schema_edited": 1
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/com-adadiamonds-ada-diamonds/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

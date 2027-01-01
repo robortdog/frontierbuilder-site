@@ -3,10 +3,10 @@ name: MCP server pages check
 
 on:
   pull_request:
-    paths: ['scripts/build-mcp-servers*.mjs', 'scripts/corrections.mjs', 'data/corrections.json', 'mcp/**', 'sitemap.xml']
+    paths: ['scripts/build-mcp-servers*.mjs', 'scripts/scan-history*.mjs', 'scripts/corrections.mjs', 'data/corrections.json', 'mcp/**', 'sitemap.xml']
   push:
     branches: [main]
-    paths: ['scripts/build-mcp-servers*.mjs', 'scripts/corrections.mjs', 'data/corrections.json', 'mcp/**', 'sitemap.xml']
+    paths: ['scripts/build-mcp-servers*.mjs', 'scripts/scan-history*.mjs', 'scripts/corrections.mjs', 'data/corrections.json', 'mcp/**', 'sitemap.xml']
 
 permissions:
   contents: read
@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test scripts/build-mcp-servers.test.mjs
+      - run: node --test scripts/build-mcp-servers.test.mjs scripts/scan-history.test.mjs
       - name: Every page has a method link and the source line
         run: |
           n=$(ls mcp/servers/*/index.html | wc -l)

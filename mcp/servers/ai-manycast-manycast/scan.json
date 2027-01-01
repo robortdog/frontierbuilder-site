@@ -1,0 +1,52 @@
+{
+  "server": {
+    "slug": "ai-manycast-manycast",
+    "name": "Manycast",
+    "registryId": "ai.manycast/manycast",
+    "url": "https://api.manycast.ai/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2026-12-31",
+    "lastStatus": "auth_required",
+    "lastStatusDetail": "initialize: HTTP 401 + WWW-Authenticate",
+    "lastOk": null,
+    "auth": "oauth",
+    "authEvidence": "credentials required on 2026-12-31 (initialize: HTTP 401 + WWW-Authenticate); advertised: Bearer; OAuth protected-resource metadata lists https://api.manycast.ai (from the server's own published metadata; no credentials were tried)",
+    "toolCount": null,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": null,
+    "snapshot": "none",
+    "toolNames": [],
+    "scanList": "registry",
+    "inSample": true,
+    "trackedSince": "2026-12-30",
+    "reachable": true,
+    "httpStatus": 401,
+    "authScheme": "Bearer; OAuth protected-resource metadata lists https://api.manycast.ai",
+    "authCheck": {
+      "prmOk": true,
+      "prmSource": "header",
+      "asReachable": true,
+      "pkceS256": true,
+      "dcr": true,
+      "prmUrl": "https://api.manycast.ai/.well-known/oauth-protected-resource/mcp",
+      "authorizationServer": "https://api.manycast.ai",
+      "asMetadataUrl": "https://api.manycast.ai/.well-known/oauth-authorization-server"
+    },
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 2,
+      "daysUp": 2,
+      "pct": null
+    }
+  },
+  "dailyHistory": null,
+  "toolChangeEvents": null,
+  "page": "https://frontierbuilder.ai/mcp/servers/ai-manycast-manycast/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

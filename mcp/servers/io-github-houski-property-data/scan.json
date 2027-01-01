@@ -1,0 +1,179 @@
+{
+  "server": {
+    "slug": "io-github-houski-property-data",
+    "name": "Houski Property Data",
+    "registryId": "io.github.Houski/property-data",
+    "url": "https://www.houski.ca/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "0.1.16",
+    "toolCount": 13,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "0.1.16",
+      "versionTo": "0.1.16",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "accuracy_endpoint",
+      "aggregate_endpoint",
+      "auth_endpoint",
+      "avm_endpoint",
+      "field_detail",
+      "field_list",
+      "geocoding_endpoint",
+      "location_endpoint",
+      "map_endpoint",
+      "predict_endpoint",
+      "properties_endpoint",
+      "search_api_documentation",
+      "search_endpoint"
+    ],
+    "toolsSha": "c7c5f34a8a77cd9499039142f038440dde9b7883a3a33e2fdaf92ae1235310b5",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 116,
+    "toolsListMs": 181,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 13,
+      "serverVersion": "0.1.16",
+      "toolListSha256": "44be017a33e8a31b86ea3cf5329880f6c3651e71356d50d320a452d1960a272a",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 13,
+      "serverVersion": "0.1.16",
+      "toolListSha256": "44be017a33e8a31b86ea3cf5329880f6c3651e71356d50d320a452d1960a272a",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 13,
+      "serverVersion": "0.1.16",
+      "toolListSha256": "44be017a33e8a31b86ea3cf5329880f6c3651e71356d50d320a452d1960a272a",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "0.1.16",
+      "toolListSha256": "44be017a33e8a31b86ea3cf5329880f6c3651e71356d50d320a452d1960a272a",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "0.1.16",
+      "toolListSha256": "c7c5f34a8a77cd9499039142f038440dde9b7883a3a33e2fdaf92ae1235310b5",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "0.1.16",
+      "toolListSha256": "c7c5f34a8a77cd9499039142f038440dde9b7883a3a33e2fdaf92ae1235310b5",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "0.1.16",
+      "toolListSha256": "c7c5f34a8a77cd9499039142f038440dde9b7883a3a33e2fdaf92ae1235310b5",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-30",
+      "previous": "2026-12-29.1456",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 13
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "text_or_schema_edited": 1
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/io-github-houski-property-data/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

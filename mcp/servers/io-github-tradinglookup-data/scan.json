@@ -1,0 +1,235 @@
+{
+  "server": {
+    "slug": "io-github-tradinglookup-data",
+    "name": "TradingLookup Open Data",
+    "registryId": "io.github.tradinglookup/data",
+    "url": "https://tradinglookup.com/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "2.3.0",
+    "toolCount": 27,
+    "writeTools": [
+      "subscribe_price_alerts"
+    ],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [
+        "can_agent_trade",
+        "check_consistency_denial",
+        "check_trade",
+        "get_contract_spec",
+        "get_session_times",
+        "get_verified_code"
+      ],
+      "removed": [],
+      "versionFrom": "2.1.0",
+      "versionTo": "2.3.0",
+      "versionChanged": true
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "calculate_india_brokerage",
+      "calculate_prop_risk",
+      "can_agent_trade",
+      "check_consistency_denial",
+      "check_country_access",
+      "check_crypto_access",
+      "check_trade",
+      "compare_firms",
+      "compare_prop_firms",
+      "find_prop_firms",
+      "get_agent_summary",
+      "get_cfd_loss_rate",
+      "get_contract_spec",
+      "get_dataset",
+      "get_economic_releases",
+      "get_facts",
+      "get_payout_proof",
+      "get_promo_code",
+      "get_rule_changes",
+      "get_session_times",
+      "get_verified_code",
+      "is_market_open",
+      "list_datasets",
+      "read_rows",
+      "search",
+      "simulate_pass_cost",
+      "subscribe_price_alerts"
+    ],
+    "toolsSha": "9f0591a6c5a7255ea064f06ce7094512aadeee4bcef4865a334b6025695a5437",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 43,
+    "toolsListMs": 28,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 23,
+      "serverVersion": "2.3.0",
+      "toolListSha256": "16753603cf7128d3f042c8f617067b998a6561b8c5bd4c830a4860c8e0337f80",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 24,
+      "serverVersion": "2.3.0",
+      "toolListSha256": "1f970cc25ebebf62dea480437980c62cf9814693f3bd96b65c8a3375a2bc52e1",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 24,
+      "serverVersion": "2.3.0",
+      "toolListSha256": "1f970cc25ebebf62dea480437980c62cf9814693f3bd96b65c8a3375a2bc52e1",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 24,
+      "serverVersion": "2.3.0",
+      "toolListSha256": "1f970cc25ebebf62dea480437980c62cf9814693f3bd96b65c8a3375a2bc52e1",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 24,
+      "serverVersion": "2.3.0",
+      "toolListSha256": "1f970cc25ebebf62dea480437980c62cf9814693f3bd96b65c8a3375a2bc52e1",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 27,
+      "serverVersion": "2.3.0",
+      "toolListSha256": "9f0591a6c5a7255ea064f06ce7094512aadeee4bcef4865a334b6025695a5437",
+      "toolListChanged": true
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 27,
+      "serverVersion": "2.3.0",
+      "toolListSha256": "9f0591a6c5a7255ea064f06ce7094512aadeee4bcef4865a334b6025695a5437",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-31",
+      "previous": "2026-12-30",
+      "status": "ok",
+      "added": 3,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "tool_added": 3,
+        "output_schema_changed": 5,
+        "description_changed": 1
+      },
+      "examples": {
+        "added": [
+          "get_session_times",
+          "get_contract_spec",
+          "can_agent_trade"
+        ]
+      }
+    },
+    {
+      "run": "2026-12-27",
+      "previous": "2026-12-26.0757",
+      "status": "ok",
+      "added": 1,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "tool_added": 1
+      },
+      "examples": {
+        "added": [
+          "check_trade"
+        ]
+      }
+    },
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "ok",
+      "added": 2,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "tool_added": 2
+      },
+      "examples": {
+        "added": [
+          "check_consistency_denial",
+          "get_verified_code"
+        ]
+      }
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/io-github-tradinglookup-data/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

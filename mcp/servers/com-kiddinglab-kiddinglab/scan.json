@@ -1,0 +1,208 @@
+{
+  "server": {
+    "slug": "com-kiddinglab-kiddinglab",
+    "name": "kiddinglab",
+    "registryId": "com.kiddinglab/kiddinglab",
+    "url": "https://www.kiddinglab.com/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.7.0",
+    "toolCount": 6,
+    "writeTools": [
+      "create_booking_handoff"
+    ],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.4.1",
+      "versionTo": "1.7.0",
+      "versionChanged": true
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "create_booking_handoff",
+      "find_camp_by_name",
+      "get_booking_policies",
+      "get_camp_details",
+      "get_sessions_and_availability",
+      "search_camps"
+    ],
+    "toolsSha": "da613165570d2957b1131e5caa93970141f73284c94871038a3cf13d16c37534",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 190,
+    "toolsListMs": 175,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 6,
+      "serverVersion": "1.4.1",
+      "toolListSha256": "5945c6f3ba1152375fe627f217bab1bb3dc3f536e9a2c32c21ed815d7d9ba876",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 6,
+      "serverVersion": "1.5.0",
+      "toolListSha256": "3a00fecb56bff2c43360b8624a4bbfc6330915bfbfab0f5fad4179e8279e48b1",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 6,
+      "serverVersion": "1.6.0",
+      "toolListSha256": "b1b301ed37fe09417c2477af0fdcdb0a5446b133581302281da63595882e23fd",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 6,
+      "serverVersion": "1.6.1",
+      "toolListSha256": "9f16fd670efa8669b266f6929166e6cc7c14dc75b8c23b01dd4462a4ffe2ffe8",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 6,
+      "serverVersion": "1.7.0",
+      "toolListSha256": "da613165570d2957b1131e5caa93970141f73284c94871038a3cf13d16c37534",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 6,
+      "serverVersion": "1.7.0",
+      "toolListSha256": "da613165570d2957b1131e5caa93970141f73284c94871038a3cf13d16c37534",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 6,
+      "serverVersion": "1.7.0",
+      "toolListSha256": "da613165570d2957b1131e5caa93970141f73284c94871038a3cf13d16c37534",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-30",
+      "previous": "2026-12-29.1456",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 4,
+        "output_schema_changed": 6,
+        "annotations_changed": 5
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-29",
+      "previous": "2026-12-28.1430",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 5
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-28",
+      "previous": "2026-12-27.0757",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 1
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-26.0757",
+      "previous": "2026-12-26.0137",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 1
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/com-kiddinglab-kiddinglab/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

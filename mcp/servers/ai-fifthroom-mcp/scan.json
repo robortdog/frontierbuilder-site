@@ -1,0 +1,146 @@
+{
+  "server": {
+    "slug": "ai-fifthroom-mcp",
+    "name": "Fifth Room",
+    "registryId": "ai.fifthroom/mcp",
+    "url": "https://fifthroom.ai/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.0.0",
+    "toolCount": 9,
+    "writeTools": [
+      "send_enquiry"
+    ],
+    "destructiveTools": [
+      "send_enquiry"
+    ],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.0.0",
+      "versionTo": "1.0.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "get_contact_info",
+      "get_insight",
+      "get_project",
+      "get_service",
+      "list_insights",
+      "list_projects",
+      "list_services",
+      "search_insights",
+      "send_enquiry"
+    ],
+    "toolsSha": "bd2eca7abedff3a2d1b5621faf56cfd6ff63d1938c0aa9189faded48a53bbb77",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 218,
+    "toolsListMs": 246,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 9,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "bd2eca7abedff3a2d1b5621faf56cfd6ff63d1938c0aa9189faded48a53bbb77",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 9,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "bd2eca7abedff3a2d1b5621faf56cfd6ff63d1938c0aa9189faded48a53bbb77",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 9,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "bd2eca7abedff3a2d1b5621faf56cfd6ff63d1938c0aa9189faded48a53bbb77",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 9,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "bd2eca7abedff3a2d1b5621faf56cfd6ff63d1938c0aa9189faded48a53bbb77",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 9,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "bd2eca7abedff3a2d1b5621faf56cfd6ff63d1938c0aa9189faded48a53bbb77",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 9,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "bd2eca7abedff3a2d1b5621faf56cfd6ff63d1938c0aa9189faded48a53bbb77",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 9,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "bd2eca7abedff3a2d1b5621faf56cfd6ff63d1938c0aa9189faded48a53bbb77",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [],
+  "page": "https://frontierbuilder.ai/mcp/servers/ai-fifthroom-mcp/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

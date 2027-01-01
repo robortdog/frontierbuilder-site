@@ -1,0 +1,151 @@
+{
+  "server": {
+    "slug": "io-github-agoranome-agoranome",
+    "name": "Agoranome buyer checks and market data",
+    "registryId": "io.github.Agoranome/agoranome",
+    "url": "https://api.agoranome.com/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.0.4",
+    "toolCount": 18,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.0.4",
+      "versionTo": "1.0.4",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "agent_payments_weekly",
+      "buyer_check",
+      "check_fair_offer",
+      "check_offer",
+      "dispute_pack",
+      "fair_pick",
+      "job_status",
+      "lint_listing",
+      "ping",
+      "plan_quote",
+      "price_position",
+      "proof_value",
+      "rank_sample",
+      "registered_agent_card",
+      "response_scan",
+      "spend_audit",
+      "which_answer",
+      "which_delivers"
+    ],
+    "toolsSha": "fca13ead3c03fd5a09d5952c458d7a33c44be6b04501323d089ffc90964eb411",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 66,
+    "toolsListMs": 86,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 18,
+      "serverVersion": "1.0.4",
+      "toolListSha256": "fca13ead3c03fd5a09d5952c458d7a33c44be6b04501323d089ffc90964eb411",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 18,
+      "serverVersion": "1.0.4",
+      "toolListSha256": "fca13ead3c03fd5a09d5952c458d7a33c44be6b04501323d089ffc90964eb411",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 18,
+      "serverVersion": "1.0.4",
+      "toolListSha256": "fca13ead3c03fd5a09d5952c458d7a33c44be6b04501323d089ffc90964eb411",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 18,
+      "serverVersion": "1.0.4",
+      "toolListSha256": "fca13ead3c03fd5a09d5952c458d7a33c44be6b04501323d089ffc90964eb411",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 18,
+      "serverVersion": "1.0.4",
+      "toolListSha256": "fca13ead3c03fd5a09d5952c458d7a33c44be6b04501323d089ffc90964eb411",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 18,
+      "serverVersion": "1.0.4",
+      "toolListSha256": "fca13ead3c03fd5a09d5952c458d7a33c44be6b04501323d089ffc90964eb411",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 18,
+      "serverVersion": "1.0.4",
+      "toolListSha256": "fca13ead3c03fd5a09d5952c458d7a33c44be6b04501323d089ffc90964eb411",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [],
+  "page": "https://frontierbuilder.ai/mcp/servers/io-github-agoranome-agoranome/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

@@ -1,0 +1,172 @@
+{
+  "server": {
+    "slug": "dev-proxylane-proxylane",
+    "name": "ProxyLane MCP",
+    "registryId": "dev.proxylane/proxylane",
+    "url": "https://proxylane.dev/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.4.0",
+    "toolCount": 16,
+    "writeTools": [
+      "isp_label_ips",
+      "residential_create_connections",
+      "residential_manage_proxy_list"
+    ],
+    "destructiveTools": [
+      "residential_manage_proxy_list"
+    ],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.4.0",
+      "versionTo": "1.4.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "check_ip_reputation",
+      "get_account",
+      "isp_add_funds",
+      "isp_label_ips",
+      "isp_list_orders",
+      "isp_list_products",
+      "isp_place_order",
+      "isp_quote_order",
+      "residential_check_connection",
+      "residential_create_connections",
+      "residential_get_proxy_list_connections",
+      "residential_get_usage",
+      "residential_list_locations",
+      "residential_list_proxy_lists",
+      "residential_manage_proxy_list",
+      "residential_top_up"
+    ],
+    "toolsSha": "87bd14ade6eb66b37c159489e35b31a8266020b808fc3702fe7f29c3d93ad053",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 106,
+    "toolsListMs": 276,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 16,
+      "serverVersion": "1.4.0",
+      "toolListSha256": "8e8400012eae6123e8b5cbbacd49a46f87395c825838a08a58cbd332f3575198",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 16,
+      "serverVersion": "1.4.0",
+      "toolListSha256": "8e8400012eae6123e8b5cbbacd49a46f87395c825838a08a58cbd332f3575198",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 16,
+      "serverVersion": "1.4.0",
+      "toolListSha256": "87bd14ade6eb66b37c159489e35b31a8266020b808fc3702fe7f29c3d93ad053",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 16,
+      "serverVersion": "1.4.0",
+      "toolListSha256": "87bd14ade6eb66b37c159489e35b31a8266020b808fc3702fe7f29c3d93ad053",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 16,
+      "serverVersion": "1.4.0",
+      "toolListSha256": "87bd14ade6eb66b37c159489e35b31a8266020b808fc3702fe7f29c3d93ad053",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 16,
+      "serverVersion": "1.4.0",
+      "toolListSha256": "87bd14ade6eb66b37c159489e35b31a8266020b808fc3702fe7f29c3d93ad053",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 16,
+      "serverVersion": "1.4.0",
+      "toolListSha256": "87bd14ade6eb66b37c159489e35b31a8266020b808fc3702fe7f29c3d93ad053",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-28",
+      "previous": "2026-12-27.0757",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "enum_values_added": 2
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/dev-proxylane-proxylane/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

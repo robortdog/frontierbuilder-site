@@ -1,0 +1,152 @@
+{
+  "server": {
+    "slug": "io-github-theluckystrike-bill-of-sale",
+    "name": "McpStamp Bill of Sale",
+    "registryId": "io.github.theluckystrike/bill-of-sale",
+    "url": "https://mcp.zovo.one/mcp/bill-of-sale",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "0.22.6",
+    "toolCount": 10,
+    "writeTools": [
+      "license_activate",
+      "sale_create",
+      "sale_delete",
+      "sale_finalize",
+      "sale_render",
+      "sale_update"
+    ],
+    "destructiveTools": [
+      "sale_delete"
+    ],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "0.22.6",
+      "versionTo": "0.22.6",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "license_activate",
+      "license_status",
+      "sale_create",
+      "sale_delete",
+      "sale_finalize",
+      "sale_get",
+      "sale_list",
+      "sale_render",
+      "sale_summary",
+      "sale_update"
+    ],
+    "toolsSha": "aaf173e60ef22a232cb463d4bf6f840add05c73ac484c63c67830f137a16ad21",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 81,
+    "toolsListMs": 66,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 10,
+      "serverVersion": "0.22.6",
+      "toolListSha256": "aaf173e60ef22a232cb463d4bf6f840add05c73ac484c63c67830f137a16ad21",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 10,
+      "serverVersion": "0.22.6",
+      "toolListSha256": "aaf173e60ef22a232cb463d4bf6f840add05c73ac484c63c67830f137a16ad21",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 10,
+      "serverVersion": "0.22.6",
+      "toolListSha256": "aaf173e60ef22a232cb463d4bf6f840add05c73ac484c63c67830f137a16ad21",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 10,
+      "serverVersion": "0.22.6",
+      "toolListSha256": "aaf173e60ef22a232cb463d4bf6f840add05c73ac484c63c67830f137a16ad21",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 10,
+      "serverVersion": "0.22.6",
+      "toolListSha256": "aaf173e60ef22a232cb463d4bf6f840add05c73ac484c63c67830f137a16ad21",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 10,
+      "serverVersion": "0.22.6",
+      "toolListSha256": "aaf173e60ef22a232cb463d4bf6f840add05c73ac484c63c67830f137a16ad21",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 10,
+      "serverVersion": "0.22.6",
+      "toolListSha256": "aaf173e60ef22a232cb463d4bf6f840add05c73ac484c63c67830f137a16ad21",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [],
+  "page": "https://frontierbuilder.ai/mcp/servers/io-github-theluckystrike-bill-of-sale/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

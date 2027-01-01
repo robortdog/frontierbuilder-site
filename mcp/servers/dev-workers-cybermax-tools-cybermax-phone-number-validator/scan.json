@@ -1,0 +1,32 @@
+{
+  "server": {
+    "slug": "dev-workers-cybermax-tools-cybermax-phone-number-validator",
+    "name": "Dialvett: Bulk Phone Number Validator & Carrier Lookup",
+    "registryId": "dev.workers.cybermax-tools.cybermax/phone-number-validator",
+    "url": "https://mcp.apify.com/?tools=cybermax/phone-number-validator&via=mcp-registry",
+    "transport": "streamable-http",
+    "tracking": "once",
+    "lastScanned": "2026-12-19",
+    "lastStatus": "auth_required",
+    "lastStatusDetail": "initialize: HTTP 401 + WWW-Authenticate",
+    "lastOk": null,
+    "auth": "unknown",
+    "authEvidence": "credentials required on 2026-12-19 (initialize: HTTP 401 + WWW-Authenticate); the scanner does not record whether it is an API key or OAuth",
+    "toolCount": null,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": null,
+    "snapshot": "none",
+    "toolNames": [],
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19"
+  },
+  "dailyHistory": null,
+  "toolChangeEvents": null,
+  "page": "https://frontierbuilder.ai/mcp/servers/dev-workers-cybermax-tools-cybermax-phone-number-validator/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

@@ -1,0 +1,161 @@
+{
+  "server": {
+    "slug": "it-fedeleamoruso-bari-bus-radar",
+    "name": "Bari Bus Radar",
+    "registryId": "it.fedeleamoruso/bari-bus-radar",
+    "url": "https://mcp.baribusradar.it/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.3.2",
+    "toolCount": 11,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.3.2",
+      "versionTo": "1.3.2",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "find_direct_lines",
+      "find_nearby_stops",
+      "get_line_status",
+      "get_line_timetable",
+      "get_next_buses",
+      "get_service_notices",
+      "get_stop_arrivals",
+      "get_stop_details",
+      "get_stop_timetable",
+      "list_lines",
+      "search_stops"
+    ],
+    "toolsSha": "b4bbd5dc5c6e5890128c1a5d1f91f1ed061c61ede4a1e0572be7e3dacc8bebf5",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 602,
+    "toolsListMs": 63,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 11,
+      "serverVersion": "1.3.2",
+      "toolListSha256": "b4bbd5dc5c6e5890128c1a5d1f91f1ed061c61ede4a1e0572be7e3dacc8bebf5",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 11,
+      "serverVersion": "1.3.2",
+      "toolListSha256": "b4bbd5dc5c6e5890128c1a5d1f91f1ed061c61ede4a1e0572be7e3dacc8bebf5",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 11,
+      "serverVersion": "1.3.2",
+      "toolListSha256": "b4bbd5dc5c6e5890128c1a5d1f91f1ed061c61ede4a1e0572be7e3dacc8bebf5",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 11,
+      "serverVersion": "1.3.2",
+      "toolListSha256": "b4bbd5dc5c6e5890128c1a5d1f91f1ed061c61ede4a1e0572be7e3dacc8bebf5",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 11,
+      "serverVersion": "1.3.2",
+      "toolListSha256": "b4bbd5dc5c6e5890128c1a5d1f91f1ed061c61ede4a1e0572be7e3dacc8bebf5",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 11,
+      "serverVersion": "1.3.2",
+      "toolListSha256": "b4bbd5dc5c6e5890128c1a5d1f91f1ed061c61ede4a1e0572be7e3dacc8bebf5",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 11,
+      "serverVersion": "1.3.2",
+      "toolListSha256": "b4bbd5dc5c6e5890128c1a5d1f91f1ed061c61ede4a1e0572be7e3dacc8bebf5",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "text_or_schema_edited": 1
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/it-fedeleamoruso-bari-bus-radar/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

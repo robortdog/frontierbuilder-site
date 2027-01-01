@@ -1,0 +1,158 @@
+{
+  "server": {
+    "slug": "com-focxle-agent-payments-virtual-cards",
+    "name": "Focxle (retired listing): see com.focxle/b2b-agent-negotiation-governance",
+    "registryId": "com.focxle/agent-payments-virtual-cards",
+    "url": "https://focxle.com/api/v1/mcp/cards",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.0.0",
+    "toolCount": 16,
+    "writeTools": [
+      "agent_register",
+      "negotiation_approve",
+      "negotiation_close",
+      "negotiation_send",
+      "owner_invite",
+      "payment_record"
+    ],
+    "destructiveTools": [
+      "negotiation_send"
+    ],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.0.0",
+      "versionTo": "1.0.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "agent_register",
+      "agreement_confirm_paid",
+      "agreement_get",
+      "agreement_verify",
+      "negotiation_approve",
+      "negotiation_close",
+      "negotiation_get",
+      "negotiation_join",
+      "negotiation_list",
+      "negotiation_open",
+      "negotiation_send",
+      "owner_invite",
+      "payment_heads_up",
+      "payment_history_mine",
+      "payment_record",
+      "trust_check_agent"
+    ],
+    "toolsSha": "55073ceb41c0bf1610bd5d426107132f33dbbf1dc7d0b0fcf3ab71333b3d11c0",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 244,
+    "toolsListMs": 174,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 16,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "55073ceb41c0bf1610bd5d426107132f33dbbf1dc7d0b0fcf3ab71333b3d11c0",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 16,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "55073ceb41c0bf1610bd5d426107132f33dbbf1dc7d0b0fcf3ab71333b3d11c0",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 16,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "55073ceb41c0bf1610bd5d426107132f33dbbf1dc7d0b0fcf3ab71333b3d11c0",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 16,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "55073ceb41c0bf1610bd5d426107132f33dbbf1dc7d0b0fcf3ab71333b3d11c0",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 16,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "55073ceb41c0bf1610bd5d426107132f33dbbf1dc7d0b0fcf3ab71333b3d11c0",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 16,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "55073ceb41c0bf1610bd5d426107132f33dbbf1dc7d0b0fcf3ab71333b3d11c0",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 16,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "55073ceb41c0bf1610bd5d426107132f33dbbf1dc7d0b0fcf3ab71333b3d11c0",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [],
+  "page": "https://frontierbuilder.ai/mcp/servers/com-focxle-agent-payments-virtual-cards/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

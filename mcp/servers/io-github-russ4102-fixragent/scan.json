@@ -1,0 +1,171 @@
+{
+  "server": {
+    "slug": "io-github-russ4102-fixragent",
+    "name": "fixRAgent maintenance triage",
+    "registryId": "io.github.Russ4102/fixragent",
+    "url": "https://fixragent.com/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.0.1",
+    "toolCount": 3,
+    "writeTools": [
+      "assess_property_photo"
+    ],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.0.1",
+      "versionTo": "1.0.1",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "assess_property_photo",
+      "get_triage_profile",
+      "try_sample"
+    ],
+    "toolsSha": "e9468d5b4691f7439ca2647eb66c90b67c6c6963a9fd552af4a34619c24cd725",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 101,
+    "toolsListMs": 103,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 3,
+      "serverVersion": "1.0.1",
+      "toolListSha256": "62f345bb6c05262f39331d64013c633b7c2d3a8a6326daca45beaaa7e9780f11",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 3,
+      "serverVersion": "1.0.1",
+      "toolListSha256": "62f345bb6c05262f39331d64013c633b7c2d3a8a6326daca45beaaa7e9780f11",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 3,
+      "serverVersion": "1.0.1",
+      "toolListSha256": "62f345bb6c05262f39331d64013c633b7c2d3a8a6326daca45beaaa7e9780f11",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 3,
+      "serverVersion": "1.0.1",
+      "toolListSha256": "e9468d5b4691f7439ca2647eb66c90b67c6c6963a9fd552af4a34619c24cd725",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 3,
+      "serverVersion": "1.0.1",
+      "toolListSha256": "e9468d5b4691f7439ca2647eb66c90b67c6c6963a9fd552af4a34619c24cd725",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 3,
+      "serverVersion": "1.0.1",
+      "toolListSha256": "e9468d5b4691f7439ca2647eb66c90b67c6c6963a9fd552af4a34619c24cd725",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 3,
+      "serverVersion": "1.0.1",
+      "toolListSha256": "e9468d5b4691f7439ca2647eb66c90b67c6c6963a9fd552af4a34619c24cd725",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-29",
+      "previous": "2026-12-28.1430",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 2
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "text_or_schema_edited": 1
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/io-github-russ4102-fixragent/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

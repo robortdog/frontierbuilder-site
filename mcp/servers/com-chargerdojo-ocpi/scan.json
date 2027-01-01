@@ -1,0 +1,261 @@
+{
+  "server": {
+    "slug": "com-chargerdojo-ocpi",
+    "name": "ChargerDojo",
+    "registryId": "com.chargerdojo/ocpi",
+    "url": "https://mcp.chargerdojo.com",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "2.3.1",
+    "toolCount": 25,
+    "writeTools": [
+      "chargerdojo_cancel_run",
+      "chargerdojo_run_journey",
+      "chargerdojo_run_sandbox_journey",
+      "chargerdojo_send_feedback",
+      "chargerdojo_start_conformance_run"
+    ],
+    "destructiveTools": [
+      "chargerdojo_cancel_run",
+      "chargerdojo_send_feedback"
+    ],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [
+        "chargerdojo_learn_quiz",
+        "chargerdojo_read_integration_guide",
+        "chargerdojo_read_learn"
+      ],
+      "removed": [],
+      "versionFrom": "2.2.0",
+      "versionTo": "2.3.1",
+      "versionChanged": true
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "chargerdojo_cancel_run",
+      "chargerdojo_compare_ocpi_versions",
+      "chargerdojo_compare_run",
+      "chargerdojo_describe_access",
+      "chargerdojo_get_journey_events",
+      "chargerdojo_get_ocpi_version",
+      "chargerdojo_get_run_checks",
+      "chargerdojo_get_run_verdict",
+      "chargerdojo_get_schedule",
+      "chargerdojo_get_usage",
+      "chargerdojo_learn_quiz",
+      "chargerdojo_list_checks",
+      "chargerdojo_list_conformance_suites",
+      "chargerdojo_list_journey_templates",
+      "chargerdojo_list_ocpi_versions",
+      "chargerdojo_list_runnable_journeys",
+      "chargerdojo_list_runs",
+      "chargerdojo_list_targets",
+      "chargerdojo_read_integration_guide",
+      "chargerdojo_read_learn",
+      "chargerdojo_run_journey",
+      "chargerdojo_run_sandbox_journey",
+      "chargerdojo_send_feedback",
+      "chargerdojo_start_conformance_run",
+      "chargerdojo_validate_payload"
+    ],
+    "toolsSha": "68913ded09a7bc8a649e80e76ef512f4fbaf3fae56430c2d0be8a2de54ab5623",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 327,
+    "toolsListMs": 563,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 22,
+      "serverVersion": "2.2.1",
+      "toolListSha256": "e8918e468243ae09d00faa66cbb9c164f90e1fabfb924d23747901dde92ecdc5",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 22,
+      "serverVersion": "2.2.2",
+      "toolListSha256": "45a2875c6603e2e4f83bb22ad1a50ff416a3395477be6358b2e0845af8f30d1a",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 25,
+      "serverVersion": "2.3.0",
+      "toolListSha256": "1d4b7770af51b56c805c2dd1ad7fa8ecfc63a75dadde442d49ec572ed29634e6",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 25,
+      "serverVersion": "2.3.0",
+      "toolListSha256": "1d4b7770af51b56c805c2dd1ad7fa8ecfc63a75dadde442d49ec572ed29634e6",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 25,
+      "serverVersion": "2.3.1",
+      "toolListSha256": "e4cdf4005a29ab33492f7ce5a57a1477060980fbc5e6f41048cd311815185b66",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 25,
+      "serverVersion": "2.3.1",
+      "toolListSha256": "e4cdf4005a29ab33492f7ce5a57a1477060980fbc5e6f41048cd311815185b66",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 25,
+      "serverVersion": "2.3.1",
+      "toolListSha256": "68913ded09a7bc8a649e80e76ef512f4fbaf3fae56430c2d0be8a2de54ab5623",
+      "toolListChanged": true
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2027-01-01",
+      "previous": "2026-12-31",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 2
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-30",
+      "previous": "2026-12-29.1456",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 1,
+        "param_added_optional": 1
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-28",
+      "previous": "2026-12-27.0757",
+      "status": "ok",
+      "added": 3,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "tool_added": 3,
+        "description_changed": 2,
+        "param_added_optional": 2
+      },
+      "examples": {
+        "added": [
+          "chargerdojo_read_learn",
+          "chargerdojo_learn_quiz",
+          "chargerdojo_read_integration_guide"
+        ]
+      }
+    },
+    {
+      "run": "2026-12-27",
+      "previous": "2026-12-26.0757",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "param_added_optional": 1
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "text_or_schema_edited": 1
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/com-chargerdojo-ocpi/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

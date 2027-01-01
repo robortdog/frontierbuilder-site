@@ -1,0 +1,198 @@
+{
+  "server": {
+    "slug": "io-github-strale-io-web-reader",
+    "name": "Strale Web Page Reader",
+    "registryId": "io.github.strale-io/web-reader",
+    "url": "https://api.strale.io/mcp/web-reader?src=mcp-registry",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "0.3.1",
+    "toolCount": 5,
+    "writeTools": [
+      "link-extract",
+      "meta-extract",
+      "url-to-text",
+      "web-extract"
+    ],
+    "destructiveTools": [
+      "link-extract",
+      "meta-extract",
+      "url-to-text",
+      "web-extract"
+    ],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "0.2.12",
+      "versionTo": "0.3.1",
+      "versionChanged": true
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "link-extract",
+      "meta-extract",
+      "url-to-markdown",
+      "url-to-text",
+      "web-extract"
+    ],
+    "toolsSha": "f36f87219344b84eaca8d816d81f252519047d08e59e33d2e20c005be9a90cda",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 100,
+    "toolsListMs": 96,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 5,
+      "serverVersion": "0.2.13",
+      "toolListSha256": "97fc1c62a03f8e8ed7ed3df8f55b17bcf278538ab60822fe075d9723d3355c30",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 5,
+      "serverVersion": "0.2.13",
+      "toolListSha256": "97fc1c62a03f8e8ed7ed3df8f55b17bcf278538ab60822fe075d9723d3355c30",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 5,
+      "serverVersion": "0.3.0",
+      "toolListSha256": "97fc1c62a03f8e8ed7ed3df8f55b17bcf278538ab60822fe075d9723d3355c30",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 5,
+      "serverVersion": "0.3.1",
+      "toolListSha256": "37a515bc26d68b63cac566fd57f46a03e8f4fb94a3ced23385e0c7feeb8bc8c3",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 5,
+      "serverVersion": "0.3.1",
+      "toolListSha256": "37a515bc26d68b63cac566fd57f46a03e8f4fb94a3ced23385e0c7feeb8bc8c3",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 5,
+      "serverVersion": "0.3.1",
+      "toolListSha256": "37a515bc26d68b63cac566fd57f46a03e8f4fb94a3ced23385e0c7feeb8bc8c3",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 5,
+      "serverVersion": "0.3.1",
+      "toolListSha256": "f36f87219344b84eaca8d816d81f252519047d08e59e33d2e20c005be9a90cda",
+      "toolListChanged": true
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2027-01-01",
+      "previous": "2026-12-31",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 1
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-28.1430",
+      "previous": "2026-12-28",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 1,
+        "param_added_optional": 1
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "text_or_schema_edited": 1
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/io-github-strale-io-web-reader/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

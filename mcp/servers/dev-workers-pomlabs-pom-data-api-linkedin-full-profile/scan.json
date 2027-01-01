@@ -1,0 +1,164 @@
+{
+  "server": {
+    "slug": "dev-workers-pomlabs-pom-data-api-linkedin-full-profile",
+    "name": "LinkedIn Full Profile Scraper + Company Data (No Cookies)",
+    "registryId": "dev.workers.pomlabs.pom-data-api/linkedin-full-profile",
+    "url": "https://pom-data-api.pomlabs.workers.dev/mcp/linkedin-full-profile",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.0.0",
+    "toolCount": 9,
+    "writeTools": [
+      "report_issue",
+      "send_feedback"
+    ],
+    "destructiveTools": [
+      "send_feedback"
+    ],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.0.0",
+      "versionTo": "1.0.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "get_glassdoor_data",
+      "get_linkedin_company",
+      "get_linkedin_full_profile",
+      "get_linkedin_profile",
+      "report_issue",
+      "search_indeed_jobs",
+      "search_linkedin_jobs",
+      "send_feedback",
+      "verify_email"
+    ],
+    "toolsSha": "fa7b963a1121104850c50882c1ab4558a0931294e699886377dbd80a68dbaecb",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 14,
+    "toolsListMs": 56,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 9,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "fb801e696cd68315e1f4903a373327221b6d0c9186eced07c15df605789842d6",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 9,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "fb801e696cd68315e1f4903a373327221b6d0c9186eced07c15df605789842d6",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 9,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "3ccfd154329ff4dbb4ea111d9e814d0c7e8a7ebff9865cbfbbbb8347bd5d5fe7",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 9,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "fa7b963a1121104850c50882c1ab4558a0931294e699886377dbd80a68dbaecb",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 9,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "fa7b963a1121104850c50882c1ab4558a0931294e699886377dbd80a68dbaecb",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 9,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "fa7b963a1121104850c50882c1ab4558a0931294e699886377dbd80a68dbaecb",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 9,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "fa7b963a1121104850c50882c1ab4558a0931294e699886377dbd80a68dbaecb",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "text_or_schema_edited": 1
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/dev-workers-pomlabs-pom-data-api-linkedin-full-profile/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

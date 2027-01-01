@@ -1,0 +1,162 @@
+{
+  "server": {
+    "slug": "com-shockatlas-atlas",
+    "name": "ShockAtlas",
+    "registryId": "com.shockatlas/atlas",
+    "url": "https://shockatlas.com/api/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.0.1",
+    "toolCount": 10,
+    "writeTools": [
+      "subscribe_newsletter"
+    ],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.0.1",
+      "versionTo": "1.0.1",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "get_dossier",
+      "get_edition",
+      "get_export",
+      "get_offers",
+      "get_organisation",
+      "get_series",
+      "get_signal",
+      "get_watch",
+      "list_signals",
+      "subscribe_newsletter"
+    ],
+    "toolsSha": "568d4d8e363d74a3345bcf0a94b556de4fbd10f873c2749eb1e0c55ff9116b92",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 1109,
+    "toolsListMs": 1046,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 10,
+      "serverVersion": "1.0.1",
+      "toolListSha256": "79bc28d71033a6fce57bc6c27340e22e5bda81c3784c16a69a0053d2a3d3dffc",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 10,
+      "serverVersion": "1.0.1",
+      "toolListSha256": "79bc28d71033a6fce57bc6c27340e22e5bda81c3784c16a69a0053d2a3d3dffc",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 10,
+      "serverVersion": "1.0.1",
+      "toolListSha256": "79bc28d71033a6fce57bc6c27340e22e5bda81c3784c16a69a0053d2a3d3dffc",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 10,
+      "serverVersion": "1.0.1",
+      "toolListSha256": "79bc28d71033a6fce57bc6c27340e22e5bda81c3784c16a69a0053d2a3d3dffc",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 10,
+      "serverVersion": "1.0.1",
+      "toolListSha256": "79bc28d71033a6fce57bc6c27340e22e5bda81c3784c16a69a0053d2a3d3dffc",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 10,
+      "serverVersion": "1.0.1",
+      "toolListSha256": "568d4d8e363d74a3345bcf0a94b556de4fbd10f873c2749eb1e0c55ff9116b92",
+      "toolListChanged": true
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 10,
+      "serverVersion": "1.0.1",
+      "toolListSha256": "568d4d8e363d74a3345bcf0a94b556de4fbd10f873c2749eb1e0c55ff9116b92",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-31",
+      "previous": "2026-12-30",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 1
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/com-shockatlas-atlas/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

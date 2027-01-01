@@ -1,0 +1,169 @@
+{
+  "server": {
+    "slug": "io-github-hyperdrive-build-visitdraft",
+    "name": "VisitDraft — Clinical Note & Vet Safety Check",
+    "registryId": "io.github.hyperdrive-build/visitdraft",
+    "url": "https://visitdraft.com/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.2.0",
+    "toolCount": 6,
+    "writeTools": [
+      "send_feedback"
+    ],
+    "destructiveTools": [
+      "send_feedback"
+    ],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [
+        "send_feedback"
+      ],
+      "removed": [],
+      "versionFrom": "1.2.0",
+      "versionTo": "1.2.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "check_multi_pet_bleed",
+      "check_vet_drug_safety",
+      "estimate_scribe_savings",
+      "run_clinical_challenge",
+      "send_feedback",
+      "verify_clinical_note"
+    ],
+    "toolsSha": "3b44f9585f0c158056f5f20ce5b88a2bb0f52f21b34f9919b12b33a1f14a94fb",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 26,
+    "toolsListMs": 30,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 6,
+      "serverVersion": "1.2.0",
+      "toolListSha256": "3b44f9585f0c158056f5f20ce5b88a2bb0f52f21b34f9919b12b33a1f14a94fb",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 6,
+      "serverVersion": "1.2.0",
+      "toolListSha256": "3b44f9585f0c158056f5f20ce5b88a2bb0f52f21b34f9919b12b33a1f14a94fb",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 6,
+      "serverVersion": "1.2.0",
+      "toolListSha256": "3b44f9585f0c158056f5f20ce5b88a2bb0f52f21b34f9919b12b33a1f14a94fb",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 6,
+      "serverVersion": "1.2.0",
+      "toolListSha256": "3b44f9585f0c158056f5f20ce5b88a2bb0f52f21b34f9919b12b33a1f14a94fb",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 6,
+      "serverVersion": "1.2.0",
+      "toolListSha256": "3b44f9585f0c158056f5f20ce5b88a2bb0f52f21b34f9919b12b33a1f14a94fb",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 6,
+      "serverVersion": "1.2.0",
+      "toolListSha256": "3b44f9585f0c158056f5f20ce5b88a2bb0f52f21b34f9919b12b33a1f14a94fb",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 6,
+      "serverVersion": "1.2.0",
+      "toolListSha256": "3b44f9585f0c158056f5f20ce5b88a2bb0f52f21b34f9919b12b33a1f14a94fb",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "ok",
+      "added": 1,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 1,
+      "newDestructive": 1,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "tool_added": 1
+      },
+      "examples": {
+        "newWrite": [
+          "send_feedback"
+        ],
+        "added": [
+          "send_feedback"
+        ]
+      }
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/io-github-hyperdrive-build-visitdraft/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

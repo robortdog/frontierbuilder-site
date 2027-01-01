@@ -1,0 +1,59 @@
+{
+  "server": {
+    "slug": "com-aicasepredict-aicasepredict",
+    "name": "AICasePredict",
+    "registryId": "com.aicasepredict/aicasepredict",
+    "url": "https://aicasepredict.com/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2026-12-31",
+    "lastStatus": "ok",
+    "lastOk": "2026-12-31",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2026-12-31",
+    "serverVersion": "1.0.1",
+    "toolCount": 5,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": null,
+    "snapshot": "full",
+    "toolNames": [
+      "get_attorney",
+      "get_case",
+      "get_court",
+      "get_judge",
+      "search"
+    ],
+    "toolsSha": "7e98b74eb26a1b5d8421f17053d983cf4076f5245ab5cb7176b537b5aea114f5",
+    "scanList": "registry",
+    "inSample": true,
+    "trackedSince": "2026-12-31",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 207,
+    "toolsListMs": 96,
+    "latencyTries": 1,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 1,
+      "daysUp": 1,
+      "pct": null
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2026-12-31",
+      "instructionsChecked": "2026-12-31",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": null,
+  "toolChangeEvents": null,
+  "page": "https://frontierbuilder.ai/mcp/servers/com-aicasepredict-aicasepredict/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

@@ -1,0 +1,32 @@
+{
+  "server": {
+    "slug": "io-github-digitalweb33333-creator-x402-endpoints",
+    "name": "io.github.digitalweb33333-creator/x402-endpoints",
+    "registryId": "io.github.digitalweb33333-creator/x402-endpoints",
+    "url": "https://x402-endpoints.onrender.com/mcp/",
+    "transport": "streamable-http",
+    "tracking": "once",
+    "lastScanned": "2026-12-19",
+    "lastStatus": "error",
+    "lastStatusDetail": "initialize: HTTP 503 <!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"UTF-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" /> <titl",
+    "lastOk": null,
+    "auth": "unknown",
+    "authEvidence": "not determined (server never answered)",
+    "toolCount": null,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": null,
+    "snapshot": "none",
+    "toolNames": [],
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19"
+  },
+  "dailyHistory": null,
+  "toolChangeEvents": null,
+  "page": "https://frontierbuilder.ai/mcp/servers/io-github-digitalweb33333-creator-x402-endpoints/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

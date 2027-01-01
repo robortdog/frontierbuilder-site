@@ -1,0 +1,141 @@
+{
+  "server": {
+    "slug": "io-github-goodturnstudio-fairfare",
+    "name": "Fair Fare",
+    "registryId": "io.github.GoodTurnStudio/fairfare",
+    "url": "https://goodturn-mcp.pages.dev/fairfare/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.0.0",
+    "toolCount": 8,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.0.0",
+      "versionTo": "1.0.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "best_time_to_ride",
+      "check_driver_licence",
+      "check_fare",
+      "check_fleet_file",
+      "estimate_fare",
+      "get_airport",
+      "get_taxi_tariff",
+      "list_cities"
+    ],
+    "toolsSha": "56fb80fb7dfca79eb4c8edb81637f62a6fb78e80fae2628b40e1894d3f214ba6",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 14,
+    "toolsListMs": 22,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 8,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "56fb80fb7dfca79eb4c8edb81637f62a6fb78e80fae2628b40e1894d3f214ba6",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 8,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "56fb80fb7dfca79eb4c8edb81637f62a6fb78e80fae2628b40e1894d3f214ba6",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 8,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "56fb80fb7dfca79eb4c8edb81637f62a6fb78e80fae2628b40e1894d3f214ba6",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 8,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "56fb80fb7dfca79eb4c8edb81637f62a6fb78e80fae2628b40e1894d3f214ba6",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 8,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "56fb80fb7dfca79eb4c8edb81637f62a6fb78e80fae2628b40e1894d3f214ba6",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 8,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "56fb80fb7dfca79eb4c8edb81637f62a6fb78e80fae2628b40e1894d3f214ba6",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 8,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "56fb80fb7dfca79eb4c8edb81637f62a6fb78e80fae2628b40e1894d3f214ba6",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [],
+  "page": "https://frontierbuilder.ai/mcp/servers/io-github-goodturnstudio-fairfare/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

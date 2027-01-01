@@ -1,0 +1,156 @@
+{
+  "server": {
+    "slug": "io-vulntracker-mcp",
+    "name": "VulnTracker",
+    "registryId": "io.vulntracker/mcp",
+    "url": "https://api.vulntracker.io/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "dev",
+    "toolCount": 15,
+    "writeTools": [
+      "add_to_board",
+      "create_jira_issue",
+      "track",
+      "untrack",
+      "update_board_card"
+    ],
+    "destructiveTools": [
+      "untrack"
+    ],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "dev",
+      "versionTo": "dev",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "add_to_board",
+      "check_dependencies",
+      "check_version",
+      "create_jira_issue",
+      "list_board_cards",
+      "list_trackings",
+      "lookup_cve",
+      "product_cves",
+      "product_versions",
+      "remediation_guide",
+      "search_cves",
+      "search_products",
+      "track",
+      "untrack",
+      "update_board_card"
+    ],
+    "toolsSha": "ae60fedeac14bb4e6a4026970981f0688bdd9680d7564ad33773601e2cdb7270",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 200,
+    "toolsListMs": 213,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 15,
+      "serverVersion": "dev",
+      "toolListSha256": "ae60fedeac14bb4e6a4026970981f0688bdd9680d7564ad33773601e2cdb7270",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 15,
+      "serverVersion": "dev",
+      "toolListSha256": "ae60fedeac14bb4e6a4026970981f0688bdd9680d7564ad33773601e2cdb7270",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 15,
+      "serverVersion": "dev",
+      "toolListSha256": "ae60fedeac14bb4e6a4026970981f0688bdd9680d7564ad33773601e2cdb7270",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 15,
+      "serverVersion": "dev",
+      "toolListSha256": "ae60fedeac14bb4e6a4026970981f0688bdd9680d7564ad33773601e2cdb7270",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 15,
+      "serverVersion": "dev",
+      "toolListSha256": "ae60fedeac14bb4e6a4026970981f0688bdd9680d7564ad33773601e2cdb7270",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 15,
+      "serverVersion": "dev",
+      "toolListSha256": "ae60fedeac14bb4e6a4026970981f0688bdd9680d7564ad33773601e2cdb7270",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 15,
+      "serverVersion": "dev",
+      "toolListSha256": "ae60fedeac14bb4e6a4026970981f0688bdd9680d7564ad33773601e2cdb7270",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [],
+  "page": "https://frontierbuilder.ai/mcp/servers/io-vulntracker-mcp/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

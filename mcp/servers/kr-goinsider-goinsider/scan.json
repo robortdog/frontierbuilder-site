@@ -1,0 +1,235 @@
+{
+  "server": {
+    "slug": "kr-goinsider-goinsider",
+    "name": "GoInsider — KR/US/JP Equity & Insider Intelligence",
+    "registryId": "kr.goinsider/goinsider",
+    "url": "https://agent.goinsider.kr/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.4.0",
+    "toolCount": 23,
+    "writeTools": [
+      "credits.topup"
+    ],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [
+        "bio.loe_landscape",
+        "counterparty.check",
+        "exposure.country",
+        "governance.red_flags",
+        "insider.overhang_radar",
+        "pharma.patent_cliff",
+        "portfolio.deep_xray",
+        "supplychain.nowcast"
+      ],
+      "removed": [],
+      "versionFrom": "0.1.0",
+      "versionTo": "1.4.0",
+      "versionChanged": true
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "bio.loe_landscape",
+      "bonds.yield",
+      "company.briefing",
+      "company.catalysts",
+      "company.lookup",
+      "counterparty.check",
+      "credits.topup",
+      "disclosures.summarize",
+      "etf.exposure",
+      "events.search",
+      "exposure.country",
+      "goinsider.capabilities",
+      "governance.profile",
+      "governance.red_flags",
+      "insider.activity",
+      "insider.overhang_radar",
+      "macro.snapshot",
+      "pharma.patent_cliff",
+      "portfolio.deep_xray",
+      "signals.confluence",
+      "supplychain.nowcast",
+      "supplychain.taiwan_revenue",
+      "trade.graph"
+    ],
+    "toolsSha": "b8badb1efdd2fbf9dc702e11d365a01af55bc47c79f18baa448ff84b9e1eae1b",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 172,
+    "toolsListMs": 464,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 23,
+      "serverVersion": "1.4.0",
+      "toolListSha256": "cdb7e41ce0a6b3a586b6e451e5f26884af5a2d0559d20de1820280b15587b630",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 23,
+      "serverVersion": "1.4.0",
+      "toolListSha256": "b8badb1efdd2fbf9dc702e11d365a01af55bc47c79f18baa448ff84b9e1eae1b",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 23,
+      "serverVersion": "1.4.0",
+      "toolListSha256": "b8badb1efdd2fbf9dc702e11d365a01af55bc47c79f18baa448ff84b9e1eae1b",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 23,
+      "serverVersion": "1.4.0",
+      "toolListSha256": "b8badb1efdd2fbf9dc702e11d365a01af55bc47c79f18baa448ff84b9e1eae1b",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 23,
+      "serverVersion": "1.4.0",
+      "toolListSha256": "b8badb1efdd2fbf9dc702e11d365a01af55bc47c79f18baa448ff84b9e1eae1b",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 23,
+      "serverVersion": "1.4.0",
+      "toolListSha256": "b8badb1efdd2fbf9dc702e11d365a01af55bc47c79f18baa448ff84b9e1eae1b",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 23,
+      "serverVersion": "1.4.0",
+      "toolListSha256": "b8badb1efdd2fbf9dc702e11d365a01af55bc47c79f18baa448ff84b9e1eae1b",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-27",
+      "previous": "2026-12-26.0757",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 1,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "output_schema_changed": 2,
+        "description_changed": 1,
+        "enum_values_removed": 1,
+        "enum_values_added": 1
+      },
+      "examples": {
+        "breaking": [
+          "enum_values_removed signals.confluence.direction"
+        ]
+      }
+    },
+    {
+      "run": "2026-12-26.0757",
+      "previous": "2026-12-26.0137",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 2,
+        "output_schema_changed": 3
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "ok",
+      "added": 8,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "tool_added": 8
+      },
+      "examples": {
+        "added": [
+          "supplychain.nowcast",
+          "bio.loe_landscape",
+          "governance.red_flags",
+          "portfolio.deep_xray",
+          "exposure.country",
+          "counterparty.check",
+          "pharma.patent_cliff",
+          "insider.overhang_radar"
+        ]
+      }
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/kr-goinsider-goinsider/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

@@ -1,0 +1,153 @@
+{
+  "server": {
+    "slug": "com-airatecard-ai-rate-card",
+    "name": "AI Rate Card",
+    "registryId": "com.airatecard/ai-rate-card",
+    "url": "https://airatecard.com/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1",
+    "toolCount": 20,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1",
+      "versionTo": "1",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "agent_cost",
+      "budget_fit",
+      "cache_batch_savings",
+      "cheapest_for_workload",
+      "cheapest_models_by_task",
+      "cheapest_offers",
+      "compare_models",
+      "estimate_cost",
+      "get_card",
+      "get_model_prices",
+      "list_articles",
+      "list_workload_presets",
+      "media_cost",
+      "median_price_by_task",
+      "models_by_class",
+      "most_expensive_models_by_task",
+      "rag_cost",
+      "search_offers",
+      "subscription_vs_api",
+      "validate_provider_files"
+    ],
+    "toolsSha": "8af10af9e24600d8c61f7e1ae4e383cbf17cc81f375124fd1e1367ebd6d9b338",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 205,
+    "toolsListMs": 205,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 20,
+      "serverVersion": "1",
+      "toolListSha256": "8af10af9e24600d8c61f7e1ae4e383cbf17cc81f375124fd1e1367ebd6d9b338",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 20,
+      "serverVersion": "1",
+      "toolListSha256": "8af10af9e24600d8c61f7e1ae4e383cbf17cc81f375124fd1e1367ebd6d9b338",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 20,
+      "serverVersion": "1",
+      "toolListSha256": "8af10af9e24600d8c61f7e1ae4e383cbf17cc81f375124fd1e1367ebd6d9b338",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 20,
+      "serverVersion": "1",
+      "toolListSha256": "8af10af9e24600d8c61f7e1ae4e383cbf17cc81f375124fd1e1367ebd6d9b338",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 20,
+      "serverVersion": "1",
+      "toolListSha256": "8af10af9e24600d8c61f7e1ae4e383cbf17cc81f375124fd1e1367ebd6d9b338",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 20,
+      "serverVersion": "1",
+      "toolListSha256": "8af10af9e24600d8c61f7e1ae4e383cbf17cc81f375124fd1e1367ebd6d9b338",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 20,
+      "serverVersion": "1",
+      "toolListSha256": "8af10af9e24600d8c61f7e1ae4e383cbf17cc81f375124fd1e1367ebd6d9b338",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [],
+  "page": "https://frontierbuilder.ai/mcp/servers/com-airatecard-ai-rate-card/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

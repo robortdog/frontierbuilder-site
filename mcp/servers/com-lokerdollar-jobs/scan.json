@@ -1,0 +1,183 @@
+{
+  "server": {
+    "slug": "com-lokerdollar-jobs",
+    "name": "Loker Dollar Jobs",
+    "registryId": "com.lokerdollar/jobs",
+    "url": "https://mcp.lokerdollar.com/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.1.0",
+    "toolCount": 9,
+    "writeTools": [
+      "request_commercial_access"
+    ],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [
+        "find_hiring_companies"
+      ],
+      "removed": [],
+      "versionFrom": "1.1.0",
+      "versionTo": "1.1.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "find_hiring_companies",
+      "get_curated_list",
+      "get_hiring_trend",
+      "get_job",
+      "get_salary_benchmark",
+      "get_skill_demand",
+      "request_commercial_access",
+      "search_jobs",
+      "talent_search"
+    ],
+    "toolsSha": "49890e455d3dbde4ef4edbf75d40b14f3459b867b2f1e6e9465941506e76390b",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 251,
+    "toolsListMs": 296,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 8,
+      "serverVersion": "1.1.0",
+      "toolListSha256": "633ee4b93414ec6fa80c7320debf6242cac8e3c9dc58e72b50d0bd3441ce93c3",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 8,
+      "serverVersion": "1.1.0",
+      "toolListSha256": "633ee4b93414ec6fa80c7320debf6242cac8e3c9dc58e72b50d0bd3441ce93c3",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 8,
+      "serverVersion": "1.1.0",
+      "toolListSha256": "633ee4b93414ec6fa80c7320debf6242cac8e3c9dc58e72b50d0bd3441ce93c3",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 8,
+      "serverVersion": "1.1.0",
+      "toolListSha256": "6ac9c7b6b0a526e4463dfde85a624838bf26195ac42102403edfd7ffa7973067",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 9,
+      "serverVersion": "1.1.0",
+      "toolListSha256": "49890e455d3dbde4ef4edbf75d40b14f3459b867b2f1e6e9465941506e76390b",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 9,
+      "serverVersion": "1.1.0",
+      "toolListSha256": "49890e455d3dbde4ef4edbf75d40b14f3459b867b2f1e6e9465941506e76390b",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 9,
+      "serverVersion": "1.1.0",
+      "toolListSha256": "49890e455d3dbde4ef4edbf75d40b14f3459b867b2f1e6e9465941506e76390b",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-30",
+      "previous": "2026-12-29.1456",
+      "status": "ok",
+      "added": 1,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "tool_added": 1
+      },
+      "examples": {
+        "added": [
+          "find_hiring_companies"
+        ]
+      }
+    },
+    {
+      "run": "2026-12-29",
+      "previous": "2026-12-28.1430",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 1
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/com-lokerdollar-jobs/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

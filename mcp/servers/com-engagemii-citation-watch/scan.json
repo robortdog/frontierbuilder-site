@@ -1,0 +1,238 @@
+{
+  "server": {
+    "slug": "com-engagemii-citation-watch",
+    "name": "Engagemii AI Visibility Data",
+    "registryId": "com.engagemii/citation-watch",
+    "url": "https://api.engagemii.com/api/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.13.0",
+    "toolCount": 25,
+    "writeTools": [
+      "company_request",
+      "connect_tracker",
+      "data_records",
+      "data_signup",
+      "deal_accept",
+      "deal_counter",
+      "deal_offer",
+      "free_kit",
+      "register_agent"
+    ],
+    "destructiveTools": [
+      "company_request"
+    ],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.10.0",
+      "versionTo": "1.13.0",
+      "versionChanged": true
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "aeo_audit",
+      "aeo_score",
+      "ai_readstream",
+      "brand_profile",
+      "citation_watch",
+      "company_request",
+      "company_request_status",
+      "company_verify",
+      "connect_tracker",
+      "data_orders",
+      "data_quote",
+      "data_records",
+      "data_signup",
+      "dataset_sample",
+      "deal_accept",
+      "deal_counter",
+      "deal_offer",
+      "deal_status",
+      "find_agents",
+      "find_company_agent",
+      "free_kit",
+      "kit_download",
+      "register_agent",
+      "search_companies",
+      "visibility_changes"
+    ],
+    "toolsSha": "32573c6c891d850546c3246f1862f3b09faac520535a7520b61329fbb8f17620",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 91,
+    "toolsListMs": 239,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 25,
+      "serverVersion": "1.13.0",
+      "toolListSha256": "e27c1d70d3ef725e3079bd4af0a04537a068815ea05ddcb3527c041cb40e2102",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 25,
+      "serverVersion": "1.13.0",
+      "toolListSha256": "e27c1d70d3ef725e3079bd4af0a04537a068815ea05ddcb3527c041cb40e2102",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 25,
+      "serverVersion": "1.13.0",
+      "toolListSha256": "8231feb2bf130026e4ae96a0a3f93bf78b85202ffb0fb742d948e621bb691cd5",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 25,
+      "serverVersion": "1.13.0",
+      "toolListSha256": "8231feb2bf130026e4ae96a0a3f93bf78b85202ffb0fb742d948e621bb691cd5",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 25,
+      "serverVersion": "1.13.0",
+      "toolListSha256": "8231feb2bf130026e4ae96a0a3f93bf78b85202ffb0fb742d948e621bb691cd5",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 25,
+      "serverVersion": "1.13.0",
+      "toolListSha256": "9cf0507825c9bb76486f60b7f84d27f02d524cf0e897a41381ff71065fbfd706",
+      "toolListChanged": true
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 25,
+      "serverVersion": "1.13.0",
+      "toolListSha256": "32573c6c891d850546c3246f1862f3b09faac520535a7520b61329fbb8f17620",
+      "toolListChanged": true
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2027-01-01",
+      "previous": "2026-12-31",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 3,
+        "output_schema_changed": 2
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-31",
+      "previous": "2026-12-30",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 2,
+        "output_schema_changed": 1,
+        "param_added_optional": 2
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-28",
+      "previous": "2026-12-27.0757",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 2
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "text_or_schema_edited": 1
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/com-engagemii-citation-watch/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

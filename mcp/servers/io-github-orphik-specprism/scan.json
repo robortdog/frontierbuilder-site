@@ -1,0 +1,232 @@
+{
+  "server": {
+    "slug": "io-github-orphik-specprism",
+    "name": "SpecPrism v3 — Adversarial PR & Invariant Gate for AI Coding Agents",
+    "registryId": "io.github.orphik/specprism",
+    "url": "https://spec-prism.app/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "unreachable",
+    "lastStatusDetail": "ERR_TLS_CERT_ALTNAME_INVALID",
+    "lastOk": "2026-12-29",
+    "auth": "unknown",
+    "authEvidence": "not determined on 2027-01-01 (server did not answer); it answered without credentials on 2026-12-29",
+    "serverVersion": "3.2.6",
+    "toolCount": 3,
+    "writeTools": [
+      "specprism_gate",
+      "specprism_lock_invariant"
+    ],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2026-12-29",
+      "added": [],
+      "removed": [],
+      "versionFrom": "3.0.2",
+      "versionTo": "3.2.6",
+      "versionChanged": true
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "specprism_gate",
+      "specprism_lock_invariant",
+      "specprism_refract"
+    ],
+    "toolsSha": "d8f9ac50e28b0759d6667cc366dfac8a9f373439a4c094d0c4bdaa7a1a9457fc",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": false,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 4,
+      "pct": 57.1
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2026-12-29",
+      "instructionsChecked": "2026-12-29",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 3,
+      "serverVersion": "3.2.3",
+      "toolListSha256": "de803cd5a376cc48903ba92781195ef9e636460b969e99c6f0e3257f965e042e",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 3,
+      "serverVersion": "3.2.4",
+      "toolListSha256": "1b55e763e867dc6ba1eabf1f22073c7c7d9494ca5fe6f1c41b031cfe46596c85",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 3,
+      "serverVersion": "3.2.5",
+      "toolListSha256": "d8f9ac50e28b0759d6667cc366dfac8a9f373439a4c094d0c4bdaa7a1a9457fc",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 3,
+      "serverVersion": "3.2.6",
+      "toolListSha256": "d8f9ac50e28b0759d6667cc366dfac8a9f373439a4c094d0c4bdaa7a1a9457fc",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "error",
+      "httpStatus": 404,
+      "toolCount": null,
+      "serverVersion": null,
+      "toolListSha256": null,
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "error",
+      "httpStatus": 404,
+      "toolCount": null,
+      "serverVersion": null,
+      "toolListSha256": null,
+      "toolListChanged": null
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "unreachable",
+      "httpStatus": null,
+      "toolCount": null,
+      "serverVersion": null,
+      "toolListSha256": null,
+      "toolListChanged": null
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2027-01-01",
+      "previous": "2026-12-31",
+      "status": "unreachable",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {},
+      "examples": {}
+    },
+    {
+      "run": "2026-12-31",
+      "previous": "2026-12-30",
+      "status": "error",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {},
+      "examples": {}
+    },
+    {
+      "run": "2026-12-30",
+      "previous": "2026-12-29.1456",
+      "status": "error",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {},
+      "examples": {}
+    },
+    {
+      "run": "2026-12-27.0757",
+      "previous": "2026-12-27",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 1
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-27",
+      "previous": "2026-12-26.0757",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 1,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 3,
+        "became_write": 1
+      },
+      "examples": {
+        "newWrite": [
+          "specprism_lock_invariant"
+        ]
+      }
+    },
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "text_or_schema_edited": 1
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/io-github-orphik-specprism/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

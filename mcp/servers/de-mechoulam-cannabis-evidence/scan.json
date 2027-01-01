@@ -1,0 +1,205 @@
+{
+  "server": {
+    "slug": "de-mechoulam-cannabis-evidence",
+    "name": "mechoulam.de Cannabis Evidence Register",
+    "registryId": "de.mechoulam/cannabis-evidence",
+    "url": "https://mechoulam.de/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.0.0",
+    "toolCount": 14,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [
+        "check_claim",
+        "cite_study",
+        "compare_compounds",
+        "find_studies",
+        "get_changes",
+        "get_compound",
+        "get_studies",
+        "list_ongoing_trials",
+        "list_recent_studies"
+      ],
+      "removed": [],
+      "versionFrom": "1.0.0",
+      "versionTo": "1.0.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "check_claim",
+      "cite_study",
+      "compare_compounds",
+      "fetch",
+      "find_studies",
+      "get_changes",
+      "get_compound",
+      "get_indication",
+      "get_studies",
+      "get_study",
+      "list_indications",
+      "list_ongoing_trials",
+      "list_recent_studies",
+      "search"
+    ],
+    "toolsSha": "156a6037dc1467300778f1ff448abc86c9c4f57b058e1af02b777dc710789790",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 200,
+    "toolsListMs": 203,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 5,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "1ebdb355e24b9b9dec0802a62fa8187b6ba7da5eb8073671cf6d78d7095dc2c2",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 5,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "1ebdb355e24b9b9dec0802a62fa8187b6ba7da5eb8073671cf6d78d7095dc2c2",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 5,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "1ebdb355e24b9b9dec0802a62fa8187b6ba7da5eb8073671cf6d78d7095dc2c2",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 8,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "30dbf3da9537b6c44549f323ee5692f1b815c5d88ff0da7aa2bcbfb7b4b6532c",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 14,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "156a6037dc1467300778f1ff448abc86c9c4f57b058e1af02b777dc710789790",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 14,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "156a6037dc1467300778f1ff448abc86c9c4f57b058e1af02b777dc710789790",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 14,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "156a6037dc1467300778f1ff448abc86c9c4f57b058e1af02b777dc710789790",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-29.1456",
+      "previous": "2026-12-29",
+      "status": "ok",
+      "added": 6,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "tool_added": 6
+      },
+      "examples": {
+        "added": [
+          "find_studies",
+          "get_changes",
+          "get_studies",
+          "check_claim",
+          "get_compound",
+          "compare_compounds"
+        ]
+      }
+    },
+    {
+      "run": "2026-12-29",
+      "previous": "2026-12-28.1430",
+      "status": "ok",
+      "added": 3,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "tool_added": 3
+      },
+      "examples": {
+        "added": [
+          "list_recent_studies",
+          "list_ongoing_trials",
+          "cite_study"
+        ]
+      }
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/de-mechoulam-cannabis-evidence/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

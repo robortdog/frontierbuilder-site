@@ -1,0 +1,151 @@
+{
+  "server": {
+    "slug": "com-xfeixie-apps-clootee-placeholder",
+    "name": "Clootee CSS Image Placeholder",
+    "registryId": "com.xfeixie.apps/clootee-placeholder",
+    "url": "https://apps.xfeixie.com/clootee-tools/mcp/placeholder",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.6.1",
+    "toolCount": 1,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.5.1",
+      "versionTo": "1.6.1",
+      "versionChanged": true
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "clootee_placeholder"
+    ],
+    "toolsSha": "df1e8d6d5b5c709bb87038dfc38838e19b98393f898c4f1aefd57d0420452533",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 183,
+    "toolsListMs": 184,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 1,
+      "serverVersion": "1.6.1",
+      "toolListSha256": "df1e8d6d5b5c709bb87038dfc38838e19b98393f898c4f1aefd57d0420452533",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 1,
+      "serverVersion": "1.6.1",
+      "toolListSha256": "df1e8d6d5b5c709bb87038dfc38838e19b98393f898c4f1aefd57d0420452533",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 1,
+      "serverVersion": "1.6.1",
+      "toolListSha256": "df1e8d6d5b5c709bb87038dfc38838e19b98393f898c4f1aefd57d0420452533",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 1,
+      "serverVersion": "1.6.1",
+      "toolListSha256": "df1e8d6d5b5c709bb87038dfc38838e19b98393f898c4f1aefd57d0420452533",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 1,
+      "serverVersion": "1.6.1",
+      "toolListSha256": "df1e8d6d5b5c709bb87038dfc38838e19b98393f898c4f1aefd57d0420452533",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 1,
+      "serverVersion": "1.6.1",
+      "toolListSha256": "df1e8d6d5b5c709bb87038dfc38838e19b98393f898c4f1aefd57d0420452533",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 1,
+      "serverVersion": "1.6.1",
+      "toolListSha256": "df1e8d6d5b5c709bb87038dfc38838e19b98393f898c4f1aefd57d0420452533",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "text_or_schema_edited": 1
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/com-xfeixie-apps-clootee-placeholder/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

@@ -1,0 +1,173 @@
+{
+  "server": {
+    "slug": "io-github-mcp-dir-susep-empresas-mcp",
+    "name": "SUSEP: Empresas",
+    "registryId": "io.github.mcp-dir/susep_empresas-mcp",
+    "url": "https://api.mcp.ai/p_susep_empresas",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "0.9.669",
+    "toolCount": 7,
+    "writeTools": [
+      "authenticate",
+      "marketplace",
+      "report_bug"
+    ],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "0.9.601",
+      "versionTo": "0.9.669",
+      "versionChanged": true
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "authenticate",
+      "connect",
+      "marketplace",
+      "report_bug",
+      "show_version",
+      "susep_empresas_consultar",
+      "toolkit_info"
+    ],
+    "toolsSha": "bb3e75ac983eb27037bbe7e6b926f2d84fd90b9aa684a73024a547d44e14c1c8",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 129,
+    "toolsListMs": 129,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 6,
+      "pct": 85.7
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 7,
+      "serverVersion": "0.9.626",
+      "toolListSha256": "bb3e75ac983eb27037bbe7e6b926f2d84fd90b9aa684a73024a547d44e14c1c8",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 7,
+      "serverVersion": "0.9.636",
+      "toolListSha256": "bb3e75ac983eb27037bbe7e6b926f2d84fd90b9aa684a73024a547d44e14c1c8",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 7,
+      "serverVersion": "0.9.643",
+      "toolListSha256": "bb3e75ac983eb27037bbe7e6b926f2d84fd90b9aa684a73024a547d44e14c1c8",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 7,
+      "serverVersion": "0.9.650",
+      "toolListSha256": "bb3e75ac983eb27037bbe7e6b926f2d84fd90b9aa684a73024a547d44e14c1c8",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 7,
+      "serverVersion": "0.9.654",
+      "toolListSha256": "bb3e75ac983eb27037bbe7e6b926f2d84fd90b9aa684a73024a547d44e14c1c8",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 7,
+      "serverVersion": "0.9.665",
+      "toolListSha256": "bb3e75ac983eb27037bbe7e6b926f2d84fd90b9aa684a73024a547d44e14c1c8",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 7,
+      "serverVersion": "0.9.669",
+      "toolListSha256": "bb3e75ac983eb27037bbe7e6b926f2d84fd90b9aa684a73024a547d44e14c1c8",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-29",
+      "previous": "2026-12-28.1430",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {},
+      "examples": {}
+    },
+    {
+      "run": "2026-12-28.1430",
+      "previous": "2026-12-28",
+      "status": "unreachable",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {},
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/io-github-mcp-dir-susep-empresas-mcp/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

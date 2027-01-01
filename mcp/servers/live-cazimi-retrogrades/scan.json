@@ -1,0 +1,148 @@
+{
+  "server": {
+    "slug": "live-cazimi-retrogrades",
+    "name": "Cazimi: retrograde planets",
+    "registryId": "live.cazimi/retrogrades",
+    "url": "https://cazimi.live/api/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.3.0",
+    "toolCount": 15,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.3.0",
+      "versionTo": "1.3.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "ephemeris_range",
+      "get_daily_inspiration",
+      "is_mercury_retrograde",
+      "is_planet_retrograde",
+      "mercury_retrograde_dates",
+      "moon_calendar",
+      "moon_now",
+      "natal_chart",
+      "next_mercury_cazimi",
+      "next_mercury_retrograde",
+      "next_planet_retrograde",
+      "planet_positions",
+      "planet_retrograde_dates",
+      "retrograde_planets_today",
+      "void_of_course"
+    ],
+    "toolsSha": "39b561d8d448c40911e9a5fcea5fc5ed47c472b4220415bb0cc9e4eb3bb56770",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 147,
+    "toolsListMs": 142,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 15,
+      "serverVersion": "1.3.0",
+      "toolListSha256": "39b561d8d448c40911e9a5fcea5fc5ed47c472b4220415bb0cc9e4eb3bb56770",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 15,
+      "serverVersion": "1.3.0",
+      "toolListSha256": "39b561d8d448c40911e9a5fcea5fc5ed47c472b4220415bb0cc9e4eb3bb56770",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 15,
+      "serverVersion": "1.3.0",
+      "toolListSha256": "39b561d8d448c40911e9a5fcea5fc5ed47c472b4220415bb0cc9e4eb3bb56770",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 15,
+      "serverVersion": "1.3.0",
+      "toolListSha256": "39b561d8d448c40911e9a5fcea5fc5ed47c472b4220415bb0cc9e4eb3bb56770",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 15,
+      "serverVersion": "1.3.0",
+      "toolListSha256": "39b561d8d448c40911e9a5fcea5fc5ed47c472b4220415bb0cc9e4eb3bb56770",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 15,
+      "serverVersion": "1.3.0",
+      "toolListSha256": "39b561d8d448c40911e9a5fcea5fc5ed47c472b4220415bb0cc9e4eb3bb56770",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 15,
+      "serverVersion": "1.3.0",
+      "toolListSha256": "39b561d8d448c40911e9a5fcea5fc5ed47c472b4220415bb0cc9e4eb3bb56770",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [],
+  "page": "https://frontierbuilder.ai/mcp/servers/live-cazimi-retrogrades/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

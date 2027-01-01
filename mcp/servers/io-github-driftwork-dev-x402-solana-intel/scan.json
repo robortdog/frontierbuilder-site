@@ -1,0 +1,149 @@
+{
+  "server": {
+    "slug": "io-github-driftwork-dev-x402-solana-intel",
+    "name": "DriftWork Crypto, Solana & Web Intel MCP",
+    "registryId": "io.github.driftwork-dev/x402-solana-intel",
+    "url": "https://driftwork-x402.escapism-multiply.workers.dev/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.2.0",
+    "toolCount": 16,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.2.0",
+      "versionTo": "1.2.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "crypto_ohlcv",
+      "crypto_price",
+      "domain_intel",
+      "evm_token_risk",
+      "github_repo_intel",
+      "hn_search",
+      "solana_new_pools",
+      "solana_token_risk",
+      "solana_trending_pools",
+      "solana_wallet_audit",
+      "telegram_channel_read",
+      "web3_leads",
+      "web_extract",
+      "web_markdown",
+      "web_search",
+      "youtube_transcript"
+    ],
+    "toolsSha": "908619499efd9c597d9d78126a1d5be0a53887a1a4d1c6f59976063085cb0096",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 39,
+    "toolsListMs": 28,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 16,
+      "serverVersion": "1.2.0",
+      "toolListSha256": "908619499efd9c597d9d78126a1d5be0a53887a1a4d1c6f59976063085cb0096",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 16,
+      "serverVersion": "1.2.0",
+      "toolListSha256": "908619499efd9c597d9d78126a1d5be0a53887a1a4d1c6f59976063085cb0096",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 16,
+      "serverVersion": "1.2.0",
+      "toolListSha256": "908619499efd9c597d9d78126a1d5be0a53887a1a4d1c6f59976063085cb0096",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 16,
+      "serverVersion": "1.2.0",
+      "toolListSha256": "908619499efd9c597d9d78126a1d5be0a53887a1a4d1c6f59976063085cb0096",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 16,
+      "serverVersion": "1.2.0",
+      "toolListSha256": "908619499efd9c597d9d78126a1d5be0a53887a1a4d1c6f59976063085cb0096",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 16,
+      "serverVersion": "1.2.0",
+      "toolListSha256": "908619499efd9c597d9d78126a1d5be0a53887a1a4d1c6f59976063085cb0096",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 16,
+      "serverVersion": "1.2.0",
+      "toolListSha256": "908619499efd9c597d9d78126a1d5be0a53887a1a4d1c6f59976063085cb0096",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [],
+  "page": "https://frontierbuilder.ai/mcp/servers/io-github-driftwork-dev-x402-solana-intel/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

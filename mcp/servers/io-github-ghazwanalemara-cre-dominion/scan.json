@@ -1,0 +1,60 @@
+{
+  "server": {
+    "slug": "io-github-ghazwanalemara-cre-dominion",
+    "name": "CRE-Dominion Commercial Real Estate",
+    "registryId": "io.github.GhazwanAlemara/cre-dominion",
+    "url": "https://credominion.com/api/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2026-12-31",
+    "lastStatus": "ok",
+    "lastOk": "2026-12-31",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2026-12-31",
+    "serverVersion": "1.0.0",
+    "toolCount": 6,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": null,
+    "snapshot": "full",
+    "toolNames": [
+      "cre_abstract_lease",
+      "cre_audit_cam_expenses",
+      "cre_calculate_underwriting_metrics",
+      "cre_executed_lease_benchmarks",
+      "cre_market_valuation_comps",
+      "cre_underwrite_retirement_exit"
+    ],
+    "toolsSha": "8ede8f2096743544e62be753d20b72b25189c85eb550e0b2db88ac248ba7b85e",
+    "scanList": "registry",
+    "inSample": true,
+    "trackedSince": "2026-12-31",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 291,
+    "toolsListMs": 157,
+    "latencyTries": 1,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 1,
+      "daysUp": 1,
+      "pct": null
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2026-12-31",
+      "instructionsChecked": "2026-12-31",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": null,
+  "toolChangeEvents": null,
+  "page": "https://frontierbuilder.ai/mcp/servers/io-github-ghazwanalemara-cre-dominion/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

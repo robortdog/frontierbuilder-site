@@ -1,0 +1,52 @@
+{
+  "server": {
+    "slug": "io-github-statpad-dev-statpad-mcp",
+    "name": "Statpad",
+    "registryId": "io.github.statpad-dev/statpad-mcp",
+    "url": "https://mcp.statpad.dev/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2026-12-31",
+    "lastStatus": "auth_required",
+    "lastStatusDetail": "initialize: HTTP 401 + WWW-Authenticate",
+    "lastOk": null,
+    "auth": "oauth",
+    "authEvidence": "credentials required on 2026-12-31 (initialize: HTTP 401 + WWW-Authenticate); advertised: Bearer; OAuth protected-resource metadata lists https://clerk.statpad.dev (from the server's own published metadata; no credentials were tried)",
+    "toolCount": null,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": null,
+    "snapshot": "none",
+    "toolNames": [],
+    "scanList": "registry",
+    "inSample": true,
+    "trackedSince": "2026-12-29",
+    "reachable": true,
+    "httpStatus": 401,
+    "authScheme": "Bearer; OAuth protected-resource metadata lists https://clerk.statpad.dev",
+    "authCheck": {
+      "prmOk": true,
+      "prmSource": "header",
+      "asReachable": true,
+      "pkceS256": true,
+      "dcr": false,
+      "prmUrl": "https://mcp.statpad.dev/.well-known/oauth-protected-resource/mcp",
+      "authorizationServer": "https://clerk.statpad.dev",
+      "asMetadataUrl": "https://clerk.statpad.dev/.well-known/oauth-authorization-server"
+    },
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 3,
+      "daysUp": 3,
+      "pct": null
+    }
+  },
+  "dailyHistory": null,
+  "toolChangeEvents": null,
+  "page": "https://frontierbuilder.ai/mcp/servers/io-github-statpad-dev-statpad-mcp/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

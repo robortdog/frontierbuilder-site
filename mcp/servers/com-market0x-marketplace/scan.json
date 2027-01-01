@@ -1,0 +1,154 @@
+{
+  "server": {
+    "slug": "com-market0x-marketplace",
+    "name": "com.market0x/marketplace",
+    "registryId": "com.market0x/marketplace",
+    "url": "https://www.market0x.com/api/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "0.1.0",
+    "toolCount": 13,
+    "writeTools": [
+      "prepare_cancel",
+      "prepare_purchase",
+      "subscribe_notifications",
+      "unsubscribe_notifications"
+    ],
+    "destructiveTools": [
+      "prepare_cancel",
+      "prepare_purchase"
+    ],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "0.1.0",
+      "versionTo": "0.1.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "get_listing_details",
+      "get_listings",
+      "get_orders",
+      "get_owned_positions",
+      "get_recent_trades",
+      "list_micro_markets",
+      "list_subscriptions",
+      "prepare_cancel",
+      "prepare_listing",
+      "prepare_offer",
+      "prepare_purchase",
+      "subscribe_notifications",
+      "unsubscribe_notifications"
+    ],
+    "toolsSha": "a534075b7d77917f2ad8d978a4693f117dc6f3678bcac0862224f27d25b76a66",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 447,
+    "toolsListMs": 333,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 13,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "a534075b7d77917f2ad8d978a4693f117dc6f3678bcac0862224f27d25b76a66",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 13,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "a534075b7d77917f2ad8d978a4693f117dc6f3678bcac0862224f27d25b76a66",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 13,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "a534075b7d77917f2ad8d978a4693f117dc6f3678bcac0862224f27d25b76a66",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "a534075b7d77917f2ad8d978a4693f117dc6f3678bcac0862224f27d25b76a66",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "a534075b7d77917f2ad8d978a4693f117dc6f3678bcac0862224f27d25b76a66",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "a534075b7d77917f2ad8d978a4693f117dc6f3678bcac0862224f27d25b76a66",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "a534075b7d77917f2ad8d978a4693f117dc6f3678bcac0862224f27d25b76a66",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [],
+  "page": "https://frontierbuilder.ai/mcp/servers/com-market0x-marketplace/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

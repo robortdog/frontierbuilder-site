@@ -1,0 +1,184 @@
+{
+  "server": {
+    "slug": "dev-gpufinder-gpufinder",
+    "name": "GPU Finder",
+    "registryId": "dev.gpufinder/gpufinder",
+    "url": "https://gpufinder.dev/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "a6",
+    "toolCount": 10,
+    "writeTools": [
+      "get_more_tools"
+    ],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [
+        "search_gpu_commitments"
+      ],
+      "removed": [],
+      "versionFrom": "a6",
+      "versionTo": "a6",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "get_availability",
+      "get_data_status",
+      "get_market_snapshot",
+      "get_more_tools",
+      "get_price_history",
+      "get_prices",
+      "get_usage",
+      "list_gpus",
+      "list_providers",
+      "search_gpu_commitments"
+    ],
+    "toolsSha": "947bdf2292f93480dacdef466424884b1aab66fc27cbff16fe4ba08ac085c4c1",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 255,
+    "toolsListMs": 214,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 9,
+      "serverVersion": "a6",
+      "toolListSha256": "e7a094fc169767596b650027aef74452935e53f6cdef4152f3016177baca8d7b",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 9,
+      "serverVersion": "a6",
+      "toolListSha256": "e7a094fc169767596b650027aef74452935e53f6cdef4152f3016177baca8d7b",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 9,
+      "serverVersion": "a6",
+      "toolListSha256": "e7a094fc169767596b650027aef74452935e53f6cdef4152f3016177baca8d7b",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 9,
+      "serverVersion": "a6",
+      "toolListSha256": "e7a094fc169767596b650027aef74452935e53f6cdef4152f3016177baca8d7b",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 10,
+      "serverVersion": "a6",
+      "toolListSha256": "eb32e29e8f3bc92bb7366d5ce6ff5fa56acbd36a44be6e759f00c9de7ee36bc4",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 10,
+      "serverVersion": "a6",
+      "toolListSha256": "947bdf2292f93480dacdef466424884b1aab66fc27cbff16fe4ba08ac085c4c1",
+      "toolListChanged": true
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 10,
+      "serverVersion": "a6",
+      "toolListSha256": "947bdf2292f93480dacdef466424884b1aab66fc27cbff16fe4ba08ac085c4c1",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-31",
+      "previous": "2026-12-30",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 2
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-30",
+      "previous": "2026-12-29.1456",
+      "status": "ok",
+      "added": 1,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "tool_added": 1
+      },
+      "examples": {
+        "added": [
+          "search_gpu_commitments"
+        ]
+      }
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/dev-gpufinder-gpufinder/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

@@ -1,0 +1,150 @@
+{
+  "server": {
+    "slug": "io-github-sovana-lab-vanmenh",
+    "name": "Vận Mệnh × SOVANA Deterministic Astrology MCP",
+    "registryId": "io.github.sovana-lab/vanmenh",
+    "url": "https://vanmenh-tuvi.vercel.app/api/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "2.0.1",
+    "toolCount": 17,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "2.0.1",
+      "versionTo": "2.0.1",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "analyze_hop_ban_synastry",
+      "ask_ziwei_master",
+      "cast_liuyao_iching",
+      "cast_qimen_chart",
+      "cast_vedic_chart",
+      "cast_western_natal",
+      "cast_ziwei_bazi_chart",
+      "compute_profections",
+      "compute_synastry",
+      "compute_transits",
+      "convert_vietnam_calendar",
+      "find_auspicious_dates",
+      "get_grounded_reading",
+      "inspect_ziwei_detail",
+      "rectify_birth_hour",
+      "resolve_vietnam_location",
+      "sweep_years"
+    ],
+    "toolsSha": "5e9fed074b448cb3f007dfd5b7e015e588c93c3ab67de9f5d95d01bc55d83dcc",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 140,
+    "toolsListMs": 163,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 17,
+      "serverVersion": "2.0.1",
+      "toolListSha256": "5e9fed074b448cb3f007dfd5b7e015e588c93c3ab67de9f5d95d01bc55d83dcc",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 17,
+      "serverVersion": "2.0.1",
+      "toolListSha256": "5e9fed074b448cb3f007dfd5b7e015e588c93c3ab67de9f5d95d01bc55d83dcc",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 17,
+      "serverVersion": "2.0.1",
+      "toolListSha256": "5e9fed074b448cb3f007dfd5b7e015e588c93c3ab67de9f5d95d01bc55d83dcc",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 17,
+      "serverVersion": "2.0.1",
+      "toolListSha256": "5e9fed074b448cb3f007dfd5b7e015e588c93c3ab67de9f5d95d01bc55d83dcc",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 17,
+      "serverVersion": "2.0.1",
+      "toolListSha256": "5e9fed074b448cb3f007dfd5b7e015e588c93c3ab67de9f5d95d01bc55d83dcc",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 17,
+      "serverVersion": "2.0.1",
+      "toolListSha256": "5e9fed074b448cb3f007dfd5b7e015e588c93c3ab67de9f5d95d01bc55d83dcc",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 17,
+      "serverVersion": "2.0.1",
+      "toolListSha256": "5e9fed074b448cb3f007dfd5b7e015e588c93c3ab67de9f5d95d01bc55d83dcc",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [],
+  "page": "https://frontierbuilder.ai/mcp/servers/io-github-sovana-lab-vanmenh/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

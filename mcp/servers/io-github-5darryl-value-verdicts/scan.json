@@ -1,0 +1,146 @@
+{
+  "server": {
+    "slug": "io-github-5darryl-value-verdicts",
+    "name": "VALUE Verdicts",
+    "registryId": "io.github.5Darryl/value-verdicts",
+    "url": "https://verdicts.anagramic.com/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.3.0",
+    "toolCount": 13,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.3.0",
+      "versionTo": "1.3.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "address_check",
+      "celestial_earth_projection",
+      "celestial_event_window",
+      "celestial_relations",
+      "celestial_state",
+      "contextual_pairing",
+      "link_check",
+      "location_context",
+      "payment_check",
+      "situated_draw",
+      "spatial_identity",
+      "time_portal",
+      "x402_preflight"
+    ],
+    "toolsSha": "29abf8fa84952f899eb46636db47bcfea6f3b817ed9250879775d6e5729043d2",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 27,
+    "toolsListMs": 27,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 13,
+      "serverVersion": "1.3.0",
+      "toolListSha256": "29abf8fa84952f899eb46636db47bcfea6f3b817ed9250879775d6e5729043d2",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 13,
+      "serverVersion": "1.3.0",
+      "toolListSha256": "29abf8fa84952f899eb46636db47bcfea6f3b817ed9250879775d6e5729043d2",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 13,
+      "serverVersion": "1.3.0",
+      "toolListSha256": "29abf8fa84952f899eb46636db47bcfea6f3b817ed9250879775d6e5729043d2",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "1.3.0",
+      "toolListSha256": "29abf8fa84952f899eb46636db47bcfea6f3b817ed9250879775d6e5729043d2",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "1.3.0",
+      "toolListSha256": "29abf8fa84952f899eb46636db47bcfea6f3b817ed9250879775d6e5729043d2",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "1.3.0",
+      "toolListSha256": "29abf8fa84952f899eb46636db47bcfea6f3b817ed9250879775d6e5729043d2",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "1.3.0",
+      "toolListSha256": "29abf8fa84952f899eb46636db47bcfea6f3b817ed9250879775d6e5729043d2",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [],
+  "page": "https://frontierbuilder.ai/mcp/servers/io-github-5darryl-value-verdicts/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

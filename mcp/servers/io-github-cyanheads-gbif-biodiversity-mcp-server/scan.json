@@ -1,0 +1,175 @@
+{
+  "server": {
+    "slug": "io-github-cyanheads-gbif-biodiversity-mcp-server",
+    "name": "io.github.cyanheads/gbif-biodiversity-mcp-server",
+    "registryId": "io.github.cyanheads/gbif-biodiversity-mcp-server",
+    "url": "https://gbif-biodiversity.caseyjhand.com/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "0.9.0",
+    "toolCount": 14,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [
+        "gbif_search_gadm_areas"
+      ],
+      "removed": [],
+      "versionFrom": "0.8.4",
+      "versionTo": "0.9.0",
+      "versionChanged": true
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "gbif_bulk_match_species",
+      "gbif_count_occurrences",
+      "gbif_get_dataset",
+      "gbif_get_occurrence",
+      "gbif_get_species",
+      "gbif_get_species_children",
+      "gbif_get_species_classification",
+      "gbif_match_species",
+      "gbif_occurrence_facets",
+      "gbif_search_datasets",
+      "gbif_search_gadm_areas",
+      "gbif_search_occurrences",
+      "gbif_search_publishers",
+      "gbif_search_species"
+    ],
+    "toolsSha": "07e6ff70820dfb68d85ed631bc26504ae2a552ded5d8d0c1d278148c5d7222cd",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 40,
+    "toolsListMs": 45,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 13,
+      "serverVersion": "0.8.4",
+      "toolListSha256": "d06c0de10cf5568c4c226d9f7d3cf640974e17386b89334784d25393e84c2523",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 13,
+      "serverVersion": "0.8.4",
+      "toolListSha256": "d06c0de10cf5568c4c226d9f7d3cf640974e17386b89334784d25393e84c2523",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 13,
+      "serverVersion": "0.8.4",
+      "toolListSha256": "d06c0de10cf5568c4c226d9f7d3cf640974e17386b89334784d25393e84c2523",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "0.8.4",
+      "toolListSha256": "d06c0de10cf5568c4c226d9f7d3cf640974e17386b89334784d25393e84c2523",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "0.8.4",
+      "toolListSha256": "d06c0de10cf5568c4c226d9f7d3cf640974e17386b89334784d25393e84c2523",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "0.8.4",
+      "toolListSha256": "d06c0de10cf5568c4c226d9f7d3cf640974e17386b89334784d25393e84c2523",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 14,
+      "serverVersion": "0.9.0",
+      "toolListSha256": "07e6ff70820dfb68d85ed631bc26504ae2a552ded5d8d0c1d278148c5d7222cd",
+      "toolListChanged": true
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2027-01-01",
+      "previous": "2026-12-31",
+      "status": "ok",
+      "added": 1,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "tool_added": 1,
+        "description_changed": 10,
+        "output_schema_changed": 13,
+        "param_added_optional": 26,
+        "param_became_optional": 3,
+        "enum_values_added": 1
+      },
+      "examples": {
+        "added": [
+          "gbif_search_gadm_areas"
+        ]
+      }
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/io-github-cyanheads-gbif-biodiversity-mcp-server/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

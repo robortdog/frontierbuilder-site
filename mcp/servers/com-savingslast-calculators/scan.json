@@ -1,0 +1,148 @@
+{
+  "server": {
+    "slug": "com-savingslast-calculators",
+    "name": "SavingsLast retirement calculators",
+    "registryId": "com.savingslast/calculators",
+    "url": "https://savingslast.com/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "2026.12.25-4f830d7c",
+    "toolCount": 15,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "2026.12.19-4f830d7c",
+      "versionTo": "2026.12.25-4f830d7c",
+      "versionChanged": true
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "bridge_to_59_half",
+      "federal_tax_estimate",
+      "fetch",
+      "how_long_will_money_last",
+      "inherited_ira_schedule",
+      "list_pages",
+      "pension_lump_sum_vs_annuity",
+      "rmd_calculate",
+      "roth_conversion_cost",
+      "search",
+      "sepp_72t_lock_in_end",
+      "sepp_72t_payment",
+      "social_security_claiming",
+      "state_retirement_taxes",
+      "sustainable_withdrawal"
+    ],
+    "toolsSha": "682ceb6b6c01934beedec452c81e9e4d072ee397f42f79e0c3eeb9506bf6ee35",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 108,
+    "toolsListMs": 106,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 15,
+      "serverVersion": "2026.12.25-4f830d7c",
+      "toolListSha256": "682ceb6b6c01934beedec452c81e9e4d072ee397f42f79e0c3eeb9506bf6ee35",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 15,
+      "serverVersion": "2026.12.25-4f830d7c",
+      "toolListSha256": "682ceb6b6c01934beedec452c81e9e4d072ee397f42f79e0c3eeb9506bf6ee35",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 15,
+      "serverVersion": "2026.12.25-4f830d7c",
+      "toolListSha256": "682ceb6b6c01934beedec452c81e9e4d072ee397f42f79e0c3eeb9506bf6ee35",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 15,
+      "serverVersion": "2026.12.25-4f830d7c",
+      "toolListSha256": "682ceb6b6c01934beedec452c81e9e4d072ee397f42f79e0c3eeb9506bf6ee35",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 15,
+      "serverVersion": "2026.12.25-4f830d7c",
+      "toolListSha256": "682ceb6b6c01934beedec452c81e9e4d072ee397f42f79e0c3eeb9506bf6ee35",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 15,
+      "serverVersion": "2026.12.25-4f830d7c",
+      "toolListSha256": "682ceb6b6c01934beedec452c81e9e4d072ee397f42f79e0c3eeb9506bf6ee35",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 15,
+      "serverVersion": "2026.12.25-4f830d7c",
+      "toolListSha256": "682ceb6b6c01934beedec452c81e9e4d072ee397f42f79e0c3eeb9506bf6ee35",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [],
+  "page": "https://frontierbuilder.ai/mcp/servers/com-savingslast-calculators/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

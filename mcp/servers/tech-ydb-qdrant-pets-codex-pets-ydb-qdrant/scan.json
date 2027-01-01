@@ -1,0 +1,144 @@
+{
+  "server": {
+    "slug": "tech-ydb-qdrant-pets-codex-pets-ydb-qdrant",
+    "name": "Codex Pets Registry",
+    "registryId": "tech.ydb-qdrant.pets/codex-pets-ydb-qdrant",
+    "url": "https://pets.ydb-qdrant.tech/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.1.0",
+    "toolCount": 9,
+    "writeTools": [
+      "generate_pet"
+    ],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.1.0",
+      "versionTo": "1.1.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "generate_pet",
+      "get_badge_code",
+      "get_card_code",
+      "get_embed_code",
+      "get_install_instructions",
+      "get_pet",
+      "get_pet_generation",
+      "get_pet_request_info",
+      "search_pets"
+    ],
+    "toolsSha": "3b53e8acc40e0db779c4bb4b17523e381956caf2860b770e1302d7b2148ac743",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 221,
+    "toolsListMs": 224,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 9,
+      "serverVersion": "1.1.0",
+      "toolListSha256": "3b53e8acc40e0db779c4bb4b17523e381956caf2860b770e1302d7b2148ac743",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 9,
+      "serverVersion": "1.1.0",
+      "toolListSha256": "3b53e8acc40e0db779c4bb4b17523e381956caf2860b770e1302d7b2148ac743",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 9,
+      "serverVersion": "1.1.0",
+      "toolListSha256": "3b53e8acc40e0db779c4bb4b17523e381956caf2860b770e1302d7b2148ac743",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 9,
+      "serverVersion": "1.1.0",
+      "toolListSha256": "3b53e8acc40e0db779c4bb4b17523e381956caf2860b770e1302d7b2148ac743",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 9,
+      "serverVersion": "1.1.0",
+      "toolListSha256": "3b53e8acc40e0db779c4bb4b17523e381956caf2860b770e1302d7b2148ac743",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 9,
+      "serverVersion": "1.1.0",
+      "toolListSha256": "3b53e8acc40e0db779c4bb4b17523e381956caf2860b770e1302d7b2148ac743",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 9,
+      "serverVersion": "1.1.0",
+      "toolListSha256": "3b53e8acc40e0db779c4bb4b17523e381956caf2860b770e1302d7b2148ac743",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [],
+  "page": "https://frontierbuilder.ai/mcp/servers/tech-ydb-qdrant-pets-codex-pets-ydb-qdrant/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}
