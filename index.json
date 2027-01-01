@@ -24,6 +24,12 @@
       "data": "https://frontierbuilder.ai/data/state.json"
     },
     {
+      "id": "downloads",
+      "title": "Data downloads",
+      "url": "https://frontierbuilder.ai/downloads/",
+      "description": "Every MCP scan dataset we publish, with formats, last update and licence (CC BY 4.0); schema.org DataCatalog markup."
+    },
+    {
       "id": "deadlines",
       "title": "AI Tool Deadline Calendar",
       "url": "https://frontierbuilder.ai/deadlines/",

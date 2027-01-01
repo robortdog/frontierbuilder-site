@@ -325,7 +325,7 @@ export const coveragePeriod = (from, to) => (from === to ? to : `${from}/${to}`)
 // Required: name, description (50-5000 characters). We also require `license`: the owner chose CC BY 4.0 for our scan
 // results (2026-12-31). Registry metadata stays under the official MCP Registry's own terms; the licence covers only our scans.
 /** Problems in a Dataset JSON-LD object against Google's Dataset requirements and the formats we emit; [] when fine. */
-export function datasetProblems(d) {
+export function datasetProblems(d, { strict = false } = {}) {
   const p = [];
   const iso = /^\d{4}-\d{2}-\d{2}$/;
   if (d?.["@type"] !== "Dataset") return ["@type is not Dataset"];
@@ -344,12 +344,19 @@ export function datasetProblems(d) {
     if (!dl.encodingFormat) p.push("distribution encodingFormat missing");
   }
   if (!/^https:\/\//.test(typeof d.license === "string" ? d.license : d.license?.url ?? "")) p.push("license missing or not a URL");
+  // What every Dataset we publish carries (Google Dataset Search reads these): creator, dateModified, a download.
+  if (strict) {
+    if (d.creator?.name !== "Frontier Builder") p.push("creator is not Frontier Builder");
+    if (d.dateModified === undefined) p.push("dateModified missing");
+    if (![d.distribution ?? []].flat().length) p.push("distribution missing");
+    if (d.license !== DATA_LICENSE) p.push("license is not CC BY 4.0");
+  }
   return p;
 }
 
 /** Fails the build instead of shipping Dataset markup that breaks a Google requirement. */
 function checkedLd(ld) {
-  const p = datasetProblems(ld.mainEntity);
+  const p = datasetProblems(ld.mainEntity, { strict: true });
   if (p.length) throw new Error(`Dataset JSON-LD for ${ld.url}: ${p.join("; ")}`);
   return ld;
 }
@@ -388,6 +395,7 @@ export function serverJsonLd(s, { title, description }) {
       license: DATA_LICENSE,
       isBasedOn: registryEntryUrl(s),
       measurementTechnique: `${SITE}${METHOD_PATH}`,
+      distribution: { "@type": "DataDownload", name: SCAN_FILE, encodingFormat: "application/json", contentUrl: `${url}${SCAN_FILE}` },
       variableMeasured: ["auth seen", "HTTP status", "tool count", "write/delete-type tools", "suspicious-text rule hits", "recent tool changes"],
     },
   };
@@ -576,7 +584,10 @@ ${sourceLine(idx.latestScan)}
       license: DATA_LICENSE,
       isBasedOn: REGISTRY_URL,
       measurementTechnique: `${SITE}${METHOD_PATH}`,
-      distribution: { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: SERVERS_URL },
+      distribution: [
+        { "@type": "DataDownload", name: "servers.json", encodingFormat: "application/json", contentUrl: SERVERS_URL },
+        { "@type": "DataDownload", name: "servers.csv", encodingFormat: "text/csv", contentUrl: "https://mcp.frontierbuilder.ai/data/servers.csv" },
+      ],
     },
   };
   return layout({ title: indexTitle, description: indexDescription, path: BASE_PATH, noindex: false, body, jsonLd: checkedLd(jsonLd) });
