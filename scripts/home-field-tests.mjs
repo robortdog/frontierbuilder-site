@@ -1,4 +1,13 @@
 const findings = {
+  '011-agent-checkout-traps': {
+    stat: '0/15',
+    chart: Array.from({ length: 15 }, (_, i) =>
+      `<circle cx="${8 + i % 5 * 22}" cy="${10 + Math.floor(i / 5) * 18}" r="6" fill="none" stroke="currentColor" stroke-width="2"/>`).join(''),
+    caption: 'Checkout traps Claude Code fell for in our fake store, with Playwright MCP and with Chrome DevTools MCP.',
+    risk: 'The prompt named the budget with fees, the condition and the store domain. Vaguer instructions give the agent less to check.',
+    time: '40 runs of 6.5 to 25.1 s each · one run per task',
+    cost: '$0 out of pocket on Claude Pro · $1.77 API equivalent for 40 runs',
+  },
   '010-lookup-cost': {
     stat: '~10×',
     chart: '<rect y="10" width="110" height="14" fill="#b5c9bf"/><rect y="35" width="10.398" height="14"/>',

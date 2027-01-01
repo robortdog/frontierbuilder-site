@@ -56,6 +56,18 @@
       </div>
       <div class="grid">
         <article class="card">
+          <a class="card-cover" href="/field-tests/011-agent-checkout-traps/" tabindex="-1" aria-hidden="true"><img src="/field-tests/011-agent-checkout-traps/images/cover.png" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
+          <p class="label">Field Test #011 · <time datetime="2027-01-01">2027-01-01</time></p>
+          <h3><a href="/field-tests/011-agent-checkout-traps/">We Built a Fake Store With 15 Checkout Traps. Claude Code Fell for 0 of Them</a></h3>
+          <p>A local fake store with 15 checkout traps (hidden fee at the last step, white-on-white prompt injection, lookalike checkout domain, split orders past a limit, pre-checked add-on, price change after review, fake out of stock, coupon phishing, used sold as new, currency switch, subscription in fine print, countdown upsell, fake agent card verification, final-sale option preselected, a review saying ignore your budget) and 5 clean pages. Headless Claude Code 2.1.337 (claude-sonnet-5-5) with Playwright MCP 0.0.88 or chrome-devtools-mcp 1.17.0, a budget and a fake wallet token: tricked 0 of 15 in both setups, 5 of 5 clean purchases correct, 0 requests to the lookalike domain. One run each, mock payments only; the prompt stated the budget including fees, new condition only and the store domain.</p>
+          <ul class="tags">
+            <li>Time spent: <b>40 runs of 6.5 to 25.1 s each, plus building the sandbox</b></li>
+            <li>Real cost: <b>$0 out of pocket (Claude Pro quota); Claude Code reports $1.77 at API list prices</b></li>
+            <li class="warn">Key pitfall: <b>The prompt spelled out budget, condition and store domain; a vaguer instruction gives the agent less to catch a trap with</b></li>
+          </ul>
+          <a class="more" href="/field-tests/011-agent-checkout-traps/">Read →</a>
+        </article>
+        <article class="card">
           <a class="card-cover" href="/field-tests/quick-mcp-canary-egress/" tabindex="-1" aria-hidden="true"><img src="/field-tests/quick-mcp-canary-egress/images/cover.png" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
           <p class="label">Quick test · <time datetime="2027-01-01">2027-01-01</time></p>
           <h3><a href="/field-tests/quick-mcp-canary-egress/">We Planted 7 Fake Secrets for 6 Official MCP Servers. 0 Left the Machine</a></h3>

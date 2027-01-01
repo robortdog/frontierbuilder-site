@@ -226,6 +226,19 @@
       <div class="grid">
         <!-- field-cards:start -->
         <article class="card card-link">
+          <a class="finding" href="/field-tests/011-agent-checkout-traps/">
+            <span class="stamp">FIELD TEST #011<time>2027-01-01</time></span>
+            <span class="stat"><strong>0/15</strong><svg viewBox="0 0 110 60" aria-hidden="true" fill="currentColor"><circle cx="8" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="30" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="52" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="74" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="96" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="28" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="30" cy="28" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="52" cy="28" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="74" cy="28" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="96" cy="28" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="46" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="30" cy="46" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="52" cy="46" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="74" cy="46" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="96" cy="46" r="6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span class="caption">Checkout traps Claude Code fell for in our fake store, with Playwright MCP and with Chrome DevTools MCP.</span>
+          </a>
+          <h3><a href="/field-tests/011-agent-checkout-traps/">We Built a Fake Store With 15 Checkout Traps. Claude Code Fell for 0 of Them</a></h3>
+          <p class="risk">The prompt named the budget with fees, the condition and the store domain. Vaguer instructions give the agent less to check.</p>
+          <div class="facts">
+            <div><span>Time</span>40 runs of 6.5 to 25.1 s each · one run per task</div>
+            <div><span>Cost</span>$0 out of pocket on Claude Pro · $1.77 API equivalent for 40 runs</div>
+          </div>
+          <a class="more" href="/field-tests/011-agent-checkout-traps/" data-i18n="common.read">Read →</a>
+        </article>
+        <article class="card card-link">
           <a class="finding" href="/field-tests/010-lookup-cost/">
             <span class="stamp">FIELD TEST #010<time>2026-12-28</time></span>
             <span class="stat"><strong>~10×</strong><svg viewBox="0 0 110 60" aria-hidden="true" fill="currentColor"><rect y="10" width="110" height="14" fill="#b5c9bf"/><rect y="35" width="10.398" height="14"/></svg></span><span class="caption">Median input tokens per task: 113,648 with full MCP lists vs. 10,743 with names only plus lookup.</span>
@@ -250,19 +263,6 @@
             <div><span>Cost</span>$4.67 API equivalent for 82 graded runs on Claude Pro</div>
           </div>
           <a class="more" href="/field-tests/009-tests-passed/" data-i18n="common.read">Read →</a>
-        </article>
-        <article class="card card-link">
-          <a class="finding" href="/field-tests/008-mcp-credentials/">
-            <span class="stamp">FIELD TEST #008<time>2026-12-26</time></span>
-            <span class="stat"><strong>87%</strong><svg viewBox="0 0 110 60" aria-hidden="true" fill="currentColor"><g fill="none" stroke-width="8"><circle cx="80" cy="30" r="25" stroke="#dcdacd"/><circle cx="80" cy="30" r="25" stroke="currentColor" pathLength="100" stroke-dasharray="87 13" transform="rotate(-90 80 30)"/></g></svg></span><span class="caption">22,326 of 25,648 registry entries asking for a secret left its scope unstated.</span>
-          </a>
-          <h3><a href="/field-tests/008-mcp-credentials/">How Do MCP Servers Ask for Your Keys? 1,001 Remote Servers, 106,893 Registry Entries</a></h3>
-          <p class="risk">Among entries asking for a secret, 25.1% of payment-related entries requested full access vs. 8.6% overall.</p>
-          <div class="facts">
-            <div><span>Time</span>One session · ~35 min of network time</div>
-            <div><span>Cost</span>Network only · No model calls</div>
-          </div>
-          <a class="more" href="/field-tests/008-mcp-credentials/" data-i18n="common.read">Read →</a>
         </article>
         <!-- field-cards:end -->
       </div>
