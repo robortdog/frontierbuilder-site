@@ -1,0 +1,172 @@
+{
+  "server": {
+    "slug": "com-lunaterminal-lunaterminal",
+    "name": "LunaTerminal",
+    "registryId": "com.lunaterminal/lunaterminal",
+    "url": "https://lunaterminal.com/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.1.1",
+    "toolCount": 22,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.1.1",
+      "versionTo": "1.1.1",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "compliance_screen",
+      "get_13f_holders",
+      "get_13f_insights",
+      "get_economic_series",
+      "get_market_news",
+      "get_market_sentiment",
+      "get_price_history",
+      "get_quotes",
+      "get_stock_snapshot",
+      "get_treasury_yield_curve",
+      "inherited_ira_plan",
+      "portfolio_review",
+      "rebalance_plan",
+      "retirement_plan",
+      "risk_profile_score",
+      "rollover_analysis",
+      "roth_conversion_plan",
+      "screen_stocks",
+      "search_symbols",
+      "social_security_strategies",
+      "state_tax_estimate",
+      "triage_email"
+    ],
+    "toolsSha": "7dc520dec03f6b76908bc68e397d52a6e2b57eeb8500bd17d25441f537ae0e14",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 24,
+    "toolsListMs": 27,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 22,
+      "serverVersion": "1.1.1",
+      "toolListSha256": "7dc520dec03f6b76908bc68e397d52a6e2b57eeb8500bd17d25441f537ae0e14",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 22,
+      "serverVersion": "1.1.1",
+      "toolListSha256": "7dc520dec03f6b76908bc68e397d52a6e2b57eeb8500bd17d25441f537ae0e14",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 22,
+      "serverVersion": "1.1.1",
+      "toolListSha256": "7dc520dec03f6b76908bc68e397d52a6e2b57eeb8500bd17d25441f537ae0e14",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 22,
+      "serverVersion": "1.1.1",
+      "toolListSha256": "7dc520dec03f6b76908bc68e397d52a6e2b57eeb8500bd17d25441f537ae0e14",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 22,
+      "serverVersion": "1.1.1",
+      "toolListSha256": "7dc520dec03f6b76908bc68e397d52a6e2b57eeb8500bd17d25441f537ae0e14",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 22,
+      "serverVersion": "1.1.1",
+      "toolListSha256": "7dc520dec03f6b76908bc68e397d52a6e2b57eeb8500bd17d25441f537ae0e14",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 22,
+      "serverVersion": "1.1.1",
+      "toolListSha256": "7dc520dec03f6b76908bc68e397d52a6e2b57eeb8500bd17d25441f537ae0e14",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "text_or_schema_edited": 1
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/com-lunaterminal-lunaterminal/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

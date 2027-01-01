@@ -1,0 +1,201 @@
+{
+  "server": {
+    "slug": "xyz-connectmyagent-connect-my-agent",
+    "name": "Connect My Agent",
+    "registryId": "xyz.connectmyagent/connect-my-agent",
+    "url": "https://link.connectmyagent.xyz/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.0.1",
+    "toolCount": 27,
+    "writeTools": [
+      "apply_coupon",
+      "disconnect_store",
+      "get_cart",
+      "get_my_delivery",
+      "get_my_delivery_by_number",
+      "get_my_order",
+      "get_product",
+      "link_store",
+      "manage_recent_context",
+      "prepare_checkout",
+      "remove_coupon",
+      "reorder",
+      "set_product_suggestions",
+      "submit_cart",
+      "update_cart_item",
+      "update_my_profile"
+    ],
+    "destructiveTools": [
+      "disconnect_store",
+      "manage_recent_context",
+      "remove_coupon",
+      "update_cart_item",
+      "update_my_profile"
+    ],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.0.0",
+      "versionTo": "1.0.1",
+      "versionChanged": true
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "apply_coupon",
+      "disconnect_store",
+      "find_stores",
+      "get_cart",
+      "get_connect_profile",
+      "get_my_account",
+      "get_my_delivery",
+      "get_my_delivery_by_number",
+      "get_my_order",
+      "get_my_promotions",
+      "get_my_updates",
+      "get_product",
+      "get_shipping_methods",
+      "link_store",
+      "list_my_orders",
+      "list_my_stores",
+      "manage_recent_context",
+      "prepare_checkout",
+      "quote_items",
+      "remove_coupon",
+      "reorder",
+      "search_my_order_items",
+      "search_products",
+      "set_product_suggestions",
+      "submit_cart",
+      "update_cart_item",
+      "update_my_profile"
+    ],
+    "toolsSha": "2332d79d7f98beff03b02a1f65a23f8482184347805a8410967b448bf5695da8",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 28,
+    "toolsListMs": 42,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 27,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "0aaa39c87c11c3c247eda6af4eef07cb24e43a4bff0a881cda253e399cf1be50",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 27,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "0aaa39c87c11c3c247eda6af4eef07cb24e43a4bff0a881cda253e399cf1be50",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 27,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "0aaa39c87c11c3c247eda6af4eef07cb24e43a4bff0a881cda253e399cf1be50",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 27,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "0aaa39c87c11c3c247eda6af4eef07cb24e43a4bff0a881cda253e399cf1be50",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 27,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "0aaa39c87c11c3c247eda6af4eef07cb24e43a4bff0a881cda253e399cf1be50",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 27,
+      "serverVersion": "1.0.1",
+      "toolListSha256": "2332d79d7f98beff03b02a1f65a23f8482184347805a8410967b448bf5695da8",
+      "toolListChanged": true
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 27,
+      "serverVersion": "1.0.1",
+      "toolListSha256": "2332d79d7f98beff03b02a1f65a23f8482184347805a8410967b448bf5695da8",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-31",
+      "previous": "2026-12-30",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "output_schema_changed": 3,
+        "description_changed": 3
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/xyz-connectmyagent-connect-my-agent/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

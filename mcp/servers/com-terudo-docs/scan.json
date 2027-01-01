@@ -1,0 +1,69 @@
+{
+  "server": {
+    "slug": "com-terudo-docs",
+    "name": "Terudo developer docs",
+    "registryId": "com.terudo/docs",
+    "url": "https://terudo.com/mcp/",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "2.0.0",
+    "toolCount": 7,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "2.0.0",
+      "versionTo": "2.0.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "api_reference",
+      "elements_snippet",
+      "get_skill",
+      "list_docs",
+      "read_doc",
+      "search_docs",
+      "webhook_verifier"
+    ],
+    "toolsSha": "63d151bb29050a917f344a5db5e4e0e53086e06c92166e68a8072d6c1d0ca322",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 198,
+    "toolsListMs": 216,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": null,
+  "toolChangeEvents": null,
+  "page": "https://frontierbuilder.ai/mcp/servers/com-terudo-docs/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

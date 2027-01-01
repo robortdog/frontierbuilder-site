@@ -1,0 +1,156 @@
+{
+  "server": {
+    "slug": "com-remixmeme-remixmeme",
+    "name": "RemixMeme",
+    "registryId": "com.remixmeme/remixmeme",
+    "url": "https://remixmeme.com/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.0.0",
+    "toolCount": 6,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.0.0",
+      "versionTo": "1.0.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "generate_video",
+      "get_credits",
+      "get_generation",
+      "get_template",
+      "list_generations",
+      "list_templates"
+    ],
+    "toolsSha": "ac36c5cf73b5d91378210d37f538631c50cca4721415e1869d8fb15edc86704a",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 41,
+    "toolsListMs": 31,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 6,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "def687d7110cf4972e004e24108b51aeff78e1357c6fe90d175e6f47d56e0b94",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 6,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "ac36c5cf73b5d91378210d37f538631c50cca4721415e1869d8fb15edc86704a",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 6,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "ac36c5cf73b5d91378210d37f538631c50cca4721415e1869d8fb15edc86704a",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 6,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "ac36c5cf73b5d91378210d37f538631c50cca4721415e1869d8fb15edc86704a",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 6,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "ac36c5cf73b5d91378210d37f538631c50cca4721415e1869d8fb15edc86704a",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 6,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "ac36c5cf73b5d91378210d37f538631c50cca4721415e1869d8fb15edc86704a",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 6,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "ac36c5cf73b5d91378210d37f538631c50cca4721415e1869d8fb15edc86704a",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-27",
+      "previous": "2026-12-26.0757",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "param_added_optional": 1
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/com-remixmeme-remixmeme/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

@@ -1,0 +1,163 @@
+{
+  "server": {
+    "slug": "ai-fetchx-fetchx-studio",
+    "name": "FetchX Studio",
+    "registryId": "ai.fetchx/fetchx-studio",
+    "url": "https://mcp.fetchx.ai/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.34.1",
+    "toolCount": 9,
+    "writeTools": [
+      "coach",
+      "save_recipe",
+      "site_blocked"
+    ],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.33.0",
+      "versionTo": "1.34.1",
+      "versionChanged": true
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "account",
+      "coach",
+      "estimate",
+      "extract_data",
+      "fetch_many",
+      "fetch_page",
+      "save_recipe",
+      "site_blocked",
+      "studio_start"
+    ],
+    "toolsSha": "4f5017f2988f25bf95f4a019ce2df14945385b895ecd5ae979f1f7bf5e7989c3",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 216,
+    "toolsListMs": 407,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 9,
+      "serverVersion": "1.34.0",
+      "toolListSha256": "03e78bf006ca0f30ad029a22d06150f8e6b07be3eda6a38fa20dec9c6c40ffcb",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 9,
+      "serverVersion": "1.34.1",
+      "toolListSha256": "4f5017f2988f25bf95f4a019ce2df14945385b895ecd5ae979f1f7bf5e7989c3",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 9,
+      "serverVersion": "1.34.1",
+      "toolListSha256": "4f5017f2988f25bf95f4a019ce2df14945385b895ecd5ae979f1f7bf5e7989c3",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 9,
+      "serverVersion": "1.34.1",
+      "toolListSha256": "4f5017f2988f25bf95f4a019ce2df14945385b895ecd5ae979f1f7bf5e7989c3",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 9,
+      "serverVersion": "1.34.1",
+      "toolListSha256": "4f5017f2988f25bf95f4a019ce2df14945385b895ecd5ae979f1f7bf5e7989c3",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 9,
+      "serverVersion": "1.34.1",
+      "toolListSha256": "4f5017f2988f25bf95f4a019ce2df14945385b895ecd5ae979f1f7bf5e7989c3",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 9,
+      "serverVersion": "1.34.1",
+      "toolListSha256": "4f5017f2988f25bf95f4a019ce2df14945385b895ecd5ae979f1f7bf5e7989c3",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-27",
+      "previous": "2026-12-26.0757",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "annotations_changed": 1
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/ai-fetchx-fetchx-studio/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

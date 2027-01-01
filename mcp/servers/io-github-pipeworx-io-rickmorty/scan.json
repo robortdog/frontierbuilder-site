@@ -1,0 +1,32 @@
+{
+  "server": {
+    "slug": "io-github-pipeworx-io-rickmorty",
+    "name": "rickmorty",
+    "registryId": "io.github.pipeworx-io/rickmorty",
+    "url": "https://gateway.pipeworx.io/rickmorty/mcp",
+    "transport": "streamable-http",
+    "tracking": "once",
+    "lastScanned": "2026-12-19",
+    "lastStatus": "error",
+    "lastStatusDetail": "initialize: HTTP 400 {\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32602,\"message\":\"Unknown pack \\\"rickmorty\\\". Browse every pack at https://pipeworx.io/directory, o",
+    "lastOk": null,
+    "auth": "unknown",
+    "authEvidence": "not determined (server never answered)",
+    "toolCount": null,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": null,
+    "snapshot": "none",
+    "toolNames": [],
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19"
+  },
+  "dailyHistory": null,
+  "toolChangeEvents": null,
+  "page": "https://frontierbuilder.ai/mcp/servers/io-github-pipeworx-io-rickmorty/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

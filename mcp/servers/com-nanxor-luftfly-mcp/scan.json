@@ -1,0 +1,220 @@
+{
+  "server": {
+    "slug": "com-nanxor-luftfly-mcp",
+    "name": "LuftFly",
+    "registryId": "com.nanxor/luftfly-mcp",
+    "url": "https://mcp.luftfly.com/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.15.1",
+    "toolCount": 48,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [
+        "route_notams"
+      ],
+      "removed": [],
+      "versionFrom": "1.13.0",
+      "versionTo": "1.15.1",
+      "versionChanged": true
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "aerodromes",
+      "air_quality",
+      "aircraft_registration",
+      "airfares",
+      "airport_charts",
+      "airport_overview",
+      "airport_passengers",
+      "airport_weather",
+      "api_request",
+      "aviation_accidents",
+      "aviation_hazards",
+      "best_time_to_visit",
+      "border_wait_times",
+      "carbon_intensity",
+      "compare_transport_emissions",
+      "convert_currency",
+      "convert_time",
+      "country_brief",
+      "country_indicators",
+      "crime_statistics",
+      "data_sources",
+      "earthquakes_nearby",
+      "electricity_prices",
+      "embassies",
+      "ev_charging",
+      "flight_info",
+      "fuel_prices",
+      "fx_history",
+      "geo_lookup",
+      "holidays",
+      "marine_conditions",
+      "national_parks",
+      "natural_events",
+      "notams",
+      "park_alerts",
+      "pollen_uv_germany",
+      "ports",
+      "route_notams",
+      "search_airports",
+      "space_weather",
+      "station_forecast",
+      "tides",
+      "travel_advisory",
+      "tropical_cyclones",
+      "tsunami_messages",
+      "us_flight_performance",
+      "weather_alerts",
+      "wildfires_nearby"
+    ],
+    "toolsSha": "5d66dd996fa24e44e2bdab2aaac2394202dee610d933f43001c6b7579feeb8c4",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 218,
+    "toolsListMs": 350,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 48,
+      "serverVersion": "1.15.1",
+      "toolListSha256": "3c123d04d10453776c0953a3bd5e8b2f76ec6c12e84a679cebfce7fa0f4b48f7",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 48,
+      "serverVersion": "1.15.1",
+      "toolListSha256": "3c123d04d10453776c0953a3bd5e8b2f76ec6c12e84a679cebfce7fa0f4b48f7",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 48,
+      "serverVersion": "1.15.1",
+      "toolListSha256": "3c123d04d10453776c0953a3bd5e8b2f76ec6c12e84a679cebfce7fa0f4b48f7",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 48,
+      "serverVersion": "1.15.1",
+      "toolListSha256": "3c123d04d10453776c0953a3bd5e8b2f76ec6c12e84a679cebfce7fa0f4b48f7",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 48,
+      "serverVersion": "1.15.1",
+      "toolListSha256": "5d66dd996fa24e44e2bdab2aaac2394202dee610d933f43001c6b7579feeb8c4",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 48,
+      "serverVersion": "1.15.1",
+      "toolListSha256": "5d66dd996fa24e44e2bdab2aaac2394202dee610d933f43001c6b7579feeb8c4",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 48,
+      "serverVersion": "1.15.1",
+      "toolListSha256": "5d66dd996fa24e44e2bdab2aaac2394202dee610d933f43001c6b7579feeb8c4",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-30",
+      "previous": "2026-12-29.1456",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 1
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "ok",
+      "added": 1,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "tool_added": 1
+      },
+      "examples": {
+        "added": [
+          "route_notams"
+        ]
+      }
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/com-nanxor-luftfly-mcp/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

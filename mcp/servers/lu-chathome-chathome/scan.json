@@ -1,0 +1,217 @@
+{
+  "server": {
+    "slug": "lu-chathome-chathome",
+    "name": "ChatHome — Luxembourg Real Estate",
+    "registryId": "lu.chathome/chathome",
+    "url": "https://chathome.lu/api/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.15.0",
+    "toolCount": 23,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [
+        "get_over_the_years"
+      ],
+      "removed": [],
+      "versionFrom": "1.15.0",
+      "versionTo": "1.15.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "calculate_acquisition_costs",
+      "calculate_buy_vs_rent",
+      "calculate_mortgage",
+      "calculate_rent_ceiling",
+      "calculate_rent_subsidy",
+      "check_plot",
+      "compare_listings",
+      "get_affordability",
+      "get_commute_times",
+      "get_listing",
+      "get_listing_truth",
+      "get_market_context",
+      "get_mortgage_rates",
+      "get_over_the_years",
+      "get_price_estimate",
+      "get_property_auctions",
+      "get_quick_estimate",
+      "get_town_agencies",
+      "render_listing_cards",
+      "resolve_location",
+      "search_for_sale",
+      "search_rentals",
+      "search_vibe"
+    ],
+    "toolsSha": "b0bb51f29cd19ace5674aa9ce94ff4d3bb187ee6f028e5fbf34468031752bdf5",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 393,
+    "toolsListMs": 516,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 23,
+      "serverVersion": "1.15.0",
+      "toolListSha256": "9ba63d82a2f6bc7add136869fef39545cd74778606743484aa4252d61bfc63e8",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 23,
+      "serverVersion": "1.15.0",
+      "toolListSha256": "116eafdb900fbf0d5b0897f1701f98a3f5916e119085d2652d7b745406ffc07b",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 23,
+      "serverVersion": "1.15.0",
+      "toolListSha256": "b0bb51f29cd19ace5674aa9ce94ff4d3bb187ee6f028e5fbf34468031752bdf5",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 23,
+      "serverVersion": "1.15.0",
+      "toolListSha256": "b0bb51f29cd19ace5674aa9ce94ff4d3bb187ee6f028e5fbf34468031752bdf5",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 23,
+      "serverVersion": "1.15.0",
+      "toolListSha256": "b0bb51f29cd19ace5674aa9ce94ff4d3bb187ee6f028e5fbf34468031752bdf5",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 23,
+      "serverVersion": "1.15.0",
+      "toolListSha256": "b0bb51f29cd19ace5674aa9ce94ff4d3bb187ee6f028e5fbf34468031752bdf5",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 23,
+      "serverVersion": "1.15.0",
+      "toolListSha256": "b0bb51f29cd19ace5674aa9ce94ff4d3bb187ee6f028e5fbf34468031752bdf5",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-28",
+      "previous": "2026-12-27.0757",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 2,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 2,
+        "enum_values_removed": 2
+      },
+      "examples": {
+        "breaking": [
+          "enum_values_removed search_for_sale.propertyType",
+          "enum_values_removed search_rentals.propertyType"
+        ]
+      }
+    },
+    {
+      "run": "2026-12-27",
+      "previous": "2026-12-26.0757",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 1
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "ok",
+      "added": 1,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "tool_added": 1
+      },
+      "examples": {
+        "added": [
+          "get_over_the_years"
+        ]
+      }
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/lu-chathome-chathome/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

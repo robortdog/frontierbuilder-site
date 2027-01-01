@@ -1,0 +1,168 @@
+{
+  "server": {
+    "slug": "io-usefulapi-sendgrid",
+    "name": "SendGrid MCP by usefulapi",
+    "registryId": "io.usefulapi/sendgrid",
+    "url": "https://sendgrid.usefulapi.io/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.42.0",
+    "toolCount": 11,
+    "writeTools": [
+      "sendgrid_add_or_update_contacts",
+      "sendgrid_send_mail"
+    ],
+    "destructiveTools": [
+      "sendgrid_add_or_update_contacts",
+      "sendgrid_send_mail"
+    ],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.41.1",
+      "versionTo": "1.42.0",
+      "versionChanged": true
+    },
+    "unstable": true,
+    "snapshot": "full",
+    "toolNames": [
+      "sendgrid_add_or_update_contacts",
+      "sendgrid_get_contact_count",
+      "sendgrid_get_stats",
+      "sendgrid_get_template",
+      "sendgrid_list_bounces",
+      "sendgrid_list_global_unsubscribes",
+      "sendgrid_list_marketing_lists",
+      "sendgrid_list_templates",
+      "sendgrid_ping",
+      "sendgrid_search_contacts_by_email",
+      "sendgrid_send_mail"
+    ],
+    "toolsSha": "9493e89f6b900a3029f981cd60c3b551e39c529b9b4d0b0a0e39746acd1a5e50",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 45,
+    "toolsListMs": 16,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 11,
+      "serverVersion": "1.42.0",
+      "toolListSha256": "0532bd28a974b589b0bea96b55bb9cfd5083f1ce65dfc80ca06b874fcf225afc",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 11,
+      "serverVersion": "1.42.0",
+      "toolListSha256": "0532bd28a974b589b0bea96b55bb9cfd5083f1ce65dfc80ca06b874fcf225afc",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 11,
+      "serverVersion": "1.42.0",
+      "toolListSha256": "0532bd28a974b589b0bea96b55bb9cfd5083f1ce65dfc80ca06b874fcf225afc",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 11,
+      "serverVersion": "1.42.0",
+      "toolListSha256": "0532bd28a974b589b0bea96b55bb9cfd5083f1ce65dfc80ca06b874fcf225afc",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 11,
+      "serverVersion": "1.42.0",
+      "toolListSha256": "0532bd28a974b589b0bea96b55bb9cfd5083f1ce65dfc80ca06b874fcf225afc",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 11,
+      "serverVersion": "1.42.0",
+      "toolListSha256": "0532bd28a974b589b0bea96b55bb9cfd5083f1ce65dfc80ca06b874fcf225afc",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 11,
+      "serverVersion": "1.42.0",
+      "toolListSha256": "9493e89f6b900a3029f981cd60c3b551e39c529b9b4d0b0a0e39746acd1a5e50",
+      "toolListChanged": true
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2027-01-01",
+      "previous": "2026-12-31",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "annotations_changed": 11
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/io-usefulapi-sendgrid/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

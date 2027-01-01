@@ -1,0 +1,155 @@
+{
+  "server": {
+    "slug": "com-costsegsmart-cost-seg-smart",
+    "name": "com.costsegsmart/cost-seg-smart",
+    "registryId": "com.costsegsmart/cost-seg-smart",
+    "url": "https://costsegsmart.com/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.0.0",
+    "toolCount": 2,
+    "writeTools": [
+      "get_cost_seg_payment_link"
+    ],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.0.0",
+      "versionTo": "1.0.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "get_cost_seg_payment_link",
+      "get_cost_seg_quote"
+    ],
+    "toolsSha": "93cdf9e301b0cd04252c3fe24674063a624a80a5d6b86706a7b48d18be5dc3b7",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 158,
+    "toolsListMs": 64,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 2,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "b346dbef687aefe1c2e3f1e1e92a19efafb5028799513509a766cf80ee251a45",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 2,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "b346dbef687aefe1c2e3f1e1e92a19efafb5028799513509a766cf80ee251a45",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 2,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "b346dbef687aefe1c2e3f1e1e92a19efafb5028799513509a766cf80ee251a45",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 2,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "b346dbef687aefe1c2e3f1e1e92a19efafb5028799513509a766cf80ee251a45",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 2,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "b346dbef687aefe1c2e3f1e1e92a19efafb5028799513509a766cf80ee251a45",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 2,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "b346dbef687aefe1c2e3f1e1e92a19efafb5028799513509a766cf80ee251a45",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 2,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "93cdf9e301b0cd04252c3fe24674063a624a80a5d6b86706a7b48d18be5dc3b7",
+      "toolListChanged": true
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2027-01-01",
+      "previous": "2026-12-31",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 1,
+        "output_schema_changed": 1
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/com-costsegsmart-cost-seg-smart/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

@@ -1,0 +1,51 @@
+{
+  "server": {
+    "slug": "org-aimlds-atom-meaning-first-translation-with-tone-note",
+    "name": "Meaning first translation with tone note — Atom",
+    "registryId": "org.aimlds/atom-meaning-first-translation-with-tone-note",
+    "url": "https://atoms.pipavia.com/mcp/meaning-first-translation-with-tone-note",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2026-12-31",
+    "lastStatus": "auth_required",
+    "lastStatusDetail": "initialize: HTTP 401",
+    "lastOk": null,
+    "auth": "unknown",
+    "authEvidence": "credentials required on 2026-12-31 (initialize: HTTP 401); advertised: no scheme advertised",
+    "toolCount": null,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": null,
+    "snapshot": "none",
+    "toolNames": [],
+    "scanList": "registry",
+    "inSample": true,
+    "trackedSince": "2026-12-31",
+    "reachable": true,
+    "httpStatus": 401,
+    "authScheme": "no scheme advertised",
+    "authCheck": {
+      "prmOk": false,
+      "prmSource": "well-known",
+      "asReachable": null,
+      "pkceS256": null,
+      "dcr": null,
+      "prmUrl": "https://atoms.pipavia.com/.well-known/oauth-protected-resource",
+      "prmError": "HTTP 404"
+    },
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 1,
+      "daysUp": 1,
+      "pct": null
+    }
+  },
+  "dailyHistory": null,
+  "toolChangeEvents": null,
+  "page": "https://frontierbuilder.ai/mcp/servers/org-aimlds-atom-meaning-first-translation-with-tone-note/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

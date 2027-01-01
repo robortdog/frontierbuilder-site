@@ -1,0 +1,142 @@
+{
+  "server": {
+    "slug": "com-featq-featq",
+    "name": "FeatQ",
+    "registryId": "com.featq/featq",
+    "url": "https://featq.com/api/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "0.1.0",
+    "toolCount": 7,
+    "writeTools": [
+      "update_request_status"
+    ],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "0.1.0",
+      "versionTo": "0.1.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "generate_spec",
+      "get_board_stats",
+      "get_ranked_requests",
+      "get_request",
+      "list_competitor_claims",
+      "list_requests",
+      "update_request_status"
+    ],
+    "toolsSha": "2a12046b47bb0f9fa5768d3e8bcec695c3e9acdb939f609c14671dc40a160368",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 611,
+    "toolsListMs": 249,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 7,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "2a12046b47bb0f9fa5768d3e8bcec695c3e9acdb939f609c14671dc40a160368",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 7,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "2a12046b47bb0f9fa5768d3e8bcec695c3e9acdb939f609c14671dc40a160368",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 7,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "2a12046b47bb0f9fa5768d3e8bcec695c3e9acdb939f609c14671dc40a160368",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 7,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "2a12046b47bb0f9fa5768d3e8bcec695c3e9acdb939f609c14671dc40a160368",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 7,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "2a12046b47bb0f9fa5768d3e8bcec695c3e9acdb939f609c14671dc40a160368",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 7,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "2a12046b47bb0f9fa5768d3e8bcec695c3e9acdb939f609c14671dc40a160368",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 7,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "2a12046b47bb0f9fa5768d3e8bcec695c3e9acdb939f609c14671dc40a160368",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [],
+  "page": "https://frontierbuilder.ai/mcp/servers/com-featq-featq/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

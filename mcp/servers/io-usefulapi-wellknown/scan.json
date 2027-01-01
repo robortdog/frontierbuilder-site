@@ -1,0 +1,163 @@
+{
+  "server": {
+    "slug": "io-usefulapi-wellknown",
+    "name": "Wellknown MCP by usefulapi",
+    "registryId": "io.usefulapi/wellknown",
+    "url": "https://wellknown.usefulapi.io/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.10.2",
+    "toolCount": 7,
+    "writeTools": [
+      "wellknown_replace_blocks",
+      "wellknown_set_date_hours"
+    ],
+    "destructiveTools": [
+      "wellknown_replace_blocks",
+      "wellknown_set_date_hours"
+    ],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.9.1",
+      "versionTo": "1.10.2",
+      "versionChanged": true
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "wellknown_get_availability",
+      "wellknown_get_booking",
+      "wellknown_get_venue",
+      "wellknown_list_bookings",
+      "wellknown_list_treatments",
+      "wellknown_replace_blocks",
+      "wellknown_set_date_hours"
+    ],
+    "toolsSha": "a38d21332f90370b7204673695ba96cc5cf4eb7582e5c4c24b3244ce73c89e4a",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 50,
+    "toolsListMs": 17,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 7,
+      "serverVersion": "1.10.0",
+      "toolListSha256": "3ded4a8f76da9c9c1d2e510a30800e0d2ad11d02ff733ed3a68a60b32b05b637",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 7,
+      "serverVersion": "1.10.0",
+      "toolListSha256": "3ded4a8f76da9c9c1d2e510a30800e0d2ad11d02ff733ed3a68a60b32b05b637",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 7,
+      "serverVersion": "1.10.0",
+      "toolListSha256": "3ded4a8f76da9c9c1d2e510a30800e0d2ad11d02ff733ed3a68a60b32b05b637",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 7,
+      "serverVersion": "1.10.1",
+      "toolListSha256": "da192963afe919610209e79442d69551951298d9f81d729acd1d6180aba24ec5",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 7,
+      "serverVersion": "1.10.1",
+      "toolListSha256": "da192963afe919610209e79442d69551951298d9f81d729acd1d6180aba24ec5",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 7,
+      "serverVersion": "1.10.1",
+      "toolListSha256": "da192963afe919610209e79442d69551951298d9f81d729acd1d6180aba24ec5",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 7,
+      "serverVersion": "1.10.2",
+      "toolListSha256": "a38d21332f90370b7204673695ba96cc5cf4eb7582e5c4c24b3244ce73c89e4a",
+      "toolListChanged": true
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2027-01-01",
+      "previous": "2026-12-31",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "annotations_changed": 7
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/io-usefulapi-wellknown/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

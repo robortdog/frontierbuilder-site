@@ -1,0 +1,419 @@
+{
+  "server": {
+    "slug": "com-padawanconsulting-agentstall",
+    "name": "AgentStall: Africa and global data for agents",
+    "registryId": "com.padawanconsulting/agentstall",
+    "url": "https://agentstall.padawanconsulting.com/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.8.1",
+    "toolCount": 82,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [
+        "apostille_countries",
+        "country_demonyms",
+        "country_environment",
+        "country_finance",
+        "country_industries",
+        "country_telecoms",
+        "evidence_convention",
+        "icc_jurisdiction",
+        "icsid_member_states",
+        "language_alphabets",
+        "list_formats",
+        "m49_regions",
+        "maritime_claims",
+        "mcc_codes",
+        "military_spending",
+        "month_names",
+        "national_symbols",
+        "new_york_convention",
+        "paris_agreement_parties",
+        "phone_carrier_lookup",
+        "service_convention",
+        "terrorist_financing_convention",
+        "trafficking_protocol_parties",
+        "uncac_parties",
+        "untoc_parties",
+        "voting_ages"
+      ],
+      "removed": [],
+      "versionFrom": "1.8.1",
+      "versionTo": "1.8.1",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "add_business_days",
+      "address_format_lookup",
+      "africa_central_bank_rates",
+      "africa_incident_reporting_obligations",
+      "africa_mobile_network_lookup",
+      "africa_phishing_domain_check",
+      "africa_vat_rates",
+      "agentstall_catalog",
+      "airport_code_lookup",
+      "apostille_countries",
+      "area_codes",
+      "asia_central_bank_rates",
+      "asia_gst_vat_rates",
+      "asia_mobile_network_lookup",
+      "calendar_date_convert",
+      "city_lookup",
+      "count_business_days",
+      "country_borders",
+      "country_demonyms",
+      "country_economic_indicators",
+      "country_energy",
+      "country_environment",
+      "country_finance",
+      "country_health",
+      "country_industries",
+      "country_info_lookup",
+      "country_languages_lookup",
+      "country_names_lookup",
+      "country_ports",
+      "country_telecoms",
+      "currency_info_lookup",
+      "domain_intel",
+      "email_security_check",
+      "emergency_numbers",
+      "evidence_convention",
+      "exchange_rates",
+      "fiscal_years",
+      "iban_validate",
+      "icc_jurisdiction",
+      "icsid_member_states",
+      "income_groups",
+      "india_gstin_validate",
+      "india_ifsc_lookup",
+      "is_business_day",
+      "language_alphabets",
+      "language_code_lookup",
+      "legal_systems",
+      "list_formats",
+      "m49_regions",
+      "maritime_claims",
+      "mcc_codes",
+      "military_spending",
+      "month_names",
+      "national_symbols",
+      "new_york_convention",
+      "number_date_formats",
+      "paris_agreement_parties",
+      "phone_carrier_lookup",
+      "phone_formats",
+      "plural_rules",
+      "public_holidays",
+      "script_codes",
+      "service_convention",
+      "subdivision_codes_lookup",
+      "tax_id_validate",
+      "terrorist_financing_convention",
+      "time_zone_lookup",
+      "trade_blocs",
+      "trafficking_protocol_parties",
+      "uncac_parties",
+      "unit_preferences",
+      "untoc_parties",
+      "voting_ages",
+      "za_bank_branch_codes",
+      "za_normalize_phone",
+      "za_sarb_rates",
+      "za_sars_deadlines",
+      "za_school_calendar",
+      "za_tender_search",
+      "za_validate_company_number",
+      "za_validate_id_number",
+      "za_validate_tax_number"
+    ],
+    "toolsSha": "cb0312ce324be45c2cb7515745fdf952f2bd6a1ac68e73d86d7f7c34dee82a6f",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 39,
+    "toolsListMs": 42,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 68,
+      "serverVersion": "1.8.1",
+      "toolListSha256": "350a1d2f844546d8aea69d59953e8c1154e9ca6b46bf4b86ec1d8d79e34f3148",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 70,
+      "serverVersion": "1.8.1",
+      "toolListSha256": "e733fad39cbd07dc838358c5ba2b32c4d8a6113410078a2e342485a625e7eeaf",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 74,
+      "serverVersion": "1.8.1",
+      "toolListSha256": "aad2b0944eca8c96ba5f2db28672777e39541de8b5a8cabd14dae745fca43111",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 76,
+      "serverVersion": "1.8.1",
+      "toolListSha256": "cd605945b19daef1ce0d39cd9be46d2fc1632c4c3d5d75cd61861885724c02b6",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 78,
+      "serverVersion": "1.8.1",
+      "toolListSha256": "868d0f6391e81a46d47e6ceb103bbc8489858d43272a8c7efeac3ca9100cefa5",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 80,
+      "serverVersion": "1.8.1",
+      "toolListSha256": "831068e227c29653d4fe56bbf1a74e5d58721c39e804d056f8f513f60caf65da",
+      "toolListChanged": true
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 82,
+      "serverVersion": "1.8.1",
+      "toolListSha256": "cb0312ce324be45c2cb7515745fdf952f2bd6a1ac68e73d86d7f7c34dee82a6f",
+      "toolListChanged": true
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2027-01-01",
+      "previous": "2026-12-31",
+      "status": "ok",
+      "added": 2,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "tool_added": 2
+      },
+      "examples": {
+        "added": [
+          "paris_agreement_parties",
+          "trafficking_protocol_parties"
+        ]
+      }
+    },
+    {
+      "run": "2026-12-31",
+      "previous": "2026-12-30",
+      "status": "ok",
+      "added": 2,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "tool_added": 2
+      },
+      "examples": {
+        "added": [
+          "untoc_parties",
+          "terrorist_financing_convention"
+        ]
+      }
+    },
+    {
+      "run": "2026-12-30",
+      "previous": "2026-12-29.1456",
+      "status": "ok",
+      "added": 2,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "tool_added": 2
+      },
+      "examples": {
+        "added": [
+          "evidence_convention",
+          "uncac_parties"
+        ]
+      }
+    },
+    {
+      "run": "2026-12-29",
+      "previous": "2026-12-28.1430",
+      "status": "ok",
+      "added": 2,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "tool_added": 2
+      },
+      "examples": {
+        "added": [
+          "icsid_member_states",
+          "service_convention"
+        ]
+      }
+    },
+    {
+      "run": "2026-12-28",
+      "previous": "2026-12-27.0757",
+      "status": "ok",
+      "added": 2,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "tool_added": 2
+      },
+      "examples": {
+        "added": [
+          "apostille_countries",
+          "new_york_convention"
+        ]
+      }
+    },
+    {
+      "run": "2026-12-27.0757",
+      "previous": "2026-12-27",
+      "status": "ok",
+      "added": 2,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "tool_added": 2
+      },
+      "examples": {
+        "added": [
+          "icc_jurisdiction",
+          "m49_regions"
+        ]
+      }
+    },
+    {
+      "run": "2026-12-26.0757",
+      "previous": "2026-12-26.0137",
+      "status": "ok",
+      "added": 2,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "tool_added": 2
+      },
+      "examples": {
+        "added": [
+          "voting_ages",
+          "list_formats"
+        ]
+      }
+    },
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "ok",
+      "added": 12,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "tool_added": 12
+      },
+      "examples": {
+        "added": [
+          "country_finance",
+          "language_alphabets",
+          "phone_carrier_lookup",
+          "country_telecoms",
+          "country_environment",
+          "military_spending",
+          "country_industries",
+          "mcc_codes",
+          "country_demonyms",
+          "month_names"
+        ]
+      }
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/com-padawanconsulting-agentstall/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

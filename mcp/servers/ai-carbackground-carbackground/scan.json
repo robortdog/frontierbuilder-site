@@ -1,0 +1,163 @@
+{
+  "server": {
+    "slug": "ai-carbackground-carbackground",
+    "name": "Car Background AI",
+    "registryId": "ai.carbackground/carbackground",
+    "url": "https://api.carbackground.ai/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.0.3",
+    "toolCount": 14,
+    "writeTools": [
+      "change_plan",
+      "create_background",
+      "create_checkout",
+      "delete_background",
+      "delete_logo",
+      "generate_background",
+      "hide_license_plates",
+      "refine_background",
+      "render_background",
+      "upload_logo"
+    ],
+    "destructiveTools": [
+      "change_plan",
+      "delete_background",
+      "delete_logo",
+      "refine_background"
+    ],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.0.3",
+      "versionTo": "1.0.3",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "change_plan",
+      "create_background",
+      "create_checkout",
+      "delete_background",
+      "delete_logo",
+      "generate_background",
+      "get_credits",
+      "hide_license_plates",
+      "list_backgrounds",
+      "list_logos",
+      "list_plans",
+      "refine_background",
+      "render_background",
+      "upload_logo"
+    ],
+    "toolsSha": "0a4b14a5bdbb5fc5a868f9a512d1146bf23b287a63704a72aaaa9f7ea51a8009",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 65,
+    "toolsListMs": 55,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 14,
+      "serverVersion": "1.0.3",
+      "toolListSha256": "0a4b14a5bdbb5fc5a868f9a512d1146bf23b287a63704a72aaaa9f7ea51a8009",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 14,
+      "serverVersion": "1.0.3",
+      "toolListSha256": "0a4b14a5bdbb5fc5a868f9a512d1146bf23b287a63704a72aaaa9f7ea51a8009",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 14,
+      "serverVersion": "1.0.3",
+      "toolListSha256": "0a4b14a5bdbb5fc5a868f9a512d1146bf23b287a63704a72aaaa9f7ea51a8009",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 14,
+      "serverVersion": "1.0.3",
+      "toolListSha256": "0a4b14a5bdbb5fc5a868f9a512d1146bf23b287a63704a72aaaa9f7ea51a8009",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 14,
+      "serverVersion": "1.0.3",
+      "toolListSha256": "0a4b14a5bdbb5fc5a868f9a512d1146bf23b287a63704a72aaaa9f7ea51a8009",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 14,
+      "serverVersion": "1.0.3",
+      "toolListSha256": "0a4b14a5bdbb5fc5a868f9a512d1146bf23b287a63704a72aaaa9f7ea51a8009",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 14,
+      "serverVersion": "1.0.3",
+      "toolListSha256": "0a4b14a5bdbb5fc5a868f9a512d1146bf23b287a63704a72aaaa9f7ea51a8009",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [],
+  "page": "https://frontierbuilder.ai/mcp/servers/ai-carbackground-carbackground/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

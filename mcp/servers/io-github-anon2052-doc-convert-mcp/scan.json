@@ -1,0 +1,67 @@
+{
+  "server": {
+    "slug": "io-github-anon2052-doc-convert-mcp",
+    "name": "io.github.Anon2052/doc-convert-mcp",
+    "registryId": "io.github.Anon2052/doc-convert-mcp",
+    "url": "https://doc-convert-mcp.onrender.com/mcp/",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "4.1.5",
+    "toolCount": 5,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "4.1.5",
+      "versionTo": "4.1.5",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "convert_document",
+      "ocr_image",
+      "parse_spreadsheet",
+      "pdf_to_markdown",
+      "url_to_clean_text"
+    ],
+    "toolsSha": "5a8a4188008aa1d71dfc2f2d8cfa9bf255b0029fb632ed8504fee41b0054dedb",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 32,
+    "toolsListMs": 72,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": null,
+  "toolChangeEvents": null,
+  "page": "https://frontierbuilder.ai/mcp/servers/io-github-anon2052-doc-convert-mcp/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

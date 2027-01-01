@@ -1,0 +1,185 @@
+{
+  "server": {
+    "slug": "app-apick-get-pccc",
+    "name": "APICK 개인통관고유부호 조회",
+    "registryId": "app.apick/get-pccc",
+    "url": "https://apick.app/mcp/get-pccc",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "0.0.1",
+    "toolCount": 1,
+    "writeTools": [
+      "get_pccc"
+    ],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "0.0.1",
+      "versionTo": "0.0.1",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "get_pccc"
+    ],
+    "toolsSha": "9ef84537aedf5a739d44085dfec7f948582eb8ec9ed28675a05dc94f3eff8f65",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 486,
+    "toolsListMs": 463,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 1,
+      "serverVersion": "0.0.1",
+      "toolListSha256": "b5781870c66be188bab86393aec300a6db0a1967f8c69ca12d14b55a1d7b7d25",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 1,
+      "serverVersion": "0.0.1",
+      "toolListSha256": "65700a983ccfaffb2f2d3cf67c4715be23e16ce8b6daec5b38dde9c78401e124",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 1,
+      "serverVersion": "0.0.1",
+      "toolListSha256": "65700a983ccfaffb2f2d3cf67c4715be23e16ce8b6daec5b38dde9c78401e124",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 1,
+      "serverVersion": "0.0.1",
+      "toolListSha256": "65700a983ccfaffb2f2d3cf67c4715be23e16ce8b6daec5b38dde9c78401e124",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 1,
+      "serverVersion": "0.0.1",
+      "toolListSha256": "65700a983ccfaffb2f2d3cf67c4715be23e16ce8b6daec5b38dde9c78401e124",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 1,
+      "serverVersion": "0.0.1",
+      "toolListSha256": "65700a983ccfaffb2f2d3cf67c4715be23e16ce8b6daec5b38dde9c78401e124",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 1,
+      "serverVersion": "0.0.1",
+      "toolListSha256": "9ef84537aedf5a739d44085dfec7f948582eb8ec9ed28675a05dc94f3eff8f65",
+      "toolListChanged": true
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2027-01-01",
+      "previous": "2026-12-31",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 1
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-26.0757",
+      "previous": "2026-12-26.0137",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 1
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "text_or_schema_edited": 1
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/app-apick-get-pccc/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

@@ -1,0 +1,212 @@
+{
+  "server": {
+    "slug": "news-cmbs-cmbs-news",
+    "name": "cmbs.news: CMBS loan data",
+    "registryId": "news.cmbs/cmbs-news",
+    "url": "https://cmbs.news/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.8.0",
+    "toolCount": 23,
+    "writeTools": [
+      "remove_saved_loan",
+      "reveal_contact",
+      "save_loan"
+    ],
+    "destructiveTools": [
+      "remove_saved_loan"
+    ],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [
+        "my_loans",
+        "remove_saved_loan",
+        "save_loan"
+      ],
+      "removed": [],
+      "versionFrom": "1.4.0",
+      "versionTo": "1.8.0",
+      "versionChanged": true
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "about",
+      "comps",
+      "distress_index",
+      "fha_loans",
+      "find_cusip",
+      "get_loan",
+      "get_loan_companies",
+      "get_loan_history",
+      "get_loan_parties",
+      "get_loan_servicer",
+      "get_other_loans_by_name",
+      "get_trust",
+      "list_trusts",
+      "my_loans",
+      "nyc_mortgages",
+      "refinance_gap",
+      "remove_saved_loan",
+      "reveal_contact",
+      "sasb_clo_deals",
+      "save_loan",
+      "search_loans",
+      "tenant_exposure",
+      "wire"
+    ],
+    "toolsSha": "c878d2b5226fab029906e1f0efaab836808108ef51523db58089b6533868f723",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 37,
+    "toolsListMs": 59,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 20,
+      "serverVersion": "1.5.0",
+      "toolListSha256": "1a0fbc269634086d8634a719eccf8170a42792952ac1d65a51d5b21d64c98bdb",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 20,
+      "serverVersion": "1.5.0",
+      "toolListSha256": "1a0fbc269634086d8634a719eccf8170a42792952ac1d65a51d5b21d64c98bdb",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 20,
+      "serverVersion": "1.5.0",
+      "toolListSha256": "1a0fbc269634086d8634a719eccf8170a42792952ac1d65a51d5b21d64c98bdb",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 20,
+      "serverVersion": "1.5.0",
+      "toolListSha256": "1a0fbc269634086d8634a719eccf8170a42792952ac1d65a51d5b21d64c98bdb",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 20,
+      "serverVersion": "1.5.0",
+      "toolListSha256": "1a0fbc269634086d8634a719eccf8170a42792952ac1d65a51d5b21d64c98bdb",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 23,
+      "serverVersion": "1.8.0",
+      "toolListSha256": "c878d2b5226fab029906e1f0efaab836808108ef51523db58089b6533868f723",
+      "toolListChanged": true
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 23,
+      "serverVersion": "1.8.0",
+      "toolListSha256": "c878d2b5226fab029906e1f0efaab836808108ef51523db58089b6533868f723",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-31",
+      "previous": "2026-12-30",
+      "status": "ok",
+      "added": 3,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 2,
+      "newDestructive": 1,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "tool_added": 3,
+        "description_changed": 14,
+        "output_schema_changed": 20,
+        "param_added_optional": 2
+      },
+      "examples": {
+        "newWrite": [
+          "save_loan",
+          "remove_saved_loan"
+        ],
+        "added": [
+          "my_loans",
+          "save_loan",
+          "remove_saved_loan"
+        ]
+      }
+    },
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "text_or_schema_edited": 1
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/news-cmbs-cmbs-news/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

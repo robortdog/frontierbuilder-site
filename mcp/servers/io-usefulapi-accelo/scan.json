@@ -1,0 +1,183 @@
+{
+  "server": {
+    "slug": "io-usefulapi-accelo",
+    "name": "Accelo MCP by usefulapi",
+    "registryId": "io.usefulapi/accelo",
+    "url": "https://accelo.usefulapi.io/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.43.0",
+    "toolCount": 23,
+    "writeTools": [
+      "accelo_create_activity",
+      "accelo_create_company",
+      "accelo_create_contact",
+      "accelo_create_task"
+    ],
+    "destructiveTools": [
+      "accelo_create_activity",
+      "accelo_create_company",
+      "accelo_create_contact",
+      "accelo_create_task"
+    ],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.42.1",
+      "versionTo": "1.43.0",
+      "versionChanged": true
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "accelo_create_activity",
+      "accelo_create_company",
+      "accelo_create_contact",
+      "accelo_create_task",
+      "accelo_get_activity",
+      "accelo_get_company",
+      "accelo_get_contact",
+      "accelo_get_invoice",
+      "accelo_get_issue",
+      "accelo_get_job",
+      "accelo_get_prospect",
+      "accelo_get_staff",
+      "accelo_get_task",
+      "accelo_list_activities",
+      "accelo_list_companies",
+      "accelo_list_contacts",
+      "accelo_list_invoices",
+      "accelo_list_issues",
+      "accelo_list_jobs",
+      "accelo_list_prospects",
+      "accelo_list_staff",
+      "accelo_list_tasks",
+      "accelo_request"
+    ],
+    "toolsSha": "d125b46f1bfe0c52dba4df88ebb7800d8f2c873e12a5d0c15f04e782b95f8cc7",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 46,
+    "toolsListMs": 59,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 23,
+      "serverVersion": "1.43.0",
+      "toolListSha256": "a3cae3af46195b7dfe3b227f4605ba20b055a1c39a48bdd54175c318a7c45bcf",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 23,
+      "serverVersion": "1.43.0",
+      "toolListSha256": "a3cae3af46195b7dfe3b227f4605ba20b055a1c39a48bdd54175c318a7c45bcf",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 23,
+      "serverVersion": "1.43.0",
+      "toolListSha256": "a3cae3af46195b7dfe3b227f4605ba20b055a1c39a48bdd54175c318a7c45bcf",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 23,
+      "serverVersion": "1.43.0",
+      "toolListSha256": "a3cae3af46195b7dfe3b227f4605ba20b055a1c39a48bdd54175c318a7c45bcf",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 23,
+      "serverVersion": "1.43.0",
+      "toolListSha256": "a3cae3af46195b7dfe3b227f4605ba20b055a1c39a48bdd54175c318a7c45bcf",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 23,
+      "serverVersion": "1.43.0",
+      "toolListSha256": "a3cae3af46195b7dfe3b227f4605ba20b055a1c39a48bdd54175c318a7c45bcf",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 23,
+      "serverVersion": "1.43.0",
+      "toolListSha256": "d125b46f1bfe0c52dba4df88ebb7800d8f2c873e12a5d0c15f04e782b95f8cc7",
+      "toolListChanged": true
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2027-01-01",
+      "previous": "2026-12-31",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "annotations_changed": 23
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/io-usefulapi-accelo/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

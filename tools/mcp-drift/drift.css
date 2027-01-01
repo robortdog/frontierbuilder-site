@@ -29,3 +29,6 @@
 @media (max-width: 760px) { .md-item { grid-template-columns: 1fr; } }
 .md-sec { padding-top: 28px; }
 .md-h { font-size: 20px; margin-bottom: 14px; }
+.md-timeline { margin: 0; padding-left: 20px; }
+.md-timeline li { margin: 6px 0; }
+.md-kinds { color: var(--muted); font-size: 13px; }

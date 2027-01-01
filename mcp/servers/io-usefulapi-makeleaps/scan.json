@@ -1,0 +1,165 @@
+{
+  "server": {
+    "slug": "io-usefulapi-makeleaps",
+    "name": "MakeLeaps MCP by usefulapi",
+    "registryId": "io.usefulapi/makeleaps",
+    "url": "https://makeleaps.usefulapi.io/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.3.0",
+    "toolCount": 14,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.2.1",
+      "versionTo": "1.3.0",
+      "versionChanged": true
+    },
+    "unstable": true,
+    "snapshot": "full",
+    "toolNames": [
+      "makeleaps_get_client",
+      "makeleaps_get_company",
+      "makeleaps_get_contact",
+      "makeleaps_get_current_employee",
+      "makeleaps_get_document",
+      "makeleaps_get_sending_order",
+      "makeleaps_list_client_contacts",
+      "makeleaps_list_clients",
+      "makeleaps_list_contacts",
+      "makeleaps_list_documents",
+      "makeleaps_list_employees",
+      "makeleaps_list_groups",
+      "makeleaps_list_line_item_catalog",
+      "makeleaps_list_sending_orders"
+    ],
+    "toolsSha": "e3079c799adc3664597a4e34cf9c151e5fa7c1bf149803b9ee22ac5a01e37112",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 61,
+    "toolsListMs": 51,
+    "latencyTries": 2,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 14,
+      "serverVersion": "1.3.0",
+      "toolListSha256": "d1ddb895421a38710828d8ed82ef8392f994924980c63f3af0b567baa7046bd1",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 14,
+      "serverVersion": "1.3.0",
+      "toolListSha256": "d1ddb895421a38710828d8ed82ef8392f994924980c63f3af0b567baa7046bd1",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 14,
+      "serverVersion": "1.3.0",
+      "toolListSha256": "d1ddb895421a38710828d8ed82ef8392f994924980c63f3af0b567baa7046bd1",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 14,
+      "serverVersion": "1.3.0",
+      "toolListSha256": "d1ddb895421a38710828d8ed82ef8392f994924980c63f3af0b567baa7046bd1",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 14,
+      "serverVersion": "1.3.0",
+      "toolListSha256": "d1ddb895421a38710828d8ed82ef8392f994924980c63f3af0b567baa7046bd1",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 14,
+      "serverVersion": "1.3.0",
+      "toolListSha256": "d1ddb895421a38710828d8ed82ef8392f994924980c63f3af0b567baa7046bd1",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 14,
+      "serverVersion": "1.3.0",
+      "toolListSha256": "e3079c799adc3664597a4e34cf9c151e5fa7c1bf149803b9ee22ac5a01e37112",
+      "toolListChanged": true
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2027-01-01",
+      "previous": "2026-12-31",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "annotations_changed": 14
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/io-usefulapi-makeleaps/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

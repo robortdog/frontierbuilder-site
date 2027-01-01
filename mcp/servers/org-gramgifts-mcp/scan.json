@@ -1,0 +1,148 @@
+{
+  "server": {
+    "slug": "org-gramgifts-mcp",
+    "name": "GramGifts",
+    "registryId": "org.gramgifts/mcp",
+    "url": "https://gramgifts.org/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "0.1.0-beta",
+    "toolCount": 15,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "0.1.0-beta",
+      "versionTo": "0.1.0-beta",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "find_matching_gifts",
+      "get_collection",
+      "get_collection_floors",
+      "get_collection_traits",
+      "get_gift",
+      "get_gift_art",
+      "get_gift_links",
+      "get_gift_liquidity",
+      "get_gift_population",
+      "get_gift_preview",
+      "get_upgrade_readiness",
+      "list_collections",
+      "list_unupgraded_gifts",
+      "resolve_gift",
+      "search_gifts"
+    ],
+    "toolsSha": "43c3b0d8318567838a19c29e614ad9b9914de5ea9a31e30154fb7da8abbdce55",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 776,
+    "toolsListMs": 642,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 15,
+      "serverVersion": "0.1.0-beta",
+      "toolListSha256": "43c3b0d8318567838a19c29e614ad9b9914de5ea9a31e30154fb7da8abbdce55",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 15,
+      "serverVersion": "0.1.0-beta",
+      "toolListSha256": "43c3b0d8318567838a19c29e614ad9b9914de5ea9a31e30154fb7da8abbdce55",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 15,
+      "serverVersion": "0.1.0-beta",
+      "toolListSha256": "43c3b0d8318567838a19c29e614ad9b9914de5ea9a31e30154fb7da8abbdce55",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 15,
+      "serverVersion": "0.1.0-beta",
+      "toolListSha256": "43c3b0d8318567838a19c29e614ad9b9914de5ea9a31e30154fb7da8abbdce55",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 15,
+      "serverVersion": "0.1.0-beta",
+      "toolListSha256": "43c3b0d8318567838a19c29e614ad9b9914de5ea9a31e30154fb7da8abbdce55",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 15,
+      "serverVersion": "0.1.0-beta",
+      "toolListSha256": "43c3b0d8318567838a19c29e614ad9b9914de5ea9a31e30154fb7da8abbdce55",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 15,
+      "serverVersion": "0.1.0-beta",
+      "toolListSha256": "43c3b0d8318567838a19c29e614ad9b9914de5ea9a31e30154fb7da8abbdce55",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [],
+  "page": "https://frontierbuilder.ai/mcp/servers/org-gramgifts-mcp/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

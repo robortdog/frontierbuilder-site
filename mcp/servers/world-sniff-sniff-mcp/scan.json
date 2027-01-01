@@ -1,0 +1,82 @@
+{
+  "server": {
+    "slug": "world-sniff-sniff-mcp",
+    "name": "world.sniff/sniff-mcp",
+    "registryId": "world.sniff/sniff-mcp",
+    "url": "https://mcp.sniff.world/mcp/",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "3.4.2",
+    "toolCount": 18,
+    "writeTools": [
+      "disease_bridge"
+    ],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "3.4.2",
+      "versionTo": "3.4.2",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "ask",
+      "ask_the_graph",
+      "ask_variant_context",
+      "breed_similarity",
+      "breed_summary",
+      "breed_variant_frequency",
+      "breeds_in_atlas",
+      "disease_bridge",
+      "disease_links",
+      "disease_lookup",
+      "gene_summary",
+      "genes_indexed",
+      "metadata",
+      "nearest_breeds",
+      "search_diseases",
+      "semantic_search",
+      "variant_lookup",
+      "variant_search"
+    ],
+    "toolsSha": "90ae5eb3cd337222f5f1f0fccd71f5fd49a5f6ee79a1341f715ed25c51e205fc",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 71,
+    "toolsListMs": 32,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": null,
+  "toolChangeEvents": null,
+  "page": "https://frontierbuilder.ai/mcp/servers/world-sniff-sniff-mcp/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

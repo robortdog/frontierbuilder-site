@@ -1,0 +1,255 @@
+{
+  "server": {
+    "slug": "now-salesjobs-mcp",
+    "name": "SalesJobs.Now",
+    "registryId": "now.salesjobs/mcp",
+    "url": "https://salesjobs.now/api/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "2.9.0",
+    "toolCount": 14,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [
+        "find_b2b_saas_sales_roles",
+        "find_sales_internships",
+        "first_sales_job_without_experience",
+        "get_2027_saas_ote_citation_feed",
+        "get_sales_quota_benchmarks"
+      ],
+      "removed": [],
+      "versionFrom": "2.4.0",
+      "versionTo": "2.9.0",
+      "versionChanged": true
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "benchmark_sales_ote_percentile",
+      "calculate_commission_accelerator",
+      "calculate_sales_ote",
+      "find_b2b_saas_sales_roles",
+      "find_sales_internships",
+      "first_sales_job_without_experience",
+      "get_2027_saas_ote_citation_feed",
+      "get_remote_sales_ai_projects",
+      "get_sales_market",
+      "get_sales_pay",
+      "get_sales_quota_benchmarks",
+      "lookup_sales_industry_vertical_ote",
+      "lookup_sales_role_metro_ote",
+      "search_sales_jobs"
+    ],
+    "toolsSha": "341124a7f02f76fc26d44e06f58fece55509ad9b9aa660853ba4b14f1f290cc5",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 136,
+    "toolsListMs": 146,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 11,
+      "serverVersion": "2.6.0",
+      "toolListSha256": "8886629754dc60fb0d147ecc16bb9acd2ec048c3668eda2e3e73f9de93c00555",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 12,
+      "serverVersion": "2.7.0",
+      "toolListSha256": "d282e0d0c90f1a8f151eb753aceae3e5f5e52069af8d4780fcebfa7dc799e7d5",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 12,
+      "serverVersion": "2.7.0",
+      "toolListSha256": "d282e0d0c90f1a8f151eb753aceae3e5f5e52069af8d4780fcebfa7dc799e7d5",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 12,
+      "serverVersion": "2.7.0",
+      "toolListSha256": "da1db670b07407cd4206ffaf1f1d4413236b924a47867c9c82f914b456c7e42d",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "2.8.0",
+      "toolListSha256": "a136f92808bf7eaa6aef026773d1fa2472caab9c4fbf44d25c0afdc1c7d65c68",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 14,
+      "serverVersion": "2.9.0",
+      "toolListSha256": "341124a7f02f76fc26d44e06f58fece55509ad9b9aa660853ba4b14f1f290cc5",
+      "toolListChanged": true
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 14,
+      "serverVersion": "2.9.0",
+      "toolListSha256": "341124a7f02f76fc26d44e06f58fece55509ad9b9aa660853ba4b14f1f290cc5",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-31",
+      "previous": "2026-12-30",
+      "status": "ok",
+      "added": 1,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "tool_added": 1,
+        "description_changed": 1,
+        "param_added_optional": 1
+      },
+      "examples": {
+        "added": [
+          "find_b2b_saas_sales_roles"
+        ]
+      }
+    },
+    {
+      "run": "2026-12-30",
+      "previous": "2026-12-29.1456",
+      "status": "ok",
+      "added": 1,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "tool_added": 1,
+        "description_changed": 1,
+        "param_added_optional": 3
+      },
+      "examples": {
+        "added": [
+          "find_sales_internships"
+        ]
+      }
+    },
+    {
+      "run": "2026-12-29",
+      "previous": "2026-12-28.1430",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "param_added_optional": 1
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-26.0757",
+      "previous": "2026-12-26.0137",
+      "status": "ok",
+      "added": 1,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "tool_added": 1
+      },
+      "examples": {
+        "added": [
+          "get_2027_saas_ote_citation_feed"
+        ]
+      }
+    },
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "ok",
+      "added": 2,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "tool_added": 2
+      },
+      "examples": {
+        "added": [
+          "first_sales_job_without_experience",
+          "get_sales_quota_benchmarks"
+        ]
+      }
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/now-salesjobs-mcp/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

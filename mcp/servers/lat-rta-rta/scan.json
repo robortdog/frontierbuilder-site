@@ -1,0 +1,148 @@
+{
+  "server": {
+    "slug": "lat-rta-rta",
+    "name": "rta — zero-knowledge proof of a threshold",
+    "registryId": "lat.rta/rta",
+    "url": "https://rta.lat/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "error",
+    "lastStatusDetail": "initialize: HTTP 530 {\"type\":\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1033/\",\"title\":\"Error 103",
+    "lastOk": "2026-12-31",
+    "auth": "unknown",
+    "authEvidence": "not determined on 2027-01-01 (server did not answer); it answered without credentials on 2026-12-31",
+    "serverVersion": "0.1.0",
+    "toolCount": 2,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2026-12-31",
+      "added": [],
+      "removed": [],
+      "versionFrom": "0.1.0",
+      "versionTo": "0.1.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "list_predicates",
+      "verify_proof"
+    ],
+    "toolsSha": "885092d89c782d3a8eff41bcad95067cc0a6ac637505e564c3e6d2ddfb1672c4",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 530,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 6,
+      "pct": 85.7
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2026-12-31",
+      "instructionsChecked": "2026-12-31",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 2,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "885092d89c782d3a8eff41bcad95067cc0a6ac637505e564c3e6d2ddfb1672c4",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 2,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "885092d89c782d3a8eff41bcad95067cc0a6ac637505e564c3e6d2ddfb1672c4",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 2,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "885092d89c782d3a8eff41bcad95067cc0a6ac637505e564c3e6d2ddfb1672c4",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 2,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "885092d89c782d3a8eff41bcad95067cc0a6ac637505e564c3e6d2ddfb1672c4",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 2,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "885092d89c782d3a8eff41bcad95067cc0a6ac637505e564c3e6d2ddfb1672c4",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 2,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "885092d89c782d3a8eff41bcad95067cc0a6ac637505e564c3e6d2ddfb1672c4",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "error",
+      "httpStatus": 530,
+      "toolCount": null,
+      "serverVersion": null,
+      "toolListSha256": null,
+      "toolListChanged": null
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2027-01-01",
+      "previous": "2026-12-31",
+      "status": "error",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {},
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/lat-rta-rta/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

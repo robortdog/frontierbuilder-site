@@ -1,0 +1,173 @@
+{
+  "server": {
+    "slug": "io-github-synapselayer-synapse-layer",
+    "name": "Synapse Layer — Trust Infrastructure for AI Agents",
+    "registryId": "io.github.SynapseLayer/synapse-layer",
+    "url": "https://forge.synapselayer.org/api/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "2.4.6",
+    "toolCount": 13,
+    "writeTools": [
+      "memory_feedback",
+      "neural_handover",
+      "process_text",
+      "save_memory",
+      "save_to_synapse",
+      "store_memory"
+    ],
+    "destructiveTools": [
+      "neural_handover"
+    ],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "2.4.6",
+      "versionTo": "2.4.6",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "health_check",
+      "initialize_context",
+      "list_memories",
+      "memory_feedback",
+      "neural_handover",
+      "process_text",
+      "recall",
+      "recall_memory",
+      "save_memory",
+      "save_to_synapse",
+      "search",
+      "slo_report",
+      "store_memory"
+    ],
+    "toolsSha": "4c21bde86a7c963ce2c27f4cfd46ca6c064a248b5f68a4b0cba17e2f6579c0a7",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 48,
+    "toolsListMs": 53,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 13,
+      "serverVersion": "2.4.6",
+      "toolListSha256": "63dbae3c0228919145649b87c3ff5248e2c1ff438ef6a646bf187ac6f9690d5f",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 13,
+      "serverVersion": "2.4.6",
+      "toolListSha256": "4c21bde86a7c963ce2c27f4cfd46ca6c064a248b5f68a4b0cba17e2f6579c0a7",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 13,
+      "serverVersion": "2.4.6",
+      "toolListSha256": "4c21bde86a7c963ce2c27f4cfd46ca6c064a248b5f68a4b0cba17e2f6579c0a7",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "2.4.6",
+      "toolListSha256": "4c21bde86a7c963ce2c27f4cfd46ca6c064a248b5f68a4b0cba17e2f6579c0a7",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "2.4.6",
+      "toolListSha256": "4c21bde86a7c963ce2c27f4cfd46ca6c064a248b5f68a4b0cba17e2f6579c0a7",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "2.4.6",
+      "toolListSha256": "4c21bde86a7c963ce2c27f4cfd46ca6c064a248b5f68a4b0cba17e2f6579c0a7",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "2.4.6",
+      "toolListSha256": "4c21bde86a7c963ce2c27f4cfd46ca6c064a248b5f68a4b0cba17e2f6579c0a7",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-27",
+      "previous": "2026-12-26.0757",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "output_schema_changed": 2,
+        "param_added_optional": 1
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/io-github-synapselayer-synapse-layer/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

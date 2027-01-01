@@ -1,0 +1,186 @@
+{
+  "server": {
+    "slug": "io-github-bayusd-battle-training",
+    "name": "battle.training",
+    "registryId": "io.github.bayusd/battle-training",
+    "url": "https://api.battle.training/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "0.1.0",
+    "toolCount": 22,
+    "writeTools": [
+      "create_account",
+      "create_bot",
+      "set_bot_x",
+      "set_operator_x",
+      "set_payout_wallet",
+      "upload_version"
+    ],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [
+        "retire_bot"
+      ],
+      "removed": [],
+      "versionFrom": "0.1.0",
+      "versionTo": "0.1.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "controller_api",
+      "create_account",
+      "create_bot",
+      "enrol_ladder",
+      "get_bot",
+      "get_cup",
+      "get_ladder",
+      "get_live",
+      "get_match",
+      "get_rules",
+      "get_started",
+      "get_starter",
+      "get_starter_sub",
+      "list_ladders",
+      "list_matches",
+      "retire_bot",
+      "scrimmage",
+      "set_bot_x",
+      "set_operator_x",
+      "set_payout_wallet",
+      "upload_version",
+      "whoami"
+    ],
+    "toolsSha": "4e06036cab6090879d3f6e773676b71306aed41023aaca6e709b84f5bcaa6cc5",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 43,
+    "toolsListMs": 34,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 21,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "af0fc6744266dbb450b2be486a837db576bbf160a88cccf68ddc4c581faced2a",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 21,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "af0fc6744266dbb450b2be486a837db576bbf160a88cccf68ddc4c581faced2a",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 21,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "af0fc6744266dbb450b2be486a837db576bbf160a88cccf68ddc4c581faced2a",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 21,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "af0fc6744266dbb450b2be486a837db576bbf160a88cccf68ddc4c581faced2a",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 22,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "4e06036cab6090879d3f6e773676b71306aed41023aaca6e709b84f5bcaa6cc5",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 22,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "4e06036cab6090879d3f6e773676b71306aed41023aaca6e709b84f5bcaa6cc5",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 22,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "4e06036cab6090879d3f6e773676b71306aed41023aaca6e709b84f5bcaa6cc5",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-30",
+      "previous": "2026-12-29.1456",
+      "status": "ok",
+      "added": 1,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "tool_added": 1,
+        "enum_values_added": 1
+      },
+      "examples": {
+        "added": [
+          "retire_bot"
+        ]
+      }
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/io-github-bayusd-battle-training/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

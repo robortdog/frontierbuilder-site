@@ -1,0 +1,149 @@
+{
+  "server": {
+    "slug": "com-epublys-epublys",
+    "name": "Epublys",
+    "registryId": "com.epublys/epublys",
+    "url": "https://epublys.com/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.1.0",
+    "toolCount": 13,
+    "writeTools": [
+      "edit_epub_metadata",
+      "merge_epub"
+    ],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.1.0",
+      "versionTo": "1.1.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "compress_epub",
+      "docx_to_epub",
+      "edit_epub_metadata",
+      "epub_to_markdown",
+      "epub_to_pdf",
+      "generate_cover",
+      "markdown_to_epub",
+      "merge_epub",
+      "pdf_to_epub",
+      "read_epub_metadata",
+      "split_epub",
+      "upgrade_to_pro",
+      "validate_epub"
+    ],
+    "toolsSha": "2a7f523d8e2981418ca57d299e8f73d00bdffb5cc447336819964239d3b4125b",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 115,
+    "toolsListMs": 102,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 13,
+      "serverVersion": "1.1.0",
+      "toolListSha256": "2a7f523d8e2981418ca57d299e8f73d00bdffb5cc447336819964239d3b4125b",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 13,
+      "serverVersion": "1.1.0",
+      "toolListSha256": "2a7f523d8e2981418ca57d299e8f73d00bdffb5cc447336819964239d3b4125b",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 13,
+      "serverVersion": "1.1.0",
+      "toolListSha256": "2a7f523d8e2981418ca57d299e8f73d00bdffb5cc447336819964239d3b4125b",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "1.1.0",
+      "toolListSha256": "2a7f523d8e2981418ca57d299e8f73d00bdffb5cc447336819964239d3b4125b",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "1.1.0",
+      "toolListSha256": "2a7f523d8e2981418ca57d299e8f73d00bdffb5cc447336819964239d3b4125b",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "1.1.0",
+      "toolListSha256": "2a7f523d8e2981418ca57d299e8f73d00bdffb5cc447336819964239d3b4125b",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "1.1.0",
+      "toolListSha256": "2a7f523d8e2981418ca57d299e8f73d00bdffb5cc447336819964239d3b4125b",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [],
+  "page": "https://frontierbuilder.ai/mcp/servers/com-epublys-epublys/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

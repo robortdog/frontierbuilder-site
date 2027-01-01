@@ -1,0 +1,153 @@
+{
+  "server": {
+    "slug": "io-github-dcblack87-bookingmachine",
+    "name": "BookingMachine",
+    "registryId": "io.github.dcblack87/bookingmachine",
+    "url": "https://mcp.bookingmachine.io/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.0.0",
+    "toolCount": 12,
+    "writeTools": [
+      "create_booking",
+      "hold_slot",
+      "provision_business",
+      "release_hold"
+    ],
+    "destructiveTools": [
+      "create_booking",
+      "release_hold"
+    ],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.0.0",
+      "versionTo": "1.0.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "calculate_quote",
+      "check_availability",
+      "create_booking",
+      "get_booking",
+      "get_business_profile",
+      "get_service_requirements",
+      "hold_slot",
+      "list_my_businesses",
+      "list_reviews",
+      "list_services",
+      "provision_business",
+      "release_hold"
+    ],
+    "toolsSha": "b2d0afe86ffc9c8ed49e508f11df0052f30aa3f175ac03617734da8d3388f801",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 31,
+    "toolsListMs": 50,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 12,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "b2d0afe86ffc9c8ed49e508f11df0052f30aa3f175ac03617734da8d3388f801",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 12,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "b2d0afe86ffc9c8ed49e508f11df0052f30aa3f175ac03617734da8d3388f801",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 12,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "b2d0afe86ffc9c8ed49e508f11df0052f30aa3f175ac03617734da8d3388f801",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 12,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "b2d0afe86ffc9c8ed49e508f11df0052f30aa3f175ac03617734da8d3388f801",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 12,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "b2d0afe86ffc9c8ed49e508f11df0052f30aa3f175ac03617734da8d3388f801",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 12,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "b2d0afe86ffc9c8ed49e508f11df0052f30aa3f175ac03617734da8d3388f801",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 12,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "b2d0afe86ffc9c8ed49e508f11df0052f30aa3f175ac03617734da8d3388f801",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [],
+  "page": "https://frontierbuilder.ai/mcp/servers/io-github-dcblack87-bookingmachine/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

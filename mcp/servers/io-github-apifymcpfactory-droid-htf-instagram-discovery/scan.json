@@ -1,0 +1,52 @@
+{
+  "server": {
+    "slug": "io-github-apifymcpfactory-droid-htf-instagram-discovery",
+    "name": "Instagram Content Test Planner | HTF Agentic",
+    "registryId": "io.github.apifymcpfactory-droid/htf-instagram-discovery",
+    "url": "https://mcp.apify.com?tools=apifmcpfactory/htf-instagram-discovery",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2026-12-30",
+    "lastStatus": "auth_required",
+    "lastStatusDetail": "initialize: HTTP 401 + WWW-Authenticate",
+    "lastOk": null,
+    "auth": "oauth",
+    "authEvidence": "credentials required on 2026-12-30 (initialize: HTTP 401 + WWW-Authenticate); advertised: Bearer; OAuth protected-resource metadata lists https://console-backend.apify.com (from the server's own published metadata; no credentials were tried)",
+    "toolCount": null,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": null,
+    "snapshot": "none",
+    "toolNames": [],
+    "scanList": "registry",
+    "inSample": true,
+    "trackedSince": "2026-12-30",
+    "reachable": true,
+    "httpStatus": 401,
+    "authScheme": "Bearer; OAuth protected-resource metadata lists https://console-backend.apify.com",
+    "authCheck": {
+      "prmOk": true,
+      "prmSource": "well-known",
+      "asReachable": true,
+      "pkceS256": true,
+      "dcr": true,
+      "prmUrl": "https://mcp.apify.com/.well-known/oauth-protected-resource",
+      "authorizationServer": "https://console-backend.apify.com",
+      "asMetadataUrl": "https://console-backend.apify.com/.well-known/oauth-authorization-server"
+    },
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 1,
+      "daysUp": 1,
+      "pct": null
+    }
+  },
+  "dailyHistory": null,
+  "toolChangeEvents": null,
+  "page": "https://frontierbuilder.ai/mcp/servers/io-github-apifymcpfactory-droid-htf-instagram-discovery/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

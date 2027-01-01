@@ -1,0 +1,170 @@
+{
+  "server": {
+    "slug": "app-hune-hune",
+    "name": "Hune",
+    "registryId": "app.hune/hune",
+    "url": "https://mcp.hune.app/listed",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "toolCount": 5,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "",
+      "versionTo": "",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "check_itinerary",
+      "find_place",
+      "find_train",
+      "plan_trip",
+      "show_trip"
+    ],
+    "toolsSha": "0a70cc0d5678624d910b3a69cde52d9f8934b25aab051e078add33414b0255c1",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 199,
+    "toolsListMs": 201,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 5,
+      "serverVersion": "",
+      "toolListSha256": "c779c7e14a785602dd4fb294756f221fec22bf5ebcf1e46708cf008daef4102f",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 5,
+      "serverVersion": "",
+      "toolListSha256": "c779c7e14a785602dd4fb294756f221fec22bf5ebcf1e46708cf008daef4102f",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 5,
+      "serverVersion": "",
+      "toolListSha256": "0a70cc0d5678624d910b3a69cde52d9f8934b25aab051e078add33414b0255c1",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 5,
+      "serverVersion": "",
+      "toolListSha256": "0a70cc0d5678624d910b3a69cde52d9f8934b25aab051e078add33414b0255c1",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 5,
+      "serverVersion": "",
+      "toolListSha256": "0a70cc0d5678624d910b3a69cde52d9f8934b25aab051e078add33414b0255c1",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 5,
+      "serverVersion": "",
+      "toolListSha256": "0a70cc0d5678624d910b3a69cde52d9f8934b25aab051e078add33414b0255c1",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 5,
+      "serverVersion": "",
+      "toolListSha256": "0a70cc0d5678624d910b3a69cde52d9f8934b25aab051e078add33414b0255c1",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-28",
+      "previous": "2026-12-27.0757",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "output_schema_changed": 3
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "text_or_schema_edited": 1
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/app-hune-hune/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

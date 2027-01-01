@@ -1,0 +1,57 @@
+{
+  "server": {
+    "slug": "com-graceroad-group-graceroad",
+    "name": "GraceRoad",
+    "registryId": "com.graceroad-group/graceroad",
+    "url": "https://graceroad-group.com/api/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2026-12-31",
+    "lastStatus": "ok",
+    "lastOk": "2026-12-31",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2026-12-31",
+    "serverVersion": "1.0.0",
+    "toolCount": 3,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": null,
+    "snapshot": "full",
+    "toolNames": [
+      "graceroad_corridors",
+      "graceroad_preparer_demande",
+      "graceroad_presentation"
+    ],
+    "toolsSha": "b4a535c7cdcbfe1967008f7838e00b1c9ac78cbc30d0efbb4caf0311499ea562",
+    "scanList": "registry",
+    "inSample": true,
+    "trackedSince": "2026-12-31",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 273,
+    "toolsListMs": 141,
+    "latencyTries": 1,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 1,
+      "daysUp": 1,
+      "pct": null
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2026-12-31",
+      "instructionsChecked": "2026-12-31",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": null,
+  "toolChangeEvents": null,
+  "page": "https://frontierbuilder.ai/mcp/servers/com-graceroad-group-graceroad/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

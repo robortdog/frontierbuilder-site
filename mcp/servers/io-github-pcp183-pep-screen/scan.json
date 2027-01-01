@@ -1,0 +1,41 @@
+{
+  "server": {
+    "slug": "io-github-pcp183-pep-screen",
+    "name": "PEP Screening (Politically Exposed Persons)",
+    "registryId": "io.github.pcp183/pep-screen",
+    "url": "https://pep-screen-production.up.railway.app/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2026-12-31",
+    "lastStatus": "error",
+    "lastStatusDetail": "initialize: HTTP 404 {\"status\":\"error\",\"code\":404,\"message\":\"Application not found\",\"request_id\":\"cA2JdqiBT0iTBHsHxtoGcA\"}",
+    "lastOk": null,
+    "auth": "unknown",
+    "authEvidence": "not determined (server never answered)",
+    "toolCount": null,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": null,
+    "snapshot": "none",
+    "toolNames": [],
+    "scanList": "registry",
+    "inSample": true,
+    "trackedSince": "2026-12-31",
+    "reachable": true,
+    "httpStatus": 404,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 1,
+      "daysUp": 0,
+      "pct": null
+    }
+  },
+  "dailyHistory": null,
+  "toolChangeEvents": null,
+  "page": "https://frontierbuilder.ai/mcp/servers/io-github-pcp183-pep-screen/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

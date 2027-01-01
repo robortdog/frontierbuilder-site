@@ -1,0 +1,32 @@
+{
+  "server": {
+    "slug": "io-github-canuckeats-canuckeats",
+    "name": "Canuckeats — Canadian Food Delivery",
+    "registryId": "io.github.canuckeats/canuckeats",
+    "url": "https://mcp.canuckeats.com/mcp",
+    "transport": "streamable-http",
+    "tracking": "once",
+    "lastScanned": "2026-12-19",
+    "lastStatus": "auth_required",
+    "lastStatusDetail": "initialize: HTTP 401",
+    "lastOk": null,
+    "auth": "unknown",
+    "authEvidence": "credentials required on 2026-12-19 (initialize: HTTP 401); the scanner does not record whether it is an API key or OAuth",
+    "toolCount": null,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": null,
+    "snapshot": "none",
+    "toolNames": [],
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19"
+  },
+  "dailyHistory": null,
+  "toolChangeEvents": null,
+  "page": "https://frontierbuilder.ai/mcp/servers/io-github-canuckeats-canuckeats/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

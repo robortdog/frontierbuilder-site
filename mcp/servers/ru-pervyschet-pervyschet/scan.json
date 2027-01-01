@@ -1,0 +1,156 @@
+{
+  "server": {
+    "slug": "ru-pervyschet-pervyschet",
+    "name": "Первый счёт",
+    "registryId": "ru.pervyschet/pervyschet",
+    "url": "https://pervyschet.ru/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.1.0",
+    "toolCount": 8,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.1.0",
+      "versionTo": "1.1.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "biznes_plan_socialnyy_kontrakt",
+      "kurs_valyut",
+      "podobrat_debetovuyu_kartu",
+      "podobrat_schet_ip",
+      "podobrat_vklad",
+      "podobrat_zaym",
+      "poisk_po_saytu",
+      "sportivnaya_strahovka"
+    ],
+    "toolsSha": "95b8850fe230b61173d03efb953d04aeb49b3c2dbe4043886fde444907956080",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 415,
+    "toolsListMs": 192,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "unreachable",
+      "httpStatus": null,
+      "toolCount": null,
+      "serverVersion": null,
+      "toolListSha256": null,
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 8,
+      "serverVersion": "1.1.0",
+      "toolListSha256": "95b8850fe230b61173d03efb953d04aeb49b3c2dbe4043886fde444907956080",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 8,
+      "serverVersion": "1.1.0",
+      "toolListSha256": "95b8850fe230b61173d03efb953d04aeb49b3c2dbe4043886fde444907956080",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 8,
+      "serverVersion": "1.1.0",
+      "toolListSha256": "95b8850fe230b61173d03efb953d04aeb49b3c2dbe4043886fde444907956080",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 8,
+      "serverVersion": "1.1.0",
+      "toolListSha256": "95b8850fe230b61173d03efb953d04aeb49b3c2dbe4043886fde444907956080",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 8,
+      "serverVersion": "1.1.0",
+      "toolListSha256": "95b8850fe230b61173d03efb953d04aeb49b3c2dbe4043886fde444907956080",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 8,
+      "serverVersion": "1.1.0",
+      "toolListSha256": "95b8850fe230b61173d03efb953d04aeb49b3c2dbe4043886fde444907956080",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "unreachable",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {},
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/ru-pervyschet-pervyschet/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

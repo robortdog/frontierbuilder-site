@@ -1,0 +1,67 @@
+{
+  "server": {
+    "slug": "io-github-y0shkill-portugal-data-mcp",
+    "name": "Portugal Data API",
+    "registryId": "io.github.y0shkill/portugal-data-mcp",
+    "url": "https://hermesportugal.duckdns.org/mcp-ptdata/",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "4.1.8",
+    "toolCount": 5,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "4.1.8",
+      "versionTo": "4.1.8",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "get_api_status",
+      "get_porto_agency_leads",
+      "get_porto_agency_phones",
+      "get_procurement_tenders",
+      "get_real_estate_listings"
+    ],
+    "toolsSha": "cd0c6cfec16df105d60328bbc0a04cfacfc234fd883d77785e7abee46d60715a",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 563,
+    "toolsListMs": 526,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": null,
+  "toolChangeEvents": null,
+  "page": "https://frontierbuilder.ai/mcp/servers/io-github-y0shkill-portugal-data-mcp/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

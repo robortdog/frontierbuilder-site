@@ -1,0 +1,210 @@
+{
+  "server": {
+    "slug": "io-github-stayfinmatch-skdatalabs-b2b-mcp",
+    "name": "SK Data Labs: Polymarket-Kalshi Quant, 9-Chain USDT, IBAN & US B2B MCP",
+    "registryId": "io.github.Stayfinmatch/skdatalabs-b2b-mcp",
+    "url": "https://api.skdatalabs.com/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.9.0",
+    "toolCount": 43,
+    "writeTools": [
+      "run_agent_payment_firewall"
+    ],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [
+        "preview_or_unlock_fmcsa_brokers_pack",
+        "preview_or_unlock_sec_form_d_startups_pack"
+      ],
+      "removed": [
+        "redeem_web3_tx_for_api_key"
+      ],
+      "versionFrom": "1.9.0",
+      "versionTo": "1.9.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "audit_wallet_approvals_and_eip7702",
+      "browse_agent_store",
+      "check_supplier_invoice_risk",
+      "check_token_rug_risk",
+      "detect_address_poisoning_dust",
+      "full_kyb_due_diligence_report",
+      "get_company_research_pack",
+      "get_web3_billing_checkout_info",
+      "list_b2b_registries",
+      "list_counterparty_risk_events",
+      "preflight_tron_evm_stablecoin_wire",
+      "preview_b2b_leads_instant",
+      "preview_or_unlock_fmcsa_brokers_pack",
+      "preview_or_unlock_sec_form_d_startups_pack",
+      "preview_polymarket_alpha_movers",
+      "preview_polymarket_kalshi_arbitrage",
+      "preview_polymarket_orderbook_slippage",
+      "reconcile_stablecoin_accounting_csv",
+      "run_agent_payment_firewall",
+      "run_b2b_registry_scraper",
+      "scan_erc8004_x402_agent_trust",
+      "scan_hyperliquid_hip3_arbitrage",
+      "screen_counterparty_sanctions_gatekeeper",
+      "screen_sanctions_fast",
+      "search_aws_partners",
+      "search_checkpoint_partners",
+      "search_cisco_partners",
+      "search_enterprise_ai_finops_vendors",
+      "search_fortinet_partners",
+      "search_ibm_partners",
+      "search_microsoft_partners",
+      "search_redhat_openshift_partners",
+      "search_sap_partners",
+      "search_us_federal_contract_winners",
+      "search_us_fedramp_vendors",
+      "search_us_newly_funded_startups_form_d",
+      "search_us_sec_rias",
+      "verify_company_kyb",
+      "verify_hyperliquid_hip3_compliance",
+      "verify_or_discover_us_state_businesses",
+      "verify_or_search_us_healthcare_npi",
+      "verify_or_search_usdot_trucking_carriers",
+      "watch_counterparty_continuous"
+    ],
+    "toolsSha": "4db1fe9a8e68af77aa3ae9bd3612d77fcf8f01c5ce79b87bad8588101e4fc51a",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 29,
+    "toolsListMs": 29,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 43,
+      "serverVersion": "1.9.0",
+      "toolListSha256": "4db1fe9a8e68af77aa3ae9bd3612d77fcf8f01c5ce79b87bad8588101e4fc51a",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 43,
+      "serverVersion": "1.9.0",
+      "toolListSha256": "4db1fe9a8e68af77aa3ae9bd3612d77fcf8f01c5ce79b87bad8588101e4fc51a",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 43,
+      "serverVersion": "1.9.0",
+      "toolListSha256": "4db1fe9a8e68af77aa3ae9bd3612d77fcf8f01c5ce79b87bad8588101e4fc51a",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 43,
+      "serverVersion": "1.9.0",
+      "toolListSha256": "4db1fe9a8e68af77aa3ae9bd3612d77fcf8f01c5ce79b87bad8588101e4fc51a",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 43,
+      "serverVersion": "1.9.0",
+      "toolListSha256": "4db1fe9a8e68af77aa3ae9bd3612d77fcf8f01c5ce79b87bad8588101e4fc51a",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 43,
+      "serverVersion": "1.9.0",
+      "toolListSha256": "4db1fe9a8e68af77aa3ae9bd3612d77fcf8f01c5ce79b87bad8588101e4fc51a",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 43,
+      "serverVersion": "1.9.0",
+      "toolListSha256": "4db1fe9a8e68af77aa3ae9bd3612d77fcf8f01c5ce79b87bad8588101e4fc51a",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "ok",
+      "added": 2,
+      "removed": 1,
+      "breaking": 1,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "tool_added": 2,
+        "tool_removed": 1,
+        "annotation_coverage_changed": 1
+      },
+      "examples": {
+        "added": [
+          "preview_or_unlock_fmcsa_brokers_pack",
+          "preview_or_unlock_sec_form_d_startups_pack"
+        ],
+        "removed": [
+          "redeem_web3_tx_for_api_key"
+        ]
+      }
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/io-github-stayfinmatch-skdatalabs-b2b-mcp/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

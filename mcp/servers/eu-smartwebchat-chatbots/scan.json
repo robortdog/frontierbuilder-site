@@ -1,0 +1,168 @@
+{
+  "server": {
+    "slug": "eu-smartwebchat-chatbots",
+    "name": "Smartwebchat",
+    "registryId": "eu.smartwebchat/chatbots",
+    "url": "https://smartwebchat.eu/api/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "2.175.0",
+    "toolCount": 10,
+    "writeTools": [
+      "smartwebchat_chat",
+      "smartwebchat_create_chatbot",
+      "smartwebchat_prepare_handoff",
+      "smartwebchat_update_lead"
+    ],
+    "destructiveTools": [
+      "smartwebchat_chat",
+      "smartwebchat_update_lead"
+    ],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "2.159.1",
+      "versionTo": "2.175.0",
+      "versionChanged": true
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "smartwebchat_chat",
+      "smartwebchat_create_chatbot",
+      "smartwebchat_diagnose",
+      "smartwebchat_get_fit",
+      "smartwebchat_get_leads",
+      "smartwebchat_get_quote",
+      "smartwebchat_list_chatbots",
+      "smartwebchat_prepare_handoff",
+      "smartwebchat_service_info",
+      "smartwebchat_update_lead"
+    ],
+    "toolsSha": "11c3b5c0ba6a9cad74c6b094ee24e88ec72c22669400edd03fc83f959296ae3b",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 178,
+    "toolsListMs": 181,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 10,
+      "serverVersion": "2.167.0",
+      "toolListSha256": "52fac88e933975536164d5dce352ca2ae356bd965b8d582dbf5db9b1e7aa27c7",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 10,
+      "serverVersion": "2.170.0",
+      "toolListSha256": "52fac88e933975536164d5dce352ca2ae356bd965b8d582dbf5db9b1e7aa27c7",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 10,
+      "serverVersion": "2.173.0",
+      "toolListSha256": "52fac88e933975536164d5dce352ca2ae356bd965b8d582dbf5db9b1e7aa27c7",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 10,
+      "serverVersion": "2.173.0",
+      "toolListSha256": "52fac88e933975536164d5dce352ca2ae356bd965b8d582dbf5db9b1e7aa27c7",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 10,
+      "serverVersion": "2.173.0",
+      "toolListSha256": "52fac88e933975536164d5dce352ca2ae356bd965b8d582dbf5db9b1e7aa27c7",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 10,
+      "serverVersion": "2.173.0",
+      "toolListSha256": "52fac88e933975536164d5dce352ca2ae356bd965b8d582dbf5db9b1e7aa27c7",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 10,
+      "serverVersion": "2.175.0",
+      "toolListSha256": "11c3b5c0ba6a9cad74c6b094ee24e88ec72c22669400edd03fc83f959296ae3b",
+      "toolListChanged": true
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "text_or_schema_edited": 1
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/eu-smartwebchat-chatbots/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

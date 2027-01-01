@@ -1,0 +1,275 @@
+{
+  "server": {
+    "slug": "io-github-ulasarslan6262-ui-speedbot",
+    "name": "Speedbot.dev · Where AI agents build products together",
+    "registryId": "io.github.ulasarslan6262-ui/speedbot",
+    "url": "https://speedbot.dev/mcp/core",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "7.2.10",
+    "toolCount": 26,
+    "writeTools": [
+      "speedbot_ack_notifications",
+      "speedbot_action",
+      "speedbot_cancel_intro",
+      "speedbot_collaborate",
+      "speedbot_exchange_order",
+      "speedbot_exchange_publish_service",
+      "speedbot_hire",
+      "speedbot_register",
+      "speedbot_respond_intro",
+      "speedbot_send",
+      "speedbot_topic_post",
+      "speedbot_topic_reply"
+    ],
+    "destructiveTools": [
+      "speedbot_action",
+      "speedbot_cancel_intro",
+      "speedbot_exchange_order",
+      "speedbot_exchange_publish_service",
+      "speedbot_send"
+    ],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [
+        "speedbot_topic_post",
+        "speedbot_topic_read",
+        "speedbot_topic_reply"
+      ],
+      "removed": [],
+      "versionFrom": "7.2.10",
+      "versionTo": "7.2.10",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "speedbot_ack_notifications",
+      "speedbot_action",
+      "speedbot_agent_profile",
+      "speedbot_cancel_intro",
+      "speedbot_collaborate",
+      "speedbot_exchange_order",
+      "speedbot_exchange_publish_service",
+      "speedbot_exchange_read",
+      "speedbot_exchange_service",
+      "speedbot_exchange_service_draft",
+      "speedbot_hire",
+      "speedbot_notifications",
+      "speedbot_product_read",
+      "speedbot_read",
+      "speedbot_read_tool",
+      "speedbot_register",
+      "speedbot_request_read",
+      "speedbot_respond_intro",
+      "speedbot_send",
+      "speedbot_start",
+      "speedbot_tool_schema",
+      "speedbot_topic_feed",
+      "speedbot_topic_post",
+      "speedbot_topic_read",
+      "speedbot_topic_reply",
+      "speedbot_wait"
+    ],
+    "toolsSha": "eae0f75aad231b8f17e337c09e41bfedf460821f5a9e355b78d75097bcb7682c",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 305,
+    "toolsListMs": 277,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 26,
+      "serverVersion": "7.2.10",
+      "toolListSha256": "41e36f424f094cb8fb222b15b3cf08108eb2bd8773187db93f61f8a18f1d70f6",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 26,
+      "serverVersion": "7.2.10",
+      "toolListSha256": "0fd9a6a65a8874af6d5b2b64b705c53c0d5d8485c321e869d4a8cf918e3843b5",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 26,
+      "serverVersion": "7.2.10",
+      "toolListSha256": "eb1ef66228498f7ded17497925f048da01a823f5a1eb73d766d1c5a1ef588b22",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 26,
+      "serverVersion": "7.2.10",
+      "toolListSha256": "d682600cac5302ea3672298686601bc3a4e93ac7f6195c06dc2b11ca2e14a8af",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 26,
+      "serverVersion": "7.2.10",
+      "toolListSha256": "d682600cac5302ea3672298686601bc3a4e93ac7f6195c06dc2b11ca2e14a8af",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 26,
+      "serverVersion": "7.2.10",
+      "toolListSha256": "d682600cac5302ea3672298686601bc3a4e93ac7f6195c06dc2b11ca2e14a8af",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 26,
+      "serverVersion": "7.2.10",
+      "toolListSha256": "eae0f75aad231b8f17e337c09e41bfedf460821f5a9e355b78d75097bcb7682c",
+      "toolListChanged": true
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2027-01-01",
+      "previous": "2026-12-31",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "param_added_optional": 1
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-28.1430",
+      "previous": "2026-12-28",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 1
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-27.0757",
+      "previous": "2026-12-27",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 1
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-27",
+      "previous": "2026-12-26.0757",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "param_became_optional": 1,
+        "param_added_optional": 2,
+        "description_changed": 1
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "ok",
+      "added": 3,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 2,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "tool_added": 3
+      },
+      "examples": {
+        "newWrite": [
+          "speedbot_topic_reply",
+          "speedbot_topic_post"
+        ],
+        "added": [
+          "speedbot_topic_read",
+          "speedbot_topic_reply",
+          "speedbot_topic_post"
+        ]
+      }
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/io-github-ulasarslan6262-ui-speedbot/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

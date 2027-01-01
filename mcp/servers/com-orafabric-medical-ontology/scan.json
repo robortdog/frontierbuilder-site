@@ -1,0 +1,236 @@
+{
+  "server": {
+    "slug": "com-orafabric-medical-ontology",
+    "name": "OraFabric Medical Ontology Knowledge Base",
+    "registryId": "com.orafabric/medical-ontology",
+    "url": "https://orafabric.com/api/dev/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1",
+    "toolCount": 29,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [
+        "get_drug_structure",
+        "get_oratrace_paper",
+        "lookup_biogrid",
+        "lookup_ctrp",
+        "lookup_depmap",
+        "lookup_gdsc",
+        "lookup_gene",
+        "lookup_gtex",
+        "lookup_hpa",
+        "lookup_oratrace_concept",
+        "lookup_pathway",
+        "lookup_trial",
+        "lookup_variant",
+        "search_by_formula",
+        "search_oratrace_evidence",
+        "search_oratrace_relations",
+        "search_similar_structures"
+      ],
+      "removed": [],
+      "versionFrom": "1",
+      "versionTo": "1",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "check_relation",
+      "compare_drug_candidates",
+      "explore_concept",
+      "get_coverage",
+      "get_drug_profile",
+      "get_drug_structure",
+      "get_oratrace_paper",
+      "get_paper",
+      "lookup_biogrid",
+      "lookup_ctrp",
+      "lookup_depmap",
+      "lookup_gdsc",
+      "lookup_gene",
+      "lookup_gtex",
+      "lookup_hpa",
+      "lookup_oratrace_concept",
+      "lookup_pathway",
+      "lookup_trial",
+      "lookup_variant",
+      "resolve_concept",
+      "retrieve_evidence",
+      "search_by_formula",
+      "search_drug_records",
+      "search_drugs_by_mechanism",
+      "search_drugs_by_pathway",
+      "search_drugs_by_target",
+      "search_oratrace_evidence",
+      "search_oratrace_relations",
+      "search_similar_structures"
+    ],
+    "toolsSha": "ba27787e321a5ebff30b99c395c0a5bc7837d2401f19d2f0b9b99a97cef77c71",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 180,
+    "toolsListMs": 354,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 23,
+      "serverVersion": "1",
+      "toolListSha256": "33da58a0edeb668bea9e39b3224089e6c63b04b0025a77ff481f3de2e7231b5d",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 23,
+      "serverVersion": "1",
+      "toolListSha256": "33da58a0edeb668bea9e39b3224089e6c63b04b0025a77ff481f3de2e7231b5d",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 29,
+      "serverVersion": "1",
+      "toolListSha256": "ba27787e321a5ebff30b99c395c0a5bc7837d2401f19d2f0b9b99a97cef77c71",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 29,
+      "serverVersion": "1",
+      "toolListSha256": "ba27787e321a5ebff30b99c395c0a5bc7837d2401f19d2f0b9b99a97cef77c71",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 29,
+      "serverVersion": "1",
+      "toolListSha256": "ba27787e321a5ebff30b99c395c0a5bc7837d2401f19d2f0b9b99a97cef77c71",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 29,
+      "serverVersion": "1",
+      "toolListSha256": "ba27787e321a5ebff30b99c395c0a5bc7837d2401f19d2f0b9b99a97cef77c71",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 29,
+      "serverVersion": "1",
+      "toolListSha256": "ba27787e321a5ebff30b99c395c0a5bc7837d2401f19d2f0b9b99a97cef77c71",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-28",
+      "previous": "2026-12-27.0757",
+      "status": "ok",
+      "added": 6,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "tool_added": 6
+      },
+      "examples": {
+        "added": [
+          "lookup_depmap",
+          "lookup_hpa",
+          "lookup_gtex",
+          "lookup_biogrid",
+          "lookup_gdsc",
+          "lookup_ctrp"
+        ]
+      }
+    },
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "ok",
+      "added": 11,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "tool_added": 11,
+        "annotation_coverage_changed": 1
+      },
+      "examples": {
+        "added": [
+          "search_oratrace_evidence",
+          "lookup_oratrace_concept",
+          "search_oratrace_relations",
+          "get_oratrace_paper",
+          "lookup_gene",
+          "lookup_variant",
+          "lookup_pathway",
+          "lookup_trial",
+          "get_drug_structure",
+          "search_by_formula"
+        ]
+      }
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/com-orafabric-medical-ontology/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

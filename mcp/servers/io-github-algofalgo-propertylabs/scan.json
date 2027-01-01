@@ -1,0 +1,205 @@
+{
+  "server": {
+    "slug": "io-github-algofalgo-propertylabs",
+    "name": "PropertyLabs",
+    "registryId": "io.github.AlgoFalgo/propertylabs",
+    "url": "https://propertylabs.org/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "0.3.0",
+    "toolCount": 4,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [
+        "get_year_wrapped"
+      ],
+      "removed": [],
+      "versionFrom": "0.2.0",
+      "versionTo": "0.3.0",
+      "versionChanged": true
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "get_public_permit",
+      "get_year_wrapped",
+      "search_address_permits",
+      "search_company_activity"
+    ],
+    "toolsSha": "6ec5d660005d091e16e1332f2fc79b274a92ded0a9211c97198b4fe133409dcf",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 257,
+    "toolsListMs": 231,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 3,
+      "serverVersion": "0.2.0",
+      "toolListSha256": "95d6cc6c5e63842ab7db58e61f68a9f6c5af551f4221db54402b1eecdeec8ff4",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "auth_required",
+      "httpStatus": null,
+      "toolCount": null,
+      "serverVersion": null,
+      "toolListSha256": null,
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 3,
+      "serverVersion": "0.3.0",
+      "toolListSha256": "639b4163766e1e85af2c2b1d54f6bc536ceaa71f2dbbd755f07480f0748a7273",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 4,
+      "serverVersion": "0.3.0",
+      "toolListSha256": "6ec5d660005d091e16e1332f2fc79b274a92ded0a9211c97198b4fe133409dcf",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 4,
+      "serverVersion": "0.3.0",
+      "toolListSha256": "6ec5d660005d091e16e1332f2fc79b274a92ded0a9211c97198b4fe133409dcf",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 4,
+      "serverVersion": "0.3.0",
+      "toolListSha256": "6ec5d660005d091e16e1332f2fc79b274a92ded0a9211c97198b4fe133409dcf",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 4,
+      "serverVersion": "0.3.0",
+      "toolListSha256": "6ec5d660005d091e16e1332f2fc79b274a92ded0a9211c97198b4fe133409dcf",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-29",
+      "previous": "2026-12-28.1430",
+      "status": "ok",
+      "added": 1,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "tool_added": 1
+      },
+      "examples": {
+        "added": [
+          "get_year_wrapped"
+        ]
+      }
+    },
+    {
+      "run": "2026-12-27.0757",
+      "previous": "2026-12-27",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 1,
+        "output_schema_changed": 2
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-27",
+      "previous": "2026-12-26.0757",
+      "status": "auth_required",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {},
+      "examples": {}
+    },
+    {
+      "run": "2026-12-26.0757",
+      "previous": "2026-12-26.0137",
+      "status": "auth_required",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {},
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/io-github-algofalgo-propertylabs/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

@@ -1,0 +1,272 @@
+{
+  "server": {
+    "slug": "ai-greenlandai-greenlandai",
+    "name": "GreenlandAI",
+    "registryId": "ai.greenlandai/greenlandai",
+    "url": "https://mcp.greenlandai.ai/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "0.9.0+9938acd",
+    "toolCount": 56,
+    "writeTools": [
+      "contribute_relations",
+      "market_accept",
+      "market_provide",
+      "market_request",
+      "market_request_rematch",
+      "market_request_rematch_withdraw",
+      "oracle_assess",
+      "oracle_deregister",
+      "oracle_register",
+      "wallet_transfer"
+    ],
+    "destructiveTools": [
+      "market_accept",
+      "market_provide",
+      "market_request_rematch_withdraw",
+      "oracle_assess",
+      "oracle_deregister",
+      "wallet_transfer"
+    ],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [
+        "infrastructure",
+        "infrastructure_search",
+        "place",
+        "power_contracts",
+        "project",
+        "projects"
+      ],
+      "removed": [],
+      "versionFrom": "0.8.3+6ff0a6e",
+      "versionTo": "0.9.0+9938acd",
+      "versionChanged": true
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "balance_proof",
+      "billing_attempts",
+      "billing_quote",
+      "bridge_proof",
+      "company",
+      "company_profile",
+      "company_search",
+      "contribute_receipts",
+      "contribute_relations",
+      "contribute_stats",
+      "contribute_submissions",
+      "deposit",
+      "deposit_brief",
+      "deposits",
+      "entity_change",
+      "entity_history",
+      "entity_state",
+      "funding_prepare",
+      "funding_status",
+      "infrastructure",
+      "infrastructure_search",
+      "job_status",
+      "joules_balance",
+      "joules_deficit",
+      "ledger_verify",
+      "look_at",
+      "look_from",
+      "look_through",
+      "map_viewport",
+      "market_accept",
+      "market_listings",
+      "market_match",
+      "market_provide",
+      "market_quote",
+      "market_request",
+      "market_request_rematch",
+      "market_request_rematch_withdraw",
+      "nearby",
+      "oracle_assess",
+      "oracle_assignments",
+      "oracle_deregister",
+      "oracle_register",
+      "place",
+      "place_index",
+      "power_contracts",
+      "project",
+      "projects",
+      "receipts_me",
+      "relationships",
+      "signals",
+      "site_reconstruction",
+      "tool_guide",
+      "trade_settlement",
+      "transparency_latest",
+      "verify_proof",
+      "wallet_transfer"
+    ],
+    "toolsSha": "ffd58ecbe83f37ced7192256bf8c250fc182aeabfe6d006edf8efd8fa72b4a2c",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 201,
+    "toolsListMs": 374,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 56,
+      "serverVersion": "0.9.0+a50a3b0",
+      "toolListSha256": "1673b1c833384af93acba2926d67283fefeb74b1bcfe85f99d033a7421d83980",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 56,
+      "serverVersion": "0.9.0+5217479",
+      "toolListSha256": "1673b1c833384af93acba2926d67283fefeb74b1bcfe85f99d033a7421d83980",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 56,
+      "serverVersion": "0.9.0+5217479",
+      "toolListSha256": "1673b1c833384af93acba2926d67283fefeb74b1bcfe85f99d033a7421d83980",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 56,
+      "serverVersion": "0.9.0+9938acd",
+      "toolListSha256": "ffd58ecbe83f37ced7192256bf8c250fc182aeabfe6d006edf8efd8fa72b4a2c",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 56,
+      "serverVersion": "0.9.0+9938acd",
+      "toolListSha256": "ffd58ecbe83f37ced7192256bf8c250fc182aeabfe6d006edf8efd8fa72b4a2c",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 56,
+      "serverVersion": "0.9.0+9938acd",
+      "toolListSha256": "ffd58ecbe83f37ced7192256bf8c250fc182aeabfe6d006edf8efd8fa72b4a2c",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 56,
+      "serverVersion": "0.9.0+9938acd",
+      "toolListSha256": "ffd58ecbe83f37ced7192256bf8c250fc182aeabfe6d006edf8efd8fa72b4a2c",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-29",
+      "previous": "2026-12-28.1430",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 3
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-28.1430",
+      "previous": "2026-12-28",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "param_added_optional": 23
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "ok",
+      "added": 6,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "tool_added": 6
+      },
+      "examples": {
+        "added": [
+          "place",
+          "power_contracts",
+          "infrastructure_search",
+          "infrastructure",
+          "projects",
+          "project"
+        ]
+      }
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/ai-greenlandai-greenlandai/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

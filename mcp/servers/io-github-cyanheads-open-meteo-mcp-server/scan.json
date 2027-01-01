@@ -1,0 +1,202 @@
+{
+  "server": {
+    "slug": "io-github-cyanheads-open-meteo-mcp-server",
+    "name": "io.github.cyanheads/open-meteo-mcp-server",
+    "registryId": "io.github.cyanheads/open-meteo-mcp-server",
+    "url": "https://open-meteo.caseyjhand.com/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "0.8.1",
+    "toolCount": 12,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [
+        "openmeteo_get_seasonal"
+      ],
+      "removed": [],
+      "versionFrom": "0.6.3",
+      "versionTo": "0.8.1",
+      "versionChanged": true
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "openmeteo_dataframe_describe",
+      "openmeteo_dataframe_query",
+      "openmeteo_get_air_quality",
+      "openmeteo_get_climate",
+      "openmeteo_get_elevation",
+      "openmeteo_get_ensemble",
+      "openmeteo_get_flood",
+      "openmeteo_get_forecast",
+      "openmeteo_get_historical",
+      "openmeteo_get_marine",
+      "openmeteo_get_seasonal",
+      "openmeteo_search_locations"
+    ],
+    "toolsSha": "95d10268bdba3f4556cd6e99c9b60e86507abf10836357ffcd4f1704efb412c2",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 38,
+    "toolsListMs": 49,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 12,
+      "serverVersion": "0.7.0",
+      "toolListSha256": "5df5bd404a8d151055bd461ee6f3ea631990a87ff1b4ed35d83d500ab14033f2",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 12,
+      "serverVersion": "0.7.0",
+      "toolListSha256": "5df5bd404a8d151055bd461ee6f3ea631990a87ff1b4ed35d83d500ab14033f2",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 12,
+      "serverVersion": "0.8.0",
+      "toolListSha256": "3f66e9c3a00b27a37dccbdeb82b9c83ed3d360fc8281ee0c97d31fad54dd3340",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 12,
+      "serverVersion": "0.8.0",
+      "toolListSha256": "3f66e9c3a00b27a37dccbdeb82b9c83ed3d360fc8281ee0c97d31fad54dd3340",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 12,
+      "serverVersion": "0.8.1",
+      "toolListSha256": "95d10268bdba3f4556cd6e99c9b60e86507abf10836357ffcd4f1704efb412c2",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 12,
+      "serverVersion": "0.8.1",
+      "toolListSha256": "95d10268bdba3f4556cd6e99c9b60e86507abf10836357ffcd4f1704efb412c2",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 12,
+      "serverVersion": "0.8.1",
+      "toolListSha256": "95d10268bdba3f4556cd6e99c9b60e86507abf10836357ffcd4f1704efb412c2",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-30",
+      "previous": "2026-12-29.1456",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 4,
+        "output_schema_changed": 4,
+        "param_added_optional": 2
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-28",
+      "previous": "2026-12-27.0757",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "output_schema_changed": 12
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "ok",
+      "added": 1,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "tool_added": 1
+      },
+      "examples": {
+        "added": [
+          "openmeteo_get_seasonal"
+        ]
+      }
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/io-github-cyanheads-open-meteo-mcp-server/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

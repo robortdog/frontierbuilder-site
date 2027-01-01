@@ -1,0 +1,194 @@
+{
+  "server": {
+    "slug": "ai-analyticslegends-sap-analytics",
+    "name": "Analytics Legends — SAP AI & Analytics MCP Server",
+    "registryId": "ai.analyticslegends/sap-analytics",
+    "url": "https://analyticslegends.ai/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.2.1",
+    "toolCount": 25,
+    "writeTools": [
+      "request_introduction",
+      "submit_brief"
+    ],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.2.0",
+      "versionTo": "1.2.1",
+      "versionChanged": true
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "count_firms_by",
+      "find_academy_modules",
+      "find_answers",
+      "find_opportunities",
+      "find_partner_candidates",
+      "find_sap_clients",
+      "get_academy_module",
+      "get_concept",
+      "get_concept_card",
+      "get_day_rate_benchmark",
+      "get_expansion_brief",
+      "get_firm",
+      "get_firm_intel",
+      "get_sap_client_profile",
+      "get_study",
+      "list_firm_kinds",
+      "list_freelance_platforms",
+      "list_sap_modules",
+      "list_studies",
+      "query_knowledge_graph",
+      "request_introduction",
+      "search_concepts",
+      "search_firms",
+      "search_news",
+      "submit_brief"
+    ],
+    "toolsSha": "85338a2310675a189fcd27909ee17e6bddbbe9048f89c67317ab8f637c2ac279",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 220,
+    "toolsListMs": 225,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 25,
+      "serverVersion": "1.2.0",
+      "toolListSha256": "9eedea2bbcca3bf1887c7f4b4cc3d1bfb65431bc39752aa87d61a5a79745562b",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 25,
+      "serverVersion": "1.2.0",
+      "toolListSha256": "1788636dcfd88e11aa358d43b3b2e339f44dcbfc2fc03fd3292a3044ee42dd74",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 25,
+      "serverVersion": "1.2.0",
+      "toolListSha256": "1788636dcfd88e11aa358d43b3b2e339f44dcbfc2fc03fd3292a3044ee42dd74",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 25,
+      "serverVersion": "1.2.1",
+      "toolListSha256": "48f9535e9ecf9a3badd12ff762102041dc362cfbbaf640613c343000a021cbcb",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 25,
+      "serverVersion": "1.2.1",
+      "toolListSha256": "48f9535e9ecf9a3badd12ff762102041dc362cfbbaf640613c343000a021cbcb",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 25,
+      "serverVersion": "1.2.1",
+      "toolListSha256": "85338a2310675a189fcd27909ee17e6bddbbe9048f89c67317ab8f637c2ac279",
+      "toolListChanged": true
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 25,
+      "serverVersion": "1.2.1",
+      "toolListSha256": "85338a2310675a189fcd27909ee17e6bddbbe9048f89c67317ab8f637c2ac279",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-31",
+      "previous": "2026-12-30",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 3
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-27",
+      "previous": "2026-12-26.0757",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 10
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/ai-analyticslegends-sap-analytics/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

@@ -1,0 +1,210 @@
+{
+  "server": {
+    "slug": "de-viafrei-mcp",
+    "name": "ViaFrei",
+    "registryId": "de.viafrei/mcp",
+    "url": "https://mcp.viafrei.de/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "2.28.0",
+    "toolCount": 24,
+    "writeTools": [
+      "stop_watch",
+      "watch_situation"
+    ],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "2.11.9",
+      "versionTo": "2.28.0",
+      "versionChanged": true
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "check_autobahn_traffic",
+      "check_road_status",
+      "check_station_facilities",
+      "check_transit_disruption",
+      "check_weather_warnings",
+      "describe_location",
+      "describe_station",
+      "find_address",
+      "find_charging_station",
+      "find_cheapest_fuel",
+      "find_fuel_station",
+      "find_hydrogen_station",
+      "find_nearby",
+      "find_parking",
+      "find_place",
+      "find_poi",
+      "find_roadworks_ahead",
+      "find_sharing",
+      "find_speed_cameras",
+      "get_departures",
+      "get_driving_rules",
+      "get_train_departures",
+      "stop_watch",
+      "watch_situation"
+    ],
+    "toolsSha": "88585e068e496261257c0c4fcf6ba7ff9758a0bb09ab363cdbeccf38d7b10158",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 225,
+    "toolsListMs": 707,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 24,
+      "serverVersion": "2.20.0",
+      "toolListSha256": "8ed645221387916eada75d98378f6660b38bb3099e4f37f3ea20d558cf1d8c2c",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 24,
+      "serverVersion": "2.20.1",
+      "toolListSha256": "8ed645221387916eada75d98378f6660b38bb3099e4f37f3ea20d558cf1d8c2c",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 24,
+      "serverVersion": "2.21.1",
+      "toolListSha256": "8ed645221387916eada75d98378f6660b38bb3099e4f37f3ea20d558cf1d8c2c",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 24,
+      "serverVersion": "2.22.3",
+      "toolListSha256": "5b19b203f63f33fff775371682e30a11f216ca2e46ee755a763d2007c0e0484e",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 24,
+      "serverVersion": "2.23.0",
+      "toolListSha256": "5b19b203f63f33fff775371682e30a11f216ca2e46ee755a763d2007c0e0484e",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 24,
+      "serverVersion": "2.25.0",
+      "toolListSha256": "fd5b55e0ea0b539a37ebe981496950d86613171b9170105dc73f26e119317984",
+      "toolListChanged": true
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 24,
+      "serverVersion": "2.28.0",
+      "toolListSha256": "88585e068e496261257c0c4fcf6ba7ff9758a0bb09ab363cdbeccf38d7b10158",
+      "toolListChanged": true
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2027-01-01",
+      "previous": "2026-12-31",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 6
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-31",
+      "previous": "2026-12-30",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 2,
+        "param_added_optional": 1
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "text_or_schema_edited": 1
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/de-viafrei-mcp/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

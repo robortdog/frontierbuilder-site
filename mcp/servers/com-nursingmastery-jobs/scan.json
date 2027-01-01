@@ -1,0 +1,260 @@
+{
+  "server": {
+    "slug": "com-nursingmastery-jobs",
+    "name": "Nursing Mastery Jobs",
+    "registryId": "com.nursingmastery/jobs",
+    "url": "https://www.nursingmastery.com/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "2.4.0",
+    "toolCount": 35,
+    "writeTools": [
+      "submit_tool_feedback"
+    ],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [
+        "search_nursing_guides"
+      ],
+      "removed": [],
+      "versionFrom": "2.4.0",
+      "versionTo": "2.4.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "build_nurse_skills_passport",
+      "check_hospital_dossier",
+      "check_nursing_ce_requirements",
+      "check_nursing_license_state",
+      "check_nursing_pay_rate",
+      "compare_nursing_cities",
+      "compare_nursing_schedules",
+      "describe_resume_builder",
+      "draft_nursing_negotiation",
+      "estimate_np_productivity_pay",
+      "explore_nursing_careers",
+      "explore_nursing_specialty",
+      "get_nursing_employer",
+      "get_nursing_job",
+      "get_nursing_pay",
+      "make_nursing_interview_questions",
+      "map_nursing_bridge",
+      "plan_first_90_days_nursing",
+      "plan_nurse_side_gigs",
+      "plan_nursing_career_path",
+      "plan_nursing_license_move",
+      "plan_telehealth_np_states",
+      "practice_nurse_interview",
+      "preview_nursing_shift",
+      "review_np_contract",
+      "review_nursing_job_offer",
+      "review_nursing_orientation",
+      "run_nurse_pulse_match",
+      "search_nursing_employers",
+      "search_nursing_guides",
+      "search_nursing_jobs",
+      "search_nursing_residencies",
+      "search_nursing_schools",
+      "seed_nursing_resume",
+      "submit_tool_feedback"
+    ],
+    "toolsSha": "e713d3d60647ada0e65b1ac7c6cbf11aec4da16712667c57900f667d171b649e",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 159,
+    "toolsListMs": 241,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 35,
+      "serverVersion": "2.4.0",
+      "toolListSha256": "bfca17776442f9c96826091b887e767c66c5e14db9a685b0f4ad2c3b23aa6626",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 35,
+      "serverVersion": "2.4.0",
+      "toolListSha256": "2047c76e905574fa1baf8712b9d16127f6699459d037a5b6544e35409fec6345",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 35,
+      "serverVersion": "2.4.0",
+      "toolListSha256": "2047c76e905574fa1baf8712b9d16127f6699459d037a5b6544e35409fec6345",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 35,
+      "serverVersion": "2.4.0",
+      "toolListSha256": "2047c76e905574fa1baf8712b9d16127f6699459d037a5b6544e35409fec6345",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 35,
+      "serverVersion": "2.4.0",
+      "toolListSha256": "cbf8d0d47434622a78de94695ca03380adafed990d97d46a7f34557164043e84",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 35,
+      "serverVersion": "2.4.0",
+      "toolListSha256": "e713d3d60647ada0e65b1ac7c6cbf11aec4da16712667c57900f667d171b649e",
+      "toolListChanged": true
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 35,
+      "serverVersion": "2.4.0",
+      "toolListSha256": "e713d3d60647ada0e65b1ac7c6cbf11aec4da16712667c57900f667d171b649e",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-31",
+      "previous": "2026-12-30",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "output_schema_changed": 2,
+        "description_changed": 1,
+        "param_added_optional": 32
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-30",
+      "previous": "2026-12-29.1456",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "output_schema_changed": 1,
+        "enum_values_added": 1
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-29.1456",
+      "previous": "2026-12-29",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "output_schema_changed": 4
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-26.0757",
+      "previous": "2026-12-26.0137",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "output_schema_changed": 2
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "ok",
+      "added": 1,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "tool_added": 1
+      },
+      "examples": {
+        "added": [
+          "search_nursing_guides"
+        ]
+      }
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/com-nursingmastery-jobs/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

@@ -1,0 +1,160 @@
+{
+  "server": {
+    "slug": "io-usefulapi-moloni",
+    "name": "Moloni MCP by usefulapi",
+    "registryId": "io.usefulapi/moloni",
+    "url": "https://moloni.usefulapi.io/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.4.0",
+    "toolCount": 9,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.3.1",
+      "versionTo": "1.4.0",
+      "versionChanged": true
+    },
+    "unstable": true,
+    "snapshot": "full",
+    "toolNames": [
+      "moloni_get_customer",
+      "moloni_get_invoice",
+      "moloni_get_product",
+      "moloni_list_companies",
+      "moloni_list_customers",
+      "moloni_list_invoices",
+      "moloni_list_products",
+      "moloni_search_customers",
+      "moloni_search_products"
+    ],
+    "toolsSha": "d6f0adfa2851dc79549de8b12930a389c0abdf964d2c3923944e8fffebc8486e",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 108,
+    "toolsListMs": 104,
+    "latencyTries": 2,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 9,
+      "serverVersion": "1.4.0",
+      "toolListSha256": "527e4957d0da216320bf46ba9ed3bddc3457d9e4183f98072e02289db0b5da26",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 9,
+      "serverVersion": "1.4.0",
+      "toolListSha256": "527e4957d0da216320bf46ba9ed3bddc3457d9e4183f98072e02289db0b5da26",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 9,
+      "serverVersion": "1.4.0",
+      "toolListSha256": "527e4957d0da216320bf46ba9ed3bddc3457d9e4183f98072e02289db0b5da26",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 9,
+      "serverVersion": "1.4.0",
+      "toolListSha256": "527e4957d0da216320bf46ba9ed3bddc3457d9e4183f98072e02289db0b5da26",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 9,
+      "serverVersion": "1.4.0",
+      "toolListSha256": "527e4957d0da216320bf46ba9ed3bddc3457d9e4183f98072e02289db0b5da26",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 9,
+      "serverVersion": "1.4.0",
+      "toolListSha256": "527e4957d0da216320bf46ba9ed3bddc3457d9e4183f98072e02289db0b5da26",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 9,
+      "serverVersion": "1.4.0",
+      "toolListSha256": "d6f0adfa2851dc79549de8b12930a389c0abdf964d2c3923944e8fffebc8486e",
+      "toolListChanged": true
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2027-01-01",
+      "previous": "2026-12-31",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "annotations_changed": 9
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/io-usefulapi-moloni/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

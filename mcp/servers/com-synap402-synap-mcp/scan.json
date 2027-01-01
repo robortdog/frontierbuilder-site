@@ -1,0 +1,141 @@
+{
+  "server": {
+    "slug": "com-synap402-synap-mcp",
+    "name": "Synap",
+    "registryId": "com.synap402/synap-mcp",
+    "url": "https://synap402.com/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.2.1",
+    "toolCount": 4,
+    "writeTools": [
+      "synap_chat_completion"
+    ],
+    "destructiveTools": [
+      "synap_chat_completion"
+    ],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.2.1",
+      "versionTo": "1.2.1",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "synap_chat_completion",
+      "synap_estimate_cost",
+      "synap_get_model",
+      "synap_list_models"
+    ],
+    "toolsSha": "552e23ba43ebe8aefd3c05e752f79067c2899d222e77a1a1f0a03d186a758d4b",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 198,
+    "toolsListMs": 229,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 4,
+      "serverVersion": "1.2.1",
+      "toolListSha256": "552e23ba43ebe8aefd3c05e752f79067c2899d222e77a1a1f0a03d186a758d4b",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 4,
+      "serverVersion": "1.2.1",
+      "toolListSha256": "552e23ba43ebe8aefd3c05e752f79067c2899d222e77a1a1f0a03d186a758d4b",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 4,
+      "serverVersion": "1.2.1",
+      "toolListSha256": "552e23ba43ebe8aefd3c05e752f79067c2899d222e77a1a1f0a03d186a758d4b",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 4,
+      "serverVersion": "1.2.1",
+      "toolListSha256": "552e23ba43ebe8aefd3c05e752f79067c2899d222e77a1a1f0a03d186a758d4b",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 4,
+      "serverVersion": "1.2.1",
+      "toolListSha256": "552e23ba43ebe8aefd3c05e752f79067c2899d222e77a1a1f0a03d186a758d4b",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 4,
+      "serverVersion": "1.2.1",
+      "toolListSha256": "552e23ba43ebe8aefd3c05e752f79067c2899d222e77a1a1f0a03d186a758d4b",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 4,
+      "serverVersion": "1.2.1",
+      "toolListSha256": "552e23ba43ebe8aefd3c05e752f79067c2899d222e77a1a1f0a03d186a758d4b",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [],
+  "page": "https://frontierbuilder.ai/mcp/servers/com-synap402-synap-mcp/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

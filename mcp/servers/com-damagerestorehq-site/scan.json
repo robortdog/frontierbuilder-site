@@ -1,0 +1,150 @@
+{
+  "server": {
+    "slug": "com-damagerestorehq-site",
+    "name": "com.damagerestorehq/site",
+    "registryId": "com.damagerestorehq/site",
+    "url": "https://damagerestorehq.com/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.0.0",
+    "toolCount": 15,
+    "writeTools": [
+      "submit_enquiry"
+    ],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.0.0",
+      "versionTo": "1.0.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "dataset_columns",
+      "dataset_compare",
+      "dataset_provenance",
+      "dataset_row",
+      "dataset_search",
+      "dataset_stats",
+      "dataset_top",
+      "enquiry_describe",
+      "enquiry_fields",
+      "entities_export",
+      "entities_in",
+      "entities_schema",
+      "entities_search",
+      "entity_lookup",
+      "submit_enquiry"
+    ],
+    "toolsSha": "d89cf47c5bf62bafe51d58ba920b79c10acadab4202aabb84c07d12d47522daa",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 300,
+    "toolsListMs": 259,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 15,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "d89cf47c5bf62bafe51d58ba920b79c10acadab4202aabb84c07d12d47522daa",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 15,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "d89cf47c5bf62bafe51d58ba920b79c10acadab4202aabb84c07d12d47522daa",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 15,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "d89cf47c5bf62bafe51d58ba920b79c10acadab4202aabb84c07d12d47522daa",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 15,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "d89cf47c5bf62bafe51d58ba920b79c10acadab4202aabb84c07d12d47522daa",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 15,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "d89cf47c5bf62bafe51d58ba920b79c10acadab4202aabb84c07d12d47522daa",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 15,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "d89cf47c5bf62bafe51d58ba920b79c10acadab4202aabb84c07d12d47522daa",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 15,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "d89cf47c5bf62bafe51d58ba920b79c10acadab4202aabb84c07d12d47522daa",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [],
+  "page": "https://frontierbuilder.ai/mcp/servers/com-damagerestorehq-site/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

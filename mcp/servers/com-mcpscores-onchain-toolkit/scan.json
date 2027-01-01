@@ -1,0 +1,139 @@
+{
+  "server": {
+    "slug": "com-mcpscores-onchain-toolkit",
+    "name": "MCPFax On-Chain Toolkit",
+    "registryId": "com.mcpscores/onchain-toolkit",
+    "url": "https://onchain-toolkit.bowling-anthony.workers.dev/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.0.2",
+    "toolCount": 6,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.0.2",
+      "versionTo": "1.0.2",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "address_info",
+      "demand_report",
+      "gas_now",
+      "request_data",
+      "token_info",
+      "tx_status"
+    ],
+    "toolsSha": "b382d3081de47830b223f5c1e4e33505aec763db6abac0f69ba6f6b21591b9a8",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 14,
+    "toolsListMs": 56,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 6,
+      "serverVersion": "1.0.2",
+      "toolListSha256": "b382d3081de47830b223f5c1e4e33505aec763db6abac0f69ba6f6b21591b9a8",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 6,
+      "serverVersion": "1.0.2",
+      "toolListSha256": "b382d3081de47830b223f5c1e4e33505aec763db6abac0f69ba6f6b21591b9a8",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 6,
+      "serverVersion": "1.0.2",
+      "toolListSha256": "b382d3081de47830b223f5c1e4e33505aec763db6abac0f69ba6f6b21591b9a8",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 6,
+      "serverVersion": "1.0.2",
+      "toolListSha256": "b382d3081de47830b223f5c1e4e33505aec763db6abac0f69ba6f6b21591b9a8",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 6,
+      "serverVersion": "1.0.2",
+      "toolListSha256": "b382d3081de47830b223f5c1e4e33505aec763db6abac0f69ba6f6b21591b9a8",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 6,
+      "serverVersion": "1.0.2",
+      "toolListSha256": "b382d3081de47830b223f5c1e4e33505aec763db6abac0f69ba6f6b21591b9a8",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 6,
+      "serverVersion": "1.0.2",
+      "toolListSha256": "b382d3081de47830b223f5c1e4e33505aec763db6abac0f69ba6f6b21591b9a8",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [],
+  "page": "https://frontierbuilder.ai/mcp/servers/com-mcpscores-onchain-toolkit/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

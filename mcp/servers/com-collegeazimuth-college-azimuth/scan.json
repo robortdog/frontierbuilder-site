@@ -1,0 +1,190 @@
+{
+  "server": {
+    "slug": "com-collegeazimuth-college-azimuth",
+    "name": "College Cost Calculator by College Azimuth",
+    "registryId": "com.collegeazimuth/college-azimuth",
+    "url": "https://mcp.collegeazimuth.com/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.0.0+seed-5530591057db-20261130-v1",
+    "toolCount": 11,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [
+        "find_affordable_programs",
+        "find_alternatives",
+        "find_top_programs"
+      ],
+      "removed": [],
+      "versionFrom": "1.0.0+lookup-00bc29e84f29",
+      "versionTo": "1.0.0+seed-5530591057db-20261130-v1",
+      "versionChanged": true
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "compare_schools",
+      "family_check",
+      "find_affordable_programs",
+      "find_alternatives",
+      "find_school",
+      "find_top_programs",
+      "get_loan_rules",
+      "get_school",
+      "parent_check",
+      "review_award_letter",
+      "student_check"
+    ],
+    "toolsSha": "380a23b5635e0dd8d8685d216db20cf1bb1c36b138b154121a7acc89f023d2e5",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 58,
+    "toolsListMs": 170,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 11,
+      "serverVersion": "1.0.0+seed-d8c58fb0620d-20261130-v1",
+      "toolListSha256": "8ba2f7db289fbfde477832701df6eda0725d753377484f0eb1fa664e0785b740",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 11,
+      "serverVersion": "1.0.0+seed-a12e6c009ef3-20261130-v1",
+      "toolListSha256": "8ba2f7db289fbfde477832701df6eda0725d753377484f0eb1fa664e0785b740",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 11,
+      "serverVersion": "1.0.0+seed-5530591057db-20261130-v1",
+      "toolListSha256": "380a23b5635e0dd8d8685d216db20cf1bb1c36b138b154121a7acc89f023d2e5",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 11,
+      "serverVersion": "1.0.0+seed-5530591057db-20261130-v1",
+      "toolListSha256": "380a23b5635e0dd8d8685d216db20cf1bb1c36b138b154121a7acc89f023d2e5",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 11,
+      "serverVersion": "1.0.0+seed-5530591057db-20261130-v1",
+      "toolListSha256": "380a23b5635e0dd8d8685d216db20cf1bb1c36b138b154121a7acc89f023d2e5",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 11,
+      "serverVersion": "1.0.0+seed-5530591057db-20261130-v1",
+      "toolListSha256": "380a23b5635e0dd8d8685d216db20cf1bb1c36b138b154121a7acc89f023d2e5",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 11,
+      "serverVersion": "1.0.0+seed-5530591057db-20261130-v1",
+      "toolListSha256": "380a23b5635e0dd8d8685d216db20cf1bb1c36b138b154121a7acc89f023d2e5",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-28",
+      "previous": "2026-12-27.0757",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "output_schema_changed": 4,
+        "description_changed": 3,
+        "param_added_optional": 1,
+        "enum_values_added": 1
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "ok",
+      "added": 3,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "tool_added": 3
+      },
+      "examples": {
+        "added": [
+          "find_top_programs",
+          "find_affordable_programs",
+          "find_alternatives"
+        ]
+      }
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/com-collegeazimuth-college-azimuth/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

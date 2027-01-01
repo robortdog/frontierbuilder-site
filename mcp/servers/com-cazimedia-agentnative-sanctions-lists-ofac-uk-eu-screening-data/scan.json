@@ -1,0 +1,195 @@
+{
+  "server": {
+    "slug": "com-cazimedia-agentnative-sanctions-lists-ofac-uk-eu-screening-data",
+    "name": "Dennery AgentNative sanctions screening: OFAC, UK, EU, Canada, UN",
+    "registryId": "com.cazimedia.agentnative/sanctions-lists-ofac-uk-eu-screening-data",
+    "url": "https://agentnative.dennery.ai/mcp/sanctions",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "0.7.2",
+    "toolCount": 7,
+    "writeTools": [
+      "purchase_dataset_page_once"
+    ],
+    "destructiveTools": [
+      "purchase_dataset_page_once"
+    ],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "0.7.2",
+      "versionTo": "0.7.2",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "aggregate_imported_dataset",
+      "purchase_dataset_page_once",
+      "query_any_dataset",
+      "query_imported_dataset",
+      "recover_dataset_page",
+      "sample_imported_dataset",
+      "search_discovered_datasets"
+    ],
+    "toolsSha": "388659c16892ff4c46eff04da9bc8ec491ce93f436f178dddddefe440da6521e",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 372,
+    "toolsListMs": 371,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 7,
+      "serverVersion": "0.7.2",
+      "toolListSha256": "02a155ae86ec95e33a26c0f00ba7afff83d280173c2c40df6b201fcf9698a0e7",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 7,
+      "serverVersion": "0.7.2",
+      "toolListSha256": "31c631b7c3bf2cccbe1c817be1ea0af0295b35d035d9789da695d7670aee2808",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 7,
+      "serverVersion": "0.7.2",
+      "toolListSha256": "31c631b7c3bf2cccbe1c817be1ea0af0295b35d035d9789da695d7670aee2808",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 7,
+      "serverVersion": "0.7.2",
+      "toolListSha256": "31c631b7c3bf2cccbe1c817be1ea0af0295b35d035d9789da695d7670aee2808",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 7,
+      "serverVersion": "0.7.2",
+      "toolListSha256": "aa3245faab86d76c2ede92aedc045e944c4939cb4ec73bf702223203c8c6a50c",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 7,
+      "serverVersion": "0.7.2",
+      "toolListSha256": "388659c16892ff4c46eff04da9bc8ec491ce93f436f178dddddefe440da6521e",
+      "toolListChanged": true
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 7,
+      "serverVersion": "0.7.2",
+      "toolListSha256": "388659c16892ff4c46eff04da9bc8ec491ce93f436f178dddddefe440da6521e",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-31",
+      "previous": "2026-12-30",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 4,
+        "title_changed": 2,
+        "annotations_changed": 1
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-27",
+      "previous": "2026-12-26.0757",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 3
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "text_or_schema_edited": 1
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/com-cazimedia-agentnative-sanctions-lists-ofac-uk-eu-screening-data/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

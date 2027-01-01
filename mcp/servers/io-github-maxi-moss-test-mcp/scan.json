@@ -1,0 +1,32 @@
+{
+  "server": {
+    "slug": "io-github-maxi-moss-test-mcp",
+    "name": "Medical RAG - Clinical Decision Support & Healthcare Knowledge Retrieval",
+    "registryId": "io.github.maxi-moss/test-mcp",
+    "url": "https://mcp-registry-test-server-513943347567.europe-west1.run.app/mcp",
+    "transport": "streamable-http",
+    "tracking": "once",
+    "lastScanned": "2026-12-19",
+    "lastStatus": "error",
+    "lastStatusDetail": "initialize: HTTP 404",
+    "lastOk": null,
+    "auth": "unknown",
+    "authEvidence": "not determined (server never answered)",
+    "toolCount": null,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": null,
+    "snapshot": "none",
+    "toolNames": [],
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19"
+  },
+  "dailyHistory": null,
+  "toolChangeEvents": null,
+  "page": "https://frontierbuilder.ai/mcp/servers/io-github-maxi-moss-test-mcp/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

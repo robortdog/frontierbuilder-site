@@ -1,0 +1,52 @@
+{
+  "server": {
+    "slug": "com-heliciel-heliciel",
+    "name": "Heliciel — Propeller & Wing Design",
+    "registryId": "com.heliciel/heliciel",
+    "url": "https://mcp.heliciel.com/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2026-12-31",
+    "lastStatus": "auth_required",
+    "lastStatusDetail": "initialize: HTTP 401 + WWW-Authenticate",
+    "lastOk": null,
+    "auth": "oauth",
+    "authEvidence": "credentials required on 2026-12-31 (initialize: HTTP 401 + WWW-Authenticate); advertised: Bearer; OAuth protected-resource metadata lists https://mcp.heliciel.com (from the server's own published metadata; no credentials were tried)",
+    "toolCount": null,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": null,
+    "snapshot": "none",
+    "toolNames": [],
+    "scanList": "registry",
+    "inSample": true,
+    "trackedSince": "2026-12-31",
+    "reachable": true,
+    "httpStatus": 401,
+    "authScheme": "Bearer; OAuth protected-resource metadata lists https://mcp.heliciel.com",
+    "authCheck": {
+      "prmOk": true,
+      "prmSource": "header",
+      "asReachable": true,
+      "pkceS256": true,
+      "dcr": false,
+      "prmUrl": "https://mcp.heliciel.com/.well-known/oauth-protected-resource",
+      "authorizationServer": "https://mcp.heliciel.com",
+      "asMetadataUrl": "https://mcp.heliciel.com/.well-known/oauth-authorization-server"
+    },
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 1,
+      "daysUp": 1,
+      "pct": null
+    }
+  },
+  "dailyHistory": null,
+  "toolChangeEvents": null,
+  "page": "https://frontierbuilder.ai/mcp/servers/com-heliciel-heliciel/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

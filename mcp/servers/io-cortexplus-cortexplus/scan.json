@@ -1,0 +1,152 @@
+{
+  "server": {
+    "slug": "io-cortexplus-cortexplus",
+    "name": "CortexPlus",
+    "registryId": "io.cortexplus/cortexplus",
+    "url": "https://mcp.cortexplus.io/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "0.1.0",
+    "toolCount": 11,
+    "writeTools": [
+      "connect",
+      "memory",
+      "remember",
+      "save_context",
+      "signup"
+    ],
+    "destructiveTools": [
+      "save_context"
+    ],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "0.1.0",
+      "versionTo": "0.1.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "connect",
+      "context_packs",
+      "fetch",
+      "memory",
+      "recall",
+      "remember",
+      "resume",
+      "save_context",
+      "search",
+      "signup",
+      "tasks"
+    ],
+    "toolsSha": "ce15d953e621be86aabbe83c497a3c463fc3031fbf28d3fc6cfec77833404130",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 30,
+    "toolsListMs": 34,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 11,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "ce15d953e621be86aabbe83c497a3c463fc3031fbf28d3fc6cfec77833404130",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 11,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "ce15d953e621be86aabbe83c497a3c463fc3031fbf28d3fc6cfec77833404130",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 11,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "ce15d953e621be86aabbe83c497a3c463fc3031fbf28d3fc6cfec77833404130",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 11,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "ce15d953e621be86aabbe83c497a3c463fc3031fbf28d3fc6cfec77833404130",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 11,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "ce15d953e621be86aabbe83c497a3c463fc3031fbf28d3fc6cfec77833404130",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 11,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "ce15d953e621be86aabbe83c497a3c463fc3031fbf28d3fc6cfec77833404130",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 11,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "ce15d953e621be86aabbe83c497a3c463fc3031fbf28d3fc6cfec77833404130",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [],
+  "page": "https://frontierbuilder.ai/mcp/servers/io-cortexplus-cortexplus/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

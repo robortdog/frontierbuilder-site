@@ -1,0 +1,186 @@
+{
+  "server": {
+    "slug": "one-t21-foundation",
+    "name": "T21 Foundation",
+    "registryId": "one.t21/foundation",
+    "url": "https://mcp.t21.one/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "7.8.0",
+    "toolCount": 3,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.30.0",
+      "versionTo": "7.8.0",
+      "versionChanged": true
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "get_macro_statistics",
+      "list_datasets",
+      "list_macro_tables"
+    ],
+    "toolsSha": "697ee363bec7459c0fab5bcb69a4b6c2fa49778c78a41a4bf5db5e8939bb15e4",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 176,
+    "toolsListMs": 176,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 3,
+      "serverVersion": "7.0.0",
+      "toolListSha256": "f84dde402e1bc119d707a65f513ab10d7966222e1bc29de4a391865b98e46d64",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 3,
+      "serverVersion": "7.1.1",
+      "toolListSha256": "f84dde402e1bc119d707a65f513ab10d7966222e1bc29de4a391865b98e46d64",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 3,
+      "serverVersion": "7.3.1",
+      "toolListSha256": "f84dde402e1bc119d707a65f513ab10d7966222e1bc29de4a391865b98e46d64",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 3,
+      "serverVersion": "7.3.1",
+      "toolListSha256": "f84dde402e1bc119d707a65f513ab10d7966222e1bc29de4a391865b98e46d64",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 3,
+      "serverVersion": "7.4.0",
+      "toolListSha256": "c73009a7c3ee1d5ef3dd581f4b9f36c18ed0b47372d78c9ed380743fc135b775",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 3,
+      "serverVersion": "7.4.0",
+      "toolListSha256": "c73009a7c3ee1d5ef3dd581f4b9f36c18ed0b47372d78c9ed380743fc135b775",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 3,
+      "serverVersion": "7.8.0",
+      "toolListSha256": "697ee363bec7459c0fab5bcb69a4b6c2fa49778c78a41a4bf5db5e8939bb15e4",
+      "toolListChanged": true
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2027-01-01",
+      "previous": "2026-12-31",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 2
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-30",
+      "previous": "2026-12-29.1456",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 2
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "text_or_schema_edited": 1,
+        "annotation_coverage_changed": 1
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/one-t21-foundation/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

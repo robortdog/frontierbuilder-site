@@ -1,0 +1,134 @@
+{
+  "server": {
+    "slug": "com-textforagents-change-of-control-re-attestation",
+    "name": "Trust Does Not Transfer - Change-of-Control Re-Attestation",
+    "registryId": "com.textforagents/change-of-control-re-attestation",
+    "url": "https://textforagents.com/products/change-of-control-re-attestation/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "unreachable",
+    "lastStatusDetail": "timeout",
+    "lastOk": "2026-12-19",
+    "auth": "unknown",
+    "authEvidence": "not determined on 2027-01-01 (server did not answer); it answered without credentials on 2026-12-19",
+    "serverVersion": "1.0.12",
+    "toolCount": 6,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": null,
+    "snapshot": "names",
+    "toolNames": [
+      "reattest_account",
+      "reattest_floors",
+      "reattest_limits",
+      "reattest_pricing",
+      "reattest_trust_state",
+      "reattest_verify_chain"
+    ],
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": false,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 0,
+      "pct": 0
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "unreachable",
+      "httpStatus": null,
+      "toolCount": null,
+      "serverVersion": null,
+      "toolListSha256": null,
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "unreachable",
+      "httpStatus": null,
+      "toolCount": null,
+      "serverVersion": null,
+      "toolListSha256": null,
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "error",
+      "httpStatus": null,
+      "toolCount": null,
+      "serverVersion": null,
+      "toolListSha256": null,
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "unreachable",
+      "httpStatus": null,
+      "toolCount": null,
+      "serverVersion": null,
+      "toolListSha256": null,
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "unreachable",
+      "httpStatus": null,
+      "toolCount": null,
+      "serverVersion": null,
+      "toolListSha256": null,
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "unreachable",
+      "httpStatus": null,
+      "toolCount": null,
+      "serverVersion": null,
+      "toolListSha256": null,
+      "toolListChanged": null
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "unreachable",
+      "httpStatus": null,
+      "toolCount": null,
+      "serverVersion": null,
+      "toolListSha256": null,
+      "toolListChanged": null
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "unreachable",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {},
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/com-textforagents-change-of-control-re-attestation/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

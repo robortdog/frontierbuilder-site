@@ -1,0 +1,260 @@
+{
+  "server": {
+    "slug": "you-almighty-3d-tools",
+    "name": "Almighty 3D Tools & Studio",
+    "registryId": "you.almighty/3d-tools",
+    "url": "https://almighty.you/api/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "2026.12.31",
+    "toolCount": 13,
+    "writeTools": [
+      "create_3d_model",
+      "create_game_character_pack",
+      "order_3d_character"
+    ],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [
+        "check_3d_character_order",
+        "check_balance",
+        "create_3d_model",
+        "create_game_character_pack",
+        "get_3d_job",
+        "optimize_and_export_glb",
+        "order_3d_character"
+      ],
+      "removed": [],
+      "versionFrom": "2026.12.19",
+      "versionTo": "2026.12.31",
+      "versionChanged": true
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "check_3d_character_order",
+      "check_balance",
+      "create_3d_model",
+      "create_game_character_pack",
+      "estimate_commercial_3d_workflow",
+      "get_3d_job",
+      "get_engine_import_code",
+      "list_free_3d_tools",
+      "optimize_and_export_glb",
+      "order_3d_character",
+      "prepare_studio_3d_prompt",
+      "recommend_3d_pipeline",
+      "search_public_3d_models"
+    ],
+    "toolsSha": "989bcfd1b9c9db440b1721e0c02ed3a7694ea2cbd9b712dab018afdb28d04e68",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 140,
+    "toolsListMs": 139,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 6,
+      "serverVersion": "2026.12.26",
+      "toolListSha256": "8da290cc55dccbf7b492f5b4a96067fb067e64d2cb28ace6784245b68a7d4351",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 6,
+      "serverVersion": "2026.12.26",
+      "toolListSha256": "57c4a1bc49a615bd337be14548cbd2ed787343fc3db90bba6013815e690f4ee6",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 6,
+      "serverVersion": "2026.12.26",
+      "toolListSha256": "57c4a1bc49a615bd337be14548cbd2ed787343fc3db90bba6013815e690f4ee6",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 8,
+      "serverVersion": "2026.12.28",
+      "toolListSha256": "785f3b754e20eb05ea7f980d7135f9fc9522c76f3dd71371d4bfe5b05fdeae05",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 8,
+      "serverVersion": "2026.12.28",
+      "toolListSha256": "785f3b754e20eb05ea7f980d7135f9fc9522c76f3dd71371d4bfe5b05fdeae05",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "2026.12.31",
+      "toolListSha256": "20e1c69da3888f94d73089cd46cc08b4b701101db1d2905454bf26ba583c0b63",
+      "toolListChanged": true
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "2026.12.31",
+      "toolListSha256": "989bcfd1b9c9db440b1721e0c02ed3a7694ea2cbd9b712dab018afdb28d04e68",
+      "toolListChanged": true
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2027-01-01",
+      "previous": "2026-12-31",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 2
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-31",
+      "previous": "2026-12-30",
+      "status": "ok",
+      "added": 5,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 2,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "tool_added": 5
+      },
+      "examples": {
+        "newWrite": [
+          "create_game_character_pack",
+          "create_3d_model"
+        ],
+        "added": [
+          "check_balance",
+          "create_game_character_pack",
+          "create_3d_model",
+          "get_3d_job",
+          "optimize_and_export_glb"
+        ]
+      }
+    },
+    {
+      "run": "2026-12-29",
+      "previous": "2026-12-28.1430",
+      "status": "ok",
+      "added": 2,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 1,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "tool_added": 2,
+        "enum_values_added": 1
+      },
+      "examples": {
+        "newWrite": [
+          "order_3d_character"
+        ],
+        "added": [
+          "order_3d_character",
+          "check_3d_character_order"
+        ]
+      }
+    },
+    {
+      "run": "2026-12-27",
+      "previous": "2026-12-26.0757",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "enum_values_added": 1
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "text_or_schema_edited": 1
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/you-almighty-3d-tools/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

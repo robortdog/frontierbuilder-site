@@ -1,0 +1,169 @@
+{
+  "server": {
+    "slug": "com-swipeharbor-swipeharbor",
+    "name": "SwipeHarbor",
+    "registryId": "com.swipeharbor/swipeharbor",
+    "url": "https://swipeharbor.com/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.4.0",
+    "toolCount": 13,
+    "writeTools": [
+      "manage_watchlist",
+      "remove_saved_ad",
+      "save_ad"
+    ],
+    "destructiveTools": [
+      "remove_saved_ad"
+    ],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.4.0",
+      "versionTo": "1.4.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "build_mirvio_handoff_brief",
+      "compare_ads",
+      "find_scaling_prospects",
+      "get_ad_evidence",
+      "get_brand_dossier",
+      "get_funnel",
+      "list_saved_ads",
+      "list_watchlists",
+      "manage_watchlist",
+      "remove_saved_ad",
+      "research_groups",
+      "save_ad",
+      "search_ads"
+    ],
+    "toolsSha": "4ccb1835313d548a8ec3af32efc2bc962fd5acd63889406697fef4ff83e71cee",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 84,
+    "toolsListMs": 166,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 13,
+      "serverVersion": "1.4.0",
+      "toolListSha256": "4ccb1835313d548a8ec3af32efc2bc962fd5acd63889406697fef4ff83e71cee",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 13,
+      "serverVersion": "1.4.0",
+      "toolListSha256": "4ccb1835313d548a8ec3af32efc2bc962fd5acd63889406697fef4ff83e71cee",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 13,
+      "serverVersion": "1.4.0",
+      "toolListSha256": "4ccb1835313d548a8ec3af32efc2bc962fd5acd63889406697fef4ff83e71cee",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "1.4.0",
+      "toolListSha256": "4ccb1835313d548a8ec3af32efc2bc962fd5acd63889406697fef4ff83e71cee",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "1.4.0",
+      "toolListSha256": "4ccb1835313d548a8ec3af32efc2bc962fd5acd63889406697fef4ff83e71cee",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "1.4.0",
+      "toolListSha256": "4ccb1835313d548a8ec3af32efc2bc962fd5acd63889406697fef4ff83e71cee",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "1.4.0",
+      "toolListSha256": "4ccb1835313d548a8ec3af32efc2bc962fd5acd63889406697fef4ff83e71cee",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "text_or_schema_edited": 1
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/com-swipeharbor-swipeharbor/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

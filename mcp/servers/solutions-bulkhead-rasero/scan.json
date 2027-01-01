@@ -1,0 +1,141 @@
+{
+  "server": {
+    "slug": "solutions-bulkhead-rasero",
+    "name": "Rasero",
+    "registryId": "solutions.bulkhead/rasero",
+    "url": "https://rasero.bulkhead.solutions/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "0.1.0",
+    "toolCount": 8,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "0.1.0",
+      "versionTo": "0.1.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "agreement_table",
+      "back_pay",
+      "find_agreement",
+      "payroll_check",
+      "salary_on",
+      "source_status",
+      "table_changes",
+      "watch_changes"
+    ],
+    "toolsSha": "bded2567cd34633b17c5d5ddb54222b4b6cbbffc9b842d7c0a04efdf23d30127",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 133,
+    "toolsListMs": 128,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 8,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "bded2567cd34633b17c5d5ddb54222b4b6cbbffc9b842d7c0a04efdf23d30127",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 8,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "bded2567cd34633b17c5d5ddb54222b4b6cbbffc9b842d7c0a04efdf23d30127",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 8,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "bded2567cd34633b17c5d5ddb54222b4b6cbbffc9b842d7c0a04efdf23d30127",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 8,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "bded2567cd34633b17c5d5ddb54222b4b6cbbffc9b842d7c0a04efdf23d30127",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 8,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "bded2567cd34633b17c5d5ddb54222b4b6cbbffc9b842d7c0a04efdf23d30127",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 8,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "bded2567cd34633b17c5d5ddb54222b4b6cbbffc9b842d7c0a04efdf23d30127",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 8,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "bded2567cd34633b17c5d5ddb54222b4b6cbbffc9b842d7c0a04efdf23d30127",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [],
+  "page": "https://frontierbuilder.ai/mcp/servers/solutions-bulkhead-rasero/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

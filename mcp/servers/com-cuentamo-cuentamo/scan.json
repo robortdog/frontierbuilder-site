@@ -1,0 +1,182 @@
+{
+  "server": {
+    "slug": "com-cuentamo-cuentamo",
+    "name": "Cuéntamo",
+    "registryId": "com.cuentamo/cuentamo",
+    "url": "https://cuentamo.com/api/v1/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.0.3",
+    "toolCount": 13,
+    "writeTools": [
+      "add_transaction",
+      "confirm_forecast"
+    ],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.0.3",
+      "versionTo": "1.0.3",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "add_transaction",
+      "confirm_forecast",
+      "get_accounts_and_categories",
+      "get_forecast",
+      "get_income_tax_summary",
+      "get_month_summary",
+      "get_tax_document",
+      "get_tax_periods",
+      "how_much_can_i_spend",
+      "list_books",
+      "list_tax_documents",
+      "list_upcoming",
+      "search_transactions"
+    ],
+    "toolsSha": "c670b930e36caef2ebba92e5c68bcb5bf2c90088380fb4a064d094b9bd2e4d4b",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 282,
+    "toolsListMs": 270,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 13,
+      "serverVersion": "1.0.3",
+      "toolListSha256": "8964a3a30a061776076e820a69141ac62daa688148c0e0dddf29652d7a215536",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 13,
+      "serverVersion": "1.0.3",
+      "toolListSha256": "ea89dee60ccd538bab105bfae602a4fe9b22f0fa64a19ade5c77b0277c4b73da",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 13,
+      "serverVersion": "1.0.3",
+      "toolListSha256": "ea89dee60ccd538bab105bfae602a4fe9b22f0fa64a19ade5c77b0277c4b73da",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "1.0.3",
+      "toolListSha256": "ea89dee60ccd538bab105bfae602a4fe9b22f0fa64a19ade5c77b0277c4b73da",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "1.0.3",
+      "toolListSha256": "ea89dee60ccd538bab105bfae602a4fe9b22f0fa64a19ade5c77b0277c4b73da",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "1.0.3",
+      "toolListSha256": "c670b930e36caef2ebba92e5c68bcb5bf2c90088380fb4a064d094b9bd2e4d4b",
+      "toolListChanged": true
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "1.0.3",
+      "toolListSha256": "c670b930e36caef2ebba92e5c68bcb5bf2c90088380fb4a064d094b9bd2e4d4b",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-31",
+      "previous": "2026-12-30",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 1
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-27",
+      "previous": "2026-12-26.0757",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 2
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/com-cuentamo-cuentamo/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

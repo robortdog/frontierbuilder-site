@@ -1,0 +1,179 @@
+{
+  "server": {
+    "slug": "io-usefulapi-vendty",
+    "name": "Vendty MCP by usefulapi",
+    "registryId": "io.usefulapi/vendty",
+    "url": "https://vendty.usefulapi.io/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.7.0",
+    "toolCount": 28,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.6.1",
+      "versionTo": "1.7.0",
+      "versionChanged": true
+    },
+    "unstable": true,
+    "snapshot": "full",
+    "toolNames": [
+      "vendty_get_client_info",
+      "vendty_get_customer",
+      "vendty_get_product",
+      "vendty_get_purchase_order",
+      "vendty_get_report",
+      "vendty_get_restaurant_table_order",
+      "vendty_get_sale",
+      "vendty_get_support_document",
+      "vendty_list_categories",
+      "vendty_list_customer_groups",
+      "vendty_list_customer_sales",
+      "vendty_list_customers",
+      "vendty_list_payment_methods",
+      "vendty_list_price_lists",
+      "vendty_list_products",
+      "vendty_list_purchase_orders",
+      "vendty_list_quick_service_orders",
+      "vendty_list_reports",
+      "vendty_list_restaurant_sections",
+      "vendty_list_restaurant_tables",
+      "vendty_list_sale_credit_notes",
+      "vendty_list_sales",
+      "vendty_list_sellers",
+      "vendty_list_suppliers",
+      "vendty_list_support_documents",
+      "vendty_list_taxes",
+      "vendty_list_users",
+      "vendty_list_warehouses"
+    ],
+    "toolsSha": "d455cc872ea4ca96ee4bf2da9626fdce88179449424288bafb51257c347b98d6",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 62,
+    "toolsListMs": 64,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 28,
+      "serverVersion": "1.7.0",
+      "toolListSha256": "65ce3eadd9c946bd3cee8308f0ff2006a8297e7a34e911b2fcb245ee3633b015",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 28,
+      "serverVersion": "1.7.0",
+      "toolListSha256": "65ce3eadd9c946bd3cee8308f0ff2006a8297e7a34e911b2fcb245ee3633b015",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 28,
+      "serverVersion": "1.7.0",
+      "toolListSha256": "65ce3eadd9c946bd3cee8308f0ff2006a8297e7a34e911b2fcb245ee3633b015",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 28,
+      "serverVersion": "1.7.0",
+      "toolListSha256": "65ce3eadd9c946bd3cee8308f0ff2006a8297e7a34e911b2fcb245ee3633b015",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 28,
+      "serverVersion": "1.7.0",
+      "toolListSha256": "65ce3eadd9c946bd3cee8308f0ff2006a8297e7a34e911b2fcb245ee3633b015",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 28,
+      "serverVersion": "1.7.0",
+      "toolListSha256": "65ce3eadd9c946bd3cee8308f0ff2006a8297e7a34e911b2fcb245ee3633b015",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 28,
+      "serverVersion": "1.7.0",
+      "toolListSha256": "d455cc872ea4ca96ee4bf2da9626fdce88179449424288bafb51257c347b98d6",
+      "toolListChanged": true
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2027-01-01",
+      "previous": "2026-12-31",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "annotations_changed": 28
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/io-usefulapi-vendty/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

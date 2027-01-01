@@ -1,0 +1,134 @@
+{
+  "server": {
+    "slug": "com-mcpscores-invoice-purchase-order-matcher",
+    "name": "Invoice Purchase Order Matcher",
+    "registryId": "com.mcpscores/invoice-purchase-order-matcher",
+    "url": "https://mcp-factory.bowling-anthony.workers.dev/invoice-purchase-order-matcher/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "0.1.0",
+    "toolCount": 1,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "0.1.0",
+      "versionTo": "0.1.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "match_invoice_purchase_order"
+    ],
+    "toolsSha": "f58309bba15e6b2f95b033bc72473f2755a3d1e9f69926d380eca5db631235df",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 49,
+    "toolsListMs": 76,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 1,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "f58309bba15e6b2f95b033bc72473f2755a3d1e9f69926d380eca5db631235df",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 1,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "f58309bba15e6b2f95b033bc72473f2755a3d1e9f69926d380eca5db631235df",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 1,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "f58309bba15e6b2f95b033bc72473f2755a3d1e9f69926d380eca5db631235df",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 1,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "f58309bba15e6b2f95b033bc72473f2755a3d1e9f69926d380eca5db631235df",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 1,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "f58309bba15e6b2f95b033bc72473f2755a3d1e9f69926d380eca5db631235df",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 1,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "f58309bba15e6b2f95b033bc72473f2755a3d1e9f69926d380eca5db631235df",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 1,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "f58309bba15e6b2f95b033bc72473f2755a3d1e9f69926d380eca5db631235df",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [],
+  "page": "https://frontierbuilder.ai/mcp/servers/com-mcpscores-invoice-purchase-order-matcher/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

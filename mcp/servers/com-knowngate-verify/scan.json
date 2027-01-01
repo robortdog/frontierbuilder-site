@@ -1,0 +1,139 @@
+{
+  "server": {
+    "slug": "com-knowngate-verify",
+    "name": "KnownGate",
+    "registryId": "com.knowngate/verify",
+    "url": "https://mcp.knowngate.com",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "0.1.0",
+    "toolCount": 4,
+    "writeTools": [
+      "register"
+    ],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "0.1.0",
+      "versionTo": "0.1.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "check_item",
+      "check_plan",
+      "check_venue",
+      "register"
+    ],
+    "toolsSha": "864028e53574ff9c35d2807807e9e197307e84e3a97d1e13e8bd73616b4141b0",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 246,
+    "toolsListMs": 236,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 4,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "864028e53574ff9c35d2807807e9e197307e84e3a97d1e13e8bd73616b4141b0",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 4,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "864028e53574ff9c35d2807807e9e197307e84e3a97d1e13e8bd73616b4141b0",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 4,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "864028e53574ff9c35d2807807e9e197307e84e3a97d1e13e8bd73616b4141b0",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 4,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "864028e53574ff9c35d2807807e9e197307e84e3a97d1e13e8bd73616b4141b0",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 4,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "864028e53574ff9c35d2807807e9e197307e84e3a97d1e13e8bd73616b4141b0",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 4,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "864028e53574ff9c35d2807807e9e197307e84e3a97d1e13e8bd73616b4141b0",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 4,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "864028e53574ff9c35d2807807e9e197307e84e3a97d1e13e8bd73616b4141b0",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [],
+  "page": "https://frontierbuilder.ai/mcp/servers/com-knowngate-verify/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

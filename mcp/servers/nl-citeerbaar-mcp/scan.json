@@ -1,0 +1,177 @@
+{
+  "server": {
+    "slug": "nl-citeerbaar-mcp",
+    "name": "Citeerbaar",
+    "registryId": "nl.citeerbaar/mcp",
+    "url": "https://www.citeerbaar.nl/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.7.0",
+    "toolCount": 18,
+    "writeTools": [
+      "request_call",
+      "request_package",
+      "request_quick_check",
+      "request_training",
+      "send_message",
+      "subscribe_newsletter"
+    ],
+    "destructiveTools": [
+      "send_message"
+    ],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.6.0",
+      "versionTo": "1.7.0",
+      "versionChanged": true
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "advise_service",
+      "answer_question",
+      "fetch",
+      "get_cases",
+      "get_facts",
+      "get_page",
+      "get_pricing",
+      "get_quick_check_status",
+      "list_changes",
+      "lookup_term",
+      "request_call",
+      "request_package",
+      "request_quick_check",
+      "request_training",
+      "search",
+      "search_site",
+      "send_message",
+      "subscribe_newsletter"
+    ],
+    "toolsSha": "ddc0677a8d2ea64a65d3ee7534ba6c5623a61deb533f5904289517707b47ca01",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 236,
+    "toolsListMs": 253,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 18,
+      "serverVersion": "1.7.0",
+      "toolListSha256": "ddc0677a8d2ea64a65d3ee7534ba6c5623a61deb533f5904289517707b47ca01",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 18,
+      "serverVersion": "1.7.0",
+      "toolListSha256": "ddc0677a8d2ea64a65d3ee7534ba6c5623a61deb533f5904289517707b47ca01",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 18,
+      "serverVersion": "1.7.0",
+      "toolListSha256": "ddc0677a8d2ea64a65d3ee7534ba6c5623a61deb533f5904289517707b47ca01",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 18,
+      "serverVersion": "1.7.0",
+      "toolListSha256": "ddc0677a8d2ea64a65d3ee7534ba6c5623a61deb533f5904289517707b47ca01",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 18,
+      "serverVersion": "1.7.0",
+      "toolListSha256": "ddc0677a8d2ea64a65d3ee7534ba6c5623a61deb533f5904289517707b47ca01",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 18,
+      "serverVersion": "1.7.0",
+      "toolListSha256": "ddc0677a8d2ea64a65d3ee7534ba6c5623a61deb533f5904289517707b47ca01",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 18,
+      "serverVersion": "1.7.0",
+      "toolListSha256": "ddc0677a8d2ea64a65d3ee7534ba6c5623a61deb533f5904289517707b47ca01",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "text_or_schema_edited": 1
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/nl-citeerbaar-mcp/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

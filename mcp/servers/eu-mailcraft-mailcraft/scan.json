@@ -1,0 +1,78 @@
+{
+  "server": {
+    "slug": "eu-mailcraft-mailcraft",
+    "name": "MailCraft",
+    "registryId": "eu.mailcraft/mailcraft",
+    "url": "https://app.mailcraft.eu/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2026-12-31",
+    "lastStatus": "ok",
+    "lastOk": "2026-12-31",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2026-12-31",
+    "serverVersion": "1.0.1",
+    "toolCount": 11,
+    "writeTools": [
+      "campaign_draft_create",
+      "campaign_draft_update",
+      "subscriber_add",
+      "subscriber_update"
+    ],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-30",
+      "to": "2026-12-31",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.0.1",
+      "versionTo": "1.0.1",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "account_usage",
+      "campaign_draft_create",
+      "campaign_draft_update",
+      "campaign_report",
+      "campaigns_list",
+      "list_get",
+      "lists_list",
+      "sending_domains_status",
+      "subscriber_add",
+      "subscriber_update",
+      "subscribers_search"
+    ],
+    "toolsSha": "d5d6d75675f1ad66c9bb22528b51a32b358c76ac3e0780a4b56e59fe4b70c20f",
+    "scanList": "registry",
+    "inSample": true,
+    "trackedSince": "2026-12-30",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 1266,
+    "toolsListMs": 365,
+    "latencyTries": 1,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 2,
+      "daysUp": 2,
+      "pct": null
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2026-12-30",
+      "instructionsChecked": "2026-12-31",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": null,
+  "toolChangeEvents": null,
+  "page": "https://frontierbuilder.ai/mcp/servers/eu-mailcraft-mailcraft/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

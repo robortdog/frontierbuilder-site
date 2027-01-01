@@ -1,0 +1,171 @@
+{
+  "server": {
+    "slug": "dev-workers-pomlabs-pom-data-api-google-ads-transparency-scraper",
+    "name": "Google Ads Transparency Scraper",
+    "registryId": "dev.workers.pomlabs.pom-data-api/google-ads-transparency-scraper",
+    "url": "https://pom-data-api.pomlabs.workers.dev/mcp/google-ads",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.0.0",
+    "toolCount": 16,
+    "writeTools": [
+      "report_issue",
+      "send_feedback"
+    ],
+    "destructiveTools": [
+      "send_feedback"
+    ],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.0.0",
+      "versionTo": "1.0.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "check_ai_brand_visibility",
+      "extract_url_data",
+      "get_google_trends",
+      "get_keyword_search_volume",
+      "get_page_history",
+      "get_semrush_domain_overview",
+      "get_similarweb_website_traffic",
+      "report_issue",
+      "restore_site_from_archive",
+      "search_google_ads",
+      "search_google_maps_places",
+      "search_linkedin_ads",
+      "search_meta_ads",
+      "search_tiktok_ads",
+      "search_web",
+      "send_feedback"
+    ],
+    "toolsSha": "79e2c47125ca81039dbfcb2424d8e7db20989927ae65ec9b078c14fbf3316380",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 44,
+    "toolsListMs": 56,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 16,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "4a204c5ddad0beb674d85d03c2c1d3c5a1c14336fd077a234beee294bcc68001",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 16,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "6bc563a836c3d115d26fc1da11e36998178bb45bce4b44f0e59f1267d6b73455",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 16,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "90c3910626bfcc8832f3e5c08df1a561060a528480d48cf15447e899e82bd090",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 16,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "79e2c47125ca81039dbfcb2424d8e7db20989927ae65ec9b078c14fbf3316380",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 16,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "79e2c47125ca81039dbfcb2424d8e7db20989927ae65ec9b078c14fbf3316380",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 16,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "79e2c47125ca81039dbfcb2424d8e7db20989927ae65ec9b078c14fbf3316380",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 16,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "79e2c47125ca81039dbfcb2424d8e7db20989927ae65ec9b078c14fbf3316380",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "text_or_schema_edited": 1
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/dev-workers-pomlabs-pom-data-api-google-ads-transparency-scraper/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

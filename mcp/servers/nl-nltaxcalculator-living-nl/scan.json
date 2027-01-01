@@ -1,0 +1,154 @@
+{
+  "server": {
+    "slug": "nl-nltaxcalculator-living-nl",
+    "name": "Living in the Netherlands",
+    "registryId": "nl.nltaxcalculator/living-nl",
+    "url": "https://nltaxcalculator.nl/dutch-tax/api/living/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "0.3.0",
+    "toolCount": 4,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "0.3.0",
+      "versionTo": "0.3.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "car_by_plate",
+      "monthly_budget_by_city",
+      "nl_current_facts",
+      "rent_points_check"
+    ],
+    "toolsSha": "f8c520a4a1ec694ce8869a9683deca7576eeb916319dd64256e6b1bd389545d5",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 605,
+    "toolsListMs": 229,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 4,
+      "serverVersion": "0.3.0",
+      "toolListSha256": "f8c520a4a1ec694ce8869a9683deca7576eeb916319dd64256e6b1bd389545d5",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 4,
+      "serverVersion": "0.3.0",
+      "toolListSha256": "f8c520a4a1ec694ce8869a9683deca7576eeb916319dd64256e6b1bd389545d5",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 4,
+      "serverVersion": "0.3.0",
+      "toolListSha256": "f8c520a4a1ec694ce8869a9683deca7576eeb916319dd64256e6b1bd389545d5",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 4,
+      "serverVersion": "0.3.0",
+      "toolListSha256": "f8c520a4a1ec694ce8869a9683deca7576eeb916319dd64256e6b1bd389545d5",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 4,
+      "serverVersion": "0.3.0",
+      "toolListSha256": "f8c520a4a1ec694ce8869a9683deca7576eeb916319dd64256e6b1bd389545d5",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 4,
+      "serverVersion": "0.3.0",
+      "toolListSha256": "f8c520a4a1ec694ce8869a9683deca7576eeb916319dd64256e6b1bd389545d5",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 4,
+      "serverVersion": "0.3.0",
+      "toolListSha256": "f8c520a4a1ec694ce8869a9683deca7576eeb916319dd64256e6b1bd389545d5",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "text_or_schema_edited": 1
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/nl-nltaxcalculator-living-nl/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

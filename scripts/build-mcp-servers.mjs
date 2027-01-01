@@ -17,6 +17,9 @@ import { existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { DATA_PATH as CORRECTIONS_DATA, serverBlock, validateCorrections } from "./corrections.mjs";
+import { changesHtml, historyFor, historyHtml, loadHistory, scanJson } from "./scan-history.mjs";
+
+export const SCAN_FILE = "scan.json";
 
 export const SERVERS_URL = "https://raw.githubusercontent.com/robortdog/frontierbuilder-mcp/drift-data/latest/servers.json";
 export const SITE = "https://frontierbuilder.ai";
@@ -197,7 +200,7 @@ ${noindex ? '  <meta name="robots" content="noindex">\n' : ""}  <meta name="them
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${SITE}${path}">
   <link rel="stylesheet" href="/styles.css?v=${CSS_VERSION}">
-  <link rel="stylesheet" href="/tools/mcp-drift/drift.css?v=1">
+  <link rel="stylesheet" href="/tools/mcp-drift/drift.css?v=2">
 ${jsonLd ? `  <script type="application/ld+json">${ldJson(jsonLd)}</script>\n` : ""}</head>
 <body>
 <!--email_off-->
@@ -461,7 +464,11 @@ ${rows}
         </tbody>
       </table></div>
 ${sourceLine(s.lastScanned)}
+      <p class="md-cap">Raw data for this server (scan record, daily history, tool changes): <a href="${BASE_PATH}${s.slug}/${SCAN_FILE}">${SCAN_FILE}</a>.</p>
     </section>
+
+${historyHtml(s, opts.history)}
+${changesHtml(opts.history)}
 
     ${serverBlock(s, corrections)}
 
@@ -605,7 +612,8 @@ export function duplicateNames(servers) {
   return new Set([...n].filter(([, c]) => c > 1).map(([k]) => k));
 }
 
-export async function build(full, root) {
+/** `hist`: loadHistory() result (daily index files + timeline events), or null when unavailable. */
+export async function build(full, root, hist = null) {
   validate(full);
   const idx = pageServers(full);
   const cp = join(root, CORRECTIONS_DATA);
@@ -621,7 +629,9 @@ export async function build(full, root) {
   const dup = duplicateNames(idx.servers);
   for (const s of idx.servers) {
     await mkdir(join(dir, s.slug), { recursive: true });
-    await writeFile(join(dir, s.slug, "index.html"), serverPage(s, corrections, { disambiguate: dup.has(s.name.trim().toLowerCase()) }));
+    const history = historyFor(s, hist);
+    await writeFile(join(dir, s.slug, "index.html"), serverPage(s, corrections, { disambiguate: dup.has(s.name.trim().toLowerCase()), history }));
+    await writeFile(join(dir, s.slug, SCAN_FILE), `${JSON.stringify(scanJson(s, history, { site: SITE, license: `CC BY 4.0 (${DATA_LICENSE})`, registry: REGISTRY_URL }), null, 2)}\n`);
     await writeFile(join(dir, s.slug, BADGE_FILE), badgeSvg(s));
   }
   await writeFile(join(dir, "index.html"), indexPage(full));
@@ -638,7 +648,11 @@ async function main() {
     ? JSON.parse(await readFile(src, "utf8"))
     : await (async () => { const r = await fetch(SERVERS_URL); if (!r.ok) throw new Error(`${SERVERS_URL}: HTTP ${r.status}`); return r.json(); })();
   const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-  const res = await build(idx, root);
+  // Per-day history + tool-change events (DRIFT_DIR: local copy of the drift-data branch). Pages still build without it.
+  let hist = null;
+  try { hist = await loadHistory({ dir: process.env.DRIFT_DIR || undefined }); }
+  catch (e) { console.warn(`scan history unavailable, pages built without it: ${e.message}`); }
+  const res = await build(idx, root, hist);
   console.log(`mcp servers: ${res.tracked} tracked, ${res.pages} pages (${res.indexable} indexable), latest scan ${idx.latestScan}`);
 }
 

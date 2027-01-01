@@ -1,0 +1,146 @@
+{
+  "server": {
+    "slug": "io-github-livevariant-livevariant",
+    "name": "LiveVariant",
+    "registryId": "io.github.livevariant/livevariant",
+    "url": "https://livevariant.com/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "0.1.5",
+    "toolCount": 9,
+    "writeTools": [
+      "build_test",
+      "register_test",
+      "upload_image"
+    ],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "0.1.5",
+      "versionTo": "0.1.5",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "build_test",
+      "generate_priors",
+      "get_stats",
+      "get_test_status",
+      "inspect_test",
+      "list_tests",
+      "register_test",
+      "upload_image",
+      "variant_brief"
+    ],
+    "toolsSha": "d845a7f967742db8cd4fe2c8f440dc64bdb66f4e52ad35144466be68bd0ceb70",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 31,
+    "toolsListMs": 32,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 9,
+      "serverVersion": "0.1.5",
+      "toolListSha256": "d845a7f967742db8cd4fe2c8f440dc64bdb66f4e52ad35144466be68bd0ceb70",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 9,
+      "serverVersion": "0.1.5",
+      "toolListSha256": "d845a7f967742db8cd4fe2c8f440dc64bdb66f4e52ad35144466be68bd0ceb70",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 9,
+      "serverVersion": "0.1.5",
+      "toolListSha256": "d845a7f967742db8cd4fe2c8f440dc64bdb66f4e52ad35144466be68bd0ceb70",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 9,
+      "serverVersion": "0.1.5",
+      "toolListSha256": "d845a7f967742db8cd4fe2c8f440dc64bdb66f4e52ad35144466be68bd0ceb70",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 9,
+      "serverVersion": "0.1.5",
+      "toolListSha256": "d845a7f967742db8cd4fe2c8f440dc64bdb66f4e52ad35144466be68bd0ceb70",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 9,
+      "serverVersion": "0.1.5",
+      "toolListSha256": "d845a7f967742db8cd4fe2c8f440dc64bdb66f4e52ad35144466be68bd0ceb70",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 9,
+      "serverVersion": "0.1.5",
+      "toolListSha256": "d845a7f967742db8cd4fe2c8f440dc64bdb66f4e52ad35144466be68bd0ceb70",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [],
+  "page": "https://frontierbuilder.ai/mcp/servers/io-github-livevariant-livevariant/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

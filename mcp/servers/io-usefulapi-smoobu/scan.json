@@ -1,0 +1,202 @@
+{
+  "server": {
+    "slug": "io-usefulapi-smoobu",
+    "name": "Smoobu MCP by usefulapi",
+    "registryId": "io.usefulapi/smoobu",
+    "url": "https://smoobu.usefulapi.io/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.52.3",
+    "toolCount": 23,
+    "writeTools": [
+      "smoobu_create_reservation",
+      "smoobu_send_message_to_guest",
+      "smoobu_send_message_to_host",
+      "smoobu_set_rates",
+      "smoobu_update_reservation"
+    ],
+    "destructiveTools": [
+      "smoobu_create_reservation",
+      "smoobu_send_message_to_guest",
+      "smoobu_send_message_to_host",
+      "smoobu_set_rates",
+      "smoobu_update_reservation"
+    ],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.48.2",
+      "versionTo": "1.52.3",
+      "versionChanged": true
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "smoobu_check_availability",
+      "smoobu_create_reservation",
+      "smoobu_get_apartment",
+      "smoobu_get_conversation",
+      "smoobu_get_guest",
+      "smoobu_get_rates",
+      "smoobu_get_reservation",
+      "smoobu_get_reservation_placeholders",
+      "smoobu_get_user",
+      "smoobu_list_addons",
+      "smoobu_list_apartments",
+      "smoobu_list_custom_placeholders",
+      "smoobu_list_guests",
+      "smoobu_list_message_threads",
+      "smoobu_list_price_elements",
+      "smoobu_list_reservation_messages",
+      "smoobu_list_reservations",
+      "smoobu_occupancy_report",
+      "smoobu_owner_statement",
+      "smoobu_send_message_to_guest",
+      "smoobu_send_message_to_host",
+      "smoobu_set_rates",
+      "smoobu_update_reservation"
+    ],
+    "toolsSha": "e256f565f14c5010d6fd82fd68438029012dfee9f2433c509af76293a038d81d",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 64,
+    "toolsListMs": 19,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 23,
+      "serverVersion": "1.52.1",
+      "toolListSha256": "ee8c4b41cb6491550eb28add43022abab2cc86631a990ce1c6e745bc50b363cf",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 23,
+      "serverVersion": "1.52.2",
+      "toolListSha256": "439264f63e29abf3c8555da3d4ef24dbc31413373c4caa0b61b0c15c32ecd1aa",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 23,
+      "serverVersion": "1.52.2",
+      "toolListSha256": "439264f63e29abf3c8555da3d4ef24dbc31413373c4caa0b61b0c15c32ecd1aa",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 23,
+      "serverVersion": "1.52.2",
+      "toolListSha256": "439264f63e29abf3c8555da3d4ef24dbc31413373c4caa0b61b0c15c32ecd1aa",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 23,
+      "serverVersion": "1.52.2",
+      "toolListSha256": "439264f63e29abf3c8555da3d4ef24dbc31413373c4caa0b61b0c15c32ecd1aa",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 23,
+      "serverVersion": "1.52.2",
+      "toolListSha256": "439264f63e29abf3c8555da3d4ef24dbc31413373c4caa0b61b0c15c32ecd1aa",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 23,
+      "serverVersion": "1.52.3",
+      "toolListSha256": "e256f565f14c5010d6fd82fd68438029012dfee9f2433c509af76293a038d81d",
+      "toolListChanged": true
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2027-01-01",
+      "previous": "2026-12-31",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "annotations_changed": 23,
+        "description_changed": 1
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-27",
+      "previous": "2026-12-26.0757",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 1
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/io-usefulapi-smoobu/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

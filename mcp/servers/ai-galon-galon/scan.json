@@ -1,0 +1,166 @@
+{
+  "server": {
+    "slug": "ai-galon-galon",
+    "name": "Galon Cloud",
+    "registryId": "ai.galon/galon",
+    "url": "https://api.galon.ai/v1/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.0.7",
+    "toolCount": 19,
+    "writeTools": [
+      "commit_upload",
+      "create_chat_completion",
+      "create_database",
+      "deploy_archive",
+      "galon_call",
+      "manage_compute_instance",
+      "request_approval",
+      "send_email",
+      "start_upload"
+    ],
+    "destructiveTools": [
+      "galon_call",
+      "manage_compute_instance",
+      "send_email"
+    ],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.0.7",
+      "versionTo": "1.0.7",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "check_domain",
+      "commit_upload",
+      "create_chat_completion",
+      "create_database",
+      "deploy_archive",
+      "galon_actions",
+      "galon_call",
+      "get_approval",
+      "get_billing",
+      "get_job",
+      "get_status",
+      "list_deploys",
+      "manage_compute_instance",
+      "query_search_index",
+      "quote_domain",
+      "read_web_page",
+      "request_approval",
+      "send_email",
+      "start_upload"
+    ],
+    "toolsSha": "a8959ec790d2e650d0b36932e01a8ad0e16e8b143a8d780d7fd1a4e4ef0ae608",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 169,
+    "toolsListMs": 314,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 19,
+      "serverVersion": "1.0.7",
+      "toolListSha256": "a8959ec790d2e650d0b36932e01a8ad0e16e8b143a8d780d7fd1a4e4ef0ae608",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 19,
+      "serverVersion": "1.0.7",
+      "toolListSha256": "a8959ec790d2e650d0b36932e01a8ad0e16e8b143a8d780d7fd1a4e4ef0ae608",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 19,
+      "serverVersion": "1.0.7",
+      "toolListSha256": "a8959ec790d2e650d0b36932e01a8ad0e16e8b143a8d780d7fd1a4e4ef0ae608",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 19,
+      "serverVersion": "1.0.7",
+      "toolListSha256": "a8959ec790d2e650d0b36932e01a8ad0e16e8b143a8d780d7fd1a4e4ef0ae608",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 19,
+      "serverVersion": "1.0.7",
+      "toolListSha256": "a8959ec790d2e650d0b36932e01a8ad0e16e8b143a8d780d7fd1a4e4ef0ae608",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 19,
+      "serverVersion": "1.0.7",
+      "toolListSha256": "a8959ec790d2e650d0b36932e01a8ad0e16e8b143a8d780d7fd1a4e4ef0ae608",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 19,
+      "serverVersion": "1.0.7",
+      "toolListSha256": "a8959ec790d2e650d0b36932e01a8ad0e16e8b143a8d780d7fd1a4e4ef0ae608",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [],
+  "page": "https://frontierbuilder.ai/mcp/servers/ai-galon-galon/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

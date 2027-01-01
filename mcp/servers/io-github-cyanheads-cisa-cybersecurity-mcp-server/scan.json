@@ -1,0 +1,176 @@
+{
+  "server": {
+    "slug": "io-github-cyanheads-cisa-cybersecurity-mcp-server",
+    "name": "io.github.cyanheads/cisa-cybersecurity-mcp-server",
+    "registryId": "io.github.cyanheads/cisa-cybersecurity-mcp-server",
+    "url": "https://cisa-cybersecurity.caseyjhand.com/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "0.7.0",
+    "toolCount": 7,
+    "writeTools": [],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "0.6.2",
+      "versionTo": "0.7.0",
+      "versionChanged": true
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "cisa_check_cve_status",
+      "cisa_get_advisory",
+      "cisa_get_alerts",
+      "cisa_get_ssvc",
+      "cisa_list_reference",
+      "cisa_search_ics_advisories",
+      "cisa_search_kev"
+    ],
+    "toolsSha": "d289d358001fae2a813bd76279d1e60dc6c23e303440c6701e6f3b72e7c3aa84",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 44,
+    "toolsListMs": 43,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 7,
+      "serverVersion": "0.6.3",
+      "toolListSha256": "c036d023b707809bc495f980149e9ddab34c97929789ef554e6652229f28ad5b",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 7,
+      "serverVersion": "0.6.3",
+      "toolListSha256": "c036d023b707809bc495f980149e9ddab34c97929789ef554e6652229f28ad5b",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 7,
+      "serverVersion": "0.6.3",
+      "toolListSha256": "c036d023b707809bc495f980149e9ddab34c97929789ef554e6652229f28ad5b",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 7,
+      "serverVersion": "0.7.0",
+      "toolListSha256": "d289d358001fae2a813bd76279d1e60dc6c23e303440c6701e6f3b72e7c3aa84",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 7,
+      "serverVersion": "0.7.0",
+      "toolListSha256": "d289d358001fae2a813bd76279d1e60dc6c23e303440c6701e6f3b72e7c3aa84",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 7,
+      "serverVersion": "0.7.0",
+      "toolListSha256": "d289d358001fae2a813bd76279d1e60dc6c23e303440c6701e6f3b72e7c3aa84",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 7,
+      "serverVersion": "0.7.0",
+      "toolListSha256": "d289d358001fae2a813bd76279d1e60dc6c23e303440c6701e6f3b72e7c3aa84",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-29",
+      "previous": "2026-12-28.1430",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 6,
+        "output_schema_changed": 7,
+        "param_added_optional": 4,
+        "enum_values_added": 1
+      },
+      "examples": {}
+    },
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "text_or_schema_edited": 1
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/io-github-cyanheads-cisa-cybersecurity-mcp-server/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

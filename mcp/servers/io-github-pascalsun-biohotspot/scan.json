@@ -1,0 +1,282 @@
+{
+  "server": {
+    "slug": "io-github-pascalsun-biohotspot",
+    "name": "Biohotspot",
+    "registryId": "io.github.PascalSun/biohotspot",
+    "url": "https://biohotspot.ai4wa.com/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "0.11.0",
+    "toolCount": 69,
+    "writeTools": [
+      "add_from_library",
+      "add_project_data",
+      "create_project",
+      "delete_scenario",
+      "email_report",
+      "finish_upload",
+      "load_public_project",
+      "make_registration_pack",
+      "remove_project_from_list",
+      "run_scenario",
+      "save_lms_answers",
+      "save_map_view",
+      "save_report_answers",
+      "save_scenario",
+      "send_feedback",
+      "set_dataset_style",
+      "share_project",
+      "update_project"
+    ],
+    "destructiveTools": [
+      "delete_scenario",
+      "remove_project_from_list",
+      "send_feedback",
+      "set_dataset_style",
+      "update_project"
+    ],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [
+        "find_data_by_term",
+        "find_data_for_workflow",
+        "get_feedback_upload_link",
+        "get_page_data",
+        "get_project_upload_link",
+        "send_feedback"
+      ],
+      "removed": [],
+      "versionFrom": "0.11.0",
+      "versionTo": "0.11.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "add_from_library",
+      "add_project_data",
+      "assess_area",
+      "check_farm_land",
+      "compare_planting_options",
+      "compare_runs",
+      "create_project",
+      "delete_scenario",
+      "email_report",
+      "estimate_farm_carbon",
+      "find_accu_projects",
+      "find_data_by_term",
+      "find_data_for_workflow",
+      "find_layers",
+      "find_local_species",
+      "find_place",
+      "finish_upload",
+      "get_dataset_style",
+      "get_features",
+      "get_feedback_upload_link",
+      "get_grid_range",
+      "get_habitat",
+      "get_layer_years",
+      "get_line_profile",
+      "get_marine_park",
+      "get_marxan_info",
+      "get_page_data",
+      "get_project",
+      "get_project_upload_link",
+      "get_sql_table",
+      "get_threat_exposure",
+      "inspect_area",
+      "inspect_point",
+      "list_habitats",
+      "list_library",
+      "list_organisations",
+      "list_project_data",
+      "list_projects",
+      "list_public_projects",
+      "list_report_templates",
+      "list_saved_views",
+      "list_scenarios",
+      "list_sql_tables",
+      "load_public_project",
+      "look_here",
+      "look_in_area",
+      "look_in_project_data",
+      "make_land_management_strategy",
+      "make_map_link",
+      "make_registration_pack",
+      "make_report",
+      "make_report_document",
+      "read_paper",
+      "remove_project_from_list",
+      "run_marxan",
+      "run_scenario",
+      "run_sql_query",
+      "save_lms_answers",
+      "save_map_view",
+      "save_report_answers",
+      "save_scenario",
+      "search_papers",
+      "search_reports",
+      "send_feedback",
+      "set_dataset_style",
+      "share_project",
+      "simulate",
+      "understand_area",
+      "update_project"
+    ],
+    "toolsSha": "d6aa9e6a5b603cdf0262757de53039619b7194eed630b81d907a0ac46f64666f",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 542,
+    "toolsListMs": 243,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 68,
+      "serverVersion": "0.11.0",
+      "toolListSha256": "e506821f03de8054b229b17c6e9265497705c53b0fb098fe6ac456cab3d6cc89",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 68,
+      "serverVersion": "0.11.0",
+      "toolListSha256": "e506821f03de8054b229b17c6e9265497705c53b0fb098fe6ac456cab3d6cc89",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 69,
+      "serverVersion": "0.11.0",
+      "toolListSha256": "d6aa9e6a5b603cdf0262757de53039619b7194eed630b81d907a0ac46f64666f",
+      "toolListChanged": true
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 69,
+      "serverVersion": "0.11.0",
+      "toolListSha256": "d6aa9e6a5b603cdf0262757de53039619b7194eed630b81d907a0ac46f64666f",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 69,
+      "serverVersion": "0.11.0",
+      "toolListSha256": "d6aa9e6a5b603cdf0262757de53039619b7194eed630b81d907a0ac46f64666f",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 69,
+      "serverVersion": "0.11.0",
+      "toolListSha256": "d6aa9e6a5b603cdf0262757de53039619b7194eed630b81d907a0ac46f64666f",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 69,
+      "serverVersion": "0.11.0",
+      "toolListSha256": "d6aa9e6a5b603cdf0262757de53039619b7194eed630b81d907a0ac46f64666f",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-28",
+      "previous": "2026-12-27.0757",
+      "status": "ok",
+      "added": 1,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "tool_added": 1
+      },
+      "examples": {
+        "added": [
+          "get_page_data"
+        ]
+      }
+    },
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "ok",
+      "added": 5,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 1,
+      "newDestructive": 1,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "tool_added": 5
+      },
+      "examples": {
+        "newWrite": [
+          "send_feedback"
+        ],
+        "added": [
+          "find_data_by_term",
+          "find_data_for_workflow",
+          "get_feedback_upload_link",
+          "get_project_upload_link",
+          "send_feedback"
+        ]
+      }
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/io-github-pascalsun-biohotspot/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

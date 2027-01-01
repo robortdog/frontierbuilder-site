@@ -1,0 +1,153 @@
+{
+  "server": {
+    "slug": "br-com-caraivaexclusiva-booking",
+    "name": "Caraíva Exclusiva — Direct Hotel Booking",
+    "registryId": "br.com.caraivaexclusiva/booking",
+    "url": "https://app.caraivaexclusiva.com.br/api/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.2.0",
+    "toolCount": 13,
+    "writeTools": [
+      "create_direct_quote",
+      "request_booking_change",
+      "send_concierge_message",
+      "submit_pre_checkin"
+    ],
+    "destructiveTools": [
+      "send_concierge_message"
+    ],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.2.0",
+      "versionTo": "1.2.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "check_availability",
+      "create_direct_quote",
+      "get_booking_details",
+      "get_caraiva_guide",
+      "get_concierge_messages",
+      "get_conversation_messages",
+      "get_quote_status",
+      "get_rate_calendar",
+      "list_properties",
+      "request_booking_change",
+      "search_units",
+      "send_concierge_message",
+      "submit_pre_checkin"
+    ],
+    "toolsSha": "49157e5a85de75137aa460071141dd27e4bb99486245389a6e7c9d22c83371ce",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 81,
+    "toolsListMs": 67,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 13,
+      "serverVersion": "1.2.0",
+      "toolListSha256": "49157e5a85de75137aa460071141dd27e4bb99486245389a6e7c9d22c83371ce",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 13,
+      "serverVersion": "1.2.0",
+      "toolListSha256": "49157e5a85de75137aa460071141dd27e4bb99486245389a6e7c9d22c83371ce",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 13,
+      "serverVersion": "1.2.0",
+      "toolListSha256": "49157e5a85de75137aa460071141dd27e4bb99486245389a6e7c9d22c83371ce",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "1.2.0",
+      "toolListSha256": "49157e5a85de75137aa460071141dd27e4bb99486245389a6e7c9d22c83371ce",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "1.2.0",
+      "toolListSha256": "49157e5a85de75137aa460071141dd27e4bb99486245389a6e7c9d22c83371ce",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "1.2.0",
+      "toolListSha256": "49157e5a85de75137aa460071141dd27e4bb99486245389a6e7c9d22c83371ce",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "1.2.0",
+      "toolListSha256": "49157e5a85de75137aa460071141dd27e4bb99486245389a6e7c9d22c83371ce",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [],
+  "page": "https://frontierbuilder.ai/mcp/servers/br-com-caraivaexclusiva-booking/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

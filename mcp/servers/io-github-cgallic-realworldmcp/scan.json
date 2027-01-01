@@ -1,0 +1,193 @@
+{
+  "server": {
+    "slug": "io-github-cgallic-realworldmcp",
+    "name": "Real World MCP",
+    "registryId": "io.github.cgallic/realworldmcp",
+    "url": "https://www.realworldmcp.com/api/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "0.3.0",
+    "toolCount": 25,
+    "writeTools": [
+      "call_tool",
+      "execute_service",
+      "provision_runtime",
+      "request_quote",
+      "runtime_action"
+    ],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [
+        "get_order",
+        "request_quote"
+      ],
+      "removed": [],
+      "versionFrom": "0.3.0",
+      "versionTo": "0.3.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "adsb_lol__aircraft_near",
+      "call_tool",
+      "connect_service",
+      "control_service",
+      "execute_service",
+      "get_order",
+      "get_tool",
+      "get_workflow",
+      "global_meteor_network__latest_meteors",
+      "lichess__daily_puzzle",
+      "noaa_tides__tides_near",
+      "nws__forecast",
+      "provision_runtime",
+      "request_quote",
+      "run_workflow",
+      "runtime_action",
+      "runtime_status",
+      "satnogs__observations",
+      "satnogs__satellite",
+      "search_tools",
+      "search_workflows",
+      "service_catalog",
+      "service_status",
+      "uniprot__search_proteins",
+      "usgs_earthquakes__recent"
+    ],
+    "toolsSha": "796c641415713835dde71ad7c2e42d72f36c9fcfe101b0c440ac5957a9039c07",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 197,
+    "toolsListMs": 112,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 25,
+      "serverVersion": "0.3.0",
+      "toolListSha256": "796c641415713835dde71ad7c2e42d72f36c9fcfe101b0c440ac5957a9039c07",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 25,
+      "serverVersion": "0.3.0",
+      "toolListSha256": "796c641415713835dde71ad7c2e42d72f36c9fcfe101b0c440ac5957a9039c07",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 25,
+      "serverVersion": "0.3.0",
+      "toolListSha256": "796c641415713835dde71ad7c2e42d72f36c9fcfe101b0c440ac5957a9039c07",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 25,
+      "serverVersion": "0.3.0",
+      "toolListSha256": "796c641415713835dde71ad7c2e42d72f36c9fcfe101b0c440ac5957a9039c07",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 25,
+      "serverVersion": "0.3.0",
+      "toolListSha256": "796c641415713835dde71ad7c2e42d72f36c9fcfe101b0c440ac5957a9039c07",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 25,
+      "serverVersion": "0.3.0",
+      "toolListSha256": "796c641415713835dde71ad7c2e42d72f36c9fcfe101b0c440ac5957a9039c07",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 25,
+      "serverVersion": "0.3.0",
+      "toolListSha256": "796c641415713835dde71ad7c2e42d72f36c9fcfe101b0c440ac5957a9039c07",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2026-12-26",
+      "previous": "2026-12-19",
+      "status": "ok",
+      "added": 2,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 1,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "tool_added": 2,
+        "annotation_coverage_changed": 1
+      },
+      "examples": {
+        "newWrite": [
+          "request_quote"
+        ],
+        "added": [
+          "request_quote",
+          "get_order"
+        ]
+      }
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/io-github-cgallic-realworldmcp/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

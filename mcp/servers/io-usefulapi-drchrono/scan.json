@@ -1,0 +1,172 @@
+{
+  "server": {
+    "slug": "io-usefulapi-drchrono",
+    "name": "DrChrono MCP by usefulapi",
+    "registryId": "io.usefulapi/drchrono",
+    "url": "https://drchrono.usefulapi.io/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.43.0",
+    "toolCount": 15,
+    "writeTools": [
+      "drchrono_create_appointment",
+      "drchrono_create_patient"
+    ],
+    "destructiveTools": [
+      "drchrono_create_appointment",
+      "drchrono_create_patient"
+    ],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.42.1",
+      "versionTo": "1.43.0",
+      "versionChanged": true
+    },
+    "unstable": true,
+    "snapshot": "full",
+    "toolNames": [
+      "drchrono_create_appointment",
+      "drchrono_create_patient",
+      "drchrono_get_patient",
+      "drchrono_list_allergies",
+      "drchrono_list_appointments",
+      "drchrono_list_clinical_notes",
+      "drchrono_list_doctors",
+      "drchrono_list_lab_orders",
+      "drchrono_list_lab_results",
+      "drchrono_list_line_items",
+      "drchrono_list_medications",
+      "drchrono_list_offices",
+      "drchrono_list_patient_payments",
+      "drchrono_list_patients",
+      "drchrono_list_problems"
+    ],
+    "toolsSha": "e06ccb5f4e465aba1c15c9bbedc63d7c33abe24934a738a0ef81ce9eeaf6c1ca",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 43,
+    "toolsListMs": 36,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 15,
+      "serverVersion": "1.43.0",
+      "toolListSha256": "5d0389e0b49870caecc45596ef9b93ab394614001e59185d2913653cb5c6a4d5",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 15,
+      "serverVersion": "1.43.0",
+      "toolListSha256": "5d0389e0b49870caecc45596ef9b93ab394614001e59185d2913653cb5c6a4d5",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 15,
+      "serverVersion": "1.43.0",
+      "toolListSha256": "5d0389e0b49870caecc45596ef9b93ab394614001e59185d2913653cb5c6a4d5",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 15,
+      "serverVersion": "1.43.0",
+      "toolListSha256": "5d0389e0b49870caecc45596ef9b93ab394614001e59185d2913653cb5c6a4d5",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 15,
+      "serverVersion": "1.43.0",
+      "toolListSha256": "5d0389e0b49870caecc45596ef9b93ab394614001e59185d2913653cb5c6a4d5",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 15,
+      "serverVersion": "1.43.0",
+      "toolListSha256": "5d0389e0b49870caecc45596ef9b93ab394614001e59185d2913653cb5c6a4d5",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 15,
+      "serverVersion": "1.43.0",
+      "toolListSha256": "e06ccb5f4e465aba1c15c9bbedc63d7c33abe24934a738a0ef81ce9eeaf6c1ca",
+      "toolListChanged": true
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2027-01-01",
+      "previous": "2026-12-31",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "annotations_changed": 15
+      },
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/io-usefulapi-drchrono/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

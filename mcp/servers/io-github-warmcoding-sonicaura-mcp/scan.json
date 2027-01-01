@@ -1,0 +1,148 @@
+{
+  "server": {
+    "slug": "io-github-warmcoding-sonicaura-mcp",
+    "name": "io.github.warmcoding/sonicaura-mcp",
+    "registryId": "io.github.warmcoding/sonicaura-mcp",
+    "url": "https://api.sonicaurastudio.com/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-01",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "serverVersion": "1.30.0",
+    "toolCount": 13,
+    "writeTools": [
+      "apply_reverb"
+    ],
+    "destructiveTools": [],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2027-01-01",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.30.0",
+      "versionTo": "1.30.0",
+      "versionChanged": false
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "apply_reverb",
+      "check_service_status",
+      "check_task_status",
+      "denoise_audio",
+      "export_midi",
+      "extract_chords",
+      "extract_single_instrument",
+      "extract_vocals",
+      "get_my_credits",
+      "get_upload_url",
+      "list_audio_tools",
+      "split_4stems",
+      "split_6stems"
+    ],
+    "toolsSha": "54eece49c1b56c7cd8e59f370597182b803166ec69c640ebf737e6f265f85a2c",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 200,
+    "initializeMs": 161,
+    "toolsListMs": 171,
+    "latencyTries": 3,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 7,
+      "pct": 100
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2027-01-01",
+      "instructionsChecked": "2027-01-01",
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 13,
+      "serverVersion": "1.30.0",
+      "toolListSha256": "54eece49c1b56c7cd8e59f370597182b803166ec69c640ebf737e6f265f85a2c",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 13,
+      "serverVersion": "1.30.0",
+      "toolListSha256": "54eece49c1b56c7cd8e59f370597182b803166ec69c640ebf737e6f265f85a2c",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 13,
+      "serverVersion": "1.30.0",
+      "toolListSha256": "54eece49c1b56c7cd8e59f370597182b803166ec69c640ebf737e6f265f85a2c",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "1.30.0",
+      "toolListSha256": "54eece49c1b56c7cd8e59f370597182b803166ec69c640ebf737e6f265f85a2c",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "1.30.0",
+      "toolListSha256": "54eece49c1b56c7cd8e59f370597182b803166ec69c640ebf737e6f265f85a2c",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "1.30.0",
+      "toolListSha256": "54eece49c1b56c7cd8e59f370597182b803166ec69c640ebf737e6f265f85a2c",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 13,
+      "serverVersion": "1.30.0",
+      "toolListSha256": "54eece49c1b56c7cd8e59f370597182b803166ec69c640ebf737e6f265f85a2c",
+      "toolListChanged": false
+    }
+  ],
+  "toolChangeEvents": [],
+  "page": "https://frontierbuilder.ai/mcp/servers/io-github-warmcoding-sonicaura-mcp/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}

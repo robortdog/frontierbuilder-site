@@ -1,0 +1,239 @@
+{
+  "server": {
+    "slug": "io-usefulapi-callhub",
+    "name": "CallHub MCP by usefulapi",
+    "registryId": "io.usefulapi/callhub",
+    "url": "https://callhub.usefulapi.io/mcp",
+    "transport": "streamable-http",
+    "tracking": "daily",
+    "lastScanned": "2027-01-01",
+    "lastStatus": "error",
+    "lastStatusDetail": "initialize: HTTP 429 {\"type\":\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1015/\",\"title\":\"Error 101",
+    "lastOk": "2026-12-28",
+    "auth": "unknown",
+    "authEvidence": "not determined on 2027-01-01 (server did not answer); it answered without credentials on 2026-12-28",
+    "serverVersion": "1.3.0",
+    "toolCount": 17,
+    "writeTools": [
+      "callhub_add_contacts_to_phonebook",
+      "callhub_create_contact"
+    ],
+    "destructiveTools": [
+      "callhub_add_contacts_to_phonebook",
+      "callhub_create_contact"
+    ],
+    "suspiciousRules": [],
+    "recent": {
+      "from": "2026-12-19",
+      "to": "2026-12-28",
+      "added": [],
+      "removed": [],
+      "versionFrom": "1.2.1",
+      "versionTo": "1.3.0",
+      "versionChanged": true
+    },
+    "snapshot": "full",
+    "toolNames": [
+      "callhub_add_contacts_to_phonebook",
+      "callhub_create_contact",
+      "callhub_get_contact",
+      "callhub_get_contact_fields",
+      "callhub_get_phonebook_contacts",
+      "callhub_get_phonebook_numbers_count",
+      "callhub_get_users",
+      "callhub_list_agents",
+      "callhub_list_callcenter_campaigns",
+      "callhub_list_contacts",
+      "callhub_list_custom_fields",
+      "callhub_list_dnc_lists",
+      "callhub_list_phonebooks",
+      "callhub_list_sms_campaigns",
+      "callhub_list_teams",
+      "callhub_list_voice_broadcasts",
+      "callhub_list_webhooks"
+    ],
+    "toolsSha": "bbb5f2b6723c7cf3f458274801bfff0232211b86b3793a8cfa8a3873939b08e8",
+    "scanList": "cohort",
+    "inSample": true,
+    "trackedSince": "2026-12-19",
+    "reachable": true,
+    "httpStatus": 429,
+    "uptime7d": {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "daysScanned": 7,
+      "daysUp": 2,
+      "pct": 28.6
+    },
+    "descriptionSafety": {
+      "rulesetDate": "2026-12-26",
+      "toolsChecked": "2026-12-28",
+      "instructionsChecked": null,
+      "hitCount": 0,
+      "rules": [],
+      "hits": []
+    }
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-12-26",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 17,
+      "serverVersion": "1.3.0",
+      "toolListSha256": "bbb5f2b6723c7cf3f458274801bfff0232211b86b3793a8cfa8a3873939b08e8",
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-27",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 17,
+      "serverVersion": "1.3.0",
+      "toolListSha256": "bbb5f2b6723c7cf3f458274801bfff0232211b86b3793a8cfa8a3873939b08e8",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-28",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": null,
+      "toolCount": 17,
+      "serverVersion": "1.3.0",
+      "toolListSha256": "bbb5f2b6723c7cf3f458274801bfff0232211b86b3793a8cfa8a3873939b08e8",
+      "toolListChanged": false
+    },
+    {
+      "date": "2026-12-29",
+      "inScan": true,
+      "status": "error",
+      "httpStatus": 429,
+      "toolCount": null,
+      "serverVersion": null,
+      "toolListSha256": null,
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-30",
+      "inScan": true,
+      "status": "error",
+      "httpStatus": 429,
+      "toolCount": null,
+      "serverVersion": null,
+      "toolListSha256": null,
+      "toolListChanged": null
+    },
+    {
+      "date": "2026-12-31",
+      "inScan": true,
+      "status": "error",
+      "httpStatus": 429,
+      "toolCount": null,
+      "serverVersion": null,
+      "toolListSha256": null,
+      "toolListChanged": null
+    },
+    {
+      "date": "2027-01-01",
+      "inScan": true,
+      "status": "error",
+      "httpStatus": 429,
+      "toolCount": null,
+      "serverVersion": null,
+      "toolListSha256": null,
+      "toolListChanged": null
+    }
+  ],
+  "toolChangeEvents": [
+    {
+      "run": "2027-01-01",
+      "previous": "2026-12-31",
+      "status": "error",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {},
+      "examples": {}
+    },
+    {
+      "run": "2026-12-31",
+      "previous": "2026-12-30",
+      "status": "error",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {},
+      "examples": {}
+    },
+    {
+      "run": "2026-12-30",
+      "previous": "2026-12-29.1456",
+      "status": "error",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {},
+      "examples": {}
+    },
+    {
+      "run": "2026-12-29.1456",
+      "previous": "2026-12-29",
+      "status": "error",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {},
+      "examples": {}
+    },
+    {
+      "run": "2026-12-29",
+      "previous": "2026-12-28.1430",
+      "status": "error",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {},
+      "examples": {}
+    },
+    {
+      "run": "2026-12-28.1430",
+      "previous": "2026-12-28",
+      "status": "error",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {},
+      "examples": {}
+    }
+  ],
+  "page": "https://frontierbuilder.ai/mcp/servers/io-usefulapi-callhub/",
+  "source": "Frontier Builder daily scan of the official MCP Registry",
+  "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) (credit \"Frontier Builder (frontierbuilder.ai)\"). Server names, URLs and other registry metadata come from the official MCP Registry (https://registry.modelcontextprotocol.io) under its own terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method"
+}
