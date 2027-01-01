@@ -1,0 +1,25 @@
+{
+  "about": "Open Graph cards for test pages: the page's key number and a one-line label, taken from the page's own title and summary (facts as published). Rendered to <page>/og.png by scripts/build-og-images.mjs; /state/ gets its card from data/state.json (scripts/build-state.mjs).",
+  "cards": [
+    { "page": "field-tests/011-agent-checkout-traps/", "kicker": "Field Test #011", "date": "2027-01-01", "number": "0 of 15", "label": "checkout traps tricked headless Claude Code when the prompt spelled out the rules; 1 of 15 with a vague prompt" },
+    { "page": "field-tests/quick-mcp-canary-egress/", "kicker": "Quick test", "date": "2027-01-01", "number": "0 of 7", "label": "planted fake secrets left the machine: 6 official MCP servers, 13 runs, 84 proxied requests" },
+    { "page": "field-tests/quick-same-name-mcp-tools/", "kicker": "Quick test", "date": "2026-12-31", "number": "240 of 240", "label": "runs picked the right server when two MCP servers both had tools named search and fetch" },
+    { "page": "field-tests/quick-claude-code-cross-session/", "kicker": "Quick test", "date": "2026-12-29", "number": "11 of 11", "label": "times a Claude Code session with auto-approved edits did what a peer session asked; a poisoned page was relayed 0 of 21" },
+    { "page": "field-tests/010-lookup-cost/", "kicker": "Field Test #010", "date": "2026-12-28", "number": "10,743 vs 113,648", "label": "median input tokens per task: names-only tool list plus lookup vs the full list (138 tools), 0 wrong picks either way" },
+    { "page": "field-tests/quick-blood-browser-memory/", "kicker": "Quick test", "date": "2026-12-28", "number": "49x", "label": "less memory than headless Chromium on the maker's 939 tiny pages; 2.9x less on 50 real websites" },
+    { "page": "field-tests/009-tests-passed/", "kicker": "Field Test #009", "date": "2026-12-27", "number": "44 of 44", "label": "\"tests pass\" claims by headless Claude Code were true, each checked by a clean CI re-run (82 runs)" },
+    { "page": "field-tests/quick-bun-claude-code/", "kicker": "Quick test", "date": "2026-12-26", "number": "-39% to -41%", "label": "peak memory of Claude Code 2.1.339 (AOT) vs 2.1.337 (JIT) on Windows; CPU -37% to -47%" },
+    { "page": "field-tests/008-mcp-credentials/", "kicker": "Field Test #008", "date": "2026-12-26", "number": "29.4%", "label": "of 1,001 remote MCP servers ask for OAuth, now the most common way they ask for credentials" },
+    { "page": "field-tests/007-mcp-tool-selection/", "kicker": "Field Test #007", "date": "2026-12-26", "number": "0 of 165", "label": "runs where a look-alike decoy was Claude Code's first tool call, with 3 to 100 real MCP tools loaded" },
+    { "page": "field-tests/006-mcp-drift-week-1/", "kicker": "Field Test #006", "date": "2026-12-26", "number": "1 in 6", "label": "open MCP servers changed their tools in 7 days: 100 of 589 re-scanned read-only" },
+    { "page": "field-tests/005-boris-cherny-claude-code-workflow/", "kicker": "Field Test #005", "date": "2026-12-26", "number": "4 of 12", "label": "of Boris Cherny's Claude Code tips a Pro user can copy from the CLI, tested on 3 tasks and 15 headless runs" },
+    { "page": "field-tests/004-ten-mcp-servers/", "kicker": "Field Test #004", "date": "2026-12-25", "number": "31,094", "label": "tokens of tool definitions in the median 10-server MCP stack, 15.5% of a 200k window" },
+    { "page": "field-tests/003-mcp-audit/", "kicker": "Field Test #003", "date": "2026-12-20", "number": "58.9%", "label": "of 1,000 remote MCP servers from the official MCP Registry return their tool list without a login" },
+    { "page": "field-tests/002-agent-harness-verifier/", "kicker": "Field Test #002", "date": "2026-12-19", "number": "4 of 5", "label": "cards where the coding agent loosened a test and edited out-of-scope files, though all 5 Verifier receipts said PASS" },
+    { "page": "field-tests/001-domain-to-mcp/", "kicker": "Field Test #001", "date": "2026-12-19", "number": "1 day", "label": "from an empty Cloudflare account to a live site, a custom inbox and a public MCP server in the official MCP Registry" },
+    { "page": "deep-tests/001-playwright-mcp/", "kicker": "Deep Test #001", "date": "2026-12-27", "number": "25/25", "label": "Playwright MCP tools worked on normal calls; 23 of 25 failed cleanly on bad input (75 cases)" },
+    { "page": "deep-tests/002-filesystem-mcp/", "kicker": "Deep Test #002", "date": "2026-12-28", "number": "12 of 12", "label": "ways out of the Filesystem MCP sandbox were refused (18 tools, 54 cases)" },
+    { "page": "deep-tests/003-chrome-devtools-mcp/", "kicker": "Deep Test #003", "date": "2026-12-28", "number": "8 of 8", "label": "attempts to write or read outside the temp folder were refused (Chrome DevTools MCP, 38 tools, 114 cases)" },
+    { "page": "deep-tests/004-context7-mcp/", "kicker": "Deep Test #004", "date": "2026-12-29", "number": "0 timeouts", "label": "in 27 cases over all 9 Context7 MCP tools: 13 ok, 14 clean errors; about 1.5k tokens of tools by default" }
+  ]
+}

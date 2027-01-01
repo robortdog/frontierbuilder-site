@@ -1,0 +1,24 @@
+# Per-page Open Graph images: the renderer's tests, and every card page (data/og-cards.json) pointing at its
+# og.png (node scripts/build-og-images.mjs --check). No network, no secrets, no dependencies.
+name: OG images check
+
+on:
+  pull_request:
+    paths: ['data/og-cards.json', 'scripts/og-image*.mjs', 'scripts/build-og-images.mjs', 'field-tests/**', 'deep-tests/**', 'state/**', '.github/workflows/og-images-check.yml']
+  push:
+    branches: [main]
+    paths: ['data/og-cards.json', 'scripts/og-image*.mjs', 'scripts/build-og-images.mjs', 'field-tests/**', 'deep-tests/**', 'state/**', '.github/workflows/og-images-check.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test scripts/og-image.test.mjs
+      - run: node scripts/build-og-images.mjs --check
