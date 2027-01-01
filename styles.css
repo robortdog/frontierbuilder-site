@@ -372,3 +372,14 @@ a.rrow-head:hover { text-decoration: none; }
 .entry-agent code { font-size: 12px; }
 @media (max-width: 860px) { .entries { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 380px) { .entries { grid-template-columns: 1fr; } }
+
+/* "Check before connecting" block at the end of field-test and deep-test pages (scripts/build-check-block.mjs) */
+.check-next { margin: 48px 0 0; padding: 22px 24px; background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 4px var(--radius) var(--radius) 4px; color: #D6DEE6; font-size: 16px; line-height: 1.65; overflow-wrap: break-word; }
+.check-next h2 { font-size: 20px; color: #EEF2F7; margin: 0 0 12px; }
+.check-next ol { margin: 0; padding-left: 1.4em; }
+.check-next li + li { margin-top: 10px; }
+.check-next strong { color: #EEF2F7; }
+.check-next a { text-decoration: underline; text-decoration-color: rgba(34, 211, 238, .4); text-underline-offset: 3px; }
+.check-next pre { margin: 8px 0 0; background: #0B0F18; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; overflow-x: auto; }
+.check-next pre code { font: 13.5px/1.6 var(--mono); color: #D6DEE6; white-space: pre; }
+@media (max-width: 560px) { .check-next { padding: 18px 16px; } }

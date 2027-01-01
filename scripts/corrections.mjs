@@ -191,6 +191,7 @@ ${responses.map((r) => `          <tr><td>${esc(r.date)}</td><td>${serverCell(r)
         </span>
       </a>
       <nav class="sections" aria-label="Sections">
+        <a href="/check/">Check</a>
         <a href="/mcp/servers/">Servers</a>
         <a href="/deadlines/">Deadlines</a>
         <a href="/radar/">Radar</a>

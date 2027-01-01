@@ -1,37 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://frontierbuilder.ai/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://frontierbuilder.ai/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://frontierbuilder.ai/check/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://frontierbuilder.ai/field-tests/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://frontierbuilder.ai/deep-tests/</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://frontierbuilder.ai/deep-tests/004-context7-mcp/</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://frontierbuilder.ai/deep-tests/003-chrome-devtools-mcp/</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://frontierbuilder.ai/deep-tests/001-playwright-mcp/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://frontierbuilder.ai/deep-tests/004-context7-mcp/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://frontierbuilder.ai/deep-tests/003-chrome-devtools-mcp/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://frontierbuilder.ai/deep-tests/002-filesystem-mcp/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://frontierbuilder.ai/deep-tests/001-playwright-mcp/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://frontierbuilder.ai/field-tests/011-agent-checkout-traps/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://frontierbuilder.ai/field-tests/quick-mcp-canary-egress/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://frontierbuilder.ai/field-tests/quick-same-name-mcp-tools/</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://frontierbuilder.ai/field-tests/quick-claude-code-cross-session/</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://frontierbuilder.ai/field-tests/010-lookup-cost/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://frontierbuilder.ai/field-tests/009-tests-passed/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://frontierbuilder.ai/field-tests/quick-blood-browser-memory/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://frontierbuilder.ai/field-tests/quick-bun-claude-code/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://frontierbuilder.ai/field-tests/008-mcp-credentials/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://frontierbuilder.ai/field-tests/007-mcp-tool-selection/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://frontierbuilder.ai/field-tests/006-mcp-drift-week-1/</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://frontierbuilder.ai/field-tests/005-boris-cherny-claude-code-workflow/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://frontierbuilder.ai/field-tests/004-ten-mcp-servers/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://frontierbuilder.ai/field-tests/003-mcp-audit/</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://frontierbuilder.ai/field-tests/002-agent-harness-verifier/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://frontierbuilder.ai/field-tests/001-domain-to-mcp/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://frontierbuilder.ai/field-tests/quick-same-name-mcp-tools/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://frontierbuilder.ai/field-tests/quick-claude-code-cross-session/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://frontierbuilder.ai/field-tests/010-lookup-cost/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://frontierbuilder.ai/field-tests/009-tests-passed/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://frontierbuilder.ai/field-tests/quick-blood-browser-memory/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://frontierbuilder.ai/field-tests/quick-bun-claude-code/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://frontierbuilder.ai/field-tests/008-mcp-credentials/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://frontierbuilder.ai/field-tests/007-mcp-tool-selection/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://frontierbuilder.ai/field-tests/006-mcp-drift-week-1/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://frontierbuilder.ai/field-tests/005-boris-cherny-claude-code-workflow/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://frontierbuilder.ai/field-tests/004-ten-mcp-servers/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://frontierbuilder.ai/field-tests/003-mcp-audit/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://frontierbuilder.ai/field-tests/002-agent-harness-verifier/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://frontierbuilder.ai/field-tests/001-domain-to-mcp/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://frontierbuilder.ai/guides/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://frontierbuilder.ai/guides/agent-guardrails/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://frontierbuilder.ai/weekly/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://frontierbuilder.ai/deadlines/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://frontierbuilder.ai/corrections/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://frontierbuilder.ai/privacy/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://frontierbuilder.ai/privacy/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://frontierbuilder.ai/support/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://frontierbuilder.ai/radar/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://frontierbuilder.ai/tools/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://frontierbuilder.ai/tools/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://frontierbuilder.ai/tools/mcp-drift/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://frontierbuilder.ai/tools/agent-license/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://frontierbuilder.ai/tools/agent-harness-starter/</loc><lastmod>2026-12-27</lastmod></url>

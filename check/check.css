@@ -1,0 +1,28 @@
+/* /check/: page-specific styles (on top of /styles.css and /tools/mcp-drift/drift.css) */
+.check-form { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.check-form label { flex: 1 1 100%; font-weight: 600; color: var(--text); }
+.check-form .search { flex: 1 1 280px; min-width: 0; font-size: 16px; padding: 12px 14px; }
+.check-form button[disabled] { opacity: .6; cursor: progress; }
+.check-examples { margin: 12px 0 0; font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+.check-examples button { font: 13px var(--mono); color: var(--accent); background: transparent; border: 1px solid #2A3550; border-radius: 8px; padding: 4px 10px; cursor: pointer; max-width: 100%; overflow-wrap: anywhere; text-align: left; }
+.check-examples button:hover { border-color: var(--accent); }
+.check-privacy { color: var(--muted); font-size: 14px; margin: 12px 0 0; }
+#check-status { margin: 16px 0 0; font-size: 14px; color: #C7CFDC; overflow-wrap: anywhere; min-height: 1.6em; }
+.check-result { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; margin-top: 14px; }
+.check-result h2 { font-size: 20px; margin-bottom: 12px; overflow-wrap: anywhere; }
+.check-result h2:focus { outline: none; }
+.check-result h2:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.check-result table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.check-result th, .check-result td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.check-result th { width: 34%; font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.check-result td { color: #D6DEE6; overflow-wrap: anywhere; }
+.check-result code { font: 12.5px var(--mono); color: #A5F0FA; overflow-wrap: anywhere; }
+.check-result p, .check-result ul { margin: 12px 0 0; font-size: 15px; color: #C7CFDC; }
+.check-result li + li { margin-top: 6px; }
+.check-note { font-size: 14px; color: var(--muted); }
+.check-source { font-size: 13px !important; color: var(--muted) !important; border-top: 1px solid var(--line); padding-top: 10px; }
+@media (max-width: 560px) {
+  .check-result { padding: 16px 14px; }
+  .check-result th, .check-result td { display: block; width: auto; padding: 6px 0; border-bottom: 0; }
+  .check-result tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--line); }
+}
