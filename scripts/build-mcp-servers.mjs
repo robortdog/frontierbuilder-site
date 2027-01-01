@@ -8,7 +8,7 @@
 //   sitemap.xml                       block between the mcp-servers markers is rewritten
 //   data/mcp-servers.json             coverage summary (servers tracked, pages, latest scan) for the homepage
 //
-// Pages for servers that never answered tools/list are marked noindex and left out of the sitemap.
+// Pages below the indexing threshold (see isIndexable) are marked noindex and left out of the sitemap.
 // No dependencies. Usage:
 //   node scripts/build-mcp-servers.mjs                    # fetch the live servers.json
 //   node scripts/build-mcp-servers.mjs path/to/servers.json
@@ -38,7 +38,25 @@ const STATUS_TEXT = {
 };
 const AUTH_TEXT = { none: "none", api_key: "API key", oauth: "OAuth", unknown: "unknown" };
 
-export const isIndexable = (s) => !!s.lastOk;
+/** Days a server answered (tool list or credential challenge) in the last 7 daily scans. */
+export const MIN_DAYS_ANSWERED = 2;
+/**
+ * Indexing threshold (2027-01-01; replaces "answered tools/list at least once", from #19). A server page is indexed
+ * only when it carries real scan data of its own:
+ *   1. re-scanned daily (not the one-off 2026-12-19 sample), and
+ *   2. it answered our scanner on at least MIN_DAYS_ANSWERED of the last 7 daily scans (uptime7d.daysUp), so the
+ *      facts come from repeated scans, not a single probe, and
+ *   3. the facts are definite: a tool list was seen (tool count, write/delete-type tools, changes), or the server
+ *      refused with an identified OAuth setup (auth "oauth": its WWW-Authenticate challenge led to published
+ *      protected-resource metadata naming an authorization server; the page shows that check).
+ * Everything else stays noindex: scanned once only, unreachable or erroring, a refusal whose auth could not be
+ * identified ("unknown"), or fewer than MIN_DAYS_ANSWERED answered days (new servers get indexed as scans accrue).
+ */
+export function isIndexable(s) {
+  if (s.tracking !== "daily") return false;
+  if ((s.uptime7d?.daysUp ?? 0) < MIN_DAYS_ANSWERED) return false;
+  return !!s.lastOk || s.auth === "oauth";
+}
 
 /**
  * Servers that get a page: the 2026-12-19 sample (its daily cohort, and sample servers that later joined the
@@ -492,7 +510,7 @@ export function indexPage(full) {
 ${rows}
         </tbody>
       </table></div>
-      <p class="md-cap">${ok} servers answered <code>tools/list</code> at least once; the other ${idx.servers.length - ok} pages are kept out of search indexes.</p>
+      <p class="md-cap">${ok} pages are open to search engines: servers re-scanned daily that answered our scanner on at least ${MIN_DAYS_ANSWERED} of the last 7 days with a tool list or an identified OAuth setup. The other ${idx.servers.length - ok} pages (scanned once, unreachable, auth not identified, or too few scans so far) are kept out of search indexes.</p>
 ${sourceLine(idx.latestScan)}
     </section>
 
