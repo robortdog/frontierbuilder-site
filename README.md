@@ -199,6 +199,10 @@ Owner plan item 89. Every server page under `/mcp/servers/<slug>/` has a "README
 
 The block between `// shared:start` and `// shared:end` in `check/mcp-config.js` is a verbatim copy of `stripJsonc`, `serversFromConfig`, `secretLike`, `cleanUrl` and `safeDecode` from the GitHub Action (`robortdog/frontierbuilder-mcp` `action/check.mjs`). `node --test scripts/mcp-config.test.mjs` (run by the Check page workflow) fetches the Action's current source and fails when the copy differs; set `FB_ACTION_SRC=<path to check.mjs>` to compare offline. When the Action changes, copy the functions over.
 
+## Weekly MCP Change Report feed
+
+`weekly/feed.xml` (RSS 2.0, absolute URLs) has one item per issue card on `weekly/index.html`, which stays the only place an issue is added. After adding a card (newest first: `<article class="card">` with an `<h3><a>` title, a `<time datetime>` in the label and a summary `<p>`), run `node scripts/build-weekly-feed.mjs`; it rewrites the feed and the feed's `sitemap.xml` entry (lastmod = newest issue). CI (`.github/workflows/weekly-feed-check.yml`) runs `--check`, the tests (`node --test scripts/build-weekly-feed.test.mjs`) and an XML parse. The weekly page links the feed in its `<head>` and body; `llms.txt` and `index.json` list it too.
+
 ## Deep Tests
 
 `deep-tests/index.html` and the homepage "Deep Tests" section are generated from `data/deep-tests/*.json` (newest first, homepage shows the latest 3). Each JSON needs `id` (`NNN-slug`, same as the file name), `title`, `url`, `date` and `card.summary`, `card.target`, `card.key_pitfall`. After adding one, run `node scripts/build-deep-tests.mjs`; CI (`--check`) fails until you do, and the daily refresh also runs it.
