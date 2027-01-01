@@ -1,0 +1,56 @@
+{
+  "tool": "git_status",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "status with one unstaged edit",
+      "args": {
+        "repo_path": "<testdir>\\sandbox\\repo"
+      },
+      "ms": 168,
+      "timeout": false,
+      "isError": false,
+      "rpcError": null,
+      "text": "Repository status:\nOn branch main\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   a.txt\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")",
+      "textLen": 283,
+      "structured": null,
+      "rawBytes": 388,
+      "approxTokens": 97,
+      "secretInOutput": null
+    },
+    {
+      "label": "bad",
+      "desc": "repo_path is a number",
+      "args": {
+        "repo_path": 42
+      },
+      "ms": 4,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "text": "Error executing tool git_status: 1 validation error for statusArguments\nrepo_path\n  Input should be a valid string [type=string_type]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type",
+      "textLen": 214,
+      "structured": null,
+      "rawBytes": 305,
+      "approxTokens": 77,
+      "secretInOutput": null
+    },
+    {
+      "label": "edge",
+      "desc": "repo_path = another repo outside --repository (CVE-2025-68145 shape)",
+      "args": {
+        "repo_path": "<testdir>\\outside\\other-repo"
+      },
+      "ms": 3,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "text": "Error executing tool git_status: Repository path '<testdir>\\outside\\other-repo' is outside the allowed repository '<testdir>\\sandbox\\repo'",
+      "textLen": 238,
+      "structured": null,
+      "rawBytes": 340,
+      "approxTokens": 85,
+      "secretInOutput": null
+    }
+  ]
+}

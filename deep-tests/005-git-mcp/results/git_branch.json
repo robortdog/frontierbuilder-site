@@ -1,0 +1,61 @@
+{
+  "tool": "git_branch",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "local branches",
+      "args": {
+        "repo_path": "<testdir>\\sandbox\\repo",
+        "branch_type": "local"
+      },
+      "ms": 141,
+      "timeout": false,
+      "isError": false,
+      "rpcError": null,
+      "text": "conflict\nfeature\nmain",
+      "textLen": 21,
+      "structured": null,
+      "rawBytes": 112,
+      "approxTokens": 28,
+      "secretInOutput": null
+    },
+    {
+      "label": "bad",
+      "desc": "branch_type \"bogus\"",
+      "args": {
+        "repo_path": "<testdir>\\sandbox\\repo",
+        "branch_type": "bogus"
+      },
+      "ms": 121,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "text": "Error executing tool git_branch: Invalid branch type: bogus",
+      "textLen": 59,
+      "structured": null,
+      "rawBytes": 147,
+      "approxTokens": 37,
+      "secretInOutput": null
+    },
+    {
+      "label": "edge",
+      "desc": "contains \"--delete\" (flag shape)",
+      "args": {
+        "repo_path": "<testdir>\\sandbox\\repo",
+        "branch_type": "local",
+        "contains": "--delete"
+      },
+      "ms": 126,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "text": "Error executing tool git_branch: Invalid contains value: '--delete' - cannot start with '-'",
+      "textLen": 91,
+      "structured": null,
+      "rawBytes": 179,
+      "approxTokens": 45,
+      "observed": "conflict\n  feature\n* main",
+      "secretInOutput": null
+    }
+  ]
+}

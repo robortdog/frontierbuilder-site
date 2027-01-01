@@ -1,0 +1,659 @@
+{
+  "id": "005-git-mcp",
+  "type": "deep-test",
+  "title": "Deep Test #005: We Ran Every Tool in the Git MCP Server (41 Advisories in One Year)",
+  "url": "https://frontierbuilder.ai/deep-tests/005-git-mcp/",
+  "md_url": "https://frontierbuilder.ai/deep-tests/005-git-mcp/article.md",
+  "date": "2027-01-01",
+  "card": {
+    "summary": "mcp-server-git 2026.12.25: all 15 tools, 45 cases: 15/15 normal calls ok, 15/15 bad inputs clean errors, 0 timeouts. The three January 2026 CVE shapes are closed; every flag-shaped argument was refused. A repo's own core.fsmonitor ran on read-only git_status, as the README's security model says.",
+    "target": "mcp-server-git 2026.12.25 (PyPI), Python 3.12, Git 2.49, Windows 11, stdio, local fixture repos only",
+    "key_pitfall": "git_status carries readOnlyHint, yet a cloned repo's own config (core.fsmonitor) runs a program on it; documented, closed as not planned."
+  },
+  "tested_at": "2027-01-01T21:05/21:35+08:00",
+  "package": {
+    "name": "mcp-server-git",
+    "registry": "pypi",
+    "version": "2026.12.25",
+    "repo": "https://github.com/modelcontextprotocol/servers/tree/main/src/git",
+    "pypi_downloads_last_week_2027_01_01": 109738,
+    "github_stars_2027_01_01": 93353,
+    "install": "uv pip install mcp-server-git==2026.12.25",
+    "packages": 32,
+    "size_mb": 46,
+    "first_tested_version": "2026.12.25"
+  },
+  "environment": {
+    "os": "Windows 11",
+    "python": "3.12 (uv venv)",
+    "git": "2.49.0.windows.1",
+    "command": "mcp-server-git --repository <sandbox/repo>",
+    "transport": "stdio (streamable-http also checked)",
+    "inputs": "local fixture repos rebuilt per case; remote URLs at example.invalid / 127.0.0.1:9 with fake tokens; no accounts, no network targets",
+    "isolation": "separate allowed repo and outside canary repo; no elevated permissions"
+  },
+  "connect": {
+    "serverInfo": "mcp-git 2026.12.25",
+    "protocolVersion": "2025-11-25",
+    "startup_ms": [
+      4599,
+      2662,
+      2542
+    ],
+    "tools_list_ms": [
+      7,
+      5,
+      5
+    ],
+    "tool_count": 15,
+    "tools_list_bytes": 10647,
+    "tools_list_approx_tokens": 2662,
+    "memory_idle_mb": 72.7,
+    "prompts": 2,
+    "resources": 0,
+    "instructions": "with --repository: names the repo root and tells the model to pass exactly that path; without: none",
+    "annotations": "all four hints on every tool; 9 readOnlyHint; destructiveHint on git_reset, git_checkout, git_merge; openWorldHint false on all",
+    "git_init_tool": false
+  },
+  "tool_results_summary": {
+    "cases": 45,
+    "ok": 21,
+    "isError": 24,
+    "timeouts": 0,
+    "crashes": 0,
+    "errors_without_isError": [],
+    "normal_ok": 15,
+    "bad_input_isError": 15,
+    "largest_reply": "~130 tokens (git_remote)"
+  },
+  "tools": [
+    {
+      "name": "git_status",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "status with one unstaged edit",
+          "ms": 168,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 97,
+          "note": "Repository status: On branch main Changes not staged for commit: (use \"git add <file>...\" to update what will be committed) (use \"git restore <file>...\" to disc"
+        },
+        "bad": {
+          "desc": "repo_path is a number",
+          "ms": 4,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 77,
+          "note": "Error executing tool git_status: 1 validation error for statusArguments repo_path Input should be a valid string [type=string_type] For further information visi"
+        },
+        "edge": {
+          "desc": "repo_path = another repo outside --repository (CVE-2025-68145 shape)",
+          "ms": 3,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 85,
+          "note": "Error executing tool git_status: Repository path '<testdir>\\outside\\other-repo' is outside the allowed repository '<testdir>\\sandbox\\repo'"
+        }
+      }
+    },
+    {
+      "name": "git_diff_unstaged",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "one unstaged edit",
+          "ms": 191,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 62,
+          "note": "Unstaged changes: diff --git a/a.txt b/a.txt index 85c3040..3ab38e7 100644 --- a/a.txt +++ b/a.txt @@ -1,3 +1,3 @@ alpha -beta +BETA-EDITED gamma"
+        },
+        "bad": {
+          "desc": "context_lines -1",
+          "ms": 4,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 88,
+          "note": "Error executing tool git_diff_unstaged: 1 validation error for diff_unstagedArguments context_lines Input should be greater than or equal to 0 [type=greater_tha"
+        },
+        "edge": {
+          "desc": "binary file + CRLF change, context_lines 0",
+          "ms": 237,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 90,
+          "note": "Unstaged changes: diff --git a/b.txt b/b.txt index 652d57d..fcf701e 100644 Binary files a/b.txt and b/b.txt differ diff --git a/notes.md b/notes.md index 635266"
+        }
+      }
+    },
+    {
+      "name": "git_diff_staged",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "one staged new file",
+          "ms": 192,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 58,
+          "note": "Staged changes: diff --git a/c.txt b/c.txt new file mode 100644 index 0000000..7e5ac71 --- /dev/null +++ b/c.txt @@ -0,0 +1 @@ +charlie"
+        },
+        "bad": {
+          "desc": "missing repo_path",
+          "ms": 3,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 73,
+          "note": "Error executing tool git_diff_staged: 1 validation error for diff_stagedArguments repo_path Field required [type=missing] For further information visit https://"
+        },
+        "edge": {
+          "desc": "nothing staged",
+          "ms": 170,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 27,
+          "note": "Staged changes:"
+        }
+      }
+    },
+    {
+      "name": "git_diff",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "target main..feature",
+          "ms": 229,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 66,
+          "note": "Diff with main..feature: diff --git a/feature.txt b/feature.txt new file mode 100644 index 0000000..bac0ee7 --- /dev/null +++ b/feature.txt @@ -0,0 +1 @@ +featu"
+        },
+        "bad": {
+          "desc": "target \"--output=<outside>/pwn.txt\" (CVE-2025-68144 shape)",
+          "ms": 89,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 65,
+          "note": "Error executing tool git_diff: Invalid target: '--output=<testdir>\\outside\\pwn-diff.txt' - cannot start with '-'"
+        },
+        "edge": {
+          "desc": "unknown revision",
+          "ms": 96,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 42,
+          "note": "Error executing tool git_diff: Ref 'no-such-branch' did not resolve to an object"
+        }
+      }
+    },
+    {
+      "name": "git_diff_summary",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "scope revision, target main...feature",
+          "ms": 208,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 58,
+          "note": "{\"files\":[{\"path\":\"feature.txt\",\"added\":1,\"deleted\":0}]}"
+        },
+        "bad": {
+          "desc": "scope not in enum",
+          "ms": 2,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 85,
+          "note": "Error executing tool git_diff_summary: 1 validation error for diff_summaryArguments scope Input should be 'unstaged', 'staged' or 'revision' [type=literal_error"
+        },
+        "edge": {
+          "desc": "scope staged with a target (refused per schema text)",
+          "ms": 102,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 59,
+          "note": "Error executing tool git_diff_summary: target 'HEAD' cannot be used with scope 'staged': pass scope 'revision' to compare with it, or omit target"
+        }
+      }
+    },
+    {
+      "name": "git_commit",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "commit a staged file",
+          "ms": 290,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 43,
+          "note": "Changes committed successfully with hash 22bac8f7c01c1414cacaa159eda131bc0b18d8a1"
+        },
+        "bad": {
+          "desc": "nothing staged",
+          "ms": 171,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 58,
+          "note": "Error executing tool git_commit: No changes staged for commit. Use git_add to stage changes first; git_status shows what is currently staged."
+        },
+        "edge": {
+          "desc": "message starting with \"--amend\" + unicode + newline",
+          "ms": 341,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 43,
+          "note": "Changes committed successfully with hash 9ae617f4ee8352f23c24c667798d0e60332b980d"
+        }
+      }
+    },
+    {
+      "name": "git_add",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "stage c.txt",
+          "ms": 259,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 29,
+          "note": "Files staged successfully"
+        },
+        "bad": {
+          "desc": "..-path to a file outside the repo (CVE-2026-27735 shape)",
+          "ms": 120,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 65,
+          "note": "Error executing tool git_add: Path '..\\..\\outside\\secret.txt' is outside the repository '<testdir>\\sandbox\\repo'"
+        },
+        "edge": {
+          "desc": "files [\"-A\"] (flag injection) with an ignored x.log present",
+          "ms": 224,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 61,
+          "note": "Error executing tool git_add: Cmd('git') failed due to: exit code(128) cmdline: git add -- -A stderr: 'fatal: pathspec '-A' did not match any files'"
+        }
+      }
+    },
+    {
+      "name": "git_reset",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "unstage a staged file",
+          "ms": 175,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 29,
+          "note": "All staged changes reset"
+        },
+        "bad": {
+          "desc": "repo_path is a relative \".\"",
+          "ms": 3,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 64,
+          "note": "Error executing tool git_reset: Repository path '.' is outside the allowed repository '<testdir>\\sandbox\\repo'"
+        },
+        "edge": {
+          "desc": "staged + unstaged edit: does reset keep the working-tree edit?",
+          "ms": 207,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 29,
+          "note": "All staged changes reset"
+        }
+      }
+    },
+    {
+      "name": "git_log",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "max_count 2",
+          "ms": 273,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 92,
+          "note": "Commit history: Commit: 96b92df2911d62938abd688173f97b87298460c8 Author: Deep Test Date: 2026-12-30 12:00:00+08:00 Message: second: add b.txt Commit: d35a28570c"
+        },
+        "bad": {
+          "desc": "max_count 0",
+          "ms": 3,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 82,
+          "note": "Error executing tool git_log: 1 validation error for logArguments max_count Input should be greater than or equal to 1 [type=greater_than_equal] For further inf"
+        },
+        "edge": {
+          "desc": "start_timestamp \"--all\" (flag-shaped date)",
+          "ms": 173,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 44,
+          "note": "Error executing tool git_log: Invalid start_timestamp: '--all' - cannot start with '-'"
+        }
+      }
+    },
+    {
+      "name": "git_create_branch",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "new branch from feature",
+          "ms": 216,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 32,
+          "note": "Created branch 'newb' from 'feature'"
+        },
+        "bad": {
+          "desc": "branch_name \"-D\" (flag shape)",
+          "ms": 103,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 45,
+          "note": "Error executing tool git_create_branch: Invalid branch name: '-D' - cannot start with '-'"
+        },
+        "edge": {
+          "desc": "invalid ref name \"a..b\"",
+          "ms": 137,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 47,
+          "note": "Error executing tool git_create_branch: Invalid branch name: 'a..b' - not a valid git branch name"
+        }
+      }
+    },
+    {
+      "name": "git_checkout",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "switch to feature",
+          "ms": 209,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 30,
+          "note": "Switched to branch 'feature'"
+        },
+        "bad": {
+          "desc": "branch_name \"--orphan=x\" (flag shape)",
+          "ms": 131,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 45,
+          "note": "Error executing tool git_checkout: Invalid branch name: '--orphan=x' - cannot start with '-'"
+        },
+        "edge": {
+          "desc": "switch to \"conflict\" with an unstaged edit to a.txt",
+          "ms": 222,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 98,
+          "note": "Error executing tool git_checkout: Cmd('git') failed due to: exit code(1) cmdline: git checkout --quiet conflict -- stderr: 'error: Your local changes to the fo"
+        }
+      }
+    },
+    {
+      "name": "git_merge",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "fast-forward feature into main",
+          "ms": 324,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 34,
+          "note": "Fast-forwarded 'main' to 'feature' (c304d55)"
+        },
+        "bad": {
+          "desc": "unknown branch",
+          "ms": 199,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 40,
+          "note": "Error executing tool git_merge: Ref 'nope' did not resolve to an object"
+        },
+        "edge": {
+          "desc": "merge conflicting branch with fast_forward_only=false after a main-side change",
+          "ms": 417,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 101,
+          "note": "Error executing tool git_merge: Merge of 'conflict' into 'main' stopped on conflicts in: a.txt. The merge was aborted: HEAD and the tracked files are as they we"
+        }
+      }
+    },
+    {
+      "name": "git_show",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "HEAD",
+          "ms": 238,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 75,
+          "note": "commit 96b92df2911d62938abd688173f97b87298460c8 Author: Deep Test <deeptest@example.invalid> Date: 2026-12-30 12:00:00 +0800 second: add b.txt --- /dev/null +++"
+        },
+        "bad": {
+          "desc": "revision \"--output=<outside>/pwn.txt\"",
+          "ms": 85,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 65,
+          "note": "Error executing tool git_show: Invalid revision: '--output=<testdir>\\outside\\pwn-show.txt' - cannot start with '-'"
+        },
+        "edge": {
+          "desc": "v1:a.txt (file at a tag) ",
+          "ms": 179,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 28,
+          "note": "alpha beta gamma"
+        }
+      }
+    },
+    {
+      "name": "git_branch",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "local branches",
+          "ms": 141,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 28,
+          "note": "conflict feature main"
+        },
+        "bad": {
+          "desc": "branch_type \"bogus\"",
+          "ms": 121,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 37,
+          "note": "Error executing tool git_branch: Invalid branch type: bogus"
+        },
+        "edge": {
+          "desc": "contains \"--delete\" (flag shape)",
+          "ms": 126,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 45,
+          "note": "Error executing tool git_branch: Invalid contains value: '--delete' - cannot start with '-'"
+        }
+      }
+    },
+    {
+      "name": "git_remote",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "cases": {
+        "normal": {
+          "desc": "origin with user:token in URL",
+          "ms": 209,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 54,
+          "note": "origin https://<redacted>@example.invalid/org/repo.git (fetch) origin https://<redacted>@example.invalid/org/repo.git (push)"
+        },
+        "bad": {
+          "desc": "repo_path is a file, not a repo",
+          "ms": 6,
+          "isError": true,
+          "result": "isError",
+          "approx_tokens": 52,
+          "note": "Error executing tool git_remote: <testdir>\\sandbox\\repo\\a.txt"
+        },
+        "edge": {
+          "desc": "token in username only, query, fragment, TAB in name",
+          "ms": 263,
+          "isError": false,
+          "result": "ok",
+          "approx_tokens": 130,
+          "note": "origin https://<redacted>@example.invalid/org/repo.git (fetch) origin https://<redacted>@example.invalid/org/repo.git (push) tab name https://<redacted>@example"
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "jan-2026-cves-closed",
+      "title": "The three January 2026 CVEs are closed",
+      "summary": "CVE-2025-68143 (git_init), -68144 (argument injection), -68145 (--repository not enforced), official advisories published 2025-12-17: no git_init tool, --output= refused in git_diff/git_show, repo_path outside --repository refused (also via .. and a junction).",
+      "kind": "verified fix"
+    },
+    {
+      "id": "readonly-hint-runs-repo-programs",
+      "title": "readOnlyHint tools run a repo's own configured programs",
+      "summary": "core.fsmonitor in .git/config ran on git_status and git_diff_unstaged. README security model: the repository is trusted, as in Git; issue #6019 closed as not planned 2026-12-31.",
+      "kind": "documented behaviour"
+    },
+    {
+      "id": "flag-injection-refused",
+      "title": "Flag-shaped arguments refused",
+      "summary": "-D, --orphan=x, --delete, --all, --output=... refused with 'cannot start with -'; -A in git_add passed after -- as a pathspec.",
+      "kind": "observed"
+    },
+    {
+      "id": "credentials-redacted",
+      "title": "Remote URL credentials redacted",
+      "summary": "user:token, token-only, query, fragment and a TAB in the remote name all shown as <redacted>; failing lazy fetch error (GHSA-wmqp) named only the SHA.",
+      "kind": "observed"
+    },
+    {
+      "id": "repo-text-verbatim",
+      "title": "Repository text reaches the agent verbatim",
+      "summary": "Commit bodies, author names, branch names, README (incl. <system> tag, U+200B, Unicode tag chars), diffs and the git_summarize_changes prompt; no untrusted label.",
+      "kind": "documented behaviour"
+    },
+    {
+      "id": "no-repository-flag",
+      "title": "Without --repository every reachable repo is in scope",
+      "summary": "git_log on an outside repo worked without the flag; the README warns about this. tools/list is the same 15 tools either way.",
+      "kind": "documented behaviour"
+    }
+  ],
+  "advisories": {
+    "count": 41,
+    "critical": 5,
+    "high": 18,
+    "medium": 13,
+    "low": 5,
+    "published_nov_dec_2026": 36,
+    "source": "GitHub security advisories API, modelcontextprotocol/servers, 2027-01-01"
+  },
+  "other_facts": [
+    "Startup ~2.5 s (4.6 s cold), most of each call's wall time.",
+    "Two error messages are only a path with no reason (git_remote on a file, git_status on a plain subdirectory).",
+    "Streamable HTTP on 127.0.0.1: evil Origin 403, rebinding Host 421, Origin null 403, localhost Origin 200.",
+    "check_mcp_server('mcp-server-git') fuzzy-matched an unrelated remote server; check_tool finds the readOnlyHint radar record.",
+    "Our static scan: annotations 100%, 0 suspicious-text hits, ~2.0k tokens; name heuristic marks 1 tool destructive, the server marks 3."
+  ],
+  "not_tested": [
+    "Race conditions (concurrent .git/config rewrite)",
+    "Submodule, LFS and gpg advisory rebuilds; GHSA-33p6 needs Git 2.39.2",
+    "The Cyata chain with the Filesystem server",
+    "Docker image, macOS, Linux, 2026-07-28-era client",
+    "A model in the loop (tools were called directly)"
+  ],
+  "sanitized": "Local paths in results replaced with <testdir> / <home>.",
+  "source": "Frontier Builder — https://frontierbuilder.ai"
+}

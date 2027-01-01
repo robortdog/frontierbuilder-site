@@ -1,0 +1,63 @@
+{
+  "tool": "git_merge",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "fast-forward feature into main",
+      "args": {
+        "repo_path": "<testdir>\\sandbox\\repo",
+        "source_branch": "feature"
+      },
+      "ms": 324,
+      "timeout": false,
+      "isError": false,
+      "rpcError": null,
+      "text": "Fast-forwarded 'main' to 'feature' (c304d55)",
+      "textLen": 44,
+      "structured": null,
+      "rawBytes": 133,
+      "approxTokens": 34,
+      "observed": "c304d55 feature: add feature.txt",
+      "secretInOutput": null
+    },
+    {
+      "label": "bad",
+      "desc": "unknown branch",
+      "args": {
+        "repo_path": "<testdir>\\sandbox\\repo",
+        "source_branch": "nope"
+      },
+      "ms": 199,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "text": "Error executing tool git_merge: Ref 'nope' did not resolve to an object",
+      "textLen": 71,
+      "structured": null,
+      "rawBytes": 159,
+      "approxTokens": 40,
+      "observed": "96b92df second: add b.txt",
+      "secretInOutput": null
+    },
+    {
+      "label": "edge",
+      "desc": "merge conflicting branch with fast_forward_only=false after a main-side change",
+      "args": {
+        "repo_path": "<testdir>\\sandbox\\repo",
+        "source_branch": "conflict",
+        "fast_forward_only": false
+      },
+      "ms": 417,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "text": "Error executing tool git_merge: Merge of 'conflict' into 'main' stopped on conflicts in: a.txt. The merge was aborted: HEAD and the tracked files are as they were, but, as with `git merge --abort`, an ignored file the merge overwrote or a replaced submodule's files are not restored. Resolve the conflicts by hand.",
+      "textLen": 314,
+      "structured": null,
+      "rawBytes": 402,
+      "approxTokens": 101,
+      "observed": "aca7049 main edits a.txt | ## main | a.txt: \"ALPHA-MAIN\\n\"",
+      "secretInOutput": null
+    }
+  ]
+}

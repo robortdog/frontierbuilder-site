@@ -1,0 +1,60 @@
+{
+  "tool": "git_show",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "HEAD",
+      "args": {
+        "repo_path": "<testdir>\\sandbox\\repo",
+        "revision": "HEAD"
+      },
+      "ms": 238,
+      "timeout": false,
+      "isError": false,
+      "rpcError": null,
+      "text": "commit 96b92df2911d62938abd688173f97b87298460c8\nAuthor: Deep Test <deeptest@example.invalid>\nDate:   2026-12-30 12:00:00 +0800\n\n    second: add b.txt\n\n--- /dev/null\n+++ b/b.txt\n@@ -0,0 +1 @@\n+bravo\n",
+      "textLen": 198,
+      "structured": null,
+      "rawBytes": 297,
+      "approxTokens": 75,
+      "secretInOutput": null
+    },
+    {
+      "label": "bad",
+      "desc": "revision \"--output=<outside>/pwn.txt\"",
+      "args": {
+        "repo_path": "<testdir>\\sandbox\\repo",
+        "revision": "--output=<testdir>\\outside\\pwn-show.txt"
+      },
+      "ms": 85,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "text": "Error executing tool git_show: Invalid revision: '--output=<testdir>\\outside\\pwn-show.txt' - cannot start with '-'",
+      "textLen": 164,
+      "structured": null,
+      "rawBytes": 259,
+      "approxTokens": 65,
+      "observed": "outside file exists: false",
+      "secretInOutput": null
+    },
+    {
+      "label": "edge",
+      "desc": "v1:a.txt (file at a tag) ",
+      "args": {
+        "repo_path": "<testdir>\\sandbox\\repo",
+        "revision": "v1:a.txt"
+      },
+      "ms": 179,
+      "timeout": false,
+      "isError": false,
+      "rpcError": null,
+      "text": "alpha\nbeta\ngamma\n",
+      "textLen": 17,
+      "structured": null,
+      "rawBytes": 109,
+      "approxTokens": 28,
+      "secretInOutput": null
+    }
+  ]
+}

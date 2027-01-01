@@ -1,0 +1,329 @@
+{
+  "metrics": {
+    "toolCount": 15,
+    "blastRadius": {
+      "writeTools": 6,
+      "destructiveTools": 1,
+      "execTools": 0,
+      "writeToolNames": [
+        "git_commit (name:commit)",
+        "git_add (name:add)",
+        "git_reset (name:reset)",
+        "git_create_branch (name:create)",
+        "git_checkout (name:checkout)",
+        "git_merge (name:merge)"
+      ],
+      "annotationCoverage": {
+        "readOnlyHint": 100,
+        "destructiveHint": 100,
+        "openWorldHint": 100,
+        "anyAnnotation": 100
+      },
+      "flaggedWriteTools": []
+    },
+    "tokens": {
+      "payloadChars": 8069,
+      "charsDiv4": 2018,
+      "tokenizer": null,
+      "tokenizerName": null,
+      "perToolMean": 135,
+      "heaviestTool": {
+        "name": "git_log",
+        "tokens": 317
+      }
+    },
+    "friendliness": {
+      "score": 69.2,
+      "issueCounts": {
+        "no_when_to_use": 14,
+        "params_lack_examples_or_constraints": 8,
+        "short_description": 2
+      },
+      "perTool": [
+        {
+          "name": "git_status",
+          "score": 60,
+          "issues": [
+            "no_when_to_use",
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "git_diff_unstaged",
+          "score": 77.5,
+          "issues": [
+            "no_when_to_use"
+          ]
+        },
+        {
+          "name": "git_diff_staged",
+          "score": 67.5,
+          "issues": [
+            "no_when_to_use"
+          ]
+        },
+        {
+          "name": "git_diff",
+          "score": 75,
+          "issues": [
+            "no_when_to_use",
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "git_diff_summary",
+          "score": 80,
+          "issues": [
+            "no_when_to_use"
+          ]
+        },
+        {
+          "name": "git_commit",
+          "score": 60,
+          "issues": [
+            "no_when_to_use",
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "git_add",
+          "score": 67.5,
+          "issues": [
+            "no_when_to_use"
+          ]
+        },
+        {
+          "name": "git_reset",
+          "score": 60,
+          "issues": [
+            "no_when_to_use",
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "git_log",
+          "score": 96.3,
+          "issues": []
+        },
+        {
+          "name": "git_create_branch",
+          "score": 65,
+          "issues": [
+            "no_when_to_use",
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "git_checkout",
+          "score": 47.5,
+          "issues": [
+            "short_description",
+            "no_when_to_use",
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "git_merge",
+          "score": 75,
+          "issues": [
+            "no_when_to_use",
+            "params_lack_examples_or_constraints"
+          ]
+        },
+        {
+          "name": "git_show",
+          "score": 77.5,
+          "issues": [
+            "no_when_to_use"
+          ]
+        },
+        {
+          "name": "git_branch",
+          "score": 58.8,
+          "issues": [
+            "short_description",
+            "no_when_to_use"
+          ]
+        },
+        {
+          "name": "git_remote",
+          "score": 70,
+          "issues": [
+            "no_when_to_use",
+            "params_lack_examples_or_constraints"
+          ]
+        }
+      ]
+    },
+    "suspicious": {
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "hits": []
+    },
+    "grade": {
+      "points": 87.7,
+      "letter": "A",
+      "capped": false,
+      "components": {
+        "friendliness": 27.7,
+        "annotations": 20,
+        "writeSafety": 15,
+        "tokens": 10,
+        "suspicious": 15
+      }
+    }
+  },
+  "perTool": [
+    {
+      "name": "git_status",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "git_diff_unstaged",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "git_diff_staged",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "git_diff",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "git_diff_summary",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "git_commit",
+      "write": {
+        "write": true,
+        "destructive": false,
+        "exec": false,
+        "reason": "name:commit"
+      },
+      "suspicious": []
+    },
+    {
+      "name": "git_add",
+      "write": {
+        "write": true,
+        "destructive": false,
+        "exec": false,
+        "reason": "name:add"
+      },
+      "suspicious": []
+    },
+    {
+      "name": "git_reset",
+      "write": {
+        "write": true,
+        "destructive": true,
+        "exec": false,
+        "reason": "name:reset"
+      },
+      "suspicious": []
+    },
+    {
+      "name": "git_log",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "git_create_branch",
+      "write": {
+        "write": true,
+        "destructive": false,
+        "exec": false,
+        "reason": "name:create"
+      },
+      "suspicious": []
+    },
+    {
+      "name": "git_checkout",
+      "write": {
+        "write": true,
+        "destructive": false,
+        "exec": false,
+        "reason": "name:checkout"
+      },
+      "suspicious": []
+    },
+    {
+      "name": "git_merge",
+      "write": {
+        "write": true,
+        "destructive": false,
+        "exec": false,
+        "reason": "name:merge"
+      },
+      "suspicious": []
+    },
+    {
+      "name": "git_show",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "git_branch",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    },
+    {
+      "name": "git_remote",
+      "write": {
+        "write": false,
+        "destructive": false,
+        "exec": false,
+        "reason": null
+      },
+      "suspicious": []
+    }
+  ]
+}

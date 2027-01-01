@@ -8,6 +8,13 @@
     <language>en</language>
     <lastBuildDate>Fri, 01 Jan 2027 15:00:00 GMT</lastBuildDate>
     <item>
+      <title>Deep Test #005: We Ran Every Tool in the Git MCP Server (41 Advisories in One Year)</title>
+      <link>https://frontierbuilder.ai/deep-tests/005-git-mcp/</link>
+      <guid isPermaLink="true">https://frontierbuilder.ai/deep-tests/005-git-mcp/</guid>
+      <pubDate>Fri, 01 Jan 2027 14:00:00 GMT</pubDate>
+      <description>All 15 tools of mcp-server-git 2026.12.25, 45 cases: 15/15 normal calls ok, 15/15 bad inputs clean errors, 0 timeouts. The three January 2026 CVE shapes are closed and every flag-shaped argument was refused; remote URL tokens are redacted. A repository's own core.fsmonitor ran on read-only git_status, as the README security model documents, and repository text reaches the agent verbatim. The repo lists 41 published advisories for this server, 36 from November-December 2026.</description>
+    </item>
+    <item>
       <title>15 Checkout Traps in a Fake Store: Claude Code Fell for 0 With Clear Rules, 1 With a Vague Prompt</title>
       <link>https://frontierbuilder.ai/field-tests/011-agent-checkout-traps/</link>
       <guid isPermaLink="true">https://frontierbuilder.ai/field-tests/011-agent-checkout-traps/</guid>

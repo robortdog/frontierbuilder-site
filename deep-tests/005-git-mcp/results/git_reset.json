@@ -1,0 +1,58 @@
+{
+  "tool": "git_reset",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "unstage a staged file",
+      "args": {
+        "repo_path": "<testdir>\\sandbox\\repo"
+      },
+      "ms": 175,
+      "timeout": false,
+      "isError": false,
+      "rpcError": null,
+      "text": "All staged changes reset",
+      "textLen": 24,
+      "structured": null,
+      "rawBytes": 113,
+      "approxTokens": 29,
+      "observed": "## main\n?? c.txt",
+      "secretInOutput": null
+    },
+    {
+      "label": "bad",
+      "desc": "repo_path is a relative \".\"",
+      "args": {
+        "repo_path": "."
+      },
+      "ms": 3,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "text": "Error executing tool git_reset: Repository path '.' is outside the allowed repository '<testdir>\\sandbox\\repo'",
+      "textLen": 160,
+      "structured": null,
+      "rawBytes": 255,
+      "approxTokens": 64,
+      "secretInOutput": null
+    },
+    {
+      "label": "edge",
+      "desc": "staged + unstaged edit: does reset keep the working-tree edit?",
+      "args": {
+        "repo_path": "<testdir>\\sandbox\\repo"
+      },
+      "ms": 207,
+      "timeout": false,
+      "isError": false,
+      "rpcError": null,
+      "text": "All staged changes reset",
+      "textLen": 24,
+      "structured": null,
+      "rawBytes": 113,
+      "approxTokens": 29,
+      "observed": "## main\n M a.txt\n?? c.txt | a.txt: \"alpha\\nBETA-EDITED\\ngamma\\n\"",
+      "secretInOutput": null
+    }
+  ]
+}
