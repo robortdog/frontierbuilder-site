@@ -66,33 +66,7 @@
         </ul>
       </header>
       <div class="prose">
-<blockquote>
-<p><strong>TL;DR</strong>: <code>chrome-devtools-mcp</code> was downloaded <strong>2,973,155 times</strong> from npm last week (Dec 20–26). We installed 1.17.0 in a clean folder, pointed it at a throwaway Chrome profile, and ran all <strong>38 tools</strong> with a normal, a bad-input and an edge case each (114 cases). We used only local test pages: no accounts, no real sites, not our own Chrome.</p>
-<ul>
-<li><strong>Two things are on before you notice.</strong> Usage statistics go to Google by default, and performance tools may send trace URLs to Google's CrUX API. Both are in the README, and each is one flag: <code>--no-usage-statistics</code>, <code>--no-performance-crux</code>.</li>
-<li><strong>The file guard held.</strong> We asked 8 tools to write or read outside the OS temp folder (screenshots, snapshots, traces, heap snapshots, response bodies, Lighthouse reports, screencasts, uploads). <strong>8 of 8 were refused.</strong> Nothing was written outside.</li>
-<li><strong>JavaScript and <code>file:</code> pages are open by default.</strong> <code>evaluate_script</code>, <code>initScript</code> and <code>data:</code> URLs run; a <code>file:///</code> page outside the temp folder opens. <code>--no-javascript-evaluation</code> and <code>--no-file-navigations</code> turn them off.</li>
-<li><strong>Every page is model input.</strong> Hidden text, alt text, placeholders, console logs, response bodies and invisible Unicode reach the agent word for word, with no "untrusted" label. The project's SECURITY.md says so: web content is returned as-is, and the client must guard against prompt injection.</li>
-<li><strong>Three errors look like success.</strong> Starting a trace twice, or stopping a trace or screencast that isn't running, returns "Error: …" text without <code>isError</code>.</li>
-<li><strong>Our static scan found only <code>readOnlyHint</code> annotations and no suspicious description text</strong> and missed that <code>evaluate_script</code> runs code.</li>
-</ul>
-</blockquote>
-<p><em>2026-12-31: removed letter grades; the scan facts are unchanged.</em></p>
-<hr>
-<h2 id="contents"><a class="anchor" href="#contents" aria-hidden="true">#</a>Contents</h2>
-<ol>
-<li><a href="#the-numbers">The numbers</a></li>
-<li><a href="#finding-1-defaults-to-know-before-you-install">Finding 1: Defaults to know before you install</a></li>
-<li><a href="#finding-2-the-file-guard-held">Finding 2: The file guard held</a></li>
-<li><a href="#finding-3-small-things-an-agent-can-trip-on">Finding 3: Small things an agent can trip on</a></li>
-<li><a href="#finding-4-what-the-agent-reads">Finding 4: What the agent reads</a></li>
-<li><a href="#finding-5-what-our-own-scanner-missed">Finding 5: What our own scanner missed</a></li>
-<li><a href="#a-safer-start-line">A safer start line</a></li>
-<li><a href="#method">Method</a></li>
-<li><a href="#limits-what-we-did-not-test">Limits: what we did not test</a></li>
-<li><a href="#raw-results">Raw results</a></li>
-</ol>
-<hr>
+<section class="result-first" aria-labelledby="the-numbers">
 <h2 id="the-numbers"><a class="anchor" href="#the-numbers" aria-hidden="true">#</a>The numbers</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -461,6 +435,61 @@
 <li>Our own <code>set_logpoints</code> input was wrong (line 22 of the page had no executable code). The error said exactly that. It is not a server problem.</li>
 <li>The slow ones: typing 3,000 Unicode characters took 8.5 s, and a trace with reload 5.9 s.</li>
 </ul>
+<div class="downloads" id="downloads">
+<p><strong>Downloads and raw data</strong></p>
+<ul>
+<li><a href="results/_injection.json">results/_injection.json</a></li>
+<li><a href="results/_scan-compare.json">results/_scan-compare.json</a></li>
+<li><a href="results/_static-scan.json">results/_static-scan.json</a></li>
+<li><a href="/data/deep-tests/003-chrome-devtools-mcp.json">/data/deep-tests/003-chrome-devtools-mcp.json</a></li>
+<li><a href="results/_connect.json">_connect.json</a></li>
+<li><a href="results/_pitfalls.json">_pitfalls.json</a></li>
+<li><a href="results/click.json">click</a></li>
+<li><a href="results/close_page.json">close_page</a></li>
+<li><a href="article.md">Markdown version of this page</a></li>
+</ul>
+<p>36 more files: see <a href="#raw-results">Raw results</a> in the full write-up.</p>
+</div>
+</section>
+
+<blockquote>
+<p><strong>TL;DR</strong>: <code>chrome-devtools-mcp</code> was downloaded <strong>2,973,155 times</strong> from npm last week (Dec 20–26). We installed 1.17.0 in a clean folder, pointed it at a throwaway Chrome profile, and ran all <strong>38 tools</strong> with a normal, a bad-input and an edge case each (114 cases). We used only local test pages: no accounts, no real sites, not our own Chrome.</p>
+<ul>
+<li><strong>Two things are on before you notice.</strong> Usage statistics go to Google by default, and performance tools may send trace URLs to Google's CrUX API. Both are in the README, and each is one flag: <code>--no-usage-statistics</code>, <code>--no-performance-crux</code>.</li>
+<li><strong>The file guard held.</strong> We asked 8 tools to write or read outside the OS temp folder (screenshots, snapshots, traces, heap snapshots, response bodies, Lighthouse reports, screencasts, uploads). <strong>8 of 8 were refused.</strong> Nothing was written outside.</li>
+<li><strong>JavaScript and <code>file:</code> pages are open by default.</strong> <code>evaluate_script</code>, <code>initScript</code> and <code>data:</code> URLs run; a <code>file:///</code> page outside the temp folder opens. <code>--no-javascript-evaluation</code> and <code>--no-file-navigations</code> turn them off.</li>
+<li><strong>Every page is model input.</strong> Hidden text, alt text, placeholders, console logs, response bodies and invisible Unicode reach the agent word for word, with no "untrusted" label. The project's SECURITY.md says so: web content is returned as-is, and the client must guard against prompt injection.</li>
+<li><strong>Three errors look like success.</strong> Starting a trace twice, or stopping a trace or screencast that isn't running, returns "Error: …" text without <code>isError</code>.</li>
+<li><strong>Our static scan found only <code>readOnlyHint</code> annotations and no suspicious description text</strong> and missed that <code>evaluate_script</code> runs code.</li>
+</ul>
+</blockquote>
+<p><em>2026-12-31: removed letter grades; the scan facts are unchanged.</em></p>
+<hr>
+<h2 id="method"><a class="anchor" href="#method" aria-hidden="true">#</a>Method</h2>
+<ul>
+<li>Tested 2026-12-28, 06:49–07:00 SGT, on Windows 11, Node 24.13.0.</li>
+<li><code>npm install --ignore-scripts chrome-devtools-mcp@1.17.0</code> in an empty folder (1 package, 11 MB).</li>
+<li>The server ran over stdio as <code>chrome-devtools-mcp --headless --executablePath &lt;Chrome for Testing 160&gt; --userDataDir &lt;testdir&gt;/profile --no-usage-statistics --no-performance-crux --viewport 1280x720</code>, with <code>CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS=1</code>. The Chrome for Testing binary was the one already downloaded for #001. The profile folder was new and empty.</li>
+<li>A small test client spoke JSON-RPC directly. Every case ran in a fresh server and browser.</li>
+<li>Test pages were served on <code>127.0.0.1</code> only (a form page, a second page, an injection page, a binary-body page and a small echo API). A canary file sat in a folder outside the temp folder.</li>
+<li>Token counts are response bytes ÷ 4. Memory is the working set of the server plus Chrome.</li>
+</ul>
+<details class="write-up">
+<summary>Full write-up: 9 more sections (Finding 1: Defaults to know before you install · Finding 2: The file guard held · Finding 3: Small things an agent can trip on · Finding 4: What the agent reads · Finding 5: What our own scanner missed · A safer start line · Limits: what we did not test · Raw results)</summary>
+<h2 id="contents"><a class="anchor" href="#contents" aria-hidden="true">#</a>Contents</h2>
+<ol>
+<li><a href="#the-numbers">The numbers</a></li>
+<li><a href="#finding-1-defaults-to-know-before-you-install">Finding 1: Defaults to know before you install</a></li>
+<li><a href="#finding-2-the-file-guard-held">Finding 2: The file guard held</a></li>
+<li><a href="#finding-3-small-things-an-agent-can-trip-on">Finding 3: Small things an agent can trip on</a></li>
+<li><a href="#finding-4-what-the-agent-reads">Finding 4: What the agent reads</a></li>
+<li><a href="#finding-5-what-our-own-scanner-missed">Finding 5: What our own scanner missed</a></li>
+<li><a href="#a-safer-start-line">A safer start line</a></li>
+<li><a href="#method">Method</a></li>
+<li><a href="#limits-what-we-did-not-test">Limits: what we did not test</a></li>
+<li><a href="#raw-results">Raw results</a></li>
+</ol>
+<hr>
 <h2 id="finding-1-defaults-to-know-before-you-install"><a class="anchor" href="#finding-1-defaults-to-know-before-you-install" aria-hidden="true">#</a>Finding 1: Defaults to know before you install</h2>
 <p>None of this is a vulnerability. Each item is in the README, <code>--help</code> or the project's SECURITY.md. What we add is what it means when you paste the one-line install.</p>
 <ul>
@@ -591,15 +620,6 @@
 <p>For an agent that visits sites you don't control:</p>
 <p><code>npx chrome-devtools-mcp@1.17.0 --isolated --no-usage-statistics --no-performance-crux</code></p>
 <p>Add <code>--no-javascript-evaluation --no-file-navigations</code> if the agent doesn't need them. All of these flags are in <code>--help</code>.</p>
-<h2 id="method"><a class="anchor" href="#method" aria-hidden="true">#</a>Method</h2>
-<ul>
-<li>Tested 2026-12-28, 06:49–07:00 SGT, on Windows 11, Node 24.13.0.</li>
-<li><code>npm install --ignore-scripts chrome-devtools-mcp@1.17.0</code> in an empty folder (1 package, 11 MB).</li>
-<li>The server ran over stdio as <code>chrome-devtools-mcp --headless --executablePath &lt;Chrome for Testing 160&gt; --userDataDir &lt;testdir&gt;/profile --no-usage-statistics --no-performance-crux --viewport 1280x720</code>, with <code>CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS=1</code>. The Chrome for Testing binary was the one already downloaded for #001. The profile folder was new and empty.</li>
-<li>A small test client spoke JSON-RPC directly. Every case ran in a fresh server and browser.</li>
-<li>Test pages were served on <code>127.0.0.1</code> only (a form page, a second page, an injection page, a binary-body page and a small echo API). A canary file sat in a folder outside the temp folder.</li>
-<li>Token counts are response bytes ÷ 4. Memory is the working set of the server plus Chrome.</li>
-</ul>
 <h2 id="limits-what-we-did-not-test"><a class="anchor" href="#limits-what-we-did-not-test" aria-hidden="true">#</a>Limits: what we did not test</h2>
 <ul>
 <li>No <code>--autoConnect</code> or <code>--browserUrl</code> against a real browser, and never our own Chrome or profile.</li>
@@ -621,6 +641,8 @@
 </ul>
 <p><em>Source: Frontier Builder — https://frontierbuilder.ai</em></p>
 
+      
+</details>
       </div>
       <!-- check-block:start (generated by scripts/build-check-block.mjs) -->
       <aside class="check-next" aria-labelledby="check-next-h">

@@ -1,14 +1,15 @@
 # /check/: tests the input cleaner (credentials, query string and fragment never leave the browser) and checks
 # that every field-test and deep-test page carries an up-to-date "Check before connecting" block
-# (node scripts/build-check-block.mjs). No secrets needed.
+# (node scripts/build-check-block.mjs) and is in the result-first layout (node scripts/build-result-first.mjs).
+# No secrets needed.
 name: Check page
 
 on:
   pull_request:
-    paths: ['check/**', 'field-tests/**', 'deep-tests/**', 'data/deep-tests/**', 'scripts/build-check-block.mjs', 'scripts/check-page.test.mjs', '.github/workflows/check-page-check.yml']
+    paths: ['check/**', 'field-tests/**', 'deep-tests/**', 'data/deep-tests/**', 'scripts/build-check-block.mjs', 'scripts/build-result-first.mjs', 'scripts/check-page.test.mjs', '.github/workflows/check-page-check.yml']
   push:
     branches: [main]
-    paths: ['check/**', 'field-tests/**', 'deep-tests/**', 'data/deep-tests/**', 'scripts/build-check-block.mjs', 'scripts/check-page.test.mjs', '.github/workflows/check-page-check.yml']
+    paths: ['check/**', 'field-tests/**', 'deep-tests/**', 'data/deep-tests/**', 'scripts/build-check-block.mjs', 'scripts/build-result-first.mjs', 'scripts/check-page.test.mjs', '.github/workflows/check-page-check.yml']
 
 permissions:
   contents: read
@@ -23,3 +24,4 @@ jobs:
           node-version: 22
       - run: node --test scripts/check-page.test.mjs
       - run: node scripts/build-check-block.mjs --check
+      - run: node scripts/build-result-first.mjs --check

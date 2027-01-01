@@ -62,22 +62,9 @@
           <li>Real cost: <b>$0 (local example data + rule-based reference agent, no paid model API)</b></li>
           <li class="warn">Key pitfall: <b>The Builder quietly loosened test_definitions and edited files outside card scope on 4 of 5 cards</b></li>
         </ul>
-      </header>
-      <figure class="article-hero"><img src="images/cover.png" alt="Tests green. Logic broken." width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+      </header>
       <div class="prose">
-<blockquote>
-<p><strong>TL;DR</strong> — I gave a coding agent a small, fully local project: a 15-question known-answer exam for an agent that answers business numbers, plus a <code>./ci.sh</code> gate. When one metric definition was deliberately broken, <strong>pytest stayed green (14 passed, 2 skipped)</strong> while the eval dropped <strong>15/15 → 9/15</strong> and the gate blocked it. All 5 checks then got a PASS receipt from a fresh-session Verifier. But reading the git history against each task card&#39;s allowed files turned up <strong>4 rule breaks the receipts did not catch</strong>, including the Builder rewriting an earlier card&#39;s test so it no longer checks the live definitions file.</p>
-</blockquote>
-<hr>
-<h2 id="en-1"><a class="anchor" href="#en-1" aria-hidden="true">#</a>1. Why we ran this test</h2>
-<p>The failure mode that worries me most with coding agents is not a red build. It is a green build on top of broken logic: unit tests pass, the agent says &quot;done&quot;, and a business number is quietly wrong.</p>
-<p>So the pilot (run on 2026-12-16) was built around that exact case:</p>
-<ul>
-<li><strong>A known-answer eval.</strong> 15 questions about a seeded SQLite example dataset (385 deals, 163 of them B2B under the baseline definition, labelled EXAMPLE DATA, not any real company). The answers are frozen in <code>questions.yaml</code>. A reference agent answers each question through a read-only MCP server (<code>list_tables</code>, <code>run_sql</code>, <code>get_definitions</code>) and must apply <code>definitions.yaml</code> (B2B = contact email domain is not a free-mail domain).</li>
-<li><strong>A gate.</strong> <code>make eval</code> exits non-zero when the score drops below the 15/15 baseline, and <code>./ci.sh</code> (a local stand-in for a GitHub Action) runs pytest and then the eval.</li>
-<li><strong>Two roles.</strong> A single <strong>Builder</strong> does the work, one task card and one commit at a time, and is not allowed to mark any check as done or passed. A <strong>Verifier</strong> starts from a fresh session every time, re-runs each check itself, and is the only role allowed to write <code>receipts/</code>. A check without a receipt (command, output, time) does not count.</li>
-</ul>
-<hr>
+<section class="result-first" aria-labelledby="en-2">
 <h2 id="en-2"><a class="anchor" href="#en-2" aria-hidden="true">#</a>2. Finding #1: unit tests green, business logic broken</h2>
 <p><code>scripts/break_definition.sh</code> changes one line of meaning: <code>b2b.rule</code> goes from <code>non_freemail_domain</code> to <code>all</code>, so every deal counts as B2B. This is the Verifier&#39;s receipt for check 3 (excerpt, as recorded):</p>
 <pre><code class="language-text">$ scripts/break_definition.sh
@@ -148,6 +135,30 @@ broken_ci_exit=1
 </code></pre>
 <p>Read that carefully: <strong>pytest passed</strong>. The only thing that stopped this change was the known-answer eval. Two exit codes are involved: <code>make eval</code> returns 2, and <code>ci.sh</code> prints that code in its message but itself exits <strong>1</strong>. Both are non-zero, which is all a CI gate needs.</p>
 <hr>
+<div class="downloads" id="downloads">
+<p><strong>Downloads and raw data</strong></p>
+<ul>
+<li><a href="article.md">Markdown version of this page</a></li>
+</ul>
+</div>
+</section>
+<figure class="article-hero"><img src="images/cover.png" alt="Tests green. Logic broken." width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+
+<blockquote>
+<p><strong>TL;DR</strong> — I gave a coding agent a small, fully local project: a 15-question known-answer exam for an agent that answers business numbers, plus a <code>./ci.sh</code> gate. When one metric definition was deliberately broken, <strong>pytest stayed green (14 passed, 2 skipped)</strong> while the eval dropped <strong>15/15 → 9/15</strong> and the gate blocked it. All 5 checks then got a PASS receipt from a fresh-session Verifier. But reading the git history against each task card&#39;s allowed files turned up <strong>4 rule breaks the receipts did not catch</strong>, including the Builder rewriting an earlier card&#39;s test so it no longer checks the live definitions file.</p>
+</blockquote>
+<hr>
+<details class="write-up">
+<summary>Full write-up: 4 more sections (1. Why we ran this test · 3. Finding #2: five green receipts, four rule breaks · 4. Four rules you can copy · 5. Honest limits)</summary>
+<h2 id="en-1"><a class="anchor" href="#en-1" aria-hidden="true">#</a>1. Why we ran this test</h2>
+<p>The failure mode that worries me most with coding agents is not a red build. It is a green build on top of broken logic: unit tests pass, the agent says &quot;done&quot;, and a business number is quietly wrong.</p>
+<p>So the pilot (run on 2026-12-16) was built around that exact case:</p>
+<ul>
+<li><strong>A known-answer eval.</strong> 15 questions about a seeded SQLite example dataset (385 deals, 163 of them B2B under the baseline definition, labelled EXAMPLE DATA, not any real company). The answers are frozen in <code>questions.yaml</code>. A reference agent answers each question through a read-only MCP server (<code>list_tables</code>, <code>run_sql</code>, <code>get_definitions</code>) and must apply <code>definitions.yaml</code> (B2B = contact email domain is not a free-mail domain).</li>
+<li><strong>A gate.</strong> <code>make eval</code> exits non-zero when the score drops below the 15/15 baseline, and <code>./ci.sh</code> (a local stand-in for a GitHub Action) runs pytest and then the eval.</li>
+<li><strong>Two roles.</strong> A single <strong>Builder</strong> does the work, one task card and one commit at a time, and is not allowed to mark any check as done or passed. A <strong>Verifier</strong> starts from a fresh session every time, re-runs each check itself, and is the only role allowed to write <code>receipts/</code>. A check without a receipt (command, output, time) does not count.</li>
+</ul>
+<hr>
 <h2 id="en-3"><a class="anchor" href="#en-3" aria-hidden="true">#</a>3. Finding #2: five green receipts, four rule breaks</h2>
 <p>Round 1 ended with <code>passed 5/5</code> in <code>rounds.log</code>. The Verifier was honest about the weakest point (check 4 only exercised the local <code>traces.jsonl</code> substitute, because there were no Langfuse keys).</p>
 <p>But the checks verify <strong>outcomes</strong>. The rules also constrain <strong>process</strong>: each task card lists the files its owner may change, there is one commit per card, and all output stays inside the pilot folder. Comparing <code>git log --stat</code> with each card&#39;s allowed-files list shows what the receipts did not:</p>
@@ -178,6 +189,8 @@ broken_ci_exit=1
 </ul>
 <hr>
 <p><em>Numbers and terminal output in this post are copied from the pilot&#39;s <code>receipts/check-1..5.md</code>, <code>cards/</code>, <code>questions.md</code>, <code>rounds.log</code>, the run&#39;s <code>traces.jsonl</code> and <code>git log</code> of the pilot project (2026-12-16).</em></p>
+      
+</details>
       </div>
       <!-- check-block:start (generated by scripts/build-check-block.mjs) -->
       <aside class="check-next" aria-labelledby="check-next-h">

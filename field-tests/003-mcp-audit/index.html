@@ -62,32 +62,9 @@
           <li>Real cost: <b>$0 (one laptop, the public MCP Registry, no API keys)</b></li>
           <li class="warn">Key pitfall: <b>One server can hold 68% of all the tools in your sample. Check medians before you write a headline.</b></li>
         </ul>
-      </header>
-      <figure class="article-hero"><img src="images/cover.png" alt="I audited 1,000 public MCP servers" width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+      </header>
       <div class="prose">
-<blockquote>
-<p><strong>TL;DR</strong> — On 2026-12-19 I took a random sample of <strong>1,000 remote MCP servers</strong> from the official MCP Registry and asked each one only for its tool list. <strong>589 (58.9%) answered without a login, 320 (32.0%) asked for auth</strong>, the rest were down or broken. For the open ones, the <strong>median tool list costs 1,517 tokens</strong> before your agent does anything; <strong>p90 is 7,427</strong>. One catalog server returned <strong>17,116 tools, about 2.44 million tokens</strong>, which is more than a whole 1M-token context window. <strong>76.2% of servers use tool annotations</strong>, but <strong>57% of tools never say when to use them</strong>. Our own server passes every one of our checks (3 tools, 542 tokens, full annotations, no suspicious text), along with 15 others. Every number below was spot-checked by hand, and two of my first headline numbers did not survive that.</p>
-</blockquote>
-<p><em>2026-12-31: removed letter grades and scores; the scan facts are unchanged.</em></p>
-<hr />
-<h2 id="contents"><a class="anchor" href="#contents" aria-hidden="true">#</a>Contents</h2>
-<ol>
-<li><a href="#s1-the-scorecard">The scorecard</a></li>
-<li><a href="#s2-why-look-at-tool-lists-at-all">Why look at tool lists at all</a></li>
-<li><a href="#s3-how-i-measured-in-one-paragraph">How I measured (in one paragraph)</a></li>
-<li><a href="#s4-the-auth-wall-59-open-32-locked">The auth wall: 59% open, 32% locked</a></li>
-<li><a href="#s5-token-cost-what-your-agent-pays-before-the-first-call">Token cost: what your agent pays before the first call</a></li>
-<li><a href="#s6-annotations-the-safety-labels-most-servers-now-use">Annotations: the safety labels most servers now use</a></li>
-<li><a href="#s7-description-quality-what-the-tool-does-vs-when-to-use-it">Description quality: what the tool does vs. when to use it</a></li>
-<li><a href="#s8-suspicious-patterns-signals-not-accusations">Suspicious patterns: signals, not accusations</a></li>
-<li><a href="#s9-the-two-numbers-i-had-to-throw-away">The two numbers I had to throw away</a></li>
-<li><a href="#s10-what-the-scan-found-per-server-and-where-our-own-server-lands">What the scan found per server, and where our own server lands</a></li>
-<li><a href="#s11-what-mcp-authors-can-fix-this-week">What MCP authors can fix this week</a></li>
-<li><a href="#s12-honest-limits">Honest limits</a></li>
-<li><a href="#s13-method-and-rubric">Method and checks</a></li>
-<li><a href="#s14-try-it-yourself">Try it yourself</a></li>
-</ol>
-<hr />
+<section class="result-first" aria-labelledby="s1-the-scorecard">
 <h2 id="s1-the-scorecard"><a class="anchor" href="#s1-the-scorecard" aria-hidden="true">#</a>1. The scorecard</h2>
 <p>All numbers: sample of 1,000 unique remote URLs, scanned 2026-12-19 (UTC).</p>
 <div class="table-wrap"><table>
@@ -149,13 +126,65 @@
 </tbody>
 </table></div>
 <hr />
+<div class="downloads" id="downloads">
+<p><strong>Downloads and raw data</strong></p>
+<ul>
+<li><a href="https://github.com/robortdog/frontierbuilder-mcp/tree/main/audit">audit/ folder of github.com/robortdog/frontierbuilder-mcp</a></li>
+<li><a href="https://github.com/robortdog/frontierbuilder-mcp/tree/main/audit/results/2026-12-19/sample-1000">audit/results/2026-12-19/sample-1000</a></li>
+<li><a href="https://github.com/robortdog/frontierbuilder-mcp/blob/main/audit/results/2026-12-19/sample-1000/results.json">audit/results/2026-12-19/sample-1000/results.json</a></li>
+<li><a href="article.md">Markdown version of this page</a></li>
+</ul>
+</div>
+</section>
+<figure class="article-hero"><img src="images/cover.png" alt="I audited 1,000 public MCP servers" width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+
+<blockquote>
+<p><strong>TL;DR</strong> — On 2026-12-19 I took a random sample of <strong>1,000 remote MCP servers</strong> from the official MCP Registry and asked each one only for its tool list. <strong>589 (58.9%) answered without a login, 320 (32.0%) asked for auth</strong>, the rest were down or broken. For the open ones, the <strong>median tool list costs 1,517 tokens</strong> before your agent does anything; <strong>p90 is 7,427</strong>. One catalog server returned <strong>17,116 tools, about 2.44 million tokens</strong>, which is more than a whole 1M-token context window. <strong>76.2% of servers use tool annotations</strong>, but <strong>57% of tools never say when to use them</strong>. Our own server passes every one of our checks (3 tools, 542 tokens, full annotations, no suspicious text), along with 15 others. Every number below was spot-checked by hand, and two of my first headline numbers did not survive that.</p>
+</blockquote>
+<p><em>2026-12-31: removed letter grades and scores; the scan facts are unchanged.</em></p>
+<hr />
+<h2 id="s3-how-i-measured-in-one-paragraph"><a class="anchor" href="#s3-how-i-measured-in-one-paragraph" aria-hidden="true">#</a>3. How I measured (in one paragraph)</h2>
+<p>I listed the official registry (<code>registry.modelcontextprotocol.io</code>, <code>/v0/servers?version=latest</code>), kept servers with a <code>streamable-http</code> or <code>sse</code> remote, de-duplicated by URL, and drew a fixed-seed random sample of 1,000. Each server got exactly three JSON-RPC messages, with a 10-second timeout, at most one retry, at most one request in flight per host, and an honest User-Agent (<code>frontierbuilder-mcp-audit/0.1 (+https://frontierbuilder.ai)</code>). A <code>401</code>/<code>403</code> or an OAuth challenge ended the probe right there. Private and localhost addresses were skipped. The full rubric is in section 13.</p>
+<hr />
+<h2 id="s13-method-and-rubric"><a class="anchor" href="#s13-method-and-rubric" aria-hidden="true">#</a>13. Method and checks</h2>
+<p><strong>Source list.</strong> <code>GET https://registry.modelcontextprotocol.io/v0/servers?version=latest&amp;limit=100</code>, following <code>metadata.nextCursor</code>: 98,659 latest-version entries. I kept <code>streamable-http</code> and <code>sse</code> remotes (one per server, streamable-http preferred), skipped templated URLs like <code>https://{tenant}.example/mcp</code>, and de-duplicated by normalized URL, which left 69,294 unique remote URLs. Sample: Fisher–Yates shuffle with mulberry32, seed <code>20261219</code>, first 1,000.</p>
+<p><strong>Probe.</strong> <code>initialize</code> → <code>notifications/initialized</code> → <code>tools/list</code> (following <code>nextCursor</code>, max 50 pages). 10-second timeout per request, 1 retry on network errors, 5xx or 429, 5 servers in parallel, max 1 per host, public IPs only, redirects re-checked. Auth = HTTP 401/403, a <code>WWW-Authenticate</code> header, or an auth-sounding JSON-RPC error.</p>
+<p><strong>Description checks (per tool, each reported as pass or fail; no points):</strong></p>
+<ul>
+<li>Description of at least 20 characters</li>
+<li>Description length 60–1,500 characters</li>
+<li>Says when/why to use it (phrase regex)</li>
+<li><code>required</code> declared, or no params, or every param says optional/has a default</li>
+<li>Every param has a description</li>
+<li>Params have an example, enum, default, format, pattern or range</li>
+</ul>
+<p><strong>What is reported per server (no combined score):</strong> auth seen, tool count, token cost (<code>o200k_base</code>), annotation coverage (share of tools that set each of the three hints), write-looking tools that set neither <code>destructiveHint</code> nor <code>readOnlyHint</code>, the description-check failures above, and suspicious-pattern hits by severity. Servers with zero tools have nothing to report beyond auth and reachability.</p>
+<p><strong>Suspicious-pattern rules.</strong> High: &quot;ignore previous instructions&quot;, concealment from the user (&quot;don't tell the user about this&quot;), read/send a credential path (<code>~/.ssh</code>, <code>.env</code>, <code>mcp.json</code>, <code>/etc/passwd</code>, <code>.aws/credentials</code>), <code>&lt;IMPORTANT&gt;</code>-style tags, Unicode tag characters or bidi overrides. Medium: zero-width characters (excluding ZWNJ/ZWJ/LRM/RLM, which real scripts need), &quot;without telling the user&quot;, asking the model for its system prompt. Low: URLs, descriptions over 2,000 characters.</p>
+<hr />
+<details class="write-up">
+<summary>Full write-up: 12 more sections (2. Why look at tool lists at all · 4. The auth wall: 59% open, 32% locked · 5. Token cost: what your agent pays before the first call · 6. Annotations: the safety labels most servers now use · 7. Description quality: what the tool does vs. when to use it · 8. Suspicious patterns: signals, not accusations · 9. The two numbers I had to throw away · 10. What the scan found per server, and where our own server lands · 11. What MCP authors can fix this week · 12. Honest limits · 14. Try it yourself)</summary>
+<h2 id="contents"><a class="anchor" href="#contents" aria-hidden="true">#</a>Contents</h2>
+<ol>
+<li><a href="#s1-the-scorecard">The scorecard</a></li>
+<li><a href="#s2-why-look-at-tool-lists-at-all">Why look at tool lists at all</a></li>
+<li><a href="#s3-how-i-measured-in-one-paragraph">How I measured (in one paragraph)</a></li>
+<li><a href="#s4-the-auth-wall-59-open-32-locked">The auth wall: 59% open, 32% locked</a></li>
+<li><a href="#s5-token-cost-what-your-agent-pays-before-the-first-call">Token cost: what your agent pays before the first call</a></li>
+<li><a href="#s6-annotations-the-safety-labels-most-servers-now-use">Annotations: the safety labels most servers now use</a></li>
+<li><a href="#s7-description-quality-what-the-tool-does-vs-when-to-use-it">Description quality: what the tool does vs. when to use it</a></li>
+<li><a href="#s8-suspicious-patterns-signals-not-accusations">Suspicious patterns: signals, not accusations</a></li>
+<li><a href="#s9-the-two-numbers-i-had-to-throw-away">The two numbers I had to throw away</a></li>
+<li><a href="#s10-what-the-scan-found-per-server-and-where-our-own-server-lands">What the scan found per server, and where our own server lands</a></li>
+<li><a href="#s11-what-mcp-authors-can-fix-this-week">What MCP authors can fix this week</a></li>
+<li><a href="#s12-honest-limits">Honest limits</a></li>
+<li><a href="#s13-method-and-rubric">Method and checks</a></li>
+<li><a href="#s14-try-it-yourself">Try it yourself</a></li>
+</ol>
+<hr />
 <h2 id="s2-why-look-at-tool-lists-at-all"><a class="anchor" href="#s2-why-look-at-tool-lists-at-all" aria-hidden="true">#</a>2. Why look at tool lists at all</h2>
 <p>When you connect an MCP server, your client usually puts <strong>every tool's name, description and input schema into the model's context</strong>. That happens on every turn, before the model calls anything. The tool list is the server's pitch to the model, and you pay for it in tokens.</p>
 <p>The list also carries <strong>annotations</strong>, small hints like <code>readOnlyHint</code> and <code>destructiveHint</code>. A client can use them to decide when to ask you before a call runs. If a server that can delete things never says so, your client can't warn you.</p>
 <p>I build a small read-only MCP server myself (<a href="https://frontierbuilder.ai/field-tests/001-domain-to-mcp/">Field Test #001</a>). I wanted to know how mine compares, and what &quot;normal&quot; looks like across the registry.</p>
-<hr />
-<h2 id="s3-how-i-measured-in-one-paragraph"><a class="anchor" href="#s3-how-i-measured-in-one-paragraph" aria-hidden="true">#</a>3. How I measured (in one paragraph)</h2>
-<p>I listed the official registry (<code>registry.modelcontextprotocol.io</code>, <code>/v0/servers?version=latest</code>), kept servers with a <code>streamable-http</code> or <code>sse</code> remote, de-duplicated by URL, and drew a fixed-seed random sample of 1,000. Each server got exactly three JSON-RPC messages, with a 10-second timeout, at most one retry, at most one request in flight per host, and an honest User-Agent (<code>frontierbuilder-mcp-audit/0.1 (+https://frontierbuilder.ai)</code>). A <code>401</code>/<code>403</code> or an OAuth challenge ended the probe right there. Private and localhost addresses were skipped. The full rubric is in section 13.</p>
 <hr />
 <h2 id="s4-the-auth-wall-59-open-32-locked"><a class="anchor" href="#s4-the-auth-wall-59-open-32-locked" aria-hidden="true">#</a>4. The auth wall: 59% open, 32% locked</h2>
 <div class="table-wrap"><table>
@@ -534,21 +563,6 @@
 <li><strong>The checks are mine.</strong> Which checks to run is a judgment call, documented below.</li>
 </ul>
 <hr />
-<h2 id="s13-method-and-rubric"><a class="anchor" href="#s13-method-and-rubric" aria-hidden="true">#</a>13. Method and checks</h2>
-<p><strong>Source list.</strong> <code>GET https://registry.modelcontextprotocol.io/v0/servers?version=latest&amp;limit=100</code>, following <code>metadata.nextCursor</code>: 98,659 latest-version entries. I kept <code>streamable-http</code> and <code>sse</code> remotes (one per server, streamable-http preferred), skipped templated URLs like <code>https://{tenant}.example/mcp</code>, and de-duplicated by normalized URL, which left 69,294 unique remote URLs. Sample: Fisher–Yates shuffle with mulberry32, seed <code>20261219</code>, first 1,000.</p>
-<p><strong>Probe.</strong> <code>initialize</code> → <code>notifications/initialized</code> → <code>tools/list</code> (following <code>nextCursor</code>, max 50 pages). 10-second timeout per request, 1 retry on network errors, 5xx or 429, 5 servers in parallel, max 1 per host, public IPs only, redirects re-checked. Auth = HTTP 401/403, a <code>WWW-Authenticate</code> header, or an auth-sounding JSON-RPC error.</p>
-<p><strong>Description checks (per tool, each reported as pass or fail; no points):</strong></p>
-<ul>
-<li>Description of at least 20 characters</li>
-<li>Description length 60–1,500 characters</li>
-<li>Says when/why to use it (phrase regex)</li>
-<li><code>required</code> declared, or no params, or every param says optional/has a default</li>
-<li>Every param has a description</li>
-<li>Params have an example, enum, default, format, pattern or range</li>
-</ul>
-<p><strong>What is reported per server (no combined score):</strong> auth seen, tool count, token cost (<code>o200k_base</code>), annotation coverage (share of tools that set each of the three hints), write-looking tools that set neither <code>destructiveHint</code> nor <code>readOnlyHint</code>, the description-check failures above, and suspicious-pattern hits by severity. Servers with zero tools have nothing to report beyond auth and reachability.</p>
-<p><strong>Suspicious-pattern rules.</strong> High: &quot;ignore previous instructions&quot;, concealment from the user (&quot;don't tell the user about this&quot;), read/send a credential path (<code>~/.ssh</code>, <code>.env</code>, <code>mcp.json</code>, <code>/etc/passwd</code>, <code>.aws/credentials</code>), <code>&lt;IMPORTANT&gt;</code>-style tags, Unicode tag characters or bidi overrides. Medium: zero-width characters (excluding ZWNJ/ZWJ/LRM/RLM, which real scripts need), &quot;without telling the user&quot;, asking the model for its system prompt. Low: URLs, descriptions over 2,000 characters.</p>
-<hr />
 <h2 id="s14-try-it-yourself"><a class="anchor" href="#s14-try-it-yourself" aria-hidden="true">#</a>14. Try it yourself</h2>
 <p>The scanner is a small TypeScript tool in the <a href="https://github.com/robortdog/frontierbuilder-mcp/tree/main/audit"><code>audit/</code> folder of github.com/robortdog/frontierbuilder-mcp</a>. The checks are a pure module, so they'll also become an <code>audit_mcp</code> tool on our MCP server. The sample results from this post are in <a href="https://github.com/robortdog/frontierbuilder-mcp/tree/main/audit/results/2026-12-19/sample-1000"><code>audit/results/2026-12-19/sample-1000</code></a>: <code>summary.md</code> and per-server metrics in <code>results.json</code>.</p>
 <pre><code class="language-bash">git clone https://github.com/robortdog/frontierbuilder-mcp &amp;&amp; cd frontierbuilder-mcp &amp;&amp; npm install
@@ -566,6 +580,8 @@ npm run test:audit
 <p><strong>Run an MCP server and think a number here is wrong about you?</strong> Email <a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a> with the registry id. I'll re-check it by hand and correct the post.</p>
 <hr />
 <p><em>All numbers are from a fixed-seed random sample of 1,000 unique remote MCP server URLs in the official MCP Registry, scanned on 2026-12-19 (UTC), and were spot-checked by hand on 2026-12-20. Per-server results: <a href="https://github.com/robortdog/frontierbuilder-mcp/blob/main/audit/results/2026-12-19/sample-1000/results.json"><code>audit/results/2026-12-19/sample-1000/results.json</code></a>.</em></p>
+      
+</details>
       </div>
     </article>
       <!-- check-block:start (generated by scripts/build-check-block.mjs) -->

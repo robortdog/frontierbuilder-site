@@ -62,29 +62,9 @@
           <li>Real cost: <b>$0 out of pocket. All runs used my Claude Pro quota through headless Claude Code; Claude Code itself reports $0.89 at API list prices for the 44 runs.</b></li>
           <li class="warn">Key pitfall: <b>Compare cache-adjusted cost as well as raw tokens. With a warm prompt cache the full list is cheap to re-read, and each lookup adds new tokens that have to be written to the cache, so the 10x token gap shrinks to about 2x in cost, and B already cost more than A on a 5-tool task.</b></li>
         </ul>
-      </header>
-      <figure class="article-hero"><img src="images/cover.png" alt="Raw and cache-adjusted input tokens per task, full list vs names-only + lookup, 20 tasks" width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+      </header>
       <div class="prose">
-<blockquote>
-<p><strong>TL;DR</strong> — In <a href="/field-tests/004-ten-mcp-servers/">Field Test #004</a> I measured the up-front side: the median 10-server MCP stack costs 31,094 tokens of tool definitions, versus 527 if the client lists names only. Builders asked what the lookups cost afterwards, so this time I measured that side. I re-fetched the 138 tool definitions of the median stack and served them from a local stub in two setups: <strong>A</strong>, every definition up front; <strong>B</strong>, names only plus <code>get_tool_definition</code>. Then I ran <strong>20 tasks once each way</strong> (40 runs) with <code>claude-sonnet-5-5</code> in headless Claude Code. <strong>Raw input tokens per task: median 113,648 (A) vs 10,743 (B), p90 170,799 vs 16,134.</strong> B used 9.5% of A's tokens (median per task) and never more than 14.1%. The cost was <strong>one extra model round trip on every task</strong> (20 of 20), <strong>1.75 lookups per task</strong> on average, and about 1.4 s more wall time (median 4.6 s vs 6.0 s). <strong>Wrong-tool picks: 0 of 20 in both setups.</strong> Prompt caching changes the cost picture. <strong>Cache-adjusted, the median task is 7,291 (A) vs 3,732 (B) input-token equivalents</strong>, so B is about half of A, not a tenth. On the 5-tool task <strong>B cost more than A: 9,956 vs 8,763.</strong> Break-even on raw tokens: none inside the measured 1–5 tools; a straight-line extrapolation puts it near 71 tools. Cache-adjusted, the fitted lines cross at about 6 tools.</p>
-</blockquote>
-<hr />
-<h2 id="contents"><a class="anchor" href="#contents" aria-hidden="true">#</a>Contents</h2>
-<ol>
-<li><a href="#s1-the-scorecard">The scorecard</a></li>
-<li><a href="#s2-why-this-test">Why this test</a></li>
-<li><a href="#s3-the-setup">The setup</a></li>
-<li><a href="#s4-tokens-what-b-saves-and-what-the-lookups-add">Tokens: what B saves and what the lookups add</a></li>
-<li><a href="#s5-caching-the-same-runs-priced">Caching: the same runs, priced</a></li>
-<li><a href="#s6-break-even-both-ways">Break-even, both ways</a></li>
-<li><a href="#s7-checking-the-simple-estimate-ashan-s-168-tokens-per-defin">Checking the simple estimate (Ashan's 168 tokens per definition)</a></li>
-<li><a href="#s8-picks-round-trips-wall-time">Picks, round trips, wall time</a></li>
-<li><a href="#s9-what-client-builders-and-mcp-authors-can-do">What client builders and MCP authors can do</a></li>
-<li><a href="#s10-honest-limits">Honest limits</a></li>
-<li><a href="#s11-method">Method</a></li>
-<li><a href="#s12-try-it-yourself">Try it yourself</a></li>
-</ol>
-<hr />
+<section class="result-first" aria-labelledby="s1-the-scorecard">
 <h2 id="s1-the-scorecard"><a class="anchor" href="#s1-the-scorecard" aria-hidden="true">#</a>1. The scorecard</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -169,15 +149,18 @@
 </table></div>
 <p>Model: <code>claude-sonnet-5-5</code>, Claude Code 2.1.337, headless (<code>claude -p --output-format json</code>). Token numbers are the main model's usage block. Cache-adjusted = uncached input + 2 × cache writes + 0.05 × cache reads (section 5).</p>
 <hr />
-<h2 id="s2-why-this-test"><a class="anchor" href="#s2-why-this-test" aria-hidden="true">#</a>2. Why this test</h2>
-<p>On 2026-12-27, Ashan (<a target="_blank" rel="noopener" href="https://x.com/ASHAN868904">@ASHAN868904</a>), who builds Narrowband, a names-only tool loader, posted that 44 tools cost 7,389 tokens as full definitions and 587 as names only. The next day he asked us: <em>"Mine leaves out what the lookups cost afterwards. Did you measure that part?"</em> We hadn't. Field Test #004 measured only the up-front side and said plainly that it ran no model experiment.</p>
-<p>The question is fair. Names-only isn't free. The model has to ask for a definition before it can use a tool, which means:</p>
+<div class="downloads" id="downloads">
+<p><strong>Downloads and raw data</strong></p>
 <ul>
-<li>an extra tool call and an extra round trip,</li>
-<li>the definition it asked for now sits in the conversation and is re-sent with every later request,</li>
-<li>and with prompt caching, the full list A sends is mostly a cheap cache read, while B's looked-up definitions are new content.</li>
+<li><a href="article.md">Markdown version of this page</a></li>
 </ul>
-<p>So I ran a small A/B on a real stack.</p>
+</div>
+</section>
+<figure class="article-hero"><img src="images/cover.png" alt="Raw and cache-adjusted input tokens per task, full list vs names-only + lookup, 20 tasks" width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+
+<blockquote>
+<p><strong>TL;DR</strong> — In <a href="/field-tests/004-ten-mcp-servers/">Field Test #004</a> I measured the up-front side: the median 10-server MCP stack costs 31,094 tokens of tool definitions, versus 527 if the client lists names only. Builders asked what the lookups cost afterwards, so this time I measured that side. I re-fetched the 138 tool definitions of the median stack and served them from a local stub in two setups: <strong>A</strong>, every definition up front; <strong>B</strong>, names only plus <code>get_tool_definition</code>. Then I ran <strong>20 tasks once each way</strong> (40 runs) with <code>claude-sonnet-5-5</code> in headless Claude Code. <strong>Raw input tokens per task: median 113,648 (A) vs 10,743 (B), p90 170,799 vs 16,134.</strong> B used 9.5% of A's tokens (median per task) and never more than 14.1%. The cost was <strong>one extra model round trip on every task</strong> (20 of 20), <strong>1.75 lookups per task</strong> on average, and about 1.4 s more wall time (median 4.6 s vs 6.0 s). <strong>Wrong-tool picks: 0 of 20 in both setups.</strong> Prompt caching changes the cost picture. <strong>Cache-adjusted, the median task is 7,291 (A) vs 3,732 (B) input-token equivalents</strong>, so B is about half of A, not a tenth. On the 5-tool task <strong>B cost more than A: 9,956 vs 8,763.</strong> Break-even on raw tokens: none inside the measured 1–5 tools; a straight-line extrapolation puts it near 71 tools. Cache-adjusted, the fitted lines cross at about 6 tools.</p>
+</blockquote>
 <hr />
 <h2 id="s3-the-setup"><a class="anchor" href="#s3-the-setup" aria-hidden="true">#</a>3. The setup</h2>
 <p><strong>The stack.</strong> I replayed #004's 1,000 random draws (the replay matches #004's saved per-draw token totals for all 1,000) and took the draw closest to the median: <strong>draw #160, 31,076 tokens</strong> on 2026-12-19, against the 31,094.5 median. On 2026-12-28 I re-fetched <code>tools/list</code> from its 10 servers. All 10 answered. I sent no auth and made no tool calls (<code>initialize</code> + <code>tools/list</code> only), using our audit's own crawler User-Agent, which carries no personal details.</p>
@@ -257,6 +240,45 @@
 <p><strong>Is A really a full list?</strong> Yes. Claude Code can defer MCP tool definitions behind its own tool search, which would make A a hidden names-only setup. I turned that off (<code>ENABLE_TOOL_SEARCH=false</code>), and <code>--tools ""</code> removes the search tool as well. The token counts confirm it: a request with no MCP servers at all costs 710 tokens (two baseline runs: 710 and 780), and every A request costs about 56,800. A deferred list can't reach that.</p>
 <p><strong>The 20 tasks</strong> (<code>tasks.json</code>, written before any run): 8 one-tool tasks, 6 two-to-three-tool tasks, 4 similar-name tasks, and 2 tasks that need 4–5 tools. This stack has <strong>no exact name collision</strong>, so the similar-name tasks pit near-duplicates against each other: <code>search_deals</code> (Amazon US) vs. <code>search_products</code> (stores shipping to Australia), <code>search_news</code> vs. <code>search_concepts</code> / <code>semantic_search</code>, and <code>luvis_report_feedback</code> vs. another server's <code>report_bug</code>.</p>
 <p><strong>The rule, written before the runs.</strong> A run is <em>right</em> when each required step has at least one call to an acceptable tool. A call is a <em>wrong pick</em> when the tool is neither required nor on the task's short allowed list. Lookups don't count as picks.</p>
+<hr />
+<h2 id="s11-method"><a class="anchor" href="#s11-method" aria-hidden="true">#</a>11. Method</h2>
+<ul>
+<li><strong>Stack pick:</strong> <code>audit/scripts/lookup-cost/pick-stack.ts</code> replays #004's main simulation (mulberry32, seed 20261226, 10 distinct publishers) and checks the replay against #004's <code>tokensPerDraw</code> for all 1,000 draws. It picks the draw nearest the 31,094.5 median.</li>
+<li><strong>Re-fetch:</strong> <code>fetch-defs.ts</code> reuses the #003/#004 audit probe (<code>initialize</code> → <code>tools/list</code>, following cursors). No auth, no <code>tools/call</code>. Output: <code>definitions.json</code>.</li>
+<li><strong>Runs:</strong> <code>run.mjs</code>: <code>claude -p &lt;task&gt; --output-format json --model sonnet --strict-mcp-config --mcp-config &lt;A|B&gt; --tools "" --allowedTools &lt;stub servers&gt; --system-prompt &lt;fixed&gt; --no-session-persistence --max-turns 25 --setting-sources ""</code>, env <code>ENABLE_TOOL_SEARCH=false</code>, empty cwd. Order: A then B for odd tasks, B then A for even ones. <code>state.json</code> is rewritten after every run, and finished runs are skipped on restart.</li>
+<li><strong>Metrics:</strong> main-model <code>usage</code> (input, cache creation, cache read, output); <code>num_turns</code>; wall time; the stub's call log (lookups and picks with timestamps); requests = rounds of calls separated by &gt;800 ms, + 1.</li>
+<li><strong>Cache-adjusted:</strong> <code>input + 2 × cache_creation + 0.05 × cache_read</code> (1-hour writes; Sonnet 5.5 list prices; matches Claude Code's reported cost).</li>
+<li><strong>Percentiles:</strong> nearest-rank. The median is the midpoint average.</li>
+<li><strong>Runs used:</strong> 40 measured (cap 40) + 4 dry runs (cap 5): 2 calibration (one A, one B) and 2 no-MCP baselines.</li>
+</ul>
+<hr />
+<details class="write-up">
+<summary>Full write-up: 10 more sections (2. Why this test · 4. Tokens: what B saves and what the lookups add · 5. Caching: the same runs, priced · 6. Break-even, both ways · 7. Checking the simple estimate (Ashan's 168 tokens per definition) · 8. Picks, round trips, wall time · 9. What client builders and MCP authors can do · 10. Honest limits · 12. Try it yourself)</summary>
+<h2 id="contents"><a class="anchor" href="#contents" aria-hidden="true">#</a>Contents</h2>
+<ol>
+<li><a href="#s1-the-scorecard">The scorecard</a></li>
+<li><a href="#s2-why-this-test">Why this test</a></li>
+<li><a href="#s3-the-setup">The setup</a></li>
+<li><a href="#s4-tokens-what-b-saves-and-what-the-lookups-add">Tokens: what B saves and what the lookups add</a></li>
+<li><a href="#s5-caching-the-same-runs-priced">Caching: the same runs, priced</a></li>
+<li><a href="#s6-break-even-both-ways">Break-even, both ways</a></li>
+<li><a href="#s7-checking-the-simple-estimate-ashan-s-168-tokens-per-defin">Checking the simple estimate (Ashan's 168 tokens per definition)</a></li>
+<li><a href="#s8-picks-round-trips-wall-time">Picks, round trips, wall time</a></li>
+<li><a href="#s9-what-client-builders-and-mcp-authors-can-do">What client builders and MCP authors can do</a></li>
+<li><a href="#s10-honest-limits">Honest limits</a></li>
+<li><a href="#s11-method">Method</a></li>
+<li><a href="#s12-try-it-yourself">Try it yourself</a></li>
+</ol>
+<hr />
+<h2 id="s2-why-this-test"><a class="anchor" href="#s2-why-this-test" aria-hidden="true">#</a>2. Why this test</h2>
+<p>On 2026-12-27, Ashan (<a target="_blank" rel="noopener" href="https://x.com/ASHAN868904">@ASHAN868904</a>), who builds Narrowband, a names-only tool loader, posted that 44 tools cost 7,389 tokens as full definitions and 587 as names only. The next day he asked us: <em>"Mine leaves out what the lookups cost afterwards. Did you measure that part?"</em> We hadn't. Field Test #004 measured only the up-front side and said plainly that it ran no model experiment.</p>
+<p>The question is fair. Names-only isn't free. The model has to ask for a definition before it can use a tool, which means:</p>
+<ul>
+<li>an extra tool call and an extra round trip,</li>
+<li>the definition it asked for now sits in the conversation and is re-sent with every later request,</li>
+<li>and with prompt caching, the full list A sends is mostly a cheap cache read, while B's looked-up definitions are new content.</li>
+</ul>
+<p>So I ran a small A/B on a real stack.</p>
 <hr />
 <h2 id="s4-tokens-what-b-saves-and-what-the-lookups-add"><a class="anchor" href="#s4-tokens-what-b-saves-and-what-the-lookups-add" aria-hidden="true">#</a>4. Tokens: what B saves and what the lookups add</h2>
 <p><strong>Per request</strong>, A carries all 138 definitions and B carries the names:</p>
@@ -440,17 +462,6 @@
 <li><strong>Small Haiku call excluded.</strong> Every run, including the no-MCP baselines, has a fixed <code>claude-haiku-5-5</code> call from Claude Code (1,188 input / 25 output tokens). It's excluded from all token numbers above. It is included in Claude Code's reported dollar totals (~$0.0001 per run).</li>
 </ul>
 <hr />
-<h2 id="s11-method"><a class="anchor" href="#s11-method" aria-hidden="true">#</a>11. Method</h2>
-<ul>
-<li><strong>Stack pick:</strong> <code>audit/scripts/lookup-cost/pick-stack.ts</code> replays #004's main simulation (mulberry32, seed 20261226, 10 distinct publishers) and checks the replay against #004's <code>tokensPerDraw</code> for all 1,000 draws. It picks the draw nearest the 31,094.5 median.</li>
-<li><strong>Re-fetch:</strong> <code>fetch-defs.ts</code> reuses the #003/#004 audit probe (<code>initialize</code> → <code>tools/list</code>, following cursors). No auth, no <code>tools/call</code>. Output: <code>definitions.json</code>.</li>
-<li><strong>Runs:</strong> <code>run.mjs</code>: <code>claude -p &lt;task&gt; --output-format json --model sonnet --strict-mcp-config --mcp-config &lt;A|B&gt; --tools "" --allowedTools &lt;stub servers&gt; --system-prompt &lt;fixed&gt; --no-session-persistence --max-turns 25 --setting-sources ""</code>, env <code>ENABLE_TOOL_SEARCH=false</code>, empty cwd. Order: A then B for odd tasks, B then A for even ones. <code>state.json</code> is rewritten after every run, and finished runs are skipped on restart.</li>
-<li><strong>Metrics:</strong> main-model <code>usage</code> (input, cache creation, cache read, output); <code>num_turns</code>; wall time; the stub's call log (lookups and picks with timestamps); requests = rounds of calls separated by &gt;800 ms, + 1.</li>
-<li><strong>Cache-adjusted:</strong> <code>input + 2 × cache_creation + 0.05 × cache_read</code> (1-hour writes; Sonnet 5.5 list prices; matches Claude Code's reported cost).</li>
-<li><strong>Percentiles:</strong> nearest-rank. The median is the midpoint average.</li>
-<li><strong>Runs used:</strong> 40 measured (cap 40) + 4 dry runs (cap 5): 2 calibration (one A, one B) and 2 no-MCP baselines.</li>
-</ul>
-<hr />
 <h2 id="s12-try-it-yourself"><a class="anchor" href="#s12-try-it-yourself" aria-hidden="true">#</a>12. Try it yourself</h2>
 <p>Everything is in <a target="_blank" rel="noopener" href="https://github.com/robortdog/frontierbuilder-mcp">github.com/robortdog/frontierbuilder-mcp</a> (<a target="_blank" rel="noopener" href="https://github.com/robortdog/frontierbuilder-mcp/pull/30">PR #30</a>) under <a target="_blank" rel="noopener" href="https://github.com/robortdog/frontierbuilder-mcp/tree/main/audit/scripts/lookup-cost"><code>audit/scripts/lookup-cost/</code></a> (scripts) and <a target="_blank" rel="noopener" href="https://github.com/robortdog/frontierbuilder-mcp/tree/main/audit/results/2026-12-28/lookup-cost"><code>audit/results/2026-12-28/lookup-cost/</code></a> (definitions, tasks, per-run outputs and call logs, <code>state.json</code>, <code>summary.json</code>).</p>
 <pre><code class="language-sh">git clone https://github.com/robortdog/frontierbuilder-mcp &amp;&amp; cd frontierbuilder-mcp &amp;&amp; npm install
@@ -463,6 +474,8 @@ python audit/scripts/lookup-cost/chart.py audit/results/2026-12-28/lookup-cost/s
 <p>To test your own loader, swap <code>stub-server.mjs names</code> for it and keep the same tasks and rule.</p>
 <hr />
 <p><em>Stack from Field Test #004 (median-cost draw of 1,000 random 10-server stacks from the Field Test #003 sample, 2026-12-19). Definitions re-fetched read-only on 2026-12-28 (UTC). All 40 measured runs on 2026-12-28 with claude-sonnet-5-5 in Claude Code 2.1.337, against a local stub. No remote tool was called.</em></p>
+      
+</details>
       </div>
     </article>
       <!-- check-block:start (generated by scripts/build-check-block.mjs) -->

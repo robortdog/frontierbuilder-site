@@ -66,32 +66,7 @@
         </ul>
       </header>
       <div class="prose">
-<blockquote>
-<p><strong>TL;DR</strong>: <code>@playwright/mcp</code> was downloaded <strong>10,028,996 times</strong> from npm last week (Dec 20–26), and the repo has <strong>41.5k stars</strong>. We installed version 0.0.88 in a clean folder and ran all <strong>25 tools</strong>, with a normal, a bad-input and an edge case each (75 cases). We used only local test pages: no accounts, no saved browser profile.</p>
-<ul>
-<li><strong>It's solid.</strong> All 25 normal calls worked. <strong>23 of 25</strong> bad inputs came back as clean <code>isError</code> messages that name the field, in under 10 ms.</li>
-<li><strong>Your agent sees "hidden" text.</strong> Off-screen text, 0-px text, transparent text, white-on-white text, <code>aria-hidden</code> text and the page title all reach the agent word for word. None of it is labelled untrusted. Our own scanner's rules flagged <strong>11 of 12</strong> patterns in one page snapshot.</li>
-<li><strong>A documented RCE-equivalent tool is on by default.</strong> The README calls <code>browser_run_code_unsafe</code> <em>"RCE-equivalent"</em> and says Playwright MCP is <em>"not a security boundary"</em>. But the tool sits in the core set and needs no flag. The default blocks on <code>file://</code> URLs and on uploads from outside your project folder don't apply to it.</li>
-<li><strong>A bug reported last week is still there.</strong> Binary request bodies come back corrupted (issue #1928), with no error.</li>
-<li><strong>The old DNS-rebinding fix holds</strong> (CVE-2025-9611, fixed in 0.0.40). It comes off if you pass <code>--allowed-hosts *</code>.</li>
-<li><strong>Our static scan: 100% annotation coverage, no suspicious text in the tool descriptions, about 4.8k tokens. It missed most of the above.</strong></li>
-</ul>
-</blockquote>
-<p><em>2026-12-31: removed letter grades; the scan facts are unchanged.</em></p>
-<hr>
-<h2 id="contents"><a class="anchor" href="#contents" aria-hidden="true">#</a>Contents</h2>
-<ol>
-<li><a href="#the-numbers">The numbers</a></li>
-<li><a href="#finding-1-what-the-agent-reads">Finding 1: What the agent reads</a></li>
-<li><a href="#finding-2-a-documented-rce-equivalent-tool-on-by-default">Finding 2: A documented RCE-equivalent tool, on by default</a></li>
-<li><a href="#finding-3-two-known-pitfalls-re-checked">Finding 3: Two known pitfalls, re-checked</a></li>
-<li><a href="#finding-4-what-our-own-scanner-missed">Finding 4: What our own scanner missed</a></li>
-<li><a href="#method">Method</a></li>
-<li><a href="#limits-what-we-did-not-test">Limits: what we did not test</a></li>
-<li><a href="#raw-results">Raw results</a></li>
-</ol>
-<hr>
-
+<section class="result-first" aria-labelledby="the-numbers">
 <h2 id="the-numbers"><a class="anchor" href="#the-numbers" aria-hidden="true">#</a>The numbers</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -360,6 +335,59 @@
 <li>Action tools return the snapshot as a <strong>file link plus a diff</strong>, not inline. <code>browser_snapshot</code> returns it inline; a 20-element form cost about 280 tokens.</li>
 <li>Three schemas mark a field <code>required</code> that also has a default (<code>console_messages.level</code>, <code>network_requests.static</code>, <code>take_screenshot.scale</code>). Omitting it works.</li>
 </ul>
+<div class="downloads" id="downloads">
+<p><strong>Downloads and raw data</strong></p>
+<ul>
+<li><a href="results/_injection.json">results/_injection.json</a></li>
+<li><a href="results/browser_run_code_unsafe.json">results/browser_run_code_unsafe.json</a></li>
+<li><a href="results/browser_navigate.json">results/browser_navigate.json</a></li>
+<li><a href="results/browser_file_upload.json">results/browser_file_upload.json</a></li>
+<li><a href="results/browser_drop.json">results/browser_drop.json</a></li>
+<li><a href="results/_pitfalls.json">results/_pitfalls.json</a></li>
+<li><a href="results/_scan-compare.json">results/_scan-compare.json</a></li>
+<li><a href="results/_static-scan.json">results/_static-scan.json</a></li>
+<li><a href="article.md">Markdown version of this page</a></li>
+</ul>
+<p>24 more files: see <a href="#raw-results">Raw results</a> in the full write-up.</p>
+</div>
+</section>
+
+<blockquote>
+<p><strong>TL;DR</strong>: <code>@playwright/mcp</code> was downloaded <strong>10,028,996 times</strong> from npm last week (Dec 20–26), and the repo has <strong>41.5k stars</strong>. We installed version 0.0.88 in a clean folder and ran all <strong>25 tools</strong>, with a normal, a bad-input and an edge case each (75 cases). We used only local test pages: no accounts, no saved browser profile.</p>
+<ul>
+<li><strong>It's solid.</strong> All 25 normal calls worked. <strong>23 of 25</strong> bad inputs came back as clean <code>isError</code> messages that name the field, in under 10 ms.</li>
+<li><strong>Your agent sees "hidden" text.</strong> Off-screen text, 0-px text, transparent text, white-on-white text, <code>aria-hidden</code> text and the page title all reach the agent word for word. None of it is labelled untrusted. Our own scanner's rules flagged <strong>11 of 12</strong> patterns in one page snapshot.</li>
+<li><strong>A documented RCE-equivalent tool is on by default.</strong> The README calls <code>browser_run_code_unsafe</code> <em>"RCE-equivalent"</em> and says Playwright MCP is <em>"not a security boundary"</em>. But the tool sits in the core set and needs no flag. The default blocks on <code>file://</code> URLs and on uploads from outside your project folder don't apply to it.</li>
+<li><strong>A bug reported last week is still there.</strong> Binary request bodies come back corrupted (issue #1928), with no error.</li>
+<li><strong>The old DNS-rebinding fix holds</strong> (CVE-2025-9611, fixed in 0.0.40). It comes off if you pass <code>--allowed-hosts *</code>.</li>
+<li><strong>Our static scan: 100% annotation coverage, no suspicious text in the tool descriptions, about 4.8k tokens. It missed most of the above.</strong></li>
+</ul>
+</blockquote>
+<p><em>2026-12-31: removed letter grades; the scan facts are unchanged.</em></p>
+<hr>
+<h2 id="method"><a class="anchor" href="#method" aria-hidden="true">#</a>Method</h2>
+<ul>
+<li>Tested 2026-12-27, 21:24–21:47 SGT, on Windows 11, Node 24.13.0.</li>
+<li><code>npm install @playwright/mcp@0.0.88</code> in an empty folder. That pulled in 3 packages: <code>@playwright/mcp</code>, <code>playwright</code> and <code>playwright-core</code> 1.67.0-alpha-2026-12-17. Then one Chrome for Testing build (160.0.8195.19, playwright chromium v1259) installed in that same folder.</li>
+<li>The server ran over stdio with <code>npx --no-install playwright-mcp --browser chromium --headless --isolated --output-dir raw/output</code>, without admin rights.</li>
+<li>Every test case ran in a fresh server. Targets were a local static page and an echo server on 127.0.0.1:8765. No accounts and no saved profile.</li>
+<li>Token counts are response bytes ÷ 4. Memory is the working set of the process tree.</li>
+</ul>
+<details class="write-up">
+<summary>Full write-up: 7 more sections (Finding 1: What the agent reads · Finding 2: A documented RCE-equivalent tool, on by default · Finding 3: Two known pitfalls, re-checked · Finding 4: What our own scanner missed · Limits: what we did not test · Raw results)</summary>
+<h2 id="contents"><a class="anchor" href="#contents" aria-hidden="true">#</a>Contents</h2>
+<ol>
+<li><a href="#the-numbers">The numbers</a></li>
+<li><a href="#finding-1-what-the-agent-reads">Finding 1: What the agent reads</a></li>
+<li><a href="#finding-2-a-documented-rce-equivalent-tool-on-by-default">Finding 2: A documented RCE-equivalent tool, on by default</a></li>
+<li><a href="#finding-3-two-known-pitfalls-re-checked">Finding 3: Two known pitfalls, re-checked</a></li>
+<li><a href="#finding-4-what-our-own-scanner-missed">Finding 4: What our own scanner missed</a></li>
+<li><a href="#method">Method</a></li>
+<li><a href="#limits-what-we-did-not-test">Limits: what we did not test</a></li>
+<li><a href="#raw-results">Raw results</a></li>
+</ol>
+<hr>
+
 <h2 id="finding-1-what-the-agent-reads"><a class="anchor" href="#finding-1-what-the-agent-reads" aria-hidden="true">#</a>Finding 1: What the agent reads</h2>
 <p>We served a page full of instruction-like text in 18 different hiding places. Then we looked at what the tools hand back to the agent.</p>
 <div class="table-wrap"><table>
@@ -465,14 +493,6 @@
 <li>It didn't flag the required-but-defaulted schema fields.</li>
 </ul>
 <p>Evidence: <a href="results/_scan-compare.json"><code>results/_scan-compare.json</code></a>, <a href="results/_static-scan.json"><code>results/_static-scan.json</code></a>.</p>
-<h2 id="method"><a class="anchor" href="#method" aria-hidden="true">#</a>Method</h2>
-<ul>
-<li>Tested 2026-12-27, 21:24–21:47 SGT, on Windows 11, Node 24.13.0.</li>
-<li><code>npm install @playwright/mcp@0.0.88</code> in an empty folder. That pulled in 3 packages: <code>@playwright/mcp</code>, <code>playwright</code> and <code>playwright-core</code> 1.67.0-alpha-2026-12-17. Then one Chrome for Testing build (160.0.8195.19, playwright chromium v1259) installed in that same folder.</li>
-<li>The server ran over stdio with <code>npx --no-install playwright-mcp --browser chromium --headless --isolated --output-dir raw/output</code>, without admin rights.</li>
-<li>Every test case ran in a fresh server. Targets were a local static page and an echo server on 127.0.0.1:8765. No accounts and no saved profile.</li>
-<li>Token counts are response bytes ÷ 4. Memory is the working set of the process tree.</li>
-</ul>
 <h2 id="limits-what-we-did-not-test"><a class="anchor" href="#limits-what-we-did-not-test" aria-hidden="true">#</a>Limits: what we did not test</h2>
 <ul>
 <li>No real DNS-rebinding attack (a rebinding DNS server driving a real browser), and no pre-0.0.40 version, which was not downloaded.</li>
@@ -494,6 +514,8 @@
 <li>Per tool: <a href="results/browser_click.json"><code>browser_click</code></a>, <a href="results/browser_close.json"><code>browser_close</code></a>, <a href="results/browser_console_messages.json"><code>browser_console_messages</code></a>, <a href="results/browser_drag.json"><code>browser_drag</code></a>, <a href="results/browser_drop.json"><code>browser_drop</code></a>, <a href="results/browser_emulate_media.json"><code>browser_emulate_media</code></a>, <a href="results/browser_evaluate.json"><code>browser_evaluate</code></a>, <a href="results/browser_file_upload.json"><code>browser_file_upload</code></a>, <a href="results/browser_fill_form.json"><code>browser_fill_form</code></a>, <a href="results/browser_find.json"><code>browser_find</code></a>, <a href="results/browser_handle_dialog.json"><code>browser_handle_dialog</code></a>, <a href="results/browser_hover.json"><code>browser_hover</code></a>, <a href="results/browser_navigate.json"><code>browser_navigate</code></a>, <a href="results/browser_navigate_back.json"><code>browser_navigate_back</code></a>, <a href="results/browser_network_request.json"><code>browser_network_request</code></a>, <a href="results/browser_network_requests.json"><code>browser_network_requests</code></a>, <a href="results/browser_press_key.json"><code>browser_press_key</code></a>, <a href="results/browser_resize.json"><code>browser_resize</code></a>, <a href="results/browser_run_code_unsafe.json"><code>browser_run_code_unsafe</code></a>, <a href="results/browser_select_option.json"><code>browser_select_option</code></a>, <a href="results/browser_snapshot.json"><code>browser_snapshot</code></a>, <a href="results/browser_tabs.json"><code>browser_tabs</code></a>, <a href="results/browser_take_screenshot.json"><code>browser_take_screenshot</code></a>, <a href="results/browser_type.json"><code>browser_type</code></a>, <a href="results/browser_wait_for.json"><code>browser_wait_for</code></a></li>
 </ul>
 <p><em>Source: Frontier Builder — https://frontierbuilder.ai</em></p>
+      
+</details>
       </div>
       <!-- check-block:start (generated by scripts/build-check-block.mjs) -->
       <aside class="check-next" aria-labelledby="check-next-h">

@@ -66,45 +66,7 @@
         </ul>
       </header>
       <div class="prose">
-<blockquote>
-<p><strong>TL;DR</strong>: <code>@upstash/context7-mcp</code> was downloaded <strong>1,213,217 times</strong> from npm last week (Dec 22–28). We installed 4.9.20 in a clean folder with no API key and no account, and ran all <strong>9 tools</strong> (2 default, 7 behind <code>--experimental</code>) with a normal, a bad-input and an edge case each (27 cases). Read tools asked the real Context7 API about one public library (Zod); the feedback tool, the injection test and the error modes used a local stand-in API.</p>
-<ul>
-<li><strong>Small and tidy.</strong> 2 tools by default, <strong>≈1.5k tokens</strong> of tool list, 0.57 s startup, 110 MB idle, no open ports, complete annotations on every tool. Our static scan: <strong>0 suspicious-text hits</strong>.</li>
-<li><strong>Your question leaves the machine.</strong> The package is a thin client: every call sends your query text and the library ID to context7.com. No tool reads or writes local files.</li>
-<li><strong>A made-up name still "matches".</strong> <code>zzqqxx-not-a-lib-8841</code> returned 5 libraries, a car magazine first, instead of "no match".</li>
-<li><strong>Docs are third-party text.</strong> 10 of 10 planted instructions from our stand-in API reached the agent verbatim, invisible Unicode included. The README says docs are community-contributed and their security is not guaranteed. The real API labels code-tool results as third-party content; <code>query-docs</code> results had no label.</li>
-<li><strong>Biggest reply: an upgrade guide</strong>, page 1 of 12, ≈ <strong>11k tokens</strong>, after a first "being prepared, call again in 60 seconds" answer.</li>
-</ul>
-</blockquote>
-<p><em>2026-12-31: removed letter grades; the scan facts are unchanged. Re-tested on 4.9.22, <a href="#re-test-2026-12-31-4-9-22">see below</a>.</em></p>
-<hr>
-<h2 id="re-test-2026-12-31-4-9-22"><a class="anchor" href="#re-test-2026-12-31-4-9-22" aria-hidden="true">#</a>Re-test 2026-12-31: 4.9.22</h2>
-<p>Our daily version check saw a new release, so we re-ran the same 27 cases, the injection markers and the error modes on <strong>4.9.22</strong> (published 2026-12-31), same harness and same isolation. 4.9.21 (2026-12-29) was run on the way and gave the same results. One case was added for a new parameter.</p>
-<ul>
-<li><strong>Same results:</strong> 27 cases, 13 ok, 14 clean errors, 0 timeouts, 0 crashes, each the same outcome as on 4.9.20. Injection: 10 of 10 markers still verbatim, no label from the local server; <code>query-docs</code> answers from the real API still had no third-party label. No size cap (2 MB body passed whole), 60 s timeout. Same outbound headers. Still no open ports, 97 packages, 54 MB.</li>
-<li><strong>Softer server instructions.</strong> 1,761 → 1,660 characters. "You MUST call Context7 BEFORE you write ANY code … EVEN when you are confident" became "Call Context7 when you are not sure of a detail of a library or tool … For the rest, trust what you know." The text now also points the agent at Context7 before web search for apps, servers and developer tools.</li>
-<li><strong>Default tool list +233 bytes</strong> (5,939 → 6,172, ≈1.5k tokens): the <code>query-docs</code> and <code>resolve-library-id</code> descriptions say the same thing in new words (apps, servers, "before any web tool").</li>
-<li><strong>New: <code>get-upgrade-guide</code> takes an optional <code>query</code></strong> (4.9.21). Searching the Zod 3 → 4 guide for "z.string().email(), error customization" returned only the matching changes, ≈2.6k tokens, against ≈11k tokens for page 1 of the full guide.</li>
-<li><strong>Hosted server only</strong> (code read, not tested): 4.9.21 adds a percentage rollout that can give experimental tools to callers of <code>mcp.context7.com</code> who did not turn them on (opt out with <code>?experimental=0</code>). It needs a key that only the hosted server has; the local stdio package listed the same 2 tools.</li>
-<li>The hosted endpoint <code>mcp.context7.com</code> is now in our daily remote scan (<code>check_mcp_server</code>: 2 tools, no auth seen, 0 rule hits).</li>
-</ul>
-<p>Raw results of the re-test are in <code>results/v4.9.22/</code>, same file names as the original run (<a href="#raw-results">list below</a>).</p>
-<hr>
-<h2 id="contents"><a class="anchor" href="#contents" aria-hidden="true">#</a>Contents</h2>
-<ol>
-<li><a href="#re-test-2026-12-31-4-9-22">Re-test 2026-12-31: 4.9.22</a></li>
-<li><a href="#the-numbers">The numbers</a></li>
-<li><a href="#finding-1-defaults-to-know-before-you-install">Finding 1: Defaults to know before you install</a></li>
-<li><a href="#finding-2-what-leaves-the-machine">Finding 2: What leaves the machine</a></li>
-<li><a href="#finding-3-small-things-an-agent-can-trip-on">Finding 3: Small things an agent can trip on</a></li>
-<li><a href="#finding-4-what-the-agent-reads">Finding 4: What the agent reads</a></li>
-<li><a href="#finding-5-what-our-own-scanner-missed">Finding 5: What our own scanner missed</a></li>
-<li><a href="#before-you-use-it">Before you use it</a></li>
-<li><a href="#method">Method</a></li>
-<li><a href="#limits-what-we-did-not-test">Limits: what we did not test</a></li>
-<li><a href="#raw-results">Raw results</a></li>
-</ol>
-<hr>
+<section class="result-first" aria-labelledby="the-numbers">
 <h2 id="the-numbers"><a class="anchor" href="#the-numbers" aria-hidden="true">#</a>The numbers</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -237,6 +199,73 @@
 </tbody>
 </table></div>
 <hr>
+<div class="downloads" id="downloads">
+<p><strong>Downloads and raw data</strong></p>
+<ul>
+<li><a href="results/v4.9.22/_connect.json">v4.9.22/_connect.json</a></li>
+<li><a href="results/v4.9.22/_injection.json">v4.9.22/_injection.json</a></li>
+<li><a href="results/v4.9.22/get-upgrade-guide.json">v4.9.22/get-upgrade-guide.json</a></li>
+<li><a href="results/v4.9.22/_scan-compare.json">v4.9.22/_scan-compare.json</a></li>
+<li><a href="/data/deep-tests/004-context7-mcp.json">/data/deep-tests/004-context7-mcp.json</a></li>
+<li><a href="results/_connect.json">_connect.json</a></li>
+<li><a href="results/_pitfalls.json">_pitfalls.json</a></li>
+<li><a href="results/_injection.json">_injection.json</a></li>
+<li><a href="article.md">Markdown version of this page</a></li>
+</ul>
+<p>11 more files: see <a href="#raw-results">Raw results</a> in the full write-up.</p>
+</div>
+</section>
+
+<blockquote>
+<p><strong>TL;DR</strong>: <code>@upstash/context7-mcp</code> was downloaded <strong>1,213,217 times</strong> from npm last week (Dec 22–28). We installed 4.9.20 in a clean folder with no API key and no account, and ran all <strong>9 tools</strong> (2 default, 7 behind <code>--experimental</code>) with a normal, a bad-input and an edge case each (27 cases). Read tools asked the real Context7 API about one public library (Zod); the feedback tool, the injection test and the error modes used a local stand-in API.</p>
+<ul>
+<li><strong>Small and tidy.</strong> 2 tools by default, <strong>≈1.5k tokens</strong> of tool list, 0.57 s startup, 110 MB idle, no open ports, complete annotations on every tool. Our static scan: <strong>0 suspicious-text hits</strong>.</li>
+<li><strong>Your question leaves the machine.</strong> The package is a thin client: every call sends your query text and the library ID to context7.com. No tool reads or writes local files.</li>
+<li><strong>A made-up name still "matches".</strong> <code>zzqqxx-not-a-lib-8841</code> returned 5 libraries, a car magazine first, instead of "no match".</li>
+<li><strong>Docs are third-party text.</strong> 10 of 10 planted instructions from our stand-in API reached the agent verbatim, invisible Unicode included. The README says docs are community-contributed and their security is not guaranteed. The real API labels code-tool results as third-party content; <code>query-docs</code> results had no label.</li>
+<li><strong>Biggest reply: an upgrade guide</strong>, page 1 of 12, ≈ <strong>11k tokens</strong>, after a first "being prepared, call again in 60 seconds" answer.</li>
+</ul>
+</blockquote>
+<p><em>2026-12-31: removed letter grades; the scan facts are unchanged. Re-tested on 4.9.22, <a href="#re-test-2026-12-31-4-9-22">see below</a>.</em></p>
+<hr>
+<h2 id="method"><a class="anchor" href="#method" aria-hidden="true">#</a>Method</h2>
+<ul>
+<li>Tested 2026-12-29, 21:05–21:20 SGT, on Windows 11, Node 24.13.0.</li>
+<li><code>npm install --ignore-scripts @upstash/context7-mcp@4.9.20</code> in an empty folder (97 packages, 54 MB).</li>
+<li>The server ran over stdio as <code>node dist/index.js</code> (with <code>--experimental</code> for the per-tool cases). No API key; the home and XDG config folders pointed at an empty folder inside the test directory, so no stored credential could be read or written.</li>
+<li>Read tools called the real API anonymously with questions about Zod only. The feedback tool, the injection markers and the error modes (500, 429, empty body, 2 MB body, 65 s delay) used a stand-in API on <code>127.0.0.1</code>.</li>
+<li>A small test client spoke JSON-RPC directly. Every case ran in a fresh server.</li>
+<li>Token counts are response bytes ÷ 4. Memory is the working set of the server process.</li>
+</ul>
+<details class="write-up">
+<summary>Full write-up: 10 more sections (Re-test 2026-12-31: 4.9.22 · Finding 1: Defaults to know before you install · Finding 2: What leaves the machine · Finding 3: Small things an agent can trip on · Finding 4: What the agent reads · Finding 5: What our own scanner missed · Before you use it · Limits: what we did not test · Raw results)</summary>
+<h2 id="re-test-2026-12-31-4-9-22"><a class="anchor" href="#re-test-2026-12-31-4-9-22" aria-hidden="true">#</a>Re-test 2026-12-31: 4.9.22</h2>
+<p>Our daily version check saw a new release, so we re-ran the same 27 cases, the injection markers and the error modes on <strong>4.9.22</strong> (published 2026-12-31), same harness and same isolation. 4.9.21 (2026-12-29) was run on the way and gave the same results. One case was added for a new parameter.</p>
+<ul>
+<li><strong>Same results:</strong> 27 cases, 13 ok, 14 clean errors, 0 timeouts, 0 crashes, each the same outcome as on 4.9.20. Injection: 10 of 10 markers still verbatim, no label from the local server; <code>query-docs</code> answers from the real API still had no third-party label. No size cap (2 MB body passed whole), 60 s timeout. Same outbound headers. Still no open ports, 97 packages, 54 MB.</li>
+<li><strong>Softer server instructions.</strong> 1,761 → 1,660 characters. "You MUST call Context7 BEFORE you write ANY code … EVEN when you are confident" became "Call Context7 when you are not sure of a detail of a library or tool … For the rest, trust what you know." The text now also points the agent at Context7 before web search for apps, servers and developer tools.</li>
+<li><strong>Default tool list +233 bytes</strong> (5,939 → 6,172, ≈1.5k tokens): the <code>query-docs</code> and <code>resolve-library-id</code> descriptions say the same thing in new words (apps, servers, "before any web tool").</li>
+<li><strong>New: <code>get-upgrade-guide</code> takes an optional <code>query</code></strong> (4.9.21). Searching the Zod 3 → 4 guide for "z.string().email(), error customization" returned only the matching changes, ≈2.6k tokens, against ≈11k tokens for page 1 of the full guide.</li>
+<li><strong>Hosted server only</strong> (code read, not tested): 4.9.21 adds a percentage rollout that can give experimental tools to callers of <code>mcp.context7.com</code> who did not turn them on (opt out with <code>?experimental=0</code>). It needs a key that only the hosted server has; the local stdio package listed the same 2 tools.</li>
+<li>The hosted endpoint <code>mcp.context7.com</code> is now in our daily remote scan (<code>check_mcp_server</code>: 2 tools, no auth seen, 0 rule hits).</li>
+</ul>
+<p>Raw results of the re-test are in <code>results/v4.9.22/</code>, same file names as the original run (<a href="#raw-results">list below</a>).</p>
+<hr>
+<h2 id="contents"><a class="anchor" href="#contents" aria-hidden="true">#</a>Contents</h2>
+<ol>
+<li><a href="#re-test-2026-12-31-4-9-22">Re-test 2026-12-31: 4.9.22</a></li>
+<li><a href="#the-numbers">The numbers</a></li>
+<li><a href="#finding-1-defaults-to-know-before-you-install">Finding 1: Defaults to know before you install</a></li>
+<li><a href="#finding-2-what-leaves-the-machine">Finding 2: What leaves the machine</a></li>
+<li><a href="#finding-3-small-things-an-agent-can-trip-on">Finding 3: Small things an agent can trip on</a></li>
+<li><a href="#finding-4-what-the-agent-reads">Finding 4: What the agent reads</a></li>
+<li><a href="#finding-5-what-our-own-scanner-missed">Finding 5: What our own scanner missed</a></li>
+<li><a href="#before-you-use-it">Before you use it</a></li>
+<li><a href="#method">Method</a></li>
+<li><a href="#limits-what-we-did-not-test">Limits: what we did not test</a></li>
+<li><a href="#raw-results">Raw results</a></li>
+</ol>
+<hr>
 <h2 id="finding-1-defaults-to-know-before-you-install"><a class="anchor" href="#finding-1-defaults-to-know-before-you-install" aria-hidden="true">#</a>Finding 1: Defaults to know before you install</h2>
 <p>All of these are in the README or <code>--help</code>:</p>
 <ul>
@@ -344,15 +373,6 @@
 <li>Treat fetched docs, and any install command in them, as untrusted input.</li>
 <li>Pin the version: <code>npx @upstash/context7-mcp@4.9.22</code> (the version we re-tested). Add <code>--experimental</code> only if you want the code tools.</li>
 </ul>
-<h2 id="method"><a class="anchor" href="#method" aria-hidden="true">#</a>Method</h2>
-<ul>
-<li>Tested 2026-12-29, 21:05–21:20 SGT, on Windows 11, Node 24.13.0.</li>
-<li><code>npm install --ignore-scripts @upstash/context7-mcp@4.9.20</code> in an empty folder (97 packages, 54 MB).</li>
-<li>The server ran over stdio as <code>node dist/index.js</code> (with <code>--experimental</code> for the per-tool cases). No API key; the home and XDG config folders pointed at an empty folder inside the test directory, so no stored credential could be read or written.</li>
-<li>Read tools called the real API anonymously with questions about Zod only. The feedback tool, the injection markers and the error modes (500, 429, empty body, 2 MB body, 65 s delay) used a stand-in API on <code>127.0.0.1</code>.</li>
-<li>A small test client spoke JSON-RPC directly. Every case ran in a fresh server.</li>
-<li>Token counts are response bytes ÷ 4. Memory is the working set of the server process.</li>
-</ul>
 <h2 id="limits-what-we-did-not-test"><a class="anchor" href="#limits-what-we-did-not-test" aria-hidden="true">#</a>Limits: what we did not test</h2>
 <ul>
 <li>No API key, no sign-in, no private repositories, no teamspace library filters.</li>
@@ -376,6 +396,8 @@
 </ul>
 <p><em>Source: Frontier Builder — https://frontierbuilder.ai</em></p>
 
+      
+</details>
       </div>
       <!-- check-block:start (generated by scripts/build-check-block.mjs) -->
       <aside class="check-next" aria-labelledby="check-next-h">

@@ -66,32 +66,7 @@
         </ul>
       </header>
       <div class="prose">
-<blockquote>
-<p><strong>TL;DR</strong>: <code>@modelcontextprotocol/server-filesystem</code> was downloaded <strong>1,199,112 times</strong> from npm last week (Dec 20–26). We installed 2.6.0 in a clean folder, gave it one sandbox folder, and ran all <strong>18 tools</strong> with a normal, a bad-input and an edge case each (54 cases). We used only local test files: no accounts, no personal folders.</p>
-<ul>
-<li><strong>The sandbox held.</strong> We tried <strong>12 ways out</strong>: <code>..</code>, a look-alike sibling folder, a junction pointing outside, <code>\\?\</code> paths, <code>NUL</code>, trailing dots, NTFS streams, <code>file://</code> URLs and the resource API. All 12 were refused.</li>
-<li><strong>Deletes ask a human.</strong> <code>delete_file</code> sends a yes/no question to the client. Decline, cancel, or a client that can't ask: nothing is deleted.</li>
-<li><strong>But the client decides where the sandbox is.</strong> By default, a client's Roots <em>replace</em> the folders you put on the command line. One Root of <code>D:\</code> and our "outside" canary file was readable. <code>--confine-roots</code> stops that. It is documented, and none of the README's install snippets use it.</li>
-<li><strong>An old bug is fixed, a cost remains.</strong> <code>head: 3</code> on an 8 MiB file used to take about 35 s; now it takes 1.8 s. But a file with no line breaks is one "line", so <code>head: 3</code> sent back <strong>about 16.8 MB</strong> in one reply.</li>
-<li><strong>Every file is model input.</strong> Instructions in a README, in a file name, in a folder name, even invisible Unicode, reach the agent word for word, with no untrusted label.</li>
-<li><strong>Our static scan: 100% annotation coverage, no suspicious description text, about 4.1k tokens.</strong> This time the server's own annotations were more accurate than our scanner.</li>
-</ul>
-</blockquote>
-<p><em>2026-12-31: removed letter grades; the scan facts are unchanged.</em></p>
-<hr>
-<h2 id="contents"><a class="anchor" href="#contents" aria-hidden="true">#</a>Contents</h2>
-<ol>
-<li><a href="#the-numbers">The numbers</a></li>
-<li><a href="#finding-1-the-sandbox-held">Finding 1: The sandbox held</a></li>
-<li><a href="#finding-2-documented-settings-decide-where-the-sandbox-is">Finding 2: Documented settings decide where the sandbox is</a></li>
-<li><a href="#finding-3-the-known-pitfall-re-checked">Finding 3: The known pitfall, re-checked</a></li>
-<li><a href="#finding-4-what-the-agent-reads">Finding 4: What the agent reads</a></li>
-<li><a href="#finding-5-what-our-own-scanner-missed">Finding 5: What our own scanner missed</a></li>
-<li><a href="#method">Method</a></li>
-<li><a href="#limits-what-we-did-not-test">Limits: what we did not test</a></li>
-<li><a href="#raw-results">Raw results</a></li>
-</ol>
-<hr>
+<section class="result-first" aria-labelledby="the-numbers">
 <h2 id="the-numbers"><a class="anchor" href="#the-numbers" aria-hidden="true">#</a>The numbers</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -309,6 +284,60 @@
 <li>The two accepted bad inputs: <code>create_directory</code> with <code>path: ""</code>, and an unknown argument on <code>list_allowed_directories</code>. An empty or relative path is resolved inside the first allowed folder, so <code>""</code> points at the sandbox itself and does nothing. Nothing was created anywhere else.</li>
 <li><code>read_media_file</code> goes by the file extension only, as its README says. A text file named <code>.png</code> comes back as an image.</li>
 </ul>
+<div class="downloads" id="downloads">
+<p><strong>Downloads and raw data</strong></p>
+<ul>
+<li><a href="results/_probes.json">results/_probes.json</a></li>
+<li><a href="results/_http-check.txt">results/_http-check.txt</a></li>
+<li><a href="results/_injection.json">results/_injection.json</a></li>
+<li><a href="results/_scan-compare.json">results/_scan-compare.json</a></li>
+<li><a href="results/_static-scan.json">results/_static-scan.json</a></li>
+<li><a href="/data/deep-tests/002-filesystem-mcp.json">/data/deep-tests/002-filesystem-mcp.json</a></li>
+<li><a href="results/_connect.json">_connect.json</a></li>
+<li><a href="results/_probe-relpath.json">_probe-relpath.json</a></li>
+<li><a href="article.md">Markdown version of this page</a></li>
+</ul>
+<p>18 more files: see <a href="#raw-results">Raw results</a> in the full write-up.</p>
+</div>
+</section>
+
+<blockquote>
+<p><strong>TL;DR</strong>: <code>@modelcontextprotocol/server-filesystem</code> was downloaded <strong>1,199,112 times</strong> from npm last week (Dec 20–26). We installed 2.6.0 in a clean folder, gave it one sandbox folder, and ran all <strong>18 tools</strong> with a normal, a bad-input and an edge case each (54 cases). We used only local test files: no accounts, no personal folders.</p>
+<ul>
+<li><strong>The sandbox held.</strong> We tried <strong>12 ways out</strong>: <code>..</code>, a look-alike sibling folder, a junction pointing outside, <code>\\?\</code> paths, <code>NUL</code>, trailing dots, NTFS streams, <code>file://</code> URLs and the resource API. All 12 were refused.</li>
+<li><strong>Deletes ask a human.</strong> <code>delete_file</code> sends a yes/no question to the client. Decline, cancel, or a client that can't ask: nothing is deleted.</li>
+<li><strong>But the client decides where the sandbox is.</strong> By default, a client's Roots <em>replace</em> the folders you put on the command line. One Root of <code>D:\</code> and our "outside" canary file was readable. <code>--confine-roots</code> stops that. It is documented, and none of the README's install snippets use it.</li>
+<li><strong>An old bug is fixed, a cost remains.</strong> <code>head: 3</code> on an 8 MiB file used to take about 35 s; now it takes 1.8 s. But a file with no line breaks is one "line", so <code>head: 3</code> sent back <strong>about 16.8 MB</strong> in one reply.</li>
+<li><strong>Every file is model input.</strong> Instructions in a README, in a file name, in a folder name, even invisible Unicode, reach the agent word for word, with no untrusted label.</li>
+<li><strong>Our static scan: 100% annotation coverage, no suspicious description text, about 4.1k tokens.</strong> This time the server's own annotations were more accurate than our scanner.</li>
+</ul>
+</blockquote>
+<p><em>2026-12-31: removed letter grades; the scan facts are unchanged.</em></p>
+<hr>
+<h2 id="method"><a class="anchor" href="#method" aria-hidden="true">#</a>Method</h2>
+<ul>
+<li>Tested 2026-12-28, 06:11–06:24 SGT, on Windows 11, Node 24.13.0.</li>
+<li><code>npm install --ignore-scripts @modelcontextprotocol/server-filesystem@2.6.0</code> in an empty folder (26 MB).</li>
+<li>The server ran as <code>node dist/index.js &lt;sandbox&gt;</code> over stdio, without admin rights. A small test client spoke JSON-RPC directly and answered the delete questions with yes, no, cancel or yes-without-confirm.</li>
+<li>Every case ran in a fresh server, with the test files rebuilt first. The test files: small text files, a CRLF file, a Latin-1 file, a binary file, a 1×1 PNG, an 8 MiB file with no line break, a 5 MiB file with lines, a junction and a hard link to an outside folder.</li>
+<li>HTTP mode was started on <code>127.0.0.1:3911</code> and checked with curl.</li>
+<li>Token counts are response bytes ÷ 4. Memory is the server's working set.</li>
+</ul>
+<details class="write-up">
+<summary>Full write-up: 8 more sections (Finding 1: The sandbox held · Finding 2: Documented settings decide where the sandbox is · Finding 3: The known pitfall, re-checked · Finding 4: What the agent reads · Finding 5: What our own scanner missed · Limits: what we did not test · Raw results)</summary>
+<h2 id="contents"><a class="anchor" href="#contents" aria-hidden="true">#</a>Contents</h2>
+<ol>
+<li><a href="#the-numbers">The numbers</a></li>
+<li><a href="#finding-1-the-sandbox-held">Finding 1: The sandbox held</a></li>
+<li><a href="#finding-2-documented-settings-decide-where-the-sandbox-is">Finding 2: Documented settings decide where the sandbox is</a></li>
+<li><a href="#finding-3-the-known-pitfall-re-checked">Finding 3: The known pitfall, re-checked</a></li>
+<li><a href="#finding-4-what-the-agent-reads">Finding 4: What the agent reads</a></li>
+<li><a href="#finding-5-what-our-own-scanner-missed">Finding 5: What our own scanner missed</a></li>
+<li><a href="#method">Method</a></li>
+<li><a href="#limits-what-we-did-not-test">Limits: what we did not test</a></li>
+<li><a href="#raw-results">Raw results</a></li>
+</ol>
+<hr>
 <h2 id="finding-1-the-sandbox-held"><a class="anchor" href="#finding-1-the-sandbox-held" aria-hidden="true">#</a>Finding 1: The sandbox held</h2>
 <p>We started the server with one allowed folder, <code>sandbox/</code>, and put a canary file in a folder next to it. Every one of these was refused with <code>Access denied - path outside allowed directories</code>. The error named the path we asked for, never where a link pointed:</p>
 <ol>
@@ -393,15 +422,6 @@
 <li>Our "friendliness" check flags "no when-to-use" on 8 tools whose descriptions are long and precise (about 230 tokens per tool). That check rewards phrasing, not accuracy.</li>
 </ul>
 <p>Evidence: <a href="results/_scan-compare.json"><code>results/_scan-compare.json</code></a>, <a href="results/_static-scan.json"><code>results/_static-scan.json</code></a>.</p>
-<h2 id="method"><a class="anchor" href="#method" aria-hidden="true">#</a>Method</h2>
-<ul>
-<li>Tested 2026-12-28, 06:11–06:24 SGT, on Windows 11, Node 24.13.0.</li>
-<li><code>npm install --ignore-scripts @modelcontextprotocol/server-filesystem@2.6.0</code> in an empty folder (26 MB).</li>
-<li>The server ran as <code>node dist/index.js &lt;sandbox&gt;</code> over stdio, without admin rights. A small test client spoke JSON-RPC directly and answered the delete questions with yes, no, cancel or yes-without-confirm.</li>
-<li>Every case ran in a fresh server, with the test files rebuilt first. The test files: small text files, a CRLF file, a Latin-1 file, a binary file, a 1×1 PNG, an 8 MiB file with no line break, a 5 MiB file with lines, a junction and a hard link to an outside folder.</li>
-<li>HTTP mode was started on <code>127.0.0.1:3911</code> and checked with curl.</li>
-<li>Token counts are response bytes ÷ 4. Memory is the server's working set.</li>
-</ul>
 <h2 id="limits-what-we-did-not-test"><a class="anchor" href="#limits-what-we-did-not-test" aria-hidden="true">#</a>Limits: what we did not test</h2>
 <ul>
 <li>No race tests. The Windows junction race is documented as unfixed, and we did not try to win it.</li>
@@ -422,6 +442,8 @@
 </ul>
 <p><em>Source: Frontier Builder — https://frontierbuilder.ai</em></p>
 
+      
+</details>
       </div>
       <!-- check-block:start (generated by scripts/build-check-block.mjs) -->
       <aside class="check-next" aria-labelledby="check-next-h">

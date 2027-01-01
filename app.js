@@ -658,4 +658,13 @@
   initServerLookup();
   initCopy();
   applyStrings();
+  // Test pages keep the long write-up in a collapsed <details>: open it when a link or the address targets a part of it.
+  function openTargetDetails() {
+    var id = location.hash ? decodeURIComponent(location.hash.slice(1)) : "";
+    var el = id && document.getElementById(id);
+    var d = el && el.closest && el.closest("details");
+    if (d && !d.open) { d.open = true; el.scrollIntoView(); }
+  }
+  window.addEventListener("hashchange", openTargetDetails);
+  openTargetDetails();
 })();

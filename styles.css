@@ -383,3 +383,23 @@ a.rrow-head:hover { text-decoration: none; }
 .check-next pre { margin: 8px 0 0; background: #0B0F18; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; overflow-x: auto; }
 .check-next pre code { font: 13.5px/1.6 var(--mono); color: #D6DEE6; white-space: pre; }
 @media (max-width: 560px) { .check-next { padding: 18px 16px; } }
+
+/* Result-first test pages (scripts/build-result-first.mjs) */
+.prose > .result-first { padding: 20px 22px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.result-first > * + * { margin-top: 1em; }
+.result-first .result-line { font-size: 1.05em; color: #EEF2F7; }
+.result-first .result-line strong { color: var(--accent); }
+.result-first > h2 { font-size: 1.25em; margin-top: 1.2em; padding-top: 0; border-top: 0; color: #EEF2F7; }
+.result-first .downloads { border-top: 1px solid var(--line); padding-top: 14px; font-size: 15px; }
+.result-first .downloads ul { margin: .4em 0 0; padding-left: 1.2em; columns: 2 260px; column-gap: 28px; }
+.result-first .downloads li { break-inside: avoid; overflow-wrap: anywhere; }
+.result-first .downloads p { margin: .4em 0 0; }
+.prose > details.write-up { margin-top: 2.4em; border: 1px solid var(--line); border-radius: var(--radius); padding: 0 20px; background: rgba(15, 20, 32, .45); }
+.prose > details.write-up > summary { cursor: pointer; padding: 16px 0; font-weight: 650; color: #EEF2F7; font-size: .95em; line-height: 1.5; }
+.prose > details.write-up > summary:hover { color: var(--accent); }
+.prose > details.write-up[open] { padding-bottom: 20px; }
+.prose > details.write-up > * + * { margin-top: 1.1em; }
+.prose > details.write-up > h2 { font-size: 1.5em; line-height: 1.3; margin-top: 2em; padding-top: 1em; border-top: 1px solid var(--line); color: #EEF2F7; scroll-margin-top: 84px; position: relative; }
+.prose > details.write-up > h3 { font-size: 1.2em; margin-top: 1.6em; color: #EEF2F7; }
+.prose > details.write-up > h2#contents { font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); border-top: 0; padding-top: 0; }
+.prose > figure.article-hero { margin-top: 1.6em; }

@@ -61,30 +61,9 @@
           <li>Real cost: <b>$160 domain (2-year minimum for .ai) · $0 hosting · $0 MCP hosting</b></li>
           <li class="warn">Key pitfall: <b>Half the “how to list your MCP server” advice online is already out of date</b></li>
         </ul>
-      </header>
-      <figure class="article-hero"><img src="images/cover.png" alt="Domain → Website → MCP in 1 day" width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+      </header>
       <div class="prose">
-<blockquote>
-<p><strong>TL;DR</strong> — In one day I went from an empty Cloudflare account to a live website (frontierbuilder.ai), a custom inbox (<a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a>), and a public read-only MCP server listed in the official MCP Registry. Total spend: <strong>$160 for the domain, $0 for everything else.</strong> AI agents wrote all of the code. The slow part was never the code — it was the five or six moments where only a human could click &quot;Authorize&quot;.</p>
-</blockquote>
-<hr>
-<h2 id="contents"><a class="anchor" href="#contents" aria-hidden="true">#</a>Contents</h2>
-<ol>
-<li><a href="#s1-the-scorecard">The scorecard</a></li>
-<li><a href="#s2-the-goal-a-website-that-agents-can-actually-use">The goal: a website that agents can actually use</a></li>
-<li><a href="#s3-step-1-buying-the-domain-why-ai-costs-160-on-day-one">Step 1 — Buying the domain: why <code>.ai</code> costs $160 on day one</a></li>
-<li><a href="#s4-step-2-a-custom-inbox-in-5-minutes-that-cant-send-mail">Step 2 — A custom inbox in 5 minutes (that can&#39;t send mail)</a></li>
-<li><a href="#s5-step-3-a-zero-build-static-site-written-and-tested-by-an-agent">Step 3 — A zero-build static site, written and tested by an agent</a></li>
-<li><a href="#s6-step-4-going-live-pages-vs-workers-and-a-522-that-fixes-itself">Step 4 — Going live: Pages vs Workers, and a 522 that fixes itself</a></li>
-<li><a href="#s7-step-5-one-brand-url-the-www-redirect">Step 5 — One brand URL: the www redirect</a></li>
-<li><a href="#s8-step-6-a-read-only-mcp-server-on-cloudflare-workers">Step 6 — A read-only MCP server on Cloudflare Workers</a></li>
-<li><a href="#s9-step-7-getting-found-the-mcp-registry-smithery-and-glama-in-december-2026">Step 7 — Getting found: the MCP Registry, Smithery and Glama in December 2026</a></li>
-<li><a href="#s10-step-8-watching-a-real-agent-use-it-and-fail-on-the-first-try">Step 8 — Watching a real agent use it (and fail on the first try)</a></li>
-<li><a href="#s11-what-only-a-human-could-do">What only a human could do</a></li>
-<li><a href="#s12-all-pitfalls-in-one-table">All pitfalls in one table</a></li>
-<li><a href="#s13-try-it-yourself">Try it yourself</a></li>
-</ol>
-<hr>
+<section class="result-first" aria-labelledby="s1-the-scorecard">
 <h2 id="s1-the-scorecard"><a class="anchor" href="#s1-the-scorecard" aria-hidden="true">#</a>1. The scorecard</h2>
 <div class="table-wrap"><table>
 
@@ -117,6 +96,43 @@
 <td>Website · custom inbox · public MCP server · official MCP Registry listing</td>
 </tr>
 </tbody></table></div>
+<hr>
+<div class="downloads" id="downloads">
+<p><strong>Downloads and raw data</strong></p>
+<ul>
+<li><a href="https://frontierbuilder.ai/data/radar.json">frontierbuilder.ai/data/radar.json</a></li>
+<li><a href="https://frontierbuilder.ai/llms.txt">frontierbuilder.ai/llms.txt</a></li>
+<li><a href="https://github.com/robortdog/frontierbuilder-site">github.com/robortdog/frontierbuilder-site</a></li>
+<li><a href="https://github.com/robortdog/frontierbuilder-mcp">github.com/robortdog/frontierbuilder-mcp</a></li>
+<li><a href="https://github.com/robortdog/frontierbuilder-site/issues/new?template=submit-tool.yml">Submit it to the radar</a></li>
+<li><a href="article.md">Markdown version of this page</a></li>
+</ul>
+</div>
+</section>
+<figure class="article-hero"><img src="images/cover.png" alt="Domain → Website → MCP in 1 day" width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+
+<blockquote>
+<p><strong>TL;DR</strong> — In one day I went from an empty Cloudflare account to a live website (frontierbuilder.ai), a custom inbox (<a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a>), and a public read-only MCP server listed in the official MCP Registry. Total spend: <strong>$160 for the domain, $0 for everything else.</strong> AI agents wrote all of the code. The slow part was never the code — it was the five or six moments where only a human could click &quot;Authorize&quot;.</p>
+</blockquote>
+<hr>
+<details class="write-up">
+<summary>Full write-up: 13 more sections (2. The goal: a website that agents can actually use · 3. Step 1 — Buying the domain: why .ai costs $160 on day one · 4. Step 2 — A custom inbox in 5 minutes (that can't send mail) · 5. Step 3 — A zero-build static site, written and tested by an agent · 6. Step 4 — Going live: Pages vs Workers, and a 522 that fixes itself · 7. Step 5 — One brand URL: the www redirect · 8. Step 6 — A read-only MCP server on Cloudflare Workers · 9. Step 7 — Getting found: the MCP Registry, Smithery and Glama in December 2026 · 10. Step 8 — Watching a real agent use it (and fail on the first try) · 11. What only a human could do · 12. All pitfalls in one table · 13. Try it yourself)</summary>
+<h2 id="contents"><a class="anchor" href="#contents" aria-hidden="true">#</a>Contents</h2>
+<ol>
+<li><a href="#s1-the-scorecard">The scorecard</a></li>
+<li><a href="#s2-the-goal-a-website-that-agents-can-actually-use">The goal: a website that agents can actually use</a></li>
+<li><a href="#s3-step-1-buying-the-domain-why-ai-costs-160-on-day-one">Step 1 — Buying the domain: why <code>.ai</code> costs $160 on day one</a></li>
+<li><a href="#s4-step-2-a-custom-inbox-in-5-minutes-that-cant-send-mail">Step 2 — A custom inbox in 5 minutes (that can&#39;t send mail)</a></li>
+<li><a href="#s5-step-3-a-zero-build-static-site-written-and-tested-by-an-agent">Step 3 — A zero-build static site, written and tested by an agent</a></li>
+<li><a href="#s6-step-4-going-live-pages-vs-workers-and-a-522-that-fixes-itself">Step 4 — Going live: Pages vs Workers, and a 522 that fixes itself</a></li>
+<li><a href="#s7-step-5-one-brand-url-the-www-redirect">Step 5 — One brand URL: the www redirect</a></li>
+<li><a href="#s8-step-6-a-read-only-mcp-server-on-cloudflare-workers">Step 6 — A read-only MCP server on Cloudflare Workers</a></li>
+<li><a href="#s9-step-7-getting-found-the-mcp-registry-smithery-and-glama-in-december-2026">Step 7 — Getting found: the MCP Registry, Smithery and Glama in December 2026</a></li>
+<li><a href="#s10-step-8-watching-a-real-agent-use-it-and-fail-on-the-first-try">Step 8 — Watching a real agent use it (and fail on the first try)</a></li>
+<li><a href="#s11-what-only-a-human-could-do">What only a human could do</a></li>
+<li><a href="#s12-all-pitfalls-in-one-table">All pitfalls in one table</a></li>
+<li><a href="#s13-try-it-yourself">Try it yourself</a></li>
+</ol>
 <hr>
 <h2 id="s2-the-goal-a-website-that-agents-can-actually-use"><a class="anchor" href="#s2-the-goal-a-website-that-agents-can-actually-use" aria-hidden="true">#</a>2. The goal: a website that agents can actually use</h2>
 <p>Frontier Builder is a small site about AI agent field tests and a &quot;pain-point radar&quot; — a running list of AI tools, what they cost, and where users get burned.</p>
@@ -400,6 +416,8 @@ claude mcp list
 <p><strong>Found an AI tool that burned you?</strong> <a href="https://github.com/robortdog/frontierbuilder-site/issues/new?template=submit-tool.yml" target="_blank" rel="noopener">Submit it to the radar</a> or email <a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a>. Follow <a href="https://x.com/robortdog" target="_blank" rel="noopener">@robortdog</a> on X for the next field test.</p>
 <hr>
 <p><em>Facts in this post were checked against my own deploy logs and terminal output on 2026-12-19. Cloudflare and MCP-directory details change quickly; if something here is out of date, tell me and I&#39;ll update it.</em></p>
+      
+</details>
       </div>
     </article>
       <!-- check-block:start (generated by scripts/build-check-block.mjs) -->
