@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>TradingLookup Open Data: MCP tool changes · Frontier Builder</title>
+    <link>https://frontierbuilder.ai/mcp/servers/io-github-tradinglookup-data/</link>
+    <atom:link href="https://frontierbuilder.ai/mcp/servers/io-github-tradinglookup-data/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Tool changes the Frontier Builder daily read-only scan recorded for TradingLookup Open Data (https://tradinglookup.com/mcp): tools added or removed, parameter, description and annotation edits, server version. One item per daily run with a change. Facts only, no scores; a change is a signal, not an accusation.</description>
+    <language>en</language>
+    <lastBuildDate>Fri, 01 Jan 2027 02:00:00 GMT</lastBuildDate>
+    <item>
+      <title>TradingLookup Open Data: 3 tools added: get_session_times, get_contract_spec, can_agent_trade (tool added 3, output schema changed 5, description changed 1)</title>
+      <link>https://frontierbuilder.ai/mcp/servers/io-github-tradinglookup-data/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/io-github-tradinglookup-data/#change-2026-12-31</guid>
+      <pubDate>Thu, 31 Dec 2026 02:00:00 GMT</pubDate>
+      <description>2026-12-30 → 2026-12-31: 3 tools added: get_session_times, get_contract_spec, can_agent_trade (tool added 3, output schema changed 5, description changed 1). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+    <item>
+      <title>TradingLookup Open Data: 1 tool added: check_trade (tool added 1)</title>
+      <link>https://frontierbuilder.ai/mcp/servers/io-github-tradinglookup-data/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/io-github-tradinglookup-data/#change-2026-12-27</guid>
+      <pubDate>Sun, 27 Dec 2026 02:00:00 GMT</pubDate>
+      <description>2026-12-26 07:57 UTC → 2026-12-27: 1 tool added: check_trade (tool added 1). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+    <item>
+      <title>TradingLookup Open Data: 2 tools added: check_consistency_denial, get_verified_code (tool added 2)</title>
+      <link>https://frontierbuilder.ai/mcp/servers/io-github-tradinglookup-data/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/io-github-tradinglookup-data/#change-2026-12-26</guid>
+      <pubDate>Sat, 26 Dec 2026 02:00:00 GMT</pubDate>
+      <description>2026-12-19 → 2026-12-26: 2 tools added: check_consistency_denial, get_verified_code (tool added 2). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+  </channel>
+</rss>

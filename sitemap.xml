@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://frontierbuilder.ai/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://frontierbuilder.ai/check/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://frontierbuilder.ai/check/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://frontierbuilder.ai/check/config/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://frontierbuilder.ai/field-tests/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://frontierbuilder.ai/deep-tests/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://frontierbuilder.ai/deep-tests/005-git-mcp/</loc><lastmod>2027-01-01</lastmod></url>
@@ -28,6 +29,7 @@
   <url><loc>https://frontierbuilder.ai/guides/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://frontierbuilder.ai/guides/agent-guardrails/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://frontierbuilder.ai/weekly/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://frontierbuilder.ai/weekly/feed.xml</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://frontierbuilder.ai/deadlines/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://frontierbuilder.ai/state/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://frontierbuilder.ai/downloads/</loc><lastmod>2027-01-01</lastmod></url>

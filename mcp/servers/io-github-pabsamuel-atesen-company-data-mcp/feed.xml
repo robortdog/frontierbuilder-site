@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Atesen Company and Jobs Data: MCP tool changes · Frontier Builder</title>
+    <link>https://frontierbuilder.ai/mcp/servers/io-github-pabsamuel-atesen-company-data-mcp/</link>
+    <atom:link href="https://frontierbuilder.ai/mcp/servers/io-github-pabsamuel-atesen-company-data-mcp/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Atesen Company and Jobs Data (https://mcp.apify.com?tools=atesen-software/french-company-enrichment-sirene,atesen-software/french-company-financials-ratios,atesen-software/french-website-siren-mentions-legales,atesen-software/sec-edgar-company-data,atesen-software/trademark-phrase-risk-check,atesen-software/website-email-contact-finder,atesen-software/career-site-jobs-api,atesen-software/workday-jobs-scraper) is not in the daily drift re-scan, so no per-run tool changes are recorded for it and this feed has no items. Its page still shows the latest scan.</description>
+    <language>en</language>
+    <lastBuildDate>Sat, 19 Dec 2026 02:00:00 GMT</lastBuildDate>
+  </channel>
+</rss>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>MarketVIX — A股日频市场情绪、收盘复盘、国债宽基与财报估值: MCP tool changes · Frontier Builder</title>
+    <link>https://frontierbuilder.ai/mcp/servers/io-github-ibizzzaaaa-marketvix/</link>
+    <atom:link href="https://frontierbuilder.ai/mcp/servers/io-github-ibizzzaaaa-marketvix/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>MarketVIX — A股日频市场情绪、收盘复盘、国债宽基与财报估值 (https://marketvix.org/mcp/oauth) is not in the daily drift re-scan, so no per-run tool changes are recorded for it and this feed has no items. Its page still shows the latest scan.</description>
+    <language>en</language>
+    <lastBuildDate>Fri, 01 Jan 2027 02:00:00 GMT</lastBuildDate>
+  </channel>
+</rss>

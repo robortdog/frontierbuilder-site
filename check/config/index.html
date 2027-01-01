@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://mcp.frontierbuilder.ai; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Check your MCP config file · Frontier Builder</title>
+  <meta name="description" content="Paste your claude_desktop_config.json, .mcp.json or Cursor mcp.json and see our scan facts per server: auth seen, write/delete-type tools, recent tool changes, last answered. Parsed in your browser; only cleaned server URLs are sent.">
+  <meta name="theme-color" content="#07090E">
+  <link rel="canonical" href="https://frontierbuilder.ai/check/config/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Frontier Builder">
+  <meta property="og:site_name" content="Frontier Builder">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Check your MCP config file">
+  <meta property="og:description" content="Paste an MCP config file and see our daily scan facts for each server. Parsed in your browser; only cleaned server URLs are sent. Facts only, no scores.">
+  <meta property="og:url" content="https://frontierbuilder.ai/check/config/">
+  <meta property="og:image" content="https://frontierbuilder.ai/og-image.png?v=t1">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Frontier Builder: independent risk data for AI agent tools and MCP servers">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@robortdog">
+  <meta name="twitter:creator" content="@robortdog">
+  <meta name="twitter:title" content="Check your MCP config file">
+  <meta name="twitter:description" content="Paste an MCP config file and see our daily scan facts for each server. Parsed in your browser; only cleaned server URLs are sent. Facts only, no scores.">
+  <meta name="twitter:image" content="https://frontierbuilder.ai/og-image.png?v=t1">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Check your MCP config file","description":"Paste an MCP client config (claude_desktop_config.json, .mcp.json, Cursor or VS Code mcp.json). The browser parses it and looks up each remote server in Frontier Builder's daily read-only scan: auth seen, write/delete-type tools, recent tool changes, last answered. Local stdio servers are listed as not scanned.","url":"https://frontierbuilder.ai/check/config/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","isAccessibleForFree":true,"author":{"@type":"Organization","name":"Frontier Builder","url":"https://frontierbuilder.ai/"}}</script>
+  <link rel="stylesheet" href="/styles.css?v=d4f4678c">
+  <link rel="stylesheet" href="/tools/mcp-drift/drift.css?v=1">
+  <link rel="stylesheet" href="/check/check.css?v=2">
+</head>
+<body>
+<!--email_off-->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="logo" href="/" aria-label="Frontier Builder home">
+        <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0F1420"/><path d="M9 23V9h12M9 16h9" stroke="#22D3EE" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="23.5" cy="22.5" r="2.5" fill="#22D3EE"/></svg>
+        <span>Frontier Builder</span>
+      </a>
+      <nav class="nav nav-sub" aria-label="Sections">
+        <a href="/check/">Check</a>
+        <a href="/mcp/servers/">Servers</a>
+        <a href="/state/">State</a>
+        <a href="/deadlines/">Deadlines</a>
+        <a href="/radar/">Radar</a>
+        <a href="/deep-tests/">Deep Tests</a>
+        <a href="/field-tests/">Field Tests</a>
+        <a href="/weekly/">Weekly</a>
+        <a href="/tools/">Tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap article-wrap tool-wrap" lang="en">
+    <header class="article-head">
+      <p class="eyebrow">frontierbuilder.ai/check/config · free · no sign-up · parsed in your browser</p>
+      <h1>Check your MCP config file</h1>
+      <p class="article-meta">Paste your <code>claude_desktop_config.json</code>, <code>.mcp.json</code> (Claude Code) or Cursor / VS Code <code>mcp.json</code>. For each remote server you get our own scan facts: auth seen, write/delete-type tools, recent tool changes, when it last answered, and whether it was down or asked for payment, with a link to its server page. Local (stdio) servers are listed as not scanned. Facts only, no scores. One server at a time: <a href="/check/">/check/</a>.</p>
+    </header>
+
+    <div class="cfg-sent" id="cfg-privacy">
+      <h2>What is sent</h2>
+      <ul>
+        <li><strong>Your config is not uploaded.</strong> This page reads it with JavaScript in your browser, including a file you choose (it is read locally, not uploaded).</li>
+        <li><strong>Only each remote server's cleaned URL is sent</strong>, one <code>GET https://mcp.frontierbuilder.ai/check?server=&lt;URL&gt;</code> per server, without cookies or referrer. Before sending, your browser removes credentials (<code>user:password@</code>), the query string (<code>?token=…</code>), the fragment and path segments that look like keys (replaced with <code>REDACTED</code>).</li>
+        <li><strong>Never sent:</strong> server names you chose, <code>headers</code>, <code>env</code> values, commands, arguments, file paths and local (stdio) servers.</li>
+        <li>The exact list of values appears below before you press Check. <a href="/privacy/#check-config">Privacy</a></li>
+      </ul>
+    </div>
+
+    <form class="cfg-form" id="cfg-form" novalidate>
+      <label for="cfg-text">MCP config (JSON; comments and trailing commas are fine)</label>
+      <textarea class="search cfg-text" id="cfg-text" rows="12" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="cfg-privacy cfg-status" placeholder='{ "mcpServers": { "linear": { "type": "http", "url": "https://mcp.linear.app/mcp" } } }'></textarea>
+      <div class="cfg-actions">
+        <button class="btn btn-primary" type="submit" disabled>Check servers</button>
+        <label class="btn btn-ghost cfg-file-label">Choose file<input type="file" id="cfg-file" accept=".json,.jsonc,application/json,text/plain"></label>
+        <button class="btn btn-ghost" type="button" id="cfg-sample">Try a sample config</button>
+      </div>
+    </form>
+    <div id="cfg-preview" aria-live="polite"></div>
+    <p id="cfg-status" role="status" aria-live="polite"></p>
+    <div id="cfg-out" aria-busy="false"></div>
+    <noscript><p class="check-note">This check needs JavaScript (the config is parsed in your browser). Without it, look up servers one at a time in the <a href="/mcp/servers/">server list</a>.</p></noscript>
+
+    <div class="prose md-notes">
+      <h2>Where the config files are</h2>
+      <ul>
+        <li><strong>Claude Desktop</strong>: <code>claude_desktop_config.json</code> (Settings → Developer → Edit Config). macOS <code>~/Library/Application Support/Claude/</code>, Windows <code>%APPDATA%\Claude\</code>. Remote servers behind <code>npx mcp-remote &lt;URL&gt;</code> are checked by that URL.</li>
+        <li><strong>Claude Code</strong>: <code>.mcp.json</code> in the project root (and <code>~/.claude.json</code>).</li>
+        <li><strong>Cursor</strong>: <code>.cursor/mcp.json</code> in the project or <code>~/.cursor/mcp.json</code>.</li>
+        <li><strong>VS Code</strong>: <code>.vscode/mcp.json</code> (<code>servers</code>).</li>
+      </ul>
+      <h2>What the facts mean</h2>
+      <ul>
+        <li><strong>Auth seen</strong>: what the server asked for when our scanner connected without credentials (none, API key, OAuth).</li>
+        <li><strong>Write/delete-type tools</strong>: flagged by the server's own annotations or a write or delete verb in the tool name. Usually normal features; worth knowing before an agent can call them.</li>
+        <li><strong>Recent tool changes</strong>: tools added or removed and server version changes between two of our scans.</li>
+        <li><strong>Last answered</strong>: the last scan where <code>tools/list</code> answered. <strong>Down in latest scan</strong> means unreachable or an error in our latest scan; <strong>Payment required</strong> means it answered HTTP 402 with a payment offer.</li>
+        <li><strong>Not tracked</strong>: no data either way, not a warning. We scan remote servers listed in the <a href="https://registry.modelcontextprotocol.io">official MCP Registry</a>, read-only (<code>initialize</code> and <code>tools/list</code>), daily. <a href="/mcp/servers/#method">Method</a>.</li>
+      </ul>
+      <h2>Same check in CI</h2>
+      <p>The <a href="https://github.com/robortdog/frontierbuilder-mcp/tree/main/action">GitHub Action</a> reads the same config files with the same parsing and URL cleaning (this page uses a copy of its code) and can fail a pull request on write/delete-type tools or a changed tool list.</p>
+      <pre><code>- uses: robortdog/frontierbuilder-mcp/action@main
+  with:
+    fail-on: write-tools,tools-changed
+    pinned-date: "2027-01-01"</code></pre>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>Frontier Builder</strong>
+        <p class="muted small">Independent, hands-on, no sponsored rankings.</p>
+        <p class="muted small">Data source: the official MCP Registry (<a href="https://registry.modelcontextprotocol.io">https://registry.modelcontextprotocol.io</a>), public API <code>/v0/servers</code>; we re-scan the listed remote servers that answer without credentials read-only every day.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/">frontierbuilder.ai</a></li>
+        <li><a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a></li>
+        <li><a href="/feed.xml">RSS</a></li>
+        <li><a href="/llms.txt">/llms.txt</a></li>
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="/corrections/">Corrections</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/support/">Support</a></li>
+        <li><a href="https://x.com/robortdog" target="_blank" rel="noopener">X @robortdog</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/check/mcp-config.js?v=1" defer></script>
+  <script src="/check/config/config.js?v=1" defer></script>
+<!--/email_off-->
+</body>
+</html>

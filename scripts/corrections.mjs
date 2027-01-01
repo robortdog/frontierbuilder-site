@@ -10,6 +10,11 @@
 export const SITE = "https://frontierbuilder.ai";
 export const REPO = "robortdog/frontierbuilder-site";
 export const TEMPLATE = "data-correction.yml";
+/** "Claim your server" issue form: corrections, the README badge snippet and the server's tool-change feed. */
+export const CLAIM_TEMPLATE = "claim-server.yml";
+/** Per-server RSS feed of tool changes, next to each server page (written by scripts/server-feed.mjs). */
+export const FEED_FILE = "feed.xml";
+export const feedPath = (s) => `/mcp/servers/${s.slug}/${FEED_FILE}`;
 export const CORRECTIONS_PATH = "/corrections/";
 export const DATA_PATH = "data/corrections.json";
 export const REGISTRY_URL = "https://registry.modelcontextprotocol.io";
@@ -70,11 +75,24 @@ export function issueUrl(s) {
   return `https://github.com/${REPO}/issues/new?${q.toString().replace(/\+/g, "%20")}`;
 }
 
+/** GitHub "new issue" link that opens the Claim your server form with the server field filled in. */
+export function claimUrl(s) {
+  const page = `${SITE}/mcp/servers/${s.slug}/`;
+  const server = [s.name, s.registryId && s.registryId !== s.name ? s.registryId : null, page].filter(Boolean).join(" | ");
+  const q = new URLSearchParams({ template: CLAIM_TEMPLATE, title: `[Claim] ${s.name}`, server });
+  return `https://github.com/${REPO}/issues/new?${q.toString().replace(/\+/g, "%20")}`;
+}
+
 /** Block on each server page: correction link, plus maintainer response and dated correction notes when the data has them. */
 export function serverBlock(s, data) {
   const responses = forServer(data.responses, s);
   const corrections = forServer(data.corrections, s);
-  const parts = [`    <section class="md-panel fb-corrections" id="corrections">`, `      <h2>Corrections</h2>`];
+  const parts = [
+    `    <section class="md-panel fb-corrections" id="corrections">`,
+    `      <h2>Corrections</h2>`,
+    `      <p id="claim"><b>Is this your server?</b> <a class="btn btn-ghost btn-sm" href="${esc(claimUrl(s))}" target="_blank" rel="noopener">Claim it</a></p>`,
+    `      <p class="md-cap">A claim is a public GitHub issue in our site repository: no account with us and no email address collected by us. From it you can send corrections, get the <a href="#badge">README badge</a> snippet, and follow this server's tool changes in its RSS feed: <a href="${esc(feedPath(s))}">${esc(FEED_FILE)}</a>. How claims work: <a href="${CORRECTIONS_PATH}#claim">corrections</a>.</p>`,
+  ];
   if (responses.length) {
     const r = responses[0];
     parts.push(
@@ -138,7 +156,7 @@ const FOOTER = `  <footer class="footer">
 /** The /corrections/ page. `hasPage(slug)` says whether /mcp/servers/<slug>/ exists, so log rows can link to it. */
 export function correctionsPage(data, hasPage = () => false) {
   const title = "Corrections: report a wrong fact · Frontier Builder";
-  const description = "How to report a wrong fact on a Frontier Builder server page, how maintainers show they own a server, what we do with a report, and the public log of corrections.";
+  const description = "How to report a wrong fact on a Frontier Builder server page, how maintainers claim a server and show they own it, what we do with a report, and the public log of corrections.";
   const serverCell = (e) => (e.slug && hasPage(e.slug) ? `<a href="/mcp/servers/${esc(e.slug)}/"><code>${esc(e.server)}</code></a>` : `<code>${esc(e.server)}</code>`);
   const corrections = [...data.corrections].sort(newestFirst);
   const responses = [...data.responses].sort(newestFirst);
@@ -159,6 +177,7 @@ ${responses.map((r) => `          <tr><td>${esc(r.date)}</td><td>${serverCell(r)
       </table></div>`
     : `      <p class="empty">No maintainer responses yet.</p>`;
   const newIssue = `https://github.com/${REPO}/issues/new?template=${TEMPLATE}`;
+  const claimForm = `https://github.com/${REPO}/issues/new?template=${CLAIM_TEMPLATE}`;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -216,6 +235,17 @@ ${responses.map((r) => `          <tr><td>${esc(r.date)}</td><td>${serverCell(r)
           <li>Add public links that show the correct fact: the registry entry, a changelog, release notes, docs, or the server's own <code>tools/list</code> output.</li>
         </ol>
         <p>The issue is public. Do not post credentials, tokens or private data. We do not ask for an email address; we reply on the issue.</p>
+      </section>
+
+      <section id="claim" aria-labelledby="claim-h">
+        <h2 id="claim-h">Claim your server</h2>
+        <p>Every server page has a line <b>Is this your server? Claim it</b>. It opens our <a href="${claimForm}">Claim your server</a> issue form on GitHub with the server filled in. There is no account with us and we collect no email address: the claim is a public issue in our site repository, and we reply there. From a claim you can:</p>
+        <ul>
+          <li><b>Send corrections.</b> List what is wrong with public evidence; we re-check it as described below and add a dated note to the page.</li>
+          <li><b>Get the README badge.</b> Each server page has a one-line Markdown badge (scan date and auth seen, linking to the page) under <i>README badge</i>; we post the snippet on the issue too.</li>
+          <li><b>Follow changes.</b> Each server page has an RSS feed of that server's tool changes from the daily scan, at <code>/mcp/servers/&lt;slug&gt;/${FEED_FILE}</code>. Add it to any feed reader. We run no email list.</li>
+        </ul>
+        <p>A claim does not change how a server is scanned or shown, and it is not an endorsement. To have a maintainer response shown on the page, show ownership as below.</p>
       </section>
 
       <section id="ownership" aria-labelledby="ownership-h">

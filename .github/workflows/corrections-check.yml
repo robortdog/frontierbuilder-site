@@ -4,10 +4,10 @@ name: Corrections check
 
 on:
   pull_request:
-    paths: ['data/corrections.json', 'corrections/**', 'scripts/corrections.mjs', 'scripts/build-corrections*.mjs', 'scripts/build-mcp-servers*.mjs', 'mcp/servers/**', '.github/ISSUE_TEMPLATE/data-correction.yml', '.github/workflows/corrections-check.yml']
+    paths: ['data/corrections.json', 'corrections/**', 'scripts/corrections.mjs', 'scripts/build-corrections*.mjs', 'scripts/build-mcp-servers*.mjs', 'mcp/servers/**', '.github/ISSUE_TEMPLATE/data-correction.yml', '.github/ISSUE_TEMPLATE/claim-server.yml', '.github/workflows/corrections-check.yml']
   push:
     branches: [main]
-    paths: ['data/corrections.json', 'corrections/**', 'scripts/corrections.mjs', 'scripts/build-corrections*.mjs', 'scripts/build-mcp-servers*.mjs', 'mcp/servers/**', '.github/ISSUE_TEMPLATE/data-correction.yml', '.github/workflows/corrections-check.yml']
+    paths: ['data/corrections.json', 'corrections/**', 'scripts/corrections.mjs', 'scripts/build-corrections*.mjs', 'scripts/build-mcp-servers*.mjs', 'mcp/servers/**', '.github/ISSUE_TEMPLATE/data-correction.yml', '.github/ISSUE_TEMPLATE/claim-server.yml', '.github/workflows/corrections-check.yml']
 
 permissions:
   contents: read

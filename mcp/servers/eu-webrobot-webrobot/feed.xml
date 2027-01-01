@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>WebRobot AI Lab: MCP tool changes · Frontier Builder</title>
+    <link>https://frontierbuilder.ai/mcp/servers/eu-webrobot-webrobot/</link>
+    <atom:link href="https://frontierbuilder.ai/mcp/servers/eu-webrobot-webrobot/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Tool changes the Frontier Builder daily read-only scan recorded for WebRobot AI Lab (https://mcp-pro.webrobot.eu/mcp): tools added or removed, parameter, description and annotation edits, server version. One item per daily run with a change. Facts only, no scores; a change is a signal, not an accusation.</description>
+    <language>en</language>
+    <lastBuildDate>Fri, 01 Jan 2027 02:00:00 GMT</lastBuildDate>
+    <item>
+      <title>WebRobot AI Lab: edits only</title>
+      <link>https://frontierbuilder.ai/mcp/servers/eu-webrobot-webrobot/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/eu-webrobot-webrobot/#change-2027-01-01</guid>
+      <pubDate>Fri, 01 Jan 2027 02:00:00 GMT</pubDate>
+      <description>2026-12-31 → 2027-01-01: edits only. From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+    <item>
+      <title>WebRobot AI Lab: edits only</title>
+      <link>https://frontierbuilder.ai/mcp/servers/eu-webrobot-webrobot/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/eu-webrobot-webrobot/#change-2026-12-31</guid>
+      <pubDate>Thu, 31 Dec 2026 02:00:00 GMT</pubDate>
+      <description>2026-12-30 → 2026-12-31: edits only. From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+    <item>
+      <title>WebRobot AI Lab: edits only</title>
+      <link>https://frontierbuilder.ai/mcp/servers/eu-webrobot-webrobot/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/eu-webrobot-webrobot/#change-2026-12-30</guid>
+      <pubDate>Wed, 30 Dec 2026 02:00:00 GMT</pubDate>
+      <description>2026-12-29 14:56 UTC → 2026-12-30: edits only. From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+    <item>
+      <title>WebRobot AI Lab: edits only</title>
+      <link>https://frontierbuilder.ai/mcp/servers/eu-webrobot-webrobot/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/eu-webrobot-webrobot/#change-2026-12-29.1456</guid>
+      <pubDate>Tue, 29 Dec 2026 14:56:00 GMT</pubDate>
+      <description>2026-12-29 → 2026-12-29 14:56 UTC: edits only. From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+    <item>
+      <title>WebRobot AI Lab: edits only</title>
+      <link>https://frontierbuilder.ai/mcp/servers/eu-webrobot-webrobot/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/eu-webrobot-webrobot/#change-2026-12-29</guid>
+      <pubDate>Tue, 29 Dec 2026 02:00:00 GMT</pubDate>
+      <description>2026-12-28 14:30 UTC → 2026-12-29: edits only. From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+    <item>
+      <title>WebRobot AI Lab: edits only</title>
+      <link>https://frontierbuilder.ai/mcp/servers/eu-webrobot-webrobot/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/eu-webrobot-webrobot/#change-2026-12-28.1430</guid>
+      <pubDate>Mon, 28 Dec 2026 14:30:00 GMT</pubDate>
+      <description>2026-12-28 → 2026-12-28 14:30 UTC: edits only. From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+    <item>
+      <title>WebRobot AI Lab: edits only</title>
+      <link>https://frontierbuilder.ai/mcp/servers/eu-webrobot-webrobot/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/eu-webrobot-webrobot/#change-2026-12-28</guid>
+      <pubDate>Mon, 28 Dec 2026 02:00:00 GMT</pubDate>
+      <description>2026-12-27 07:57 UTC → 2026-12-28: edits only. From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+    <item>
+      <title>WebRobot AI Lab: 8 tools added: listAgenticSchedules, pauseAgenticSchedule, resumeAgenticSchedule, get_8, delete_7, list_18, agentSchedules, agentSchedulePause; 3 tools removed: get_7, delete_6, li...</title>
+      <link>https://frontierbuilder.ai/mcp/servers/eu-webrobot-webrobot/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/eu-webrobot-webrobot/#change-2026-12-26</guid>
+      <pubDate>Sat, 26 Dec 2026 02:00:00 GMT</pubDate>
+      <description>2026-12-19 → 2026-12-26: 8 tools added: listAgenticSchedules, pauseAgenticSchedule, resumeAgenticSchedule, get_8, delete_7, list_18, agentSchedules, agentSchedulePause; 3 tools removed: get_7, delete_6, list_17; 4 new write/delete-type (1 destructive-looking): pauseAgenticSchedule, resumeAgenticSchedule, delete_7, agentSchedulePause; 3 breaking changes (tool added 8, tool removed 3, annotation coverage changed 1). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+  </channel>
+</rss>

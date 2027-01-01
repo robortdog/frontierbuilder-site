@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Agent-Native Plan: MCP tool changes · Frontier Builder</title>
+    <link>https://frontierbuilder.ai/mcp/servers/io-github-builderio-agent-native-plan/</link>
+    <atom:link href="https://frontierbuilder.ai/mcp/servers/io-github-builderio-agent-native-plan/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Agent-Native Plan (https://plan.agent-native.com/mcp) is not in the daily drift re-scan, so no per-run tool changes are recorded for it and this feed has no items. Its page still shows the latest scan.</description>
+    <language>en</language>
+    <lastBuildDate>Fri, 01 Jan 2027 02:00:00 GMT</lastBuildDate>
+  </channel>
+</rss>

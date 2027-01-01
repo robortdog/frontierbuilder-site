@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>com.mambabuilt/mcp-open-tender-rfp-finder: MCP tool changes · Frontier Builder</title>
+    <link>https://frontierbuilder.ai/mcp/servers/com-mambabuilt-mcp-open-tender-rfp-finder/</link>
+    <atom:link href="https://frontierbuilder.ai/mcp/servers/com-mambabuilt-mcp-open-tender-rfp-finder/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>com.mambabuilt/mcp-open-tender-rfp-finder (https://mcp.mambabuilt.com/open-tender-rfp-finder/mcp) is not in the daily drift re-scan, so no per-run tool changes are recorded for it and this feed has no items. Its page still shows the latest scan.</description>
+    <language>en</language>
+    <lastBuildDate>Fri, 01 Jan 2027 02:00:00 GMT</lastBuildDate>
+  </channel>
+</rss>
