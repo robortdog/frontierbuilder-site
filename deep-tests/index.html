@@ -63,7 +63,7 @@
           <p>mcp-server-git 2026.12.25: all 15 tools, 45 cases: 15/15 normal calls ok, 15/15 bad inputs clean errors, 0 timeouts. The three January 2026 CVE shapes are closed; every flag-shaped argument was refused. A repo's own core.fsmonitor ran on read-only git_status, as the README's security model says.</p>
           <ul class="tags">
             <li>Target: <b>mcp-server-git 2026.12.25 (PyPI), Python 3.12, Git 2.49, Windows 11, stdio, local fixture repos only</b></li>
-            <li>Version: <b>tested 2026.12.25</b></li>
+            <li>Version: <b>tested 2026.12.25, still the latest on pypi (checked daily)</b></li>
             <li>Data: <b><a href="/data/deep-tests/005-git-mcp.json">JSON summary</a></b></li>
             <li class="warn">Key pitfall: <b>git_status carries readOnlyHint, yet a cloned repo's own config (core.fsmonitor) runs a program on it; documented, closed as not planned.</b></li>
           </ul>
