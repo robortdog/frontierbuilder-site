@@ -1,13 +1,13 @@
-# Tests the /state/ builder and checks that state/index.html matches data/state.json (node scripts/build-state.mjs --check).
+# Tests the /state/ and /downloads/ builder, validates the Dataset JSON-LD, and checks that both pages match data/state.json (node scripts/build-state.mjs --check).
 # No network, no secrets; the daily refresh rewrites both files.
 name: State page check
 
 on:
   pull_request:
-    paths: ['scripts/build-state*.mjs', 'scripts/build-scan-stats*.mjs', 'data/state.json', 'data/scan-stats.json', 'state/**', '.github/workflows/state-check.yml']
+    paths: ['scripts/build-state*.mjs', 'scripts/build-scan-stats*.mjs', 'data/state.json', 'data/scan-stats.json', 'state/**', 'downloads/**', 'scripts/jsonld.test.mjs', '.github/workflows/state-check.yml']
   push:
     branches: [main]
-    paths: ['scripts/build-state*.mjs', 'scripts/build-scan-stats*.mjs', 'data/state.json', 'data/scan-stats.json', 'state/**', '.github/workflows/state-check.yml']
+    paths: ['scripts/build-state*.mjs', 'scripts/build-scan-stats*.mjs', 'data/state.json', 'data/scan-stats.json', 'state/**', 'downloads/**', 'scripts/jsonld.test.mjs', '.github/workflows/state-check.yml']
 
 permissions:
   contents: read
@@ -20,5 +20,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test scripts/build-state.test.mjs scripts/build-scan-stats.test.mjs
+      - run: node --test scripts/build-state.test.mjs scripts/build-scan-stats.test.mjs scripts/jsonld.test.mjs
       - run: node scripts/build-state.mjs --check

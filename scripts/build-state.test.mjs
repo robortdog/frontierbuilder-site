@@ -2,7 +2,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { stateData, statePage, barChart, REPROBE, DRIFT_BASE } from "./build-state.mjs";
+import { stateData, statePage, barChart, REPROBE, DRIFT_BASE, datasets, downloadsPage, checked, stateJsonLd } from "./build-state.mjs";
+import { datasetProblems } from "./build-mcp-servers.mjs";
 
 const stats = {
   latestScan: "2027-01-01",
@@ -102,4 +103,18 @@ test("committed data/state.json renders", () => {
   const s = st.status;
   assert.equal(s.answered.count + s.login.count + s.error.count + s.unreachable.count, st.tracked.servers);
   assert.ok(statePage(st).includes(st.latestScan));
+});
+
+test("Dataset JSON-LD: every dataset is valid; a broken one fails the build", () => {
+  const st = stateData(stats, files);
+  for (const d of Object.values(datasets(st))) assert.deepEqual(datasetProblems(d, { strict: true }), [], d.name);
+  assert.equal(datasets(st).state.temporalCoverage, "2026-12-28/2027-01-01");
+  const bad = stateJsonLd(st, { title: "t", description: "d" });
+  delete bad.mainEntity.creator;
+  assert.throws(() => checked(bad), /creator/);
+  const html = downloadsPage(st);
+  const ld = JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)[1]);
+  assert.equal(ld["@type"], "DataCatalog");
+  assert.equal(ld.dataset.length, 3);
+  assert.match(html, /CC BY 4\.0/);
 });
