@@ -62,43 +62,9 @@
           <li>Real cost: <b>$0. No model calls; everything ran locally. One 39 MB download (official v0.1.12 Windows release).</b></li>
           <li class="warn">Key pitfall: <b>The 34x is real on the maker's own tiny-page crawl (49x here). On 50 real websites it shrinks to 2.9x less working set, and committed memory is about the same as Chromium's (~1.14 GB vs ~1.21 GB). With default CLI flags the crawl was also 3.8x slower; the maker's 3.8x faster comes from their demo crawl scripts, a different setup, and tuned waits made Blood 2x faster.</b></li>
         </ul>
-      </header>
-      <figure class="article-hero"><img src="images/cover.png" alt="Blood Browser vs headless Chromium: 49x less memory on tiny pages, 2.9x less working set and about the same committed memory on real websites." width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+      </header>
       <div class="prose">
-<p><strong>Correction (2026-12-28):</strong> after a <a href="https://github.com/context-dot-dev/blood-browser/issues/618">reply from the maintainer in issue 618</a>, two points changed. (1) The maker's published 3.8x faster comes from the upstream demo crawl scripts, not from default CLI invocations; our default-flags timing measures default CLI behaviour, a different question, and our tuned number is unchanged. (2) Our note that <code>localhost</code> cost Blood about 1 s per page "from a DNS lookup" was wrong about the cause; a rerun shows the delay only when the local server listens on IPv4 only (see Limits).</p>
-<h2 id="the-claim"><a class="anchor" href="#the-claim" aria-hidden="true">#</a>The claim</h2>
-<p>Blood Browser (Context.dev, MIT) launched on Product Hunt on 2026-12-27 and finished #3 of the day. It is a headless browser written from scratch and shipped as one file. The README's first benchmark row says: <strong>"Memory to crawl 933 pages: 29 MB vs 1,011 MB, 34x less"</strong>. The other rows: <strong>3.8x faster</strong> (3.8 s vs 14.5 s), <strong>16x less CPU</strong>, and <strong>10x smaller on disk</strong> (26 MB vs 273 MB). The comparison is <code>chrome-headless-shell</code> 151 on Linux.</p>
-<p>The maker's own fine print is honest. These are runs of v0.1.1 on Linux. The 933-page crawl is the public <a href="https://github.com/lightpanda-io/demo">Lightpanda demo</a> site, a set of tiny pages served locally with no network. Their docs add: "The gap is biggest on light pages. On heavy sites it shrinks, and Chrome wins some." The product is labelled pre-alpha. So the question is how much of the 34x survives on a normal Windows PC, and on pages an agent actually visits.</p>
-<h2 id="method"><a class="anchor" href="#method" aria-hidden="true">#</a>Method</h2>
-<ul>
-<li><strong>Engines:</strong><ul>
-<li>Blood Browser <strong>0.1.12</strong> Windows CLI, <code>blood-browser-windows-x64.exe</code> (39.07 MB) from the <a href="https://github.com/context-dot-dev/blood-browser/releases/tag/v0.1.12">official GitHub release</a>, SHA-256 checked against the release <code>SHA256SUMS</code>. v0.1.1, the version in the claim, has no Windows build.</li>
-<li>The comparison is Playwright's <code>chrome-headless-shell</code> <strong>159.0.8154.6</strong>, which was already on the PC. It gets a fresh temporary profile each run.</li>
-</ul>
-</li>
-<li><strong>Crawl test (the claim's own workload):</strong><ul>
-<li>Pages: the same Lightpanda demo <code>amiibo</code> site (commit <code>df1e33b</code>), served by <code>python -m http.server</code> on 127.0.0.1. A BFS from the index reaches 939 pages, close to the maker's 933.</li>
-<li>Each page builds its links with JavaScript after a <code>fetch()</code>. Each engine loads all 939 pages one at a time in one browser process and returns every link.</li>
-<li>Blood ran <code>blood-browser links -j 1 &lt;939 URLs&gt;</code>. Its Windows build has no CDP server, so the CLI is the crawler.</li>
-<li>Chromium was driven from Node through Playwright <code>connectOverCDP</code>. One reused page did <code>goto</code> (load), waited until the links existed, and then read every <code>a[href]</code>.</li>
-<li>External requests were blocked on both sides (the pages point at images on GitHub), to match the maker's offline runs.</li>
-<li>3 interleaved rounds per engine. Both engines returned <strong>identical link sets on 939 of 939 pages</strong> (11,198 links) in every round.</li>
-</ul>
-</li>
-<li><strong>Real-web test:</strong><ul>
-<li>50 public pages: AI tool homepages and docs, Hacker News, Wikipedia and MDN. No logins.</li>
-<li>Blood ran <code>text -j 1 --json</code>. Chromium did <code>goto</code> (load), waited 1 s, then read <code>innerText</code>.</li>
-<li>2 rounds in alternating order. We also ran Blood once per URL to see the memory each page needs on its own.</li>
-</ul>
-</li>
-<li><strong>Measurement:</strong><ul>
-<li>Each browser's whole process tree ran inside a Windows Job Object. The Node driver for Chromium ran outside it and is not counted. Blood's single process includes its own crawler, so this slightly favours Chromium.</li>
-<li>Recorded: peak committed memory (OS counter), peak working set and peak private working set (summed over the tree, sampled every 20 ms), CPU time and wall time.</li>
-<li>The maker measured PSS on Linux. Private working set is the closest Windows equivalent. Plain working set double-counts memory shared between Chromium's processes.</li>
-</ul>
-</li>
-<li><strong>Binary kept:</strong> the tested <code>blood-browser-windows-x64.exe</code> 0.1.12 is kept on the test PC for later re-tests (owner's decision).</li>
-</ul>
+<section class="result-first" aria-labelledby="claim-vs-measured-939-page-crawl-median-of-3">
 <h2 id="claim-vs-measured-939-page-crawl-median-of-3"><a class="anchor" href="#claim-vs-measured-939-page-crawl-median-of-3" aria-hidden="true">#</a>Claim vs measured (939-page crawl, median of 3)</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -164,6 +130,53 @@
 </table></div>
 <p><strong>Memory:</strong> the claim holds, and comes out larger on Windows. Crawling 939 pages, Blood never went above 31 MB of working set. Headless Chromium reached about 1 GB, almost exactly the maker's 1,011 MB.</p>
 <p><strong>Speed:</strong> with default flags it reverses. Blood's CLI waits for pages to "settle". Its own <code>--timings</code> output shows about <strong>200 ms of "settle DOM tail" per page</strong> after the content is already there, so 939 pages took 3.7 minutes. Blood used 7x less CPU but sat idle most of that time. With <code>--wait-until load --wait-for "#nav a"</code> (the same stop rule our Chromium driver used), the crawl took 29 s, 2x faster than Chromium. The maker's published 3.8x comes from the upstream demo crawl scripts (<a href="https://github.com/context-dot-dev/blood-browser/blob/a6a295633160fbe0a0c5866aac86b1dde4416829/docs/BENCHMARKS.md#L16-L31">BENCHMARKS.md</a>), not from a series of default CLI invocations. Our default-flags number measures default CLI behaviour, which is a different question; the tuned 29 s is the closer comparison. The demo scripts drive Blood over CDP, which the Windows build does not offer. The <code>--wait-until load</code> flag alone returned 0 links, because the page fills its links after the load event. The maker has since added a README note on waiting for a selector (<a href="https://github.com/context-dot-dev/blood-browser/pull/622">PR 622</a>).</p>
+<div class="downloads" id="downloads">
+<p><strong>Downloads and raw data</strong></p>
+<ul>
+<li><a href="https://github.com/robortdog/frontierbuilder-site/tree/main/field-tests/quick-blood-browser-memory/data/localhost-rerun.md">localhost-rerun.md</a></li>
+<li><a href="https://github.com/robortdog/frontierbuilder-site/tree/main/field-tests/quick-blood-browser-memory/data">field-tests/quick-blood-browser-memory/data/</a></li>
+<li><a href="article.md">Markdown version of this page</a></li>
+</ul>
+</div>
+</section>
+<figure class="article-hero"><img src="images/cover.png" alt="Blood Browser vs headless Chromium: 49x less memory on tiny pages, 2.9x less working set and about the same committed memory on real websites." width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+
+<p><strong>Correction (2026-12-28):</strong> after a <a href="https://github.com/context-dot-dev/blood-browser/issues/618">reply from the maintainer in issue 618</a>, two points changed. (1) The maker's published 3.8x faster comes from the upstream demo crawl scripts, not from default CLI invocations; our default-flags timing measures default CLI behaviour, a different question, and our tuned number is unchanged. (2) Our note that <code>localhost</code> cost Blood about 1 s per page "from a DNS lookup" was wrong about the cause; a rerun shows the delay only when the local server listens on IPv4 only (see Limits).</p>
+<h2 id="the-claim"><a class="anchor" href="#the-claim" aria-hidden="true">#</a>The claim</h2>
+<p>Blood Browser (Context.dev, MIT) launched on Product Hunt on 2026-12-27 and finished #3 of the day. It is a headless browser written from scratch and shipped as one file. The README's first benchmark row says: <strong>"Memory to crawl 933 pages: 29 MB vs 1,011 MB, 34x less"</strong>. The other rows: <strong>3.8x faster</strong> (3.8 s vs 14.5 s), <strong>16x less CPU</strong>, and <strong>10x smaller on disk</strong> (26 MB vs 273 MB). The comparison is <code>chrome-headless-shell</code> 151 on Linux.</p>
+<p>The maker's own fine print is honest. These are runs of v0.1.1 on Linux. The 933-page crawl is the public <a href="https://github.com/lightpanda-io/demo">Lightpanda demo</a> site, a set of tiny pages served locally with no network. Their docs add: "The gap is biggest on light pages. On heavy sites it shrinks, and Chrome wins some." The product is labelled pre-alpha. So the question is how much of the 34x survives on a normal Windows PC, and on pages an agent actually visits.</p>
+<h2 id="method"><a class="anchor" href="#method" aria-hidden="true">#</a>Method</h2>
+<ul>
+<li><strong>Engines:</strong><ul>
+<li>Blood Browser <strong>0.1.12</strong> Windows CLI, <code>blood-browser-windows-x64.exe</code> (39.07 MB) from the <a href="https://github.com/context-dot-dev/blood-browser/releases/tag/v0.1.12">official GitHub release</a>, SHA-256 checked against the release <code>SHA256SUMS</code>. v0.1.1, the version in the claim, has no Windows build.</li>
+<li>The comparison is Playwright's <code>chrome-headless-shell</code> <strong>159.0.8154.6</strong>, which was already on the PC. It gets a fresh temporary profile each run.</li>
+</ul>
+</li>
+<li><strong>Crawl test (the claim's own workload):</strong><ul>
+<li>Pages: the same Lightpanda demo <code>amiibo</code> site (commit <code>df1e33b</code>), served by <code>python -m http.server</code> on 127.0.0.1. A BFS from the index reaches 939 pages, close to the maker's 933.</li>
+<li>Each page builds its links with JavaScript after a <code>fetch()</code>. Each engine loads all 939 pages one at a time in one browser process and returns every link.</li>
+<li>Blood ran <code>blood-browser links -j 1 &lt;939 URLs&gt;</code>. Its Windows build has no CDP server, so the CLI is the crawler.</li>
+<li>Chromium was driven from Node through Playwright <code>connectOverCDP</code>. One reused page did <code>goto</code> (load), waited until the links existed, and then read every <code>a[href]</code>.</li>
+<li>External requests were blocked on both sides (the pages point at images on GitHub), to match the maker's offline runs.</li>
+<li>3 interleaved rounds per engine. Both engines returned <strong>identical link sets on 939 of 939 pages</strong> (11,198 links) in every round.</li>
+</ul>
+</li>
+<li><strong>Real-web test:</strong><ul>
+<li>50 public pages: AI tool homepages and docs, Hacker News, Wikipedia and MDN. No logins.</li>
+<li>Blood ran <code>text -j 1 --json</code>. Chromium did <code>goto</code> (load), waited 1 s, then read <code>innerText</code>.</li>
+<li>2 rounds in alternating order. We also ran Blood once per URL to see the memory each page needs on its own.</li>
+</ul>
+</li>
+<li><strong>Measurement:</strong><ul>
+<li>Each browser's whole process tree ran inside a Windows Job Object. The Node driver for Chromium ran outside it and is not counted. Blood's single process includes its own crawler, so this slightly favours Chromium.</li>
+<li>Recorded: peak committed memory (OS counter), peak working set and peak private working set (summed over the tree, sampled every 20 ms), CPU time and wall time.</li>
+<li>The maker measured PSS on Linux. Private working set is the closest Windows equivalent. Plain working set double-counts memory shared between Chromium's processes.</li>
+</ul>
+</li>
+<li><strong>Binary kept:</strong> the tested <code>blood-browser-windows-x64.exe</code> 0.1.12 is kept on the test PC for later re-tests (owner's decision).</li>
+</ul>
+<details class="write-up">
+<summary>Full write-up: 3 more sections (Real web: 50 live pages · Verdict · Limits)</summary>
 <h2 id="real-web-50-live-pages"><a class="anchor" href="#real-web-50-live-pages" aria-hidden="true">#</a>Real web: 50 live pages</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -226,6 +239,8 @@
 <li>Security: the maker documents Blood as pre-alpha, with TLS not security-audited. We only opened public pages and passed no secrets.</li>
 </ul>
 <p>Scripts and per-run data: <a href="https://github.com/robortdog/frontierbuilder-site/tree/main/field-tests/quick-blood-browser-memory/data"><code>field-tests/quick-blood-browser-memory/data/</code></a> (<code>bench.py</code>, <code>chrome-crawl.cjs</code>, <code>chrome-text.cjs</code>, <code>check-links.py</code>, <code>real-compare.py</code>, <code>crawl.csv</code>, <code>real.csv</code>, <code>blood-real-perpage.jsonl</code>, <code>localhost-rerun.py</code>, <code>localhost-rerun.jsonl</code>, <code>localhost-rerun.md</code>).</p>
+      
+</details>
       </div>
     </article>
       <!-- check-block:start (generated by scripts/build-check-block.mjs) -->

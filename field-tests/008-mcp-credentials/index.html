@@ -62,50 +62,9 @@
           <li>Real cost: <b>No model calls. Network only: 1,069 registry pages, 411 no-credential MCP probes (+ /.well-known GETs), ~2,000 raw.githubusercontent.com requests.</b></li>
           <li class="warn">Key pitfall: <b>Almost nobody says what a key can do. 87% of registry entries that ask for a secret never state its scope, and payment-related servers ask for a full-access secret three times as often as the rest (25.1% vs 8.6%).</b></li>
         </ul>
-      </header>
-      <figure class="article-hero"><img src="images/cover.png" alt="87% of MCP keys never say what they can do." width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+      </header>
       <div class="prose">
-<blockquote>
-<p><strong>TL;DR</strong> — Starting <strong>11 January 2027</strong>, Stripe's MCP server "will no longer accept full-access secret keys or
-non-agent restricted API keys" (docs.stripe.com/mcp). Users have to switch to OAuth or an "agent API key". I checked how the rest of the
-public MCP ecosystem asks for credentials, using the registry and the 1,000-server sample from Field Test #003.</p>
-<ul>
-<li><strong>Half of remote servers want a credential, and OAuth is now the most common way.</strong> Of 1,001 remote servers,
-  <strong>503 (50.2%)</strong> need one: OAuth <strong>294 (29.4%)</strong>, a static secret declared in the registry <strong>157 (15.7%)</strong>, a
-  credential the <em>model</em> passes as a tool argument <strong>44 (4.4%)</strong>, undeclared <strong>8</strong>. <strong>436 (43.6%)</strong> need nothing to
-  connect. <strong>62 (6.2%)</strong> were unclassifiable.</li>
-<li><strong>Almost no key says what it can do.</strong> Of <strong>25,648</strong> registry entries that ask for a secret, <strong>87.0%</strong> never state
-  its scope. <strong>8.6%</strong> ask for a full-access secret (secret key, password, personal access token, private key).
-  Only <strong>4.3%</strong> ask for a scoped, restricted, read-only or agent key. The 1,001-server sample (91.1% unstated, 4.5%
-  scoped) and the 500 package servers (80.4%, 4.6%) look the same.</li>
-<li><strong>The more money a server touches, the more power its key carries.</strong> Among registry entries about payments,
-  billing, wallets or crypto that ask for a secret, <strong>25.1%</strong> want a full-access one, three times the overall
-  rate. <strong>599 entries ask for a raw crypto wallet private key, mnemonic or seed</strong>, 593 of them as an env var.</li>
-<li><strong>Docs put keys in plain config JSON.</strong> That's 67.3% of package-server READMEs and 45.2% of remote-server READMEs. An OS keychain or secrets manager comes up in
-  <strong>5.5%</strong> and <strong>1.7%</strong>.</li>
-<li><strong>Agent-specific limits are rare.</strong> A real spending, per-call or per-key cap is documented by <strong>11 of 1,001</strong>
-  remote servers (1.1%) and <strong>14 of 500</strong> package servers (2.8%). Of the 21 sample servers whose tools move or
-  request money, <strong>3</strong> document one.</li>
-<li><strong>No leaked live keys</strong> turned up in 860 READMEs or in the registry metadata.</li>
-</ul>
-</blockquote>
-<hr>
-<h2 id="contents"><a class="anchor" href="#contents" aria-hidden="true">#</a>Contents</h2>
-<ol>
-<li><a href="#s1-the-scorecard">The scorecard</a></li>
-<li><a href="#s2-stripe-before-and-after">Stripe before and after</a></li>
-<li><a href="#s3-how-servers-ask-oauth-static-keys-tool-arguments">How servers ask: OAuth, static keys, tool arguments</a></li>
-<li><a href="#s4-what-kind-of-key-full-scoped-or-an-api-key">What kind of key: full, scoped, or "an API key"</a></li>
-<li><a href="#s5-servers-that-can-move-money-or-change-data">Servers that can move money or change data</a></li>
-<li><a href="#s6-where-the-docs-tell-you-to-put-the-secret">Where the docs tell you to put the secret</a></li>
-<li><a href="#s7-scoped-keys-and-spending-limits-who-already-does-it">Scoped keys and spending limits: who already does it</a></li>
-<li><a href="#s8-nine-named-examples-public-registry-entries-tool-descriptions-and-readmes">Nine named examples</a></li>
-<li><a href="#s9-what-this-means-for-mcp-authors-and-agent-builders">What this means for MCP authors and agent builders</a></li>
-<li><a href="#s10-honest-limits">Honest limits</a></li>
-<li><a href="#s11-method">Method</a></li>
-<li><a href="#s12-reproduce-it">Reproduce it</a></li>
-</ol>
-<hr>
+<section class="result-first" aria-labelledby="s1-the-scorecard">
 <h2 id="s1-the-scorecard"><a class="anchor" href="#s1-the-scorecard" aria-hidden="true">#</a>1. The scorecard</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -177,6 +136,76 @@ public MCP ecosystem asks for credentials, using the registry and the 1,000-serv
 </tr>
 </tbody>
 </table></div>
+<div class="downloads" id="downloads">
+<p><strong>Downloads and raw data</strong></p>
+<ul>
+<li><a href="https://github.com/robortdog/frontierbuilder-mcp/tree/robortdog/field-test-008-mcp-credentials/field-tests/008-mcp-credentials">frontierbuilder-mcp/field-tests/008-mcp-credentials/</a></li>
+<li><a href="article.md">Markdown version of this page</a></li>
+</ul>
+</div>
+</section>
+<figure class="article-hero"><img src="images/cover.png" alt="87% of MCP keys never say what they can do." width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+
+<blockquote>
+<p><strong>TL;DR</strong> — Starting <strong>11 January 2027</strong>, Stripe's MCP server "will no longer accept full-access secret keys or
+non-agent restricted API keys" (docs.stripe.com/mcp). Users have to switch to OAuth or an "agent API key". I checked how the rest of the
+public MCP ecosystem asks for credentials, using the registry and the 1,000-server sample from Field Test #003.</p>
+<ul>
+<li><strong>Half of remote servers want a credential, and OAuth is now the most common way.</strong> Of 1,001 remote servers,
+  <strong>503 (50.2%)</strong> need one: OAuth <strong>294 (29.4%)</strong>, a static secret declared in the registry <strong>157 (15.7%)</strong>, a
+  credential the <em>model</em> passes as a tool argument <strong>44 (4.4%)</strong>, undeclared <strong>8</strong>. <strong>436 (43.6%)</strong> need nothing to
+  connect. <strong>62 (6.2%)</strong> were unclassifiable.</li>
+<li><strong>Almost no key says what it can do.</strong> Of <strong>25,648</strong> registry entries that ask for a secret, <strong>87.0%</strong> never state
+  its scope. <strong>8.6%</strong> ask for a full-access secret (secret key, password, personal access token, private key).
+  Only <strong>4.3%</strong> ask for a scoped, restricted, read-only or agent key. The 1,001-server sample (91.1% unstated, 4.5%
+  scoped) and the 500 package servers (80.4%, 4.6%) look the same.</li>
+<li><strong>The more money a server touches, the more power its key carries.</strong> Among registry entries about payments,
+  billing, wallets or crypto that ask for a secret, <strong>25.1%</strong> want a full-access one, three times the overall
+  rate. <strong>599 entries ask for a raw crypto wallet private key, mnemonic or seed</strong>, 593 of them as an env var.</li>
+<li><strong>Docs put keys in plain config JSON.</strong> That's 67.3% of package-server READMEs and 45.2% of remote-server READMEs. An OS keychain or secrets manager comes up in
+  <strong>5.5%</strong> and <strong>1.7%</strong>.</li>
+<li><strong>Agent-specific limits are rare.</strong> A real spending, per-call or per-key cap is documented by <strong>11 of 1,001</strong>
+  remote servers (1.1%) and <strong>14 of 500</strong> package servers (2.8%). Of the 21 sample servers whose tools move or
+  request money, <strong>3</strong> document one.</li>
+<li><strong>No leaked live keys</strong> turned up in 860 READMEs or in the registry metadata.</li>
+</ul>
+</blockquote>
+<hr>
+<h2 id="s11-method"><a class="anchor" href="#s11-method" aria-hidden="true">#</a>11. Method</h2>
+<ul>
+<li><strong>Rules first.</strong> <code>RULES.md</code> was written before the first classification run. Post-hoc changes are listed at its end.</li>
+<li><strong>Registry.</strong> <code>GET /v0/servers?version=latest&amp;limit=100</code>, 1,069 pages, latest non-deleted entry per name (106,893).</li>
+<li><strong>Auth probe.</strong> For the 411 sample servers that weren't <code>ok</code> on 2026-12-19, one <code>initialize</code> POST (SSE GET for
+  <code>sse</code>) <strong>without credentials</strong>. Then GETs of <code>/.well-known/oauth-protected-resource</code> (path-aware and root),
+  <code>/.well-known/oauth-authorization-server</code> and <code>openid-configuration</code>. Never <code>tools/call</code>. 10 s timeout,
+  concurrency 5, one request at a time per host, private hosts refused, User-Agent
+  <code>frontierbuilder-mcp-audit/0.1 (+https://frontierbuilder.ai)</code>.</li>
+<li><strong>Tools.</strong> Full tool lists from the 2026-12-26 drift re-scan (581 servers), tool names from 2026-12-19 for 9 more.
+  Write/delete signals come from <code>audit/src/drift.ts</code> <code>writeSignal()</code>.</li>
+<li><strong>READMEs.</strong> <code>raw.githubusercontent.com/{owner}/{repo}/HEAD/{subfolder}/README.md</code> for 1,499 targets (S, P and 6
+  named Stripe examples). 860 were found. Raw text stays in the gitignored cache.</li>
+<li><strong>Package sample.</strong> Fixed seed <code>20261226</code>, 500 of the 12,817 latest package entries that declare a secret input.</li>
+<li><strong>Stripe.</strong> docs.stripe.com/mcp and /keys read on 2026-12-26. npm registry metadata for <code>@stripe/mcp</code>, npm
+  downloads API for the weekly count.</li>
+</ul>
+<details class="write-up">
+<summary>Full write-up: 11 more sections (2. Stripe before and after · 3. How servers ask: OAuth, static keys, tool arguments · 4. What kind of key: full, scoped, or &quot;an API key&quot; · 5. Servers that can move money or change data · 6. Where the docs tell you to put the secret · 7. Scoped keys and spending limits: who already does it · 8. Nine named examples (public registry entries, tool descriptions and READMEs) · 9. What this means for MCP authors and agent builders · 10. Honest limits · 12. Reproduce it)</summary>
+<h2 id="contents"><a class="anchor" href="#contents" aria-hidden="true">#</a>Contents</h2>
+<ol>
+<li><a href="#s1-the-scorecard">The scorecard</a></li>
+<li><a href="#s2-stripe-before-and-after">Stripe before and after</a></li>
+<li><a href="#s3-how-servers-ask-oauth-static-keys-tool-arguments">How servers ask: OAuth, static keys, tool arguments</a></li>
+<li><a href="#s4-what-kind-of-key-full-scoped-or-an-api-key">What kind of key: full, scoped, or "an API key"</a></li>
+<li><a href="#s5-servers-that-can-move-money-or-change-data">Servers that can move money or change data</a></li>
+<li><a href="#s6-where-the-docs-tell-you-to-put-the-secret">Where the docs tell you to put the secret</a></li>
+<li><a href="#s7-scoped-keys-and-spending-limits-who-already-does-it">Scoped keys and spending limits: who already does it</a></li>
+<li><a href="#s8-nine-named-examples-public-registry-entries-tool-descriptions-and-readmes">Nine named examples</a></li>
+<li><a href="#s9-what-this-means-for-mcp-authors-and-agent-builders">What this means for MCP authors and agent builders</a></li>
+<li><a href="#s10-honest-limits">Honest limits</a></li>
+<li><a href="#s11-method">Method</a></li>
+<li><a href="#s12-reproduce-it">Reproduce it</a></li>
+</ol>
+<hr>
 <h2 id="s2-stripe-before-and-after"><a class="anchor" href="#s2-stripe-before-and-after" aria-hidden="true">#</a>2. Stripe before and after</h2>
 <p><strong>After</strong> (docs.stripe.com/mcp, read 2026-12-26):</p>
 <ul>
@@ -502,23 +531,6 @@ ohmyhost, TaScan) document a limit.</p>
 <li><strong>Leak scan is pattern-based.</strong> It found 0 live-looking secrets in 860 READMEs and the registry metadata. It
   didn't scan source code, commit history or issues.</li>
 </ul>
-<h2 id="s11-method"><a class="anchor" href="#s11-method" aria-hidden="true">#</a>11. Method</h2>
-<ul>
-<li><strong>Rules first.</strong> <code>RULES.md</code> was written before the first classification run. Post-hoc changes are listed at its end.</li>
-<li><strong>Registry.</strong> <code>GET /v0/servers?version=latest&amp;limit=100</code>, 1,069 pages, latest non-deleted entry per name (106,893).</li>
-<li><strong>Auth probe.</strong> For the 411 sample servers that weren't <code>ok</code> on 2026-12-19, one <code>initialize</code> POST (SSE GET for
-  <code>sse</code>) <strong>without credentials</strong>. Then GETs of <code>/.well-known/oauth-protected-resource</code> (path-aware and root),
-  <code>/.well-known/oauth-authorization-server</code> and <code>openid-configuration</code>. Never <code>tools/call</code>. 10 s timeout,
-  concurrency 5, one request at a time per host, private hosts refused, User-Agent
-  <code>frontierbuilder-mcp-audit/0.1 (+https://frontierbuilder.ai)</code>.</li>
-<li><strong>Tools.</strong> Full tool lists from the 2026-12-26 drift re-scan (581 servers), tool names from 2026-12-19 for 9 more.
-  Write/delete signals come from <code>audit/src/drift.ts</code> <code>writeSignal()</code>.</li>
-<li><strong>READMEs.</strong> <code>raw.githubusercontent.com/{owner}/{repo}/HEAD/{subfolder}/README.md</code> for 1,499 targets (S, P and 6
-  named Stripe examples). 860 were found. Raw text stays in the gitignored cache.</li>
-<li><strong>Package sample.</strong> Fixed seed <code>20261226</code>, 500 of the 12,817 latest package entries that declare a secret input.</li>
-<li><strong>Stripe.</strong> docs.stripe.com/mcp and /keys read on 2026-12-26. npm registry metadata for <code>@stripe/mcp</code>, npm
-  downloads API for the weekly count.</li>
-</ul>
 <h2 id="s12-reproduce-it"><a class="anchor" href="#s12-reproduce-it" aria-hidden="true">#</a>12. Reproduce it</h2>
 <p>Rules, fetchers, classifier and data: <a href="https://github.com/robortdog/frontierbuilder-mcp/tree/robortdog/field-test-008-mcp-credentials/field-tests/008-mcp-credentials"><code>frontierbuilder-mcp/field-tests/008-mcp-credentials/</code></a> (<a href="https://github.com/robortdog/frontierbuilder-mcp/pull/6">PR #6</a>).</p>
 <pre><code class="language-sh">node field-tests/008-mcp-credentials/fetch-registry.mjs     # resumable, ~10 min
@@ -530,6 +542,8 @@ node field-tests/008-mcp-credentials/extra-stats.mjs        # offline -&gt; wall
 </code></pre>
 <p>Every count above is in <code>data/summary.json</code> and <code>data/extra-stats.json</code>. Per-server rows are in
 <code>data/classified-sample.csv</code> and <code>data/classified-packages.csv</code>. The probe results are in <code>data/auth-probe.jsonl</code>.</p>
+      
+</details>
       </div>
     </article>
       <!-- check-block:start (generated by scripts/build-check-block.mjs) -->

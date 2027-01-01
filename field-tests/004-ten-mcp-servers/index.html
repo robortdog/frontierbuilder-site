@@ -62,27 +62,9 @@
           <li>Real cost: <b>$0 (no new network requests, no API calls, no model calls)</b></li>
           <li class="warn">Key pitfall: <b>Clone servers from one publisher inflate collision rates from 32% to 49%. Draw from different publishers, or your headline measures the registry's spam, not real stacks.</b></li>
         </ul>
-      </header>
-      <figure class="article-hero"><img src="images/cover.png" alt="Load 10 MCP servers. Pay before you ask." width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+      </header>
       <div class="prose">
-<blockquote>
-<p><strong>TL;DR</strong> — <a href="https://frontierbuilder.ai/field-tests/003-mcp-audit/">Field Test #003</a> measured MCP servers one at a time. Agents don't load them one at a time. I took the <strong>589 open servers</strong> from that scan and built 10-server stacks: four realistic ones, two worst cases, and <strong>1,000 random draws</strong> (10 different publishers each). The <strong>median 10-server stack costs 31,094 tokens</strong> of tool definitions before the user types anything. That's <strong>15.5% of a 200k window</strong> (3.1% of 1M). <strong>p90 is 64,123 tokens (32% of 200k)</strong>. <strong>1% of draws go past 1M tokens</strong>, all because one 17,116-tool catalog got drawn. <strong>32% of stacks have at least one tool name that two servers share</strong> (exact or near-duplicate, like two <code>search</code> tools). In the median stack, <strong>57.5% of tools never say when to use them</strong>. If a client lists tool <strong>names only</strong> and loads definitions on demand, the median stack drops from 31,094 to <strong>527 tokens</strong>. I did not run a model-selection experiment, so there are no wrong-tool-pick rates in this post.</p>
-</blockquote>
-<hr />
-<h2 id="contents"><a class="anchor" href="#contents" aria-hidden="true">#</a>Contents</h2>
-<ol>
-<li><a href="#s1-the-scorecard">The scorecard</a></li>
-<li><a href="#s2-why-stacks-not-servers">Why stacks, not servers</a></li>
-<li><a href="#s3-how-i-built-the-stacks">How I built the stacks</a></li>
-<li><a href="#s4-context-cost-what-10-servers-take-from-your-window">Context cost: what 10 servers take from your window</a></li>
-<li><a href="#s5-collisions-two-tools-called-search">Collisions: two tools called <code>search</code></a></li>
-<li><a href="#s6-selection-risk-tools-that-dont-say-when-to-use-them">Selection risk: tools that don't say when to use them</a></li>
-<li><a href="#s7-what-agent-builders-and-mcp-authors-can-do-with-numbers">What agent builders and MCP authors can do, with numbers</a></li>
-<li><a href="#s8-honest-limits">Honest limits</a></li>
-<li><a href="#s9-method">Method</a></li>
-<li><a href="#s10-try-it-yourself">Try it yourself</a></li>
-</ol>
-<hr />
+<section class="result-first" aria-labelledby="s1-the-scorecard">
 <h2 id="s1-the-scorecard"><a class="anchor" href="#s1-the-scorecard" aria-hidden="true">#</a>1. The scorecard</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -143,6 +125,46 @@
 </tbody>
 </table></div>
 <figure><img src="images/field-test-004-token-distribution.png" alt="Token cost of 1,000 random 10-server stacks" width="1600" height="900" loading="lazy" decoding="async"><figcaption>Token cost of 1,000 random 10-server stacks</figcaption></figure>
+<hr />
+<div class="downloads" id="downloads">
+<p><strong>Downloads and raw data</strong></p>
+<ul>
+<li><a href="https://github.com/robortdog/frontierbuilder-mcp/blob/main/audit/scripts/stacks.ts">audit/scripts/stacks.ts</a></li>
+<li><a href="https://github.com/robortdog/frontierbuilder-mcp">github.com/robortdog/frontierbuilder-mcp</a></li>
+<li><a href="article.md">Markdown version of this page</a></li>
+</ul>
+</div>
+</section>
+<figure class="article-hero"><img src="images/cover.png" alt="Load 10 MCP servers. Pay before you ask." width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+
+<blockquote>
+<p><strong>TL;DR</strong> — <a href="https://frontierbuilder.ai/field-tests/003-mcp-audit/">Field Test #003</a> measured MCP servers one at a time. Agents don't load them one at a time. I took the <strong>589 open servers</strong> from that scan and built 10-server stacks: four realistic ones, two worst cases, and <strong>1,000 random draws</strong> (10 different publishers each). The <strong>median 10-server stack costs 31,094 tokens</strong> of tool definitions before the user types anything. That's <strong>15.5% of a 200k window</strong> (3.1% of 1M). <strong>p90 is 64,123 tokens (32% of 200k)</strong>. <strong>1% of draws go past 1M tokens</strong>, all because one 17,116-tool catalog got drawn. <strong>32% of stacks have at least one tool name that two servers share</strong> (exact or near-duplicate, like two <code>search</code> tools). In the median stack, <strong>57.5% of tools never say when to use them</strong>. If a client lists tool <strong>names only</strong> and loads definitions on demand, the median stack drops from 31,094 to <strong>527 tokens</strong>. I did not run a model-selection experiment, so there are no wrong-tool-pick rates in this post.</p>
+</blockquote>
+<hr />
+<h2 id="s9-method"><a class="anchor" href="#s9-method" aria-hidden="true">#</a>9. Method</h2>
+<ul>
+<li><strong>Input:</strong> <code>audit/results/2026-12-19/sample-1000/results.json</code> from Field Test #003, per-server metrics. Per server I used <code>tokens.tokenizer</code> (o200k_base), <code>friendliness.perTool[].name</code> and <code>friendliness.perTool[].issues</code>.</li>
+<li><strong>Pool:</strong> <code>status == &quot;ok&quot;</code>, <code>toolCount ≥ 1</code>, reference server excluded → 589.</li>
+<li><strong>Stack metrics:</strong> token sum; share of the heaviest server; o200k_base count of the JSON array of tool names (names-only); share of tools with the <code>no_when_to_use</code> issue; exact and near-duplicate name collisions; cross-publisher flag (different registry namespace).</li>
+<li><strong>Random draws:</strong> mulberry32 PRNG, partial Fisher–Yates over the pool sorted by registry id, skipping a server if its publisher is already in the stack. 1,000 draws, seed <code>20261226</code>. The single random stack uses seed <code>20261225</code>.</li>
+<li><strong>Percentiles:</strong> nearest-rank over the 1,000 draws; the median is the midpoint average.</li>
+</ul>
+<hr />
+<details class="write-up">
+<summary>Full write-up: 9 more sections (2. Why stacks, not servers · 3. How I built the stacks · 4. Context cost: what 10 servers take from your window · 5. Collisions: two tools called search · 6. Selection risk: tools that don't say when to use them · 7. What agent builders and MCP authors can do, with numbers · 8. Honest limits · 10. Try it yourself)</summary>
+<h2 id="contents"><a class="anchor" href="#contents" aria-hidden="true">#</a>Contents</h2>
+<ol>
+<li><a href="#s1-the-scorecard">The scorecard</a></li>
+<li><a href="#s2-why-stacks-not-servers">Why stacks, not servers</a></li>
+<li><a href="#s3-how-i-built-the-stacks">How I built the stacks</a></li>
+<li><a href="#s4-context-cost-what-10-servers-take-from-your-window">Context cost: what 10 servers take from your window</a></li>
+<li><a href="#s5-collisions-two-tools-called-search">Collisions: two tools called <code>search</code></a></li>
+<li><a href="#s6-selection-risk-tools-that-dont-say-when-to-use-them">Selection risk: tools that don't say when to use them</a></li>
+<li><a href="#s7-what-agent-builders-and-mcp-authors-can-do-with-numbers">What agent builders and MCP authors can do, with numbers</a></li>
+<li><a href="#s8-honest-limits">Honest limits</a></li>
+<li><a href="#s9-method">Method</a></li>
+<li><a href="#s10-try-it-yourself">Try it yourself</a></li>
+</ol>
 <hr />
 <h2 id="s2-why-stacks-not-servers"><a class="anchor" href="#s2-why-stacks-not-servers" aria-hidden="true">#</a>2. Why stacks, not servers</h2>
 <p>In #003 the median open server cost 1,517 tokens. That sounds harmless. But people don't connect one server. They connect GitHub, a browser, a database, docs search, a memory server, and so on, and the client sends <strong>every tool definition from every server</strong> with each request, unless it does something smarter.</p>
@@ -405,15 +427,6 @@
 <li><strong>No model was run.</strong> Nothing here measures how often a model actually picks the wrong tool.</li>
 </ul>
 <hr />
-<h2 id="s9-method"><a class="anchor" href="#s9-method" aria-hidden="true">#</a>9. Method</h2>
-<ul>
-<li><strong>Input:</strong> <code>audit/results/2026-12-19/sample-1000/results.json</code> from Field Test #003, per-server metrics. Per server I used <code>tokens.tokenizer</code> (o200k_base), <code>friendliness.perTool[].name</code> and <code>friendliness.perTool[].issues</code>.</li>
-<li><strong>Pool:</strong> <code>status == &quot;ok&quot;</code>, <code>toolCount ≥ 1</code>, reference server excluded → 589.</li>
-<li><strong>Stack metrics:</strong> token sum; share of the heaviest server; o200k_base count of the JSON array of tool names (names-only); share of tools with the <code>no_when_to_use</code> issue; exact and near-duplicate name collisions; cross-publisher flag (different registry namespace).</li>
-<li><strong>Random draws:</strong> mulberry32 PRNG, partial Fisher–Yates over the pool sorted by registry id, skipping a server if its publisher is already in the stack. 1,000 draws, seed <code>20261226</code>. The single random stack uses seed <code>20261225</code>.</li>
-<li><strong>Percentiles:</strong> nearest-rank over the 1,000 draws; the median is the midpoint average.</li>
-</ul>
-<hr />
 <h2 id="s10-try-it-yourself"><a class="anchor" href="#s10-try-it-yourself" aria-hidden="true">#</a>10. Try it yourself</h2>
 <p>The analysis is one script, <a href="https://github.com/robortdog/frontierbuilder-mcp/blob/main/audit/scripts/stacks.ts"><code>audit/scripts/stacks.ts</code></a>, in <a href="https://github.com/robortdog/frontierbuilder-mcp">github.com/robortdog/frontierbuilder-mcp</a>. It runs offline on the published #003 results.</p>
 <pre><code class="language-bash">git clone https://github.com/robortdog/frontierbuilder-mcp &amp;&amp; cd frontierbuilder-mcp &amp;&amp; npm install
@@ -423,6 +436,8 @@ python audit/scripts/stacks_chart.py audit/results/2026-12-19/stacks-10/stacks.j
 <p>To check your own stack, add your servers' registry ids to the <code>HAND</code> table in the script, if they're in the sample. Or scan each one with <code>npx tsx audit/src/scan.ts --url &lt;url&gt;</code> and add up <code>tokens.tokenizer</code>.</p>
 <hr />
 <p><em>All numbers are derived from the Field Test #003 sample of 1,000 unique remote MCP server URLs in the official MCP Registry, scanned 2026-12-19 (UTC). Stack analysis run 2026-12-25. No servers were contacted for this post.</em></p>
+      
+</details>
       </div>
     </article>
       <!-- check-block:start (generated by scripts/build-check-block.mjs) -->

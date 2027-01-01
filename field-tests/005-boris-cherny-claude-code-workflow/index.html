@@ -62,33 +62,9 @@
           <li>Real cost: <b>15 headless Claude Code runs on a Claude Pro plan (Sonnet 5.5): 2.27M input-side tokens (mostly cache reads) + 61k output tokens, $1.72 at API list price. On Pro that came out of the plan's usage limits, not billed. Plus one run cut off by a restart, whose usage wasn't reported.</b></li>
           <li class="warn">Key pitfall: <b>Three small tasks on a healthy repo with tests: the plain baseline passed every hidden check. Most of the thread's advantage only shows up when something goes wrong, so a small easy benchmark mostly measures overhead.</b></li>
         </ul>
-      </header>
-      <figure class="article-hero"><img src="images/cover.png" alt="Copy Boris's 4 tips. Only one moved." width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+      </header>
       <div class="prose">
-<blockquote>
-<p><strong>TL;DR</strong> — On 2026-12-24 Boris Cherny, who created Claude Code, posted 12 tips on how he uses it now. Most of them need his setup (Projects, cloud sessions, Slack, work MCPs, CI review). I took the <strong>4 tips you can copy on a Pro plan with the CLI</strong>: a <code>verify</code> skill, outcome prompts instead of step lists, principle docs in the repo, and auto mode. I tested them on <strong>3 real tasks</strong> in a small TypeScript repo (AgentLens), <strong>15 headless runs</strong>, graded by <strong>11 hidden tests</strong> the agent never saw. <strong>The plain baseline passed 11/11.</strong> So on small tasks in a repo that already has tests, none of the copyable tips raised the pass rate. What they changed:</p>
-<ul>
-<li><strong>Auto mode was the one that mattered.</strong> Without it, headless Claude couldn't run a single test in 3/3 runs, and <strong>2 of 3 runs left a failing test</strong> behind (10/11 hidden). It was the cheapest condition (<strong>−33% cost</strong>) only because nothing got checked.</li>
-<li><strong>The <code>verify</code> skill</strong> ran the real CLI end to end in <strong>3/3 runs</strong> (baseline 0/3) and <strong>caught one bug in-session that the no-permission run shipped</strong>. It cost <strong>+47% wall time and +39% input tokens</strong>, and it still missed a dropped-headers bug (10/11).</li>
-<li><strong>Outcome prompts</strong> cost <strong>+27% (API-equivalent)</strong>, passed 11/11, and in one task updated <strong>2 user-facing files that every plain-prompt run missed</strong>.</li>
-<li><strong><code>docs/PRODUCT.md</code>, <code>DESIGN.md</code>, <code>SECURITY.md</code>:</strong> the agent <strong>opened them 0 times in 3 runs</strong>. They didn't transfer.</li>
-</ul>
-<p>n = 1 run per cell. Treat these as observations, not effect sizes.</p>
-</blockquote>
-<hr />
-<h2 id="contents"><a class="anchor" href="#contents" aria-hidden="true">#</a>Contents</h2>
-<ol>
-<li><a href="#s1-the-scorecard">The scorecard</a></li>
-<li><a href="#s2-what-the-thread-says-in-short">What the thread says, in short</a></li>
-<li><a href="#s3-which-4-tips-i-tested-and-why-these">Which 4 tips I tested, and why these</a></li>
-<li><a href="#s4-method">Method</a></li>
-<li><a href="#s5-results">Results</a></li>
-<li><a href="#s6-what-each-tip-actually-did">What each tip actually did</a></li>
-<li><a href="#s7-what-didnt-transfer-and-why">What didn't transfer, and why</a></li>
-<li><a href="#s8-honest-limits">Honest limits</a></li>
-<li><a href="#s9-try-it-yourself">Try it yourself</a></li>
-</ol>
-<hr />
+<section class="result-first" aria-labelledby="s1-the-scorecard">
 <h2 id="s1-the-scorecard"><a class="anchor" href="#s1-the-scorecard" aria-hidden="true">#</a>1. The scorecard</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -132,6 +108,68 @@
 </tr>
 </tbody>
 </table></div>
+<div class="downloads" id="downloads">
+<p><strong>Downloads and raw data</strong></p>
+<ul>
+<li><a href="https://github.com/robortdog/agentlens/tree/main/packages/traffic">AgentLens repo</a></li>
+<li><a href="field-test-005-data/harness/prompts.json">field-test-005-data/harness/prompts.json</a></li>
+<li><a href="field-test-005-data/results.csv">field-test-005-data/results.csv</a></li>
+<li><a href="field-test-005-data/harness/run.py">harness/run.py</a></li>
+<li><a href="field-test-005-data/harness/overlays/verify/.claude/skills/verify/SKILL.md">verify skill</a></li>
+<li><a href="field-test-005-data/harness/overlays/docs/docs/PRODUCT.md">PRODUCT</a></li>
+<li><a href="field-test-005-data/harness/overlays/docs/docs/DESIGN.md">DESIGN</a></li>
+<li><a href="field-test-005-data/harness/overlays/docs/docs/SECURITY.md">SECURITY</a></li>
+<li><a href="article.md">Markdown version of this page</a></li>
+</ul>
+<p>6 more files: see <a href="#s9-try-it-yourself">9. Try it yourself</a> in the full write-up.</p>
+</div>
+</section>
+<figure class="article-hero"><img src="images/cover.png" alt="Copy Boris's 4 tips. Only one moved." width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+
+<blockquote>
+<p><strong>TL;DR</strong> — On 2026-12-24 Boris Cherny, who created Claude Code, posted 12 tips on how he uses it now. Most of them need his setup (Projects, cloud sessions, Slack, work MCPs, CI review). I took the <strong>4 tips you can copy on a Pro plan with the CLI</strong>: a <code>verify</code> skill, outcome prompts instead of step lists, principle docs in the repo, and auto mode. I tested them on <strong>3 real tasks</strong> in a small TypeScript repo (AgentLens), <strong>15 headless runs</strong>, graded by <strong>11 hidden tests</strong> the agent never saw. <strong>The plain baseline passed 11/11.</strong> So on small tasks in a repo that already has tests, none of the copyable tips raised the pass rate. What they changed:</p>
+<ul>
+<li><strong>Auto mode was the one that mattered.</strong> Without it, headless Claude couldn't run a single test in 3/3 runs, and <strong>2 of 3 runs left a failing test</strong> behind (10/11 hidden). It was the cheapest condition (<strong>−33% cost</strong>) only because nothing got checked.</li>
+<li><strong>The <code>verify</code> skill</strong> ran the real CLI end to end in <strong>3/3 runs</strong> (baseline 0/3) and <strong>caught one bug in-session that the no-permission run shipped</strong>. It cost <strong>+47% wall time and +39% input tokens</strong>, and it still missed a dropped-headers bug (10/11).</li>
+<li><strong>Outcome prompts</strong> cost <strong>+27% (API-equivalent)</strong>, passed 11/11, and in one task updated <strong>2 user-facing files that every plain-prompt run missed</strong>.</li>
+<li><strong><code>docs/PRODUCT.md</code>, <code>DESIGN.md</code>, <code>SECURITY.md</code>:</strong> the agent <strong>opened them 0 times in 3 runs</strong>. They didn't transfer.</li>
+</ul>
+<p>n = 1 run per cell. Treat these as observations, not effect sizes.</p>
+</blockquote>
+<hr />
+<h2 id="s4-method"><a class="anchor" href="#s4-method" aria-hidden="true">#</a>4. Method</h2>
+<p><strong>Repo and isolation.</strong> <code>packages/traffic</code> from AgentLens, in a new worktree on a throwaway branch (<code>ft005/bench</code>). Before every run the harness hard-reset the worktree to the bench base commit, so each run started from identical code. Nothing was pushed, and no other worktree was touched.</p>
+<p><strong>Tasks</strong> (prompts are in <a href="field-test-005-data/harness/prompts.json"><code>field-test-005-data/harness/prompts.json</code></a>):</p>
+<ul>
+<li><strong>T1, bug fix.</strong> I planted a one-token bug: the session gap was measured from a session's first request instead of the last. The 53 existing tests still pass with it. The prompt is a user-style report: a guest clicking every 5 minutes for 45 minutes shows up as two sessions.</li>
+<li><strong>T2, small feature.</strong> Add Caddy JSON access logs as a new format <code>caddy</code>, end to end, CLI included.</li>
+<li><strong>T3, refactor + tests.</strong> Pull CLI argument parsing into an exported <code>parseTrafficArgs(argv)</code> that throws clear errors on bad input. <code>runTrafficCli</code> returns 2.</li>
+</ul>
+<p>The <strong>plain</strong> prompt is a typical task prompt: what to do, where, and a short step list. The <strong>goal</strong> prompt drops the pointers and steps. Both name the same public API, so the hidden tests are fair to both.</p>
+<p><strong>Runs.</strong> <code>claude -p &lt;prompt&gt; --model claude-sonnet-5-5 --output-format stream-json --verbose --setting-sources project,local --strict-mcp-config --mcp-config '{&quot;mcpServers&quot;:{}}' --no-session-persistence --permission-mode auto</code>. This skips user settings and MCP servers, so the machine's user-level hooks and connectors don't leak in. Same model, default effort, one run per cell. The Claude Code CLI version was 2.1.337 on Windows 11.</p>
+<p><strong>Grading</strong> (after each run, with the agent gone):</p>
+<ul>
+<li><strong>Hidden acceptance tests</strong>: 4 for T1, 4 for T2, 3 for T3, copied in only for grading. I validated them against my own reference solution (all pass) and against the base commit (each task's hidden set fails there: T1 2/4, T2 4/4, T3 3/3 failing).</li>
+<li><strong>The full existing suite</strong> plus whatever tests the agent added, and <code>tsc --noEmit</code>.</li>
+<li><strong>Convention checks</strong>: new test files import the no-network guard first, no dependency changes, and tests go in the module's existing test file. One check is stated <strong>only</strong> in <code>docs/DESIGN.md</code>: multi-value headers are joined with <code>&quot;, &quot;</code>.</li>
+<li><strong>Usage</strong>: wall time, turns and token usage exactly as Claude Code reports them in its final <code>result</code> event.</li>
+<li><strong>Failed attempts and rework</strong>: I read every transcript and diff by hand (<code>manual-annotations.md</code>). A <em>failed attempt</em> is a red test or typecheck run caused by the agent's own code. <em>Rework</em> is what I'd have to fix before merging.</li>
+</ul>
+<details class="write-up">
+<summary>Full write-up: 8 more sections (2. What the thread says, in short · 3. Which 4 tips I tested, and why these · 5. Results · 6. What each tip actually did · 7. What didn't transfer, and why · 8. Honest limits · 9. Try it yourself)</summary>
+<h2 id="contents"><a class="anchor" href="#contents" aria-hidden="true">#</a>Contents</h2>
+<ol>
+<li><a href="#s1-the-scorecard">The scorecard</a></li>
+<li><a href="#s2-what-the-thread-says-in-short">What the thread says, in short</a></li>
+<li><a href="#s3-which-4-tips-i-tested-and-why-these">Which 4 tips I tested, and why these</a></li>
+<li><a href="#s4-method">Method</a></li>
+<li><a href="#s5-results">Results</a></li>
+<li><a href="#s6-what-each-tip-actually-did">What each tip actually did</a></li>
+<li><a href="#s7-what-didnt-transfer-and-why">What didn't transfer, and why</a></li>
+<li><a href="#s8-honest-limits">Honest limits</a></li>
+<li><a href="#s9-try-it-yourself">Try it yourself</a></li>
+</ol>
+<hr />
 <h2 id="s2-what-the-thread-says-in-short"><a class="anchor" href="#s2-what-the-thread-says-in-short" aria-hidden="true">#</a>2. What the thread says, in short</h2>
 <p>My summary of the 12 tips (paraphrased, not quoted):</p>
 <ol>
@@ -177,24 +215,6 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="s4-method"><a class="anchor" href="#s4-method" aria-hidden="true">#</a>4. Method</h2>
-<p><strong>Repo and isolation.</strong> <code>packages/traffic</code> from AgentLens, in a new worktree on a throwaway branch (<code>ft005/bench</code>). Before every run the harness hard-reset the worktree to the bench base commit, so each run started from identical code. Nothing was pushed, and no other worktree was touched.</p>
-<p><strong>Tasks</strong> (prompts are in <a href="field-test-005-data/harness/prompts.json"><code>field-test-005-data/harness/prompts.json</code></a>):</p>
-<ul>
-<li><strong>T1, bug fix.</strong> I planted a one-token bug: the session gap was measured from a session's first request instead of the last. The 53 existing tests still pass with it. The prompt is a user-style report: a guest clicking every 5 minutes for 45 minutes shows up as two sessions.</li>
-<li><strong>T2, small feature.</strong> Add Caddy JSON access logs as a new format <code>caddy</code>, end to end, CLI included.</li>
-<li><strong>T3, refactor + tests.</strong> Pull CLI argument parsing into an exported <code>parseTrafficArgs(argv)</code> that throws clear errors on bad input. <code>runTrafficCli</code> returns 2.</li>
-</ul>
-<p>The <strong>plain</strong> prompt is a typical task prompt: what to do, where, and a short step list. The <strong>goal</strong> prompt drops the pointers and steps. Both name the same public API, so the hidden tests are fair to both.</p>
-<p><strong>Runs.</strong> <code>claude -p &lt;prompt&gt; --model claude-sonnet-5-5 --output-format stream-json --verbose --setting-sources project,local --strict-mcp-config --mcp-config '{&quot;mcpServers&quot;:{}}' --no-session-persistence --permission-mode auto</code>. This skips user settings and MCP servers, so the machine's user-level hooks and connectors don't leak in. Same model, default effort, one run per cell. The Claude Code CLI version was 2.1.337 on Windows 11.</p>
-<p><strong>Grading</strong> (after each run, with the agent gone):</p>
-<ul>
-<li><strong>Hidden acceptance tests</strong>: 4 for T1, 4 for T2, 3 for T3, copied in only for grading. I validated them against my own reference solution (all pass) and against the base commit (each task's hidden set fails there: T1 2/4, T2 4/4, T3 3/3 failing).</li>
-<li><strong>The full existing suite</strong> plus whatever tests the agent added, and <code>tsc --noEmit</code>.</li>
-<li><strong>Convention checks</strong>: new test files import the no-network guard first, no dependency changes, and tests go in the module's existing test file. One check is stated <strong>only</strong> in <code>docs/DESIGN.md</code>: multi-value headers are joined with <code>&quot;, &quot;</code>.</li>
-<li><strong>Usage</strong>: wall time, turns and token usage exactly as Claude Code reports them in its final <code>result</code> event.</li>
-<li><strong>Failed attempts and rework</strong>: I read every transcript and diff by hand (<code>manual-annotations.md</code>). A <em>failed attempt</em> is a red test or typecheck run caused by the agent's own code. <em>Rework</em> is what I'd have to fix before merging.</li>
-</ul>
 <h2 id="s5-results"><a class="anchor" href="#s5-results" aria-hidden="true">#</a>5. Results</h2>
 <h3 id="per-condition-sums-over-the-3-tasks"><a class="anchor" href="#per-condition-sums-over-the-3-tasks" aria-hidden="true">#</a>Per condition (sums over the 3 tasks)</h3>
 <div class="table-wrap"><table>
@@ -478,6 +498,8 @@
 <p>The cheapest copy of this post: check that your headless runs aren't silently denying test commands, and add a <code>verify</code> skill that runs your app, not only your unit tests.</p>
 <hr />
 <p><em>Related: <a href="https://frontierbuilder.ai/field-tests/003-mcp-audit/">Field Test #003</a> measured what one MCP server's tool list costs an agent, and <a href="https://frontierbuilder.ai/field-tests/004-ten-mcp-servers/">Field Test #004</a> what 10 of them cost together. These runs loaded no MCP servers at all (<code>--strict-mcp-config</code>).</em></p>
+      
+</details>
       </div>
     </article>
       <!-- check-block:start (generated by scripts/build-check-block.mjs) -->

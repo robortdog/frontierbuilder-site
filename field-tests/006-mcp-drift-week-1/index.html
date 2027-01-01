@@ -62,27 +62,9 @@
           <li>Real cost: <b>$0 (initialize + tools/list only, no tool calls, no API or model calls)</b></li>
           <li class="warn">Key pitfall: <b>The 2026-12-19 baseline kept metrics, not raw tool lists, so week 1 can't see which parameter changed. Full snapshots are saved from now on.</b></li>
         </ul>
-      </header>
-      <figure class="article-hero"><img src="images/cover.png" alt="1 in 6 MCP servers changed tools in 7 days." width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+      </header>
       <div class="prose">
-<blockquote>
-<p><strong>TL;DR</strong>: An MCP server tells your agent what its tools are every time it connects. Tool names, parameters and descriptions all arrive at runtime, and nothing versions them. I re-scanned the <strong>589 open servers</strong> from Field Test #003 exactly 7 days later, using only <code>initialize</code> and <code>tools/list</code>. <strong>581 (98.6%) still answer.</strong> <strong>100 of them (17.2%) changed something visible.</strong> <strong>37 servers added 265 tools. 3 servers removed 149 tools</strong>, and an agent that calls a removed tool gets an error. <strong>63 servers edited tool text or schemas without adding or removing a tool.</strong> <strong>61 new tools look like writes</strong> (14 servers). 34 of those come from a single server, and that server marks every one of them <code>destructiveHint: true</code>. <strong>62 servers changed their tools without changing <code>serverInfo.version</code>.</strong> Suspicious text: <strong>no new hits</strong> under the #003 rules. A same-day repeat scan found that just <strong>1 of 581</strong> servers returns a different tool list on back-to-back calls, so these changes aren't random noise. The scan now runs every day; follow it on the <a href="https://frontierbuilder.ai/tools/mcp-drift/">MCP Schema Drift Radar</a>.</p>
-</blockquote>
-<hr />
-<h2 id="contents"><a class="anchor" href="#contents" aria-hidden="true">#</a>Contents</h2>
-<ol>
-<li><a href="#s1-the-scorecard">The scorecard</a></li>
-<li><a href="#s2-why-drift-matters">Why drift matters</a></li>
-<li><a href="#s3-what-changed-in-7-days">What changed in 7 days</a></li>
-<li><a href="#s4-new-write-and-delete-tools">New write and delete tools</a></li>
-<li><a href="#s5-suspicious-and-instruction-like-text">Suspicious and instruction-like text</a></li>
-<li><a href="#s6-serverinfo-version-doesnt-track-tool-changes"><code>serverInfo.version</code> doesn't track tool changes</a></li>
-<li><a href="#s7-what-builders-can-do">What builders can do</a></li>
-<li><a href="#s8-honest-limits">Honest limits</a></li>
-<li><a href="#s9-method">Method</a></li>
-<li><a href="#s10-try-it-yourself">Try it yourself</a></li>
-</ol>
-<hr />
+<section class="result-first" aria-labelledby="s1-the-scorecard">
 <h2 id="s1-the-scorecard"><a class="anchor" href="#s1-the-scorecard" aria-hidden="true">#</a>1. The scorecard</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -142,6 +124,45 @@
 </tr>
 </tbody>
 </table></div>
+<div class="downloads" id="downloads">
+<p><strong>Downloads and raw data</strong></p>
+<ul>
+<li><a href="https://github.com/robortdog/frontierbuilder-mcp/tree/drift-data">drift-data branch</a></li>
+<li><a href="https://raw.githubusercontent.com/robortdog/frontierbuilder-mcp/drift-data/latest/drift.json">latest/drift.json</a></li>
+<li><a href="article.md">Markdown version of this page</a></li>
+</ul>
+</div>
+</section>
+<figure class="article-hero"><img src="images/cover.png" alt="1 in 6 MCP servers changed tools in 7 days." width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+
+<blockquote>
+<p><strong>TL;DR</strong>: An MCP server tells your agent what its tools are every time it connects. Tool names, parameters and descriptions all arrive at runtime, and nothing versions them. I re-scanned the <strong>589 open servers</strong> from Field Test #003 exactly 7 days later, using only <code>initialize</code> and <code>tools/list</code>. <strong>581 (98.6%) still answer.</strong> <strong>100 of them (17.2%) changed something visible.</strong> <strong>37 servers added 265 tools. 3 servers removed 149 tools</strong>, and an agent that calls a removed tool gets an error. <strong>63 servers edited tool text or schemas without adding or removing a tool.</strong> <strong>61 new tools look like writes</strong> (14 servers). 34 of those come from a single server, and that server marks every one of them <code>destructiveHint: true</code>. <strong>62 servers changed their tools without changing <code>serverInfo.version</code>.</strong> Suspicious text: <strong>no new hits</strong> under the #003 rules. A same-day repeat scan found that just <strong>1 of 581</strong> servers returns a different tool list on back-to-back calls, so these changes aren't random noise. The scan now runs every day; follow it on the <a href="https://frontierbuilder.ai/tools/mcp-drift/">MCP Schema Drift Radar</a>.</p>
+</blockquote>
+<hr />
+<h2 id="s9-method"><a class="anchor" href="#s9-method" aria-hidden="true">#</a>9. Method</h2>
+<ol>
+<li>Baseline: <code>audit/results/2026-12-19/sample-1000/results.json</code> from the #003 scanner. 590 <code>ok</code> servers, minus our own reference server, leaves 589.</li>
+<li>Re-scan: <code>npm run audit:rescan</code> (resumable). Each server receives <code>initialize</code>, <code>notifications/initialized</code> and <code>tools/list</code> (following <code>nextCursor</code>), and nothing else. Raw tool lists (name, title, description, inputSchema, outputSchema, annotations) are saved to <code>audit/results/2026-12-26/drift-scan/snapshots.jsonl.gz</code>.</li>
+<li>Diff: <code>npm run audit:drift -- --base &lt;12-19 results.json&gt; --cur audit/results/2026-12-26/drift-scan</code>. The current side is re-checked with the same <code>checks.ts</code> that produced the 12-19 metrics (unchanged since then), so the results are comparable.</li>
+<li>Noise: a second full pass (<code>--label repeat</code>) the same day, diffed snapshot-to-snapshot.</li>
+</ol>
+<p>Outputs: <code>drift.json</code> (per-server detail plus a <code>comparability</code> section that lists what was and wasn't compared) and <code>drift-summary.md</code>.</p>
+<details class="write-up">
+<summary>Full write-up: 9 more sections (2. Why drift matters · 3. What changed in 7 days · 4. New write and delete tools · 5. Suspicious and instruction-like text · 6. serverInfo.version doesn't track tool changes · 7. What builders can do · 8. Honest limits · 10. Try it yourself)</summary>
+<h2 id="contents"><a class="anchor" href="#contents" aria-hidden="true">#</a>Contents</h2>
+<ol>
+<li><a href="#s1-the-scorecard">The scorecard</a></li>
+<li><a href="#s2-why-drift-matters">Why drift matters</a></li>
+<li><a href="#s3-what-changed-in-7-days">What changed in 7 days</a></li>
+<li><a href="#s4-new-write-and-delete-tools">New write and delete tools</a></li>
+<li><a href="#s5-suspicious-and-instruction-like-text">Suspicious and instruction-like text</a></li>
+<li><a href="#s6-serverinfo-version-doesnt-track-tool-changes"><code>serverInfo.version</code> doesn't track tool changes</a></li>
+<li><a href="#s7-what-builders-can-do">What builders can do</a></li>
+<li><a href="#s8-honest-limits">Honest limits</a></li>
+<li><a href="#s9-method">Method</a></li>
+<li><a href="#s10-try-it-yourself">Try it yourself</a></li>
+</ol>
+<hr />
 <h2 id="s2-why-drift-matters"><a class="anchor" href="#s2-why-drift-matters" aria-hidden="true">#</a>2. Why drift matters</h2>
 <p><a href="https://frontierbuilder.ai/field-tests/003-mcp-audit/">Field Test #003</a> recorded what each server's tool list looked like on one day (tool count, token cost, annotations, suspicious-text hits). <a href="https://frontierbuilder.ai/field-tests/004-ten-mcp-servers/">Field Test #004</a> showed what ten of them cost together. Both treat a server as a fixed thing, and it isn't. The tool list is whatever the server sends at connect time, and three kinds of change slip through without warning:</p>
 <ul>
@@ -229,14 +250,6 @@
 <li>Write/delete detection is annotations plus a verb heuristic. It's a signal, not a verdict, and so is every row in this post.</li>
 <li>Week 1 was scanned from a home connection. The daily runs now come from GitHub Actions, and on the first one, 7 servers that answered from home returned 401 to the runner. The radar shows these as status changes, and some of them are about the scanner's IP rather than the server.</li>
 </ul>
-<h2 id="s9-method"><a class="anchor" href="#s9-method" aria-hidden="true">#</a>9. Method</h2>
-<ol>
-<li>Baseline: <code>audit/results/2026-12-19/sample-1000/results.json</code> from the #003 scanner. 590 <code>ok</code> servers, minus our own reference server, leaves 589.</li>
-<li>Re-scan: <code>npm run audit:rescan</code> (resumable). Each server receives <code>initialize</code>, <code>notifications/initialized</code> and <code>tools/list</code> (following <code>nextCursor</code>), and nothing else. Raw tool lists (name, title, description, inputSchema, outputSchema, annotations) are saved to <code>audit/results/2026-12-26/drift-scan/snapshots.jsonl.gz</code>.</li>
-<li>Diff: <code>npm run audit:drift -- --base &lt;12-19 results.json&gt; --cur audit/results/2026-12-26/drift-scan</code>. The current side is re-checked with the same <code>checks.ts</code> that produced the 12-19 metrics (unchanged since then), so the results are comparable.</li>
-<li>Noise: a second full pass (<code>--label repeat</code>) the same day, diffed snapshot-to-snapshot.</li>
-</ol>
-<p>Outputs: <code>drift.json</code> (per-server detail plus a <code>comparability</code> section that lists what was and wasn't compared) and <code>drift-summary.md</code>.</p>
 <h2 id="s10-try-it-yourself"><a class="anchor" href="#s10-try-it-yourself" aria-hidden="true">#</a>10. Try it yourself</h2>
 <pre><code class="language-sh">git clone https://github.com/robortdog/frontierbuilder-mcp &amp;&amp; cd frontierbuilder-mcp &amp;&amp; npm install
 npm run audit:rescan                       # ~3 min, read-only
@@ -245,6 +258,8 @@ npm run audit:drift -- --base audit/results/2026-12-26/drift-scan --cur audit/re
 <p>You don't have to run it yourself. A GitHub Action re-scans the same cohort every day at 02:00 UTC. It compares each run with the previous one at full snapshot level, so parameter-level breaking changes and description edits are included. A server whose tool list differs on a second back-to-back call is marked unstable instead of alerting. Results go to the <a href="https://github.com/robortdog/frontierbuilder-mcp/tree/drift-data"><code>drift-data</code> branch</a>, the latest report has a stable URL at <a href="https://raw.githubusercontent.com/robortdog/frontierbuilder-mcp/drift-data/latest/drift.json"><code>latest/drift.json</code></a>, and the <a href="https://frontierbuilder.ai/tools/mcp-drift/">MCP Schema Drift Radar</a> shows the headline numbers, a per-server timeline, filters and a URL lookup.</p>
 <hr />
 <p><em>All numbers come from the Field Test #003 sample of the official MCP Registry (scanned 2026-12-19 UTC) and a read-only re-scan of its 589 open servers on 2026-12-26 UTC. Every finding is a signal, not an accusation.</em></p>
+      
+</details>
       </div>
     </article>
       <!-- check-block:start (generated by scripts/build-check-block.mjs) -->

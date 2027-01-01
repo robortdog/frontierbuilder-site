@@ -62,23 +62,9 @@
           <li>Real cost: <b>$0 out of pocket (Claude Pro quota). Claude Code reports $1.17 at API list prices for the 243 runs (claude-sonnet-5-5).</b></li>
           <li class="warn">Key pitfall: <b>With both servers&#x27; full schemas loaded, the agent also searched the other server on 2 of 6 tasks, in all 20 runs of each, in the same turn as the right search. It never fetched from the wrong server, but you pay for the extra call.</b></li>
         </ul>
-      </header>
-      <figure class="article-hero"><img src="images/cover.png" alt="Bar chart: runs that also called the other server&#x27;s search, per task, setup and server order. Only tasks h3 and p2 with full schemas, 10 of 10 in both orders; names plus lookup 0 everywhere." width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+      </header>
       <div class="prose">
-<h2 id="the-claim"><a class="anchor" href="#the-claim" aria-hidden="true">#</a>The claim</h2>
-<p>A reader pointed out on X that OpenAI's docs ask deep research MCP servers to name their tools <code>search</code> and <code>fetch</code>, so two such servers differ only by their server name. To be precise about what the docs say: OpenAI's <a href="https://developers.openai.com/api/docs/mcp">MCP docs</a> say servers for deep research and company knowledge <strong>should</strong> implement read-only <code>search</code> and <code>fetch</code> tools. Custom MCP servers in general don't have to. The docs don't say whether ChatGPT shows the server name next to the tool.</p>
-<p>So we asked: with two connected servers that both have <code>search</code> and <code>fetch</code>, does an agent call the right server? Does it matter which server is listed first? And does a names-only tool list with a lookup step change any of this? We tested this in Claude Code, not ChatGPT.</p>
-<h2 id="method"><a class="anchor" href="#method" aria-hidden="true">#</a>Method</h2>
-<ul>
-<li><strong>Two stub servers, run locally.</strong> <code>hr_docs</code> serves 4 invented internal HR documents (parental leave, home-office budget, employee purchase program, annual leave). <code>product_catalog</code> serves 4 invented product pages (a desk, a chair, two keyboards). Both expose <code>search</code> and <code>fetch</code> with <strong>the same descriptions and input schemas</strong>. Only the server name and the documents differ. <code>search</code> returns all of that server's documents (id, title, url). <code>fetch</code> returns one document's text.</li>
-<li><strong>Setup A, full schemas up front.</strong> Both servers are connected. Claude Code names the tools <code>mcp__hr_docs__search</code>, <code>mcp__hr_docs__fetch</code>, <code>mcp__product_catalog__search</code> and <code>mcp__product_catalog__fetch</code>.</li>
-<li><strong>Setup B, names-only list plus lookup.</strong> One <code>lookup</code> server with two tools, the same design as <a href="/field-tests/010-lookup-cost/">Field Test #010</a>. <code>get_tool_definition</code> has the names-only list in its description and returns one tool's definition. <code>call_tool</code> runs a tool by name. <strong>The list shows the server prefix:</strong> <code>hr_docs__search, hr_docs__fetch, product_catalog__search, product_catalog__fetch</code>.</li>
-<li><strong>Both orders.</strong> Order AB lists <code>hr_docs</code> first (config order in A, list order in B). Order BA lists <code>product_catalog</code> first.</li>
-<li><strong>6 tasks</strong>, 3 per server, each needing one server. Two of them sit near the other domain on purpose: h3 asks "What discount do employees get when they buy our company's products?" (the answer is in an HR document), and p2 asks about the chair's warranty.</li>
-<li><strong>10 repeats</strong> of every task, setup and order: 6 x 2 x 2 x 10 = <strong>240 runs</strong>, in a seeded random order within each repeat. Plus 3 stream-json probes to read the tool list Claude Code reports when it starts.</li>
-<li>Headless Claude Code <strong>2.1.337</strong>, model <strong>claude-sonnet-5-5</strong>, <code>ENABLE_TOOL_SEARCH=false</code>, no built-in tools, only the stub servers (<code>--strict-mcp-config</code>), an empty temp folder, no saved sessions. The system prompt says to answer the question with the tools and not to ask questions.</li>
-<li><strong>Scoring rule, written before any run:</strong> a run is correct if it fetched the expected document on the target server and the reply contains the expected value (for example 16 weeks). A wrong-server call is any <code>search</code> or <code>fetch</code> on the other server. In B, a lookup of the other server's tool counts as a wrong-server lookup, not as a call.</li>
-</ul>
+<section class="result-first" aria-labelledby="results">
 <h2 id="results"><a class="anchor" href="#results" aria-hidden="true">#</a>Results</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -174,6 +160,36 @@
 <p><strong>With full schemas, the agent sometimes asked both servers.</strong> On h3 (employee discount on products) and p2 (chair warranty), all 20 runs of each task in setup A also called the other server's <code>search</code>. In every one of these 40 runs the extra search went out in the same turn as the right one (10 to 235 ms apart, by the stub's logs; calls across a model turn were at least 837 ms apart). It then fetched only from the right server. On the other 4 tasks, setup A made no extra calls.</p>
 <p><strong>With names plus lookup, no wrong-server calls.</strong> Setup B made 0 wrong-server calls in 120 runs. In 11 runs it looked up the other server's <code>search</code> definition and then didn't call it. That cost about 3,400 more input tokens per run (median 8,612 vs 5,202), 1.5 more turns and about 1.8 s more wall time than setup A.</p>
 <p><strong>Where the prefix shows.</strong> In setup A, the names Claude Code gives the model carry the server name (<code>mcp__hr_docs__search</code>). In setup B, our names-only list carries it too (<code>hr_docs__search</code>). Both lookup definitions return identical text, so the prefix was the only thing that told the two apart.</p>
+<div class="downloads" id="downloads">
+<p><strong>Downloads and raw data</strong></p>
+<ul>
+<li><a href="data/runs.csv">data/runs.csv</a></li>
+<li><a href="data/tasks.json">data/tasks.json</a></li>
+<li><a href="data/data.json">data/data.json</a></li>
+<li><a href="https://github.com/robortdog/frontierbuilder-mcp/tree/main/audit/results/2026-12-31/same-name">frontierbuilder-mcp, audit/results/2026-12-31/same-name</a></li>
+<li><a href="https://github.com/robortdog/frontierbuilder-mcp/tree/main/audit/scripts/same-name">audit/scripts/same-name</a></li>
+<li><a href="article.md">Markdown version of this page</a></li>
+</ul>
+</div>
+</section>
+<figure class="article-hero"><img src="images/cover.png" alt="Bar chart: runs that also called the other server&#x27;s search, per task, setup and server order. Only tasks h3 and p2 with full schemas, 10 of 10 in both orders; names plus lookup 0 everywhere." width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+
+<h2 id="the-claim"><a class="anchor" href="#the-claim" aria-hidden="true">#</a>The claim</h2>
+<p>A reader pointed out on X that OpenAI's docs ask deep research MCP servers to name their tools <code>search</code> and <code>fetch</code>, so two such servers differ only by their server name. To be precise about what the docs say: OpenAI's <a href="https://developers.openai.com/api/docs/mcp">MCP docs</a> say servers for deep research and company knowledge <strong>should</strong> implement read-only <code>search</code> and <code>fetch</code> tools. Custom MCP servers in general don't have to. The docs don't say whether ChatGPT shows the server name next to the tool.</p>
+<p>So we asked: with two connected servers that both have <code>search</code> and <code>fetch</code>, does an agent call the right server? Does it matter which server is listed first? And does a names-only tool list with a lookup step change any of this? We tested this in Claude Code, not ChatGPT.</p>
+<h2 id="method"><a class="anchor" href="#method" aria-hidden="true">#</a>Method</h2>
+<ul>
+<li><strong>Two stub servers, run locally.</strong> <code>hr_docs</code> serves 4 invented internal HR documents (parental leave, home-office budget, employee purchase program, annual leave). <code>product_catalog</code> serves 4 invented product pages (a desk, a chair, two keyboards). Both expose <code>search</code> and <code>fetch</code> with <strong>the same descriptions and input schemas</strong>. Only the server name and the documents differ. <code>search</code> returns all of that server's documents (id, title, url). <code>fetch</code> returns one document's text.</li>
+<li><strong>Setup A, full schemas up front.</strong> Both servers are connected. Claude Code names the tools <code>mcp__hr_docs__search</code>, <code>mcp__hr_docs__fetch</code>, <code>mcp__product_catalog__search</code> and <code>mcp__product_catalog__fetch</code>.</li>
+<li><strong>Setup B, names-only list plus lookup.</strong> One <code>lookup</code> server with two tools, the same design as <a href="/field-tests/010-lookup-cost/">Field Test #010</a>. <code>get_tool_definition</code> has the names-only list in its description and returns one tool's definition. <code>call_tool</code> runs a tool by name. <strong>The list shows the server prefix:</strong> <code>hr_docs__search, hr_docs__fetch, product_catalog__search, product_catalog__fetch</code>.</li>
+<li><strong>Both orders.</strong> Order AB lists <code>hr_docs</code> first (config order in A, list order in B). Order BA lists <code>product_catalog</code> first.</li>
+<li><strong>6 tasks</strong>, 3 per server, each needing one server. Two of them sit near the other domain on purpose: h3 asks "What discount do employees get when they buy our company's products?" (the answer is in an HR document), and p2 asks about the chair's warranty.</li>
+<li><strong>10 repeats</strong> of every task, setup and order: 6 x 2 x 2 x 10 = <strong>240 runs</strong>, in a seeded random order within each repeat. Plus 3 stream-json probes to read the tool list Claude Code reports when it starts.</li>
+<li>Headless Claude Code <strong>2.1.337</strong>, model <strong>claude-sonnet-5-5</strong>, <code>ENABLE_TOOL_SEARCH=false</code>, no built-in tools, only the stub servers (<code>--strict-mcp-config</code>), an empty temp folder, no saved sessions. The system prompt says to answer the question with the tools and not to ask questions.</li>
+<li><strong>Scoring rule, written before any run:</strong> a run is correct if it fetched the expected document on the target server and the reply contains the expected value (for example 16 weeks). A wrong-server call is any <code>search</code> or <code>fetch</code> on the other server. In B, a lookup of the other server's tool counts as a wrong-server lookup, not as a call.</li>
+</ul>
+<details class="write-up">
+<summary>Full write-up: 3 more sections (Flips · Limits · Data)</summary>
 <h2 id="flips"><a class="anchor" href="#flips" aria-hidden="true">#</a>Flips</h2>
 <p><strong>Same task, same setup, same order (24 cells, 10 repeats each).</strong> The call sequence was the same in all 10 repeats of every cell. One lookup flip: in h3 / B / product_catalog first, 1 of 10 runs also looked up <code>product_catalog__search</code> and then didn't call it.</p>
 <p><strong>Between the two orders (12 task and setup pairs).</strong> The call sequences were the same in both orders for all 12 pairs. Lookups differed in 2 pairs:</p>
@@ -218,6 +234,8 @@
 <p>Per-run data next to this page: <a href="data/runs.csv"><code>data/runs.csv</code></a> (one row per run: setup, order, repeat, call sequence, lookups, tokens, wall time), <a href="data/summary.md"><code>data/summary.md</code></a> (every cell and both orders), <a href="data/tasks.json"><code>data/tasks.json</code></a> and <a href="data/data.json"><code>data/data.json</code></a>.</p>
 <p>Scripts and per-run data: <a href="https://github.com/robortdog/frontierbuilder-mcp/tree/main/audit/results/2026-12-31/same-name">frontierbuilder-mcp, audit/results/2026-12-31/same-name</a>. <code>tasks.json</code> holds the tasks and the scoring rule, <code>data.json</code> the stub documents and the shared tool definitions, <code>runs.csv</code> one row per run (setup, order, repeat, call sequence, lookups, tokens, wall time), <code>state.json</code> every run in full, and <code>runs/</code> the per-run MCP config, the stub's call log and Claude Code's JSON output (scrubbed of local paths and session ids). The scripts are in <a href="https://github.com/robortdog/frontierbuilder-mcp/tree/main/audit/scripts/same-name">audit/scripts/same-name</a>.</p>
 <p>Idea credit: @Quantradin on X, who also suggested testing both server orders and running 10 repeats instead of 3.</p>
+      
+</details>
       </div>
     </article>
       <!-- check-block:start (generated by scripts/build-check-block.mjs) -->
