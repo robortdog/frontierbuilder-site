@@ -3,10 +3,10 @@ name: MCP server pages check
 
 on:
   pull_request:
-    paths: ['scripts/jsonld.test.mjs', 'scripts/build-mcp-servers*.mjs', 'scripts/scan-history*.mjs', 'scripts/corrections.mjs', 'scripts/server-feed*.mjs', 'data/corrections.json', 'data/mcp-servers-down.json', 'mcp/**', 'sitemap.xml']
+    paths: ['scripts/jsonld.test.mjs', 'scripts/build-mcp-servers*.mjs', 'scripts/scan-history*.mjs', 'scripts/corrections.mjs', 'scripts/server-feed*.mjs', 'scripts/packages*.mjs', 'data/corrections.json', 'data/mcp-servers-down.json', 'mcp/**', 'sitemap.xml']
   push:
     branches: [main]
-    paths: ['scripts/jsonld.test.mjs', 'scripts/build-mcp-servers*.mjs', 'scripts/scan-history*.mjs', 'scripts/corrections.mjs', 'scripts/server-feed*.mjs', 'data/corrections.json', 'data/mcp-servers-down.json', 'mcp/**', 'sitemap.xml']
+    paths: ['scripts/jsonld.test.mjs', 'scripts/build-mcp-servers*.mjs', 'scripts/scan-history*.mjs', 'scripts/corrections.mjs', 'scripts/server-feed*.mjs', 'scripts/packages*.mjs', 'data/corrections.json', 'data/mcp-servers-down.json', 'mcp/**', 'sitemap.xml']
 
 permissions:
   contents: read
@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test scripts/build-mcp-servers.test.mjs scripts/scan-history.test.mjs scripts/jsonld.test.mjs scripts/server-feed.test.mjs
+      - run: node --test scripts/build-mcp-servers.test.mjs scripts/scan-history.test.mjs scripts/jsonld.test.mjs scripts/server-feed.test.mjs scripts/packages.test.mjs
       - name: Every server page has its tool-change RSS feed, rebuilt from its scan.json
         run: node scripts/server-feed.mjs --check
       - name: Every page has a method link and the source line

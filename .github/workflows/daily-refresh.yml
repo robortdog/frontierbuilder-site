@@ -105,7 +105,7 @@ jobs:
       - name: Check the output
         if: steps.fetch.outputs.skip != 'true'
         run: |
-          node --test scripts/build-mcp-servers.test.mjs scripts/scan-history.test.mjs scripts/server-feed.test.mjs
+          node --test scripts/build-mcp-servers.test.mjs scripts/scan-history.test.mjs scripts/server-feed.test.mjs scripts/packages.test.mjs
           node scripts/server-feed.mjs --check
           node scripts/build-corrections.mjs --check
           node scripts/build-deadlines.mjs --check
