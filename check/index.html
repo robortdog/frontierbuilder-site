@@ -88,6 +88,15 @@
       <pre><code>/plugin marketplace add robortdog/frontierbuilder-mcp
 /plugin install frontier-builder@frontierbuilder</code></pre>
       <p>Or connect the MCP server directly: <code>claude mcp add --transport http frontierbuilder https://mcp.frontierbuilder.ai/mcp</code></p>
+      <h2>Check from scripts and CI</h2>
+      <p>The same facts as JSON over plain HTTPS: no auth, CORS open. Credentials, query string and fragment are removed on our side too.</p>
+      <pre><code>curl -sG https://mcp.frontierbuilder.ai/check --data-urlencode "server=https://mcp.linear.app/mcp"</code></pre>
+      <p>Every tracked server, updated with the daily scan: <a href="https://mcp.frontierbuilder.ai/data/servers.csv">servers.csv</a> · <a href="https://mcp.frontierbuilder.ai/data/servers.json">servers.json</a> (<a href="https://mcp.frontierbuilder.ai/data/">what each column means</a>). Our scan data is <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; cite Frontier Builder. Server names and URLs come from the <a href="https://registry.modelcontextprotocol.io">official MCP Registry</a> and keep its terms.</p>
+      <p>GitHub Action: checks the servers in your repo's <code>.mcp.json</code> on every pull request and can fail on write/delete-type tools or a changed tool list. <a href="https://github.com/robortdog/frontierbuilder-mcp/tree/main/action">Usage</a>.</p>
+      <pre><code>- uses: robortdog/frontierbuilder-mcp/action@main
+  with:
+    fail-on: write-tools,tools-changed
+    pinned-date: "2027-01-01"</code></pre>
     </div>
   </main>
 
