@@ -28,7 +28,7 @@
   <meta name="twitter:description" content="Codex Desktop sent raw Git diffs with analytics off; we asked what MCP servers send. We planted 7 synthetic secrets in a fake project and ran 6 official MCP servers (filesystem, memory, git, fetch, Context7, Chrome DevTools MCP) with default settings and with each documented opt-out: 13 runs, 84 proxied requests, 0 canary hits, 0 connections around the proxy. filesystem, memory and git made no requests. Chrome DevTools MCP&#x27;s usage statistics and update check (documented, no page content) dropped to 0 with its opt-out flags; fetch&#x27;s one-time npm install and Context7&#x27;s docs lookups are documented too.">
   <meta name="twitter:image" content="https://frontierbuilder.ai/field-tests/quick-mcp-canary-egress/og.png?v=fe7d8f41">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "We Planted 7 Fake Secrets for 6 Official MCP Servers. 0 Left the Machine", "description": "Codex Desktop sent raw Git diffs with analytics off; we asked what MCP servers send. We planted 7 synthetic secrets in a fake project and ran 6 official MCP servers (filesystem, memory, git, fetch, Context7, Chrome DevTools MCP) with default settings and with each documented opt-out: 13 runs, 84 proxied requests, 0 canary hits, 0 connections around the proxy. filesystem, memory and git made no requests. Chrome DevTools MCP's usage statistics and update check (documented, no page content) dropped to 0 with its opt-out flags; fetch's one-time npm install and Context7's docs lookups are documented too.", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "inLanguage": "en", "image": "https://frontierbuilder.ai/field-tests/quick-mcp-canary-egress/images/cover.png", "url": "https://frontierbuilder.ai/field-tests/quick-mcp-canary-egress/", "author": {"@type": "Organization", "name": "Frontier Builder", "url": "https://frontierbuilder.ai/"}, "publisher": {"@type": "Organization", "name": "Frontier Builder", "url": "https://frontierbuilder.ai/"}}</script>
-  <link rel="stylesheet" href="/styles.css?v=d4f4678c">
+  <link rel="stylesheet" href="/styles.css?v=nav0102">
 </head>
 <body>
 <!--email_off-->
@@ -38,16 +38,47 @@
         <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0F1420"/><path d="M9 23V9h12M9 16h9" stroke="#22D3EE" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="23.5" cy="22.5" r="2.5" fill="#22D3EE"/></svg>
         <span>Frontier Builder</span>
       </a>
-      <nav class="nav nav-sub" aria-label="Sections">
-        <a href="/check/">Check</a>
-        <a href="/mcp/servers/">Servers</a>
-        <a href="/state/">State</a>
-        <a href="/deadlines/">Deadlines</a>
-        <a href="/radar/">Radar</a>
-        <a href="/deep-tests/">Deep Tests</a>
-        <a href="/field-tests/">Field Tests</a>
-        <a href="/weekly/">Weekly</a>
-        <a href="/tools/">Tools</a>
+      <nav class="nav nav-sub site-nav" aria-label="Sections">
+        <details class="nav-group" name="site-nav">
+          <summary>Check</summary>
+          <div class="nav-menu">
+            <p class="nav-line">Check before your agent connects or pays.</p>
+            <a href="/check/">Server check</a>
+            <a href="/check/config/">Config check</a>
+            <a href="/check/#diagnose">Connection diagnosis</a>
+            <a href="/check/#payment">Payment endpoint check (coming soon)</a>
+            <a href="/check/#ci">GitHub Action and CI rules</a>
+            <a href="/check/#install">MCP install</a>
+            <a href="/tools/">All check tools</a>
+          </div>
+        </details>
+        <details class="nav-group" name="site-nav">
+          <summary>Data</summary>
+          <div class="nav-menu">
+            <p class="nav-line">Our daily scan and the sources behind it, as pages, files and feeds.</p>
+            <a href="/open-data/">Data overview</a>
+            <a href="/state/">State of remote MCP servers</a>
+            <a href="/mcp/servers/">Servers</a>
+            <a href="/downloads/">Downloads (JSON and CSV)</a>
+            <a href="/open-data/#feeds">RSS feeds</a>
+            <a href="/weekly/">Weekly change report</a>
+            <a href="/tools/mcp-drift/">Tool changes by server</a>
+            <a href="/mcp/servers/down/">Down list</a>
+            <a href="/radar/">Radar</a>
+            <a href="/deadlines/">Deadlines</a>
+          </div>
+        </details>
+        <details class="nav-group" name="site-nav" data-current="">
+          <summary>Tests</summary>
+          <div class="nav-menu">
+            <p class="nav-line">We run the tools ourselves and publish what happened.</p>
+            <a href="/tests/">Tests overview</a>
+            <a href="/deep-tests/">Deep tests</a>
+            <a href="/field-tests/">Field tests</a>
+            <a href="/tests/#method">Method</a>
+            <a href="/guides/">Guides</a>
+          </div>
+        </details>
       </nav>
     </div>
   </header>
@@ -362,12 +393,13 @@ CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS=1
       <ul class="footer-links">
         <li><a href="/">frontierbuilder.ai</a></li>
         <li><a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a></li>
-        <li><a href="/feed.xml">RSS</a></li>
+        <li><a href="/open-data/#feeds">RSS</a></li>
         <li><a href="/llms.txt">/llms.txt</a></li>
-        <li><a href="/guides/">Guides</a></li>
+        <li><a href="/support/">Support</a></li>
         <li><a href="/corrections/">Corrections</a></li>
         <li><a href="/privacy/">Privacy</a></li>
-        <li><a href="/support/">Support</a></li>
+        <li><a href="/corrections/#claim">Claim your server</a></li>
+        <li><a href="https://creativecommons.org/licenses/by/4.0/">Licence: CC BY 4.0</a></li>
         <li><a href="https://x.com/robortdog" target="_blank" rel="noopener">X @robortdog</a></li>
       </ul>
     </div>

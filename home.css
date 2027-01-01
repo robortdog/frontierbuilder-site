@@ -530,3 +530,48 @@ body {
 /* Pro plan note under the waitlist button */
 .about .pro-note { font-size: 14px; }
 .about .pro-note b { color: var(--ink); }
+
+/* One-box home (Check before your agent connects or pays): the box takes a name, a URL or a pasted config */
+.intro-one .query { height: auto; min-height: 62px; align-items: center; }
+.intro-one .query textarea {
+  flex: 1; min-width: 0; width: 0; padding: 8px 0; border: 0; background: none; box-shadow: none; outline: none;
+  color: inherit; font: 17px/1.4 "Segoe UI", sans-serif; resize: none; overflow: hidden; height: 2.2em; max-height: 2.2em;
+}
+.intro-one .query textarea:focus, .intro-one .query textarea:not(:placeholder-shown) { height: 7.5em; max-height: 14em; overflow: auto; resize: vertical; font: 14px/1.5 Consolas, monospace; }
+.intro-one .query textarea::placeholder { color: var(--muted); font: 17px/1.4 "Segoe UI", sans-serif; }
+.intro-one .query button[disabled] { opacity: .6; cursor: progress; }
+#home-cfg-status { margin: 10px 0 0; }
+#home-cfg-status:empty, #home-cfg-preview:empty, .home-cfg-out:empty { display: none; }
+.brief .cfg-preview-box { border-color: var(--line); color: var(--muted); }
+.brief .cfg-preview-box p, .brief .check-result p { margin: 0; max-width: none; }
+.brief .cfg-preview-box code, .brief .check-result code { color: var(--accent); font-size: 12.5px; }
+.brief .cfg-send-h { color: var(--ink); }
+.brief .check-result { background: var(--panel); border-radius: var(--r); }
+.brief .check-result td, .brief .check-result p, .brief .check-result ul { color: var(--ink); }
+.brief .cfg-label { border-color: var(--warn); color: var(--warn); }
+.brief .cfg-label-muted { border-color: var(--line); color: var(--muted); }
+.home-cfg-out { margin-top: 6px; }
+
+/* Today's tool changes */
+.today { border-top: 2px solid; padding: 22px 0 10px; margin-bottom: 12px; }
+.today h2 { font-size: 28px; margin: 0 0 6px; }
+.brief .today .changes-head { margin: 0 0 12px; max-width: none; }
+.changes { list-style: none; margin: 0 0 14px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+.changes li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.changes a { font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+.changes span { grid-column: 1; color: var(--muted); font-size: 13.5px; }
+.changes b { grid-column: 2; grid-row: 1 / span 2; align-self: center; font: 14px Consolas, monospace; color: var(--ink); white-space: nowrap; }
+.brief .more-links { margin: 8px 0 0; max-width: none; }
+
+/* Entry cards: Tests and Data */
+.entry { margin: 28px 0 40px; grid-template-columns: 1.35fr 1fr; }
+.entry-card h2 { font-size: 30px; margin: 0 0 10px; }
+.entry-card h2 a:hover { color: var(--accent); }
+.brief .entry-card > p { margin: 0 0 16px; }
+.entry .results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.brief .entry-sub { margin: 18px 0 4px; font: bold 12px Consolas, monospace; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent); }
+.eyebrow-home { margin: 0 0 6px; font: bold 12px Consolas, monospace; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent); }
+@media (max-width: 880px) {
+  .changes, .entry .results { grid-template-columns: 1fr; }
+  .entry { grid-template-columns: 1fr; }
+}

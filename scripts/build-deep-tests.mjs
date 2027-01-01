@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Regenerate the Deep Tests lists from data/deep-tests/*.json:
 //   - deep-tests/index.html  every deep test, newest first (between the deep-tests:list markers)
-//   - index.html             homepage "Deep Tests" section, latest HOME_COUNT (between the deep-tests:home markers)
+//   - index.html             homepage "Deep Tests" section, latest HOME_COUNT (between the deep-tests:home markers, if present)
 //   - deep-tests/<id>/index.html  the "Version" tag in the article header (between the deep-tests:version markers;
 //                                  inserted after the "Target:" tag if missing), from data/deep-test-versions.json
 //                                  (written daily by scripts/check-deep-test-versions.mjs)
@@ -112,8 +112,11 @@ function withVersionMarkers(file, src) {
 
 const outputs = [
   [LIST, splice(LIST, 'list', tests.map(listCard).join(''))],
-  [HOME, splice(HOME, 'home', tests.slice(0, HOME_COUNT).map(homeCard).join(''))],
 ];
+// The homepage block is optional: the homepage links /tests/ and lists the newest tests (build-home-entry.mjs).
+if (readFileSync(HOME, 'utf8').includes('<!-- deep-tests:home:start')) {
+  outputs.push([HOME, splice(HOME, 'home', tests.slice(0, HOME_COUNT).map(homeCard).join(''))]);
+}
 for (const t of tests) {
   const file = `deep-tests/${t.id}/index.html`;
   if (!existsSync(file)) continue; // the page PR may add the JSON first

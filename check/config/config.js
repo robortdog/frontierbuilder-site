@@ -1,11 +1,12 @@
 // /check/config/: paste an MCP config, see our scan facts per server. The config is parsed in this page
 // (check/mcp-config.js); nothing of it is uploaded. The only values sent are the cleaned remote URLs, one
 // GET https://mcp.frontierbuilder.ai/check?server=<cleaned URL> each, without cookies or referrer.
+// The same code runs the home page box (form#home-check) when what was pasted there is a config; a name or
+// URL typed there goes to /check/ instead (check/check.js). Nothing is passed between pages.
 (function () {
   'use strict';
   var C = window.FBMcpConfig;
-  var form = document.getElementById('cfg-form');
-  if (!C || !form) return;
+  if (!C) return;
 
   var API = 'https://mcp.frontierbuilder.ai/check';
   var AUTH_TEXT = { none: 'none (answered without credentials)', api_key: 'API key', oauth: 'OAuth', unknown: 'unknown' };
@@ -25,14 +26,18 @@
   };
   var PKG_KIND = { npm: 'npm package', pypi: 'PyPI package', docker: 'container image' };
 
-  var text = document.getElementById('cfg-text');
-  var file = document.getElementById('cfg-file');
-  var sample = document.getElementById('cfg-sample');
-  var preview = document.getElementById('cfg-preview');
-  var status = document.getElementById('cfg-status');
-  var out = document.getElementById('cfg-out');
-  var button = form.querySelector('button[type="submit"]');
   var isTest = location.hostname !== 'frontierbuilder.ai';
+  var $ = function (id) { return document.getElementById(id); };
+
+  /** A pasted config starts with { (JSON) or a comment (JSONC); a server name or URL never does. */
+  function looksLikeConfig(v) { return /^\s*(\{|\/\/|\/\*)/.test(String(v || '')); }
+
+  // o: form, text, preview, status, out, optional file and sample; gate(value) = handle this value here.
+  function mount(o) {
+  var form = o.form, text = o.text, file = o.file, sample = o.sample, preview = o.preview, status = o.status, out = o.out;
+  var gate = o.gate || function () { return true; };
+  var button = form.querySelector('button[type="submit"]');
+  var idleLabel = button.textContent;
   var seq = 0;
   var parsed = null;
 
@@ -60,6 +65,15 @@
 
   // Local step: parse and show exactly what would be sent. Runs on every edit; sends nothing.
   function showPreview() {
+    if (!gate(text.value)) {
+      parsed = null;
+      preview.replaceChildren();
+      out.replaceChildren();
+      status.textContent = '';
+      button.disabled = false;
+      button.textContent = idleLabel;
+      return;
+    }
     parsed = C.parseConfig(text.value);
     preview.replaceChildren();
     out.replaceChildren();
@@ -238,8 +252,11 @@
 
   var timer = null;
   text.addEventListener('input', function () { seq++; clearTimeout(timer); timer = setTimeout(showPreview, 150); });
-  form.addEventListener('submit', function (ev) { ev.preventDefault(); clearTimeout(timer); if (!parsed) showPreview(); run(); });
-  file.addEventListener('change', function () {
+  form.addEventListener('submit', function (ev) {
+    if (!gate(text.value)) return; // not a config: the form's other handler takes it
+    ev.preventDefault(); clearTimeout(timer); if (!parsed) showPreview(); run();
+  });
+  if (file) file.addEventListener('change', function () {
     var f = file.files && file.files[0];
     if (!f) return;
     if (f.size > 512 * 1024) { status.textContent = ERRORS['too-big']; return; }
@@ -249,7 +266,7 @@
     r.readAsText(f);
     file.value = '';
   });
-  sample.addEventListener('click', function () {
+  if (sample) sample.addEventListener('click', function () {
     text.value = JSON.stringify({
       mcpServers: {
         linear: { type: 'http', url: 'https://mcp.linear.app/mcp' },
@@ -264,4 +281,13 @@
     text.focus();
   });
   showPreview();
+  return { run: run };
+  }
+
+  if ($('cfg-form')) mount({ form: $('cfg-form'), text: $('cfg-text'), file: $('cfg-file'), sample: $('cfg-sample'), preview: $('cfg-preview'), status: $('cfg-status'), out: $('cfg-out') });
+  var home = $('home-check');
+  if (home && $('home-check-input')) {
+    home.setAttribute('data-config-ready', '');
+    mount({ form: home, text: $('home-check-input'), preview: $('home-cfg-preview'), status: $('home-cfg-status'), out: $('home-cfg-out'), gate: looksLikeConfig });
+  }
 })();

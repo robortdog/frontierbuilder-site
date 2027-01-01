@@ -1,3 +1,4 @@
+import { navHtml, footerLinksHtml, STYLES_VERSION } from "./site-chrome.mjs";
 // Maintainer correction channel: shared by scripts/build-corrections.mjs (the /corrections/ page and the
 // corrections block on existing server pages) and scripts/build-mcp-servers.mjs (full server page rebuilds).
 //
@@ -140,16 +141,7 @@ const FOOTER = `  <footer class="footer">
         <strong>Frontier Builder</strong>
         <p class="muted small" data-i18n="footer.note">Independent, hands-on, no sponsored rankings.</p>
       </div>
-      <ul class="footer-links">
-        <li><a href="https://frontierbuilder.ai">frontierbuilder.ai</a></li>
-        <li><a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a></li>
-        <li><a href="/llms.txt">/llms.txt</a></li>
-        <li><a href="/guides/">Guides</a></li>
-        <li><a href="/corrections/">Corrections</a></li>
-        <li><a href="/privacy/">Privacy</a></li>
-        <li><a href="/support/">Support</a></li>
-        <li><a href="https://x.com/robortdog" target="_blank" rel="noopener">X @robortdog</a></li>
-      </ul>
+${footerLinksHtml()}
     </div>
   </footer>`;
 
@@ -196,7 +188,7 @@ ${responses.map((r) => `          <tr><td>${esc(r.date)}</td><td>${serverCell(r)
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${SITE}${CORRECTIONS_PATH}">
-  <link rel="stylesheet" href="/styles.css?v=nav1229">
+  <link rel="stylesheet" href="/styles.css?v=${STYLES_VERSION}">
   <link rel="stylesheet" href="/home.css?v=t2">
   <link rel="stylesheet" href="/corrections/corrections.css?v=1">
 </head>
@@ -206,20 +198,10 @@ ${responses.map((r) => `          <tr><td>${esc(r.date)}</td><td>${serverCell(r)
       <a class="brand" href="/" aria-label="Frontier Builder home">
         <img width="82" height="82" src="/favicon.svg?v=t1" alt="">
         <span class="wordmark">Frontier Builder
-          <span class="brand-tagline">Independent risk data for AI agent tools</span>
+          <span class="brand-tagline">Check before your agent connects or pays</span>
         </span>
       </a>
-      <nav class="sections" aria-label="Sections">
-        <a href="/check/">Check</a>
-        <a href="/mcp/servers/">Servers</a>
-        <a href="/state/">State</a>
-        <a href="/deadlines/">Deadlines</a>
-        <a href="/radar/">Radar</a>
-        <a href="/deep-tests/">Deep Tests</a>
-        <a href="/field-tests/">Field Tests</a>
-        <a href="/weekly/">Weekly</a>
-        <a href="/tools/">Tools</a>
-      </nav>
+${navHtml(CORRECTIONS_PATH, "home")}
   </header>
   <main>
     <article class="brief corrections">
