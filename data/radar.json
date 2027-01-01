@@ -5,7 +5,7 @@
     "tier": "confirmed",
     "name": "OpenAI Codex Desktop (diff analytics)",
     "url": "https://openai.com/codex/",
-    "source": "GitHub openai/codex #71902 (2026-12-31), reproduced on Linux ARM64 26.1218.102019",
+    "source": "GitHub openai/codex #71902 (2026-12-31), reproduced on Linux ARM64 26.1218.102019; OpenAI response by @thsottiaux on X (2026-12-31)",
     "source_url": "https://github.com/openai/codex/issues/71902",
     "evidence": "issue",
     "category": "agent-security",
@@ -15,7 +15,7 @@
       "The diffs included pre-existing modified and untracked files, with credential-shaped strings (OpenAI, GitHub, AWS, Google key formats) verbatim",
       "Files created manually between turns were also sent (between_turn_diff); the Git-ignored control file was not"
     ],
-    "workaround": "Keep secrets out of the workspace or in Git-ignored files, and do not treat analytics.enabled = false as proof that workspace content stays local; watch the issue for the fixed build.",
+    "workaround": "OpenAI confirmed on 2026-12-31 that a bug shipped in June let this code bypass the analytics setting; it has disabled the feature, discards these events server-side, and will audit and publish the list of analytics it intends to collect (https://x.com/thsottiaux/status/2138705110570336332). Until that list is out, keep secrets out of the workspace or in Git-ignored files.",
     "status": "tracked"
   },
   {
