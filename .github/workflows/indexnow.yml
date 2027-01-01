@@ -1,0 +1,64 @@
+# IndexNow: after Cloudflare Pages has deployed main, POST the changed indexable URLs (in sitemap.xml, not noindex)
+# to https://api.indexnow.org/indexnow. Key: /284ff12db1227cf08837803b972f685a.txt (public by design; no secrets).
+# Runs on pushes to main and after the bot workflows that push to main (their GITHUB_TOKEN pushes do not trigger
+# push workflows). The range is the last successful IndexNow run's commit..main. Never fails on an IndexNow error.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ['Daily refresh', 'Deep test versions']
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  checks: read
+  actions: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Commit range
+        id: range
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          after=$(git rev-parse HEAD)
+          before=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow indexnow.yml --branch main --status success --limit 1 --json headSha -q '.[0].headSha' 2>/dev/null || true)
+          if [ -z "$before" ] || ! git cat-file -e "$before^{commit}" 2>/dev/null; then before=$(git rev-parse HEAD~1); fi
+          echo "before=$before" >> "$GITHUB_OUTPUT"
+          echo "after=$after" >> "$GITHUB_OUTPUT"
+          echo "range $before..$after"
+      - name: Wait for the Cloudflare Pages deploy of this commit
+        if: steps.range.outputs.before != steps.range.outputs.after
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ steps.range.outputs.after }}
+        run: |
+          for i in $(seq 1 30); do
+            st=$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/check-runs?check_name=Cloudflare%20Pages" -q '.check_runs[0] | (.status // "none") + " " + (.conclusion // "")' 2>/dev/null || echo "error")
+            echo "Cloudflare Pages: $st"
+            case "$st" in "completed success") exit 0 ;; completed*) echo "deploy did not succeed"; exit 0 ;; esac
+            sleep 30
+          done
+          echo "no completed deploy after 15 min; continuing"
+      - name: Send to IndexNow
+        if: steps.range.outputs.before != steps.range.outputs.after
+        continue-on-error: true
+        run: node scripts/indexnow.mjs --before "${{ steps.range.outputs.before }}" --after "${{ steps.range.outputs.after }}" --wait-live
