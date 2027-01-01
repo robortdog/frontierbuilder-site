@@ -1,4 +1,4 @@
-# /check/: tests the input cleaner (credentials, query string and fragment never leave the browser) and checks
+# /check/ and /check/config/: tests the input cleaners (credentials, query string and fragment never leave the browser) and checks
 # that every field-test and deep-test page carries an up-to-date "Check before connecting" block
 # (node scripts/build-check-block.mjs) and is in the result-first layout (node scripts/build-result-first.mjs).
 # No secrets needed.
@@ -6,10 +6,10 @@ name: Check page
 
 on:
   pull_request:
-    paths: ['check/**', 'field-tests/**', 'deep-tests/**', 'data/deep-tests/**', 'scripts/build-check-block.mjs', 'scripts/build-result-first.mjs', 'scripts/check-page.test.mjs', '.github/workflows/check-page-check.yml']
+    paths: ['check/**', 'field-tests/**', 'deep-tests/**', 'data/deep-tests/**', 'scripts/build-check-block.mjs', 'scripts/build-result-first.mjs', 'scripts/check-page.test.mjs', 'scripts/mcp-config.test.mjs', 'privacy/**', 'tools/index.html', '.github/workflows/check-page-check.yml']
   push:
     branches: [main]
-    paths: ['check/**', 'field-tests/**', 'deep-tests/**', 'data/deep-tests/**', 'scripts/build-check-block.mjs', 'scripts/build-result-first.mjs', 'scripts/check-page.test.mjs', '.github/workflows/check-page-check.yml']
+    paths: ['check/**', 'field-tests/**', 'deep-tests/**', 'data/deep-tests/**', 'scripts/build-check-block.mjs', 'scripts/build-result-first.mjs', 'scripts/check-page.test.mjs', 'scripts/mcp-config.test.mjs', 'privacy/**', 'tools/index.html', '.github/workflows/check-page-check.yml']
 
 permissions:
   contents: read
@@ -23,5 +23,7 @@ jobs:
         with:
           node-version: 22
       - run: node --test scripts/check-page.test.mjs
+      # /check/config/: config parsing, what may be sent, and the copy of the GitHub Action's parsing code.
+      - run: node --test scripts/mcp-config.test.mjs
       - run: node scripts/build-check-block.mjs --check
       - run: node scripts/build-result-first.mjs --check
