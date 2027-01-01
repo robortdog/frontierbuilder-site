@@ -19,6 +19,7 @@ import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { datasetProblems, ldJson } from "./build-mcp-servers.mjs";
+import { renderCard, pngSize, W as OG_W, H as OG_H } from "./og-image.mjs";
 
 export const SITE = "https://frontierbuilder.ai";
 export const PATH = "/state/";
@@ -241,7 +242,8 @@ function tile(value, label, source, note = "") {
 const NAV = [["/check/", "Check"], ["/mcp/servers/", "Servers"], ["/state/", "State"], ["/deadlines/", "Deadlines"], ["/radar/", "Radar"], ["/deep-tests/", "Deep Tests"], ["/field-tests/", "Field Tests"], ["/weekly/", "Weekly"], ["/tools/", "Tools"]];
 
 /** Shared page shell (head, nav, footer) for /state/ and /downloads/. */
-function shell({ title, description, path, body, jsonLd = null, head = "", css = [] }) {
+function shell({ title, description, path, body, jsonLd = null, head = "", css = [], og = null }) {
+  const img = og ?? { url: `${SITE}/og-image.png`, width: 1600, height: 900, alt: "Frontier Builder: independent risk data for AI agent tools" };
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -259,9 +261,13 @@ ${head}  <meta property="og:site_name" content="Frontier Builder">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${SITE}${path}">
-  <meta property="og:image" content="${SITE}/og-image.png">
+  <meta property="og:image" content="${esc(img.url)}">
+  <meta property="og:image:width" content="${img.width}">
+  <meta property="og:image:height" content="${img.height}">
+  <meta property="og:image:alt" content="${esc(img.alt)}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@robortdog">
+  <meta name="twitter:image" content="${esc(img.url)}">
   <link rel="stylesheet" href="/styles.css?v=${CSS_VERSION}">
   <link rel="stylesheet" href="/tools/mcp-drift/drift.css?v=2">
 ${css.map((c) => `  <link rel="stylesheet" href="${c}">
@@ -311,6 +317,22 @@ ${body}
 </html>
 `;
 }
+
+export const STATE_OG = "state/og.png";
+/** The /state/ social card: the share that answer without login, in plain type (scripts/og-image.mjs). */
+export function stateCard(st) {
+  const s = st.status;
+  return {
+    kicker: `State of remote MCP servers · ${st.latestScan}`,
+    number: `${s.answered.pct.toFixed(1)}%`,
+    label: `of ${fmt(st.tracked.servers)} tracked remote MCP servers answered tools/list without login; ${s.login.pct.toFixed(1)}% ask for login, ${s.down.pct.toFixed(1)}% error or unreachable`,
+    footer: "frontierbuilder.ai/state · source: official MCP Registry + our daily scan · CC BY 4.0",
+  };
+}
+const stateOg = (st) => {
+  const c = stateCard(st);
+  return { url: `${SITE}/${STATE_OG}?v=${st.latestScan}`, width: OG_W, height: OG_H, alt: `${c.number} ${c.label} (${st.latestScan})` };
+};
 
 /** Pure: the /state/ page from data/state.json. */
 export function statePage(st) {
@@ -413,7 +435,7 @@ ${n ? tile(`+${fmt(n.entries)}`, `new registry entries this week (${esc(n.from)}
       <p>Licence: our scan data is <a href="${DATA_LICENSE}">CC BY 4.0</a>; credit "Frontier Builder (frontierbuilder.ai)". Server names, URLs and registry counts describe the <a href="${REGISTRY_URL}">official MCP Registry</a> and keep its terms. Look up one server: <a href="/check/">Check</a>. Per-server pages: <a href="/mcp/servers/">MCP servers</a>. Think a number is wrong? <a href="/corrections/">Corrections</a>.</p>
     </div>`;
 
-  return shell({ title, description, path: PATH, body, jsonLd: checked(stateJsonLd(st, { title, description })), head: `  <link rel="alternate" type="application/json" href="/${STATE_JSON}" title="State of remote MCP servers (JSON)">
+  return shell({ title, description, path: PATH, body, og: stateOg(st), jsonLd: checked(stateJsonLd(st, { title, description })), head: `  <link rel="alternate" type="application/json" href="/${STATE_JSON}" title="State of remote MCP servers (JSON)">
 `, css: ["/state/state.css?v=1"] });
 }
 
@@ -550,6 +572,8 @@ async function main() {
   const dir = args.find((a) => a.startsWith("--dir="))?.slice(6);
   if (check) {
     const st = JSON.parse(await readFile(join(root, STATE_JSON), "utf8"));
+    const og = pngSize(await readFile(join(root, STATE_OG)).catch(() => null));
+    if (!og || og[0] !== OG_W || og[1] !== OG_H) { console.error(`${STATE_OG} missing: run node scripts/build-state.mjs`); process.exit(1); }
     for (const [file, want] of [[STATE_HTML, statePage(st)], [DOWNLOADS_HTML, downloadsPage(st)]]) {
       const cur = (await readFile(join(root, file), "utf8").catch(() => "")).replace(/\r\n/g, "\n");
       if (cur !== want) { console.error(`${file} out of date: run node scripts/build-state.mjs`); process.exit(1); }
@@ -562,6 +586,7 @@ async function main() {
   await writeFile(join(root, STATE_JSON), `${JSON.stringify(st, null, 2)}\n`);
   await mkdir(join(root, "state"), { recursive: true });
   await writeFile(join(root, STATE_HTML), statePage(st));
+  await writeFile(join(root, STATE_OG), renderCard(stateCard(st)));
   await mkdir(join(root, "downloads"), { recursive: true });
   await writeFile(join(root, DOWNLOADS_HTML), downloadsPage(st));
   console.log(`state: registry ${st.registry.entries} (${st.registry.remote} remote), tracked ${st.tracked.servers}, answered ${st.status.answered.pct.toFixed(1)}%, login ${st.status.login.pct.toFixed(1)}%, down ${st.status.down.pct.toFixed(1)}%, changed this week ${st.changesThisWeek?.serversChanged}, latest ${st.latestScan}`);
