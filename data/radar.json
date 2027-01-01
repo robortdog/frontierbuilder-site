@@ -1,5 +1,42 @@
 [
   {
+    "id": "2027-01-01-codex-desktop-diff-analytics-opt-out",
+    "date": "2027-01-01",
+    "tier": "confirmed",
+    "name": "OpenAI Codex Desktop (diff analytics)",
+    "url": "https://openai.com/codex/",
+    "source": "GitHub openai/codex #71902 (2026-12-31), reproduced on Linux ARM64 26.1218.102019; OpenAI response by @thsottiaux on X (2026-12-31)",
+    "source_url": "https://github.com/openai/codex/issues/71902",
+    "evidence": "issue",
+    "category": "agent-security",
+    "pricing": "Included in ChatGPT plans; usage limits per plan",
+    "pain_points": [
+      "With analytics.enabled = false and model training off, the desktop app still sent codex_turn_diff_event with raw Git diffs to chatgpt.com/backend-api/wham/analytics-events/events; 4 POSTs got HTTP 200",
+      "The diffs included pre-existing modified and untracked files, with credential-shaped strings (OpenAI, GitHub, AWS, Google key formats) verbatim",
+      "Files created manually between turns were also sent (between_turn_diff); the Git-ignored control file was not"
+    ],
+    "workaround": "OpenAI confirmed on 2026-12-31 that a bug shipped in June let this code bypass the analytics setting; it has disabled the feature, discards these events server-side, and will audit and publish the list of analytics it intends to collect (https://x.com/thsottiaux/status/2138705110570336332). Until that list is out, keep secrets out of the workspace or in Git-ignored files.",
+    "status": "tracked"
+  },
+  {
+    "id": "2027-01-01-gemini-api-silent-model-fallback",
+    "date": "2027-01-01",
+    "tier": "confirmed",
+    "name": "Gemini API (Gemini 4 Neon)",
+    "url": "https://ai.google.dev/gemini-api/docs",
+    "source": "Public user report by Suhail on X (2026-12-31) with request and response logs; Google's Logan Kilpatrick replied he will dig into it",
+    "source_url": "https://x.com/Suhail/status/2138608885162459251",
+    "evidence": "user-report",
+    "category": "llm-api",
+    "pricing": "Pay per token; see Gemini API pricing",
+    "pain_points": [
+      "During a burst of parallel requests, a request sent to models/gemini-4-neon returned HTTP 200 with modelVersion 3.1-flash-lite-05-2026 instead of Neon, with no error",
+      "The reporter says it does not happen on synthetic inputs but randomly happens on cyber-related or benign coding tasks, and appears to be a safety behavior"
+    ],
+    "workaround": "Google's Logan Kilpatrick replied on X on 2026-12-31 that he will dig into it (https://x.com/OfficialLoganK/status/2138661272585752746). Until there is a fix or statement, log the modelVersion field of every Gemini API response and treat a mismatch with the requested model as an error (retry or fail), especially when you fan out parallel requests.",
+    "status": "tracked"
+  },
+  {
     "id": "2026-12-31-claude-saved-logins-sessions-outlive-removal",
     "date": "2026-12-31",
     "tier": "confirmed",
@@ -1126,6 +1163,19 @@
     ],
     "workaround": "Do not auto-approve tools on readOnlyHint alone; pin server versions and review tool-text diffs on every upgrade.",
     "status": "tracked"
+  },
+  {
+    "id": "2027-01-01-0security",
+    "date": "2027-01-01",
+    "tier": "watch",
+    "name": "0security",
+    "url": "https://0.security/",
+    "source": "0security site and GitHub repo (0sec-labs/0security); Product Hunt #2 (2026-12-31)",
+    "source_url": "https://github.com/0sec-labs/0security",
+    "category": "agent-security",
+    "pricing": "Free, open source (Apache-2.0); Enterprise features need a license key",
+    "claim": "Open-source framework to test, improve and secure code, AI applications and agents, with findings, fixes on a branch and red teaming.",
+    "status": "new"
   },
   {
     "id": "2026-12-31-workflou",
