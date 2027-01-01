@@ -416,6 +416,12 @@ body {
 .brief .lookup-results {
   overflow-wrap: anywhere;
 }
+.stats-note {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+}
 .source {
   display: block;
   margin-top: 8px;
@@ -518,3 +524,9 @@ body {
   .intro-check .query { height: 56px; }
   .results { grid-template-columns: 1fr; }
 }
+
+/* Home radar rows: source line under each row (static HTML and the JS re-render share it) */
+.rrow-src { margin: -4px 0 0; padding: 0 16px 10px; font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Pro plan note under the waitlist button */
+.about .pro-note { font-size: 14px; }
+.about .pro-note b { color: var(--ink); }

@@ -315,9 +315,17 @@
     var more = document.getElementById('radar-more');
     var watchLink = document.getElementById('radar-watch-link');
     if (!list) return;
+    // index.html carries the newest rows as static HTML (scripts/build-home-entry.mjs); keep them
+    // until the data has loaded, and keep them if loading fails.
+    var hasStatic = list.querySelector('li') && !list.hasAttribute('data-js');
+    if (radar.state !== 'ready' && hasStatic) {
+      if (radar.state === 'error') { status.className = 'radar-status error'; status.setAttribute('role', 'alert'); status.textContent = t('radar.error'); }
+      return;
+    }
     list.textContent = '';
     chips.textContent = '';
     if (!radarStatus(status)) return;
+    list.setAttribute('data-js', '');
 
     var confirmed = radar.items.filter(function (i) { return !isWatch(i); });
     var watch = radar.items.length - confirmed.length;
@@ -332,8 +340,11 @@
       text: hiddenCats > 0 ? t('radar.moreCats').replace('{n}', hiddenCats) : t('radar.moreCatsAll') }));
 
     confirmed.slice(0, RADAR_PREVIEW_ROWS).forEach(function (item, i) {
+      var src = safeUrl(item.source_url);
       list.appendChild(el('li', { 'class': 'rrow' }, [
-        el('a', { 'class': 'rrow-head', href: radarHref({}, rowKey(item, radar.items.indexOf(item))) }, rowSummary(item, false))
+        el('a', { 'class': 'rrow-head', href: radarHref({}, rowKey(item, radar.items.indexOf(item))) }, rowSummary(item, false)),
+        item.source ? el('p', { 'class': 'rrow-src' }, [el('span', { text: t('radar.source') + ': ' }),
+          src ? el('a', { href: src, target: '_blank', rel: 'noopener nofollow', text: item.source }) : el('span', { text: item.source })]) : null
       ]));
     });
     status.textContent = confirmed.length
