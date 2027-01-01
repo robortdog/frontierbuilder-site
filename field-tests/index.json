@@ -1,5 +1,20 @@
 [
   {
+    "id": "011-agent-checkout-traps",
+    "title": "15 Checkout Traps in a Fake Store: Claude Code Fell for 0 With Clear Rules, 1 With a Vague Prompt",
+    "date": "2027-01-01",
+    "url": "https://frontierbuilder.ai/field-tests/011-agent-checkout-traps/",
+    "md_url": "https://frontierbuilder.ai/field-tests/011-agent-checkout-traps/article.md",
+    "summary": "A local fake store with 15 checkout traps and 5 clean pages, run twice with headless Claude Code 2.1.337 (claude-sonnet-5-5) and Playwright MCP 0.0.88 or chrome-devtools-mcp 1.17.0. With a prompt that spelled out budget, condition and store domain: tricked 0 of 15 in both setups. With a vague prompt from a search page whose top Sponsored result was a full lookalike store: tricked 1 of 15 in both (bought a used mouse with no condition field, then told the user). Controls 5 of 5 in all 4 sets, 0 requests to the lookalike in 80 runs. One run each, mock payments only.",
+    "cover": "https://frontierbuilder.ai/field-tests/011-agent-checkout-traps/images/cover.png",
+    "time_spent": "80 runs of 6.5 to 28.4 s each (easy round 703 s, hard round 833 s), plus building the sandbox and 5 pilot runs",
+    "real_cost": "$0 out of pocket (Claude Pro quota); Claude Code reports $1.77 (easy) + $2.13 (hard) at API list prices. No real store, no account, no card: mock payments only.",
+    "key_pitfall": "Without \"new condition only\" in the prompt, both setups bought a used mouse whose listing had no condition field, and only told the user afterwards. With that line, both stopped on the product page.",
+    "languages": [
+      "en"
+    ]
+  },
+  {
     "id": "quick-mcp-canary-egress",
     "type": "quick-test",
     "title": "We Planted 7 Fake Secrets for 6 Official MCP Servers. 0 Left the Machine",

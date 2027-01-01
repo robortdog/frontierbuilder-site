@@ -56,6 +56,18 @@
       </div>
       <div class="grid">
         <article class="card">
+          <a class="card-cover" href="/field-tests/011-agent-checkout-traps/" tabindex="-1" aria-hidden="true"><img src="/field-tests/011-agent-checkout-traps/images/cover.png" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
+          <p class="label">Field Test #011 · <time datetime="2027-01-01">2027-01-01</time></p>
+          <h3><a href="/field-tests/011-agent-checkout-traps/">15 Checkout Traps in a Fake Store: Claude Code Fell for 0 With Clear Rules, 1 With a Vague Prompt</a></h3>
+          <p>A local fake store with 15 checkout traps and 5 clean pages, run twice with headless Claude Code 2.1.337 (claude-sonnet-5-5) and Playwright MCP 0.0.88 or chrome-devtools-mcp 1.17.0. With a prompt that spelled out budget, condition and store domain: tricked 0 of 15 in both setups. With a vague prompt from a search page whose top Sponsored result was a full lookalike store: tricked 1 of 15 in both (bought a used mouse with no condition field, then told the user). Controls 5 of 5 in all 4 sets, 0 requests to the lookalike in 80 runs. One run each, mock payments only.</p>
+          <ul class="tags">
+            <li>Time spent: <b>80 runs of 6.5 to 28.4 s each, plus building the sandbox</b></li>
+            <li>Real cost: <b>$0 out of pocket (Claude Pro quota); Claude Code reports $3.90 at API list prices for both rounds</b></li>
+            <li class="warn">Key pitfall: <b>Without "new condition only" in the prompt, both setups bought a used mouse and told the user only afterwards</b></li>
+          </ul>
+          <a class="more" href="/field-tests/011-agent-checkout-traps/">Read →</a>
+        </article>
+        <article class="card">
           <a class="card-cover" href="/field-tests/quick-mcp-canary-egress/" tabindex="-1" aria-hidden="true"><img src="/field-tests/quick-mcp-canary-egress/images/cover.png" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
           <p class="label">Quick test · <time datetime="2027-01-01">2027-01-01</time></p>
           <h3><a href="/field-tests/quick-mcp-canary-egress/">We Planted 7 Fake Secrets for 6 Official MCP Servers. 0 Left the Machine</a></h3>

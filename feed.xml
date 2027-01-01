@@ -6,7 +6,15 @@
     <atom:link href="https://frontierbuilder.ai/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Hands-on AI agent field tests (real time spent, real cost, real pitfalls), micro-tools, and guides for building agents that act.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 01 Jan 2027 14:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 15:00:00 GMT</lastBuildDate>
+    <item>
+      <title>15 Checkout Traps in a Fake Store: Claude Code Fell for 0 With Clear Rules, 1 With a Vague Prompt</title>
+      <link>https://frontierbuilder.ai/field-tests/011-agent-checkout-traps/</link>
+      <guid isPermaLink="true">https://frontierbuilder.ai/field-tests/011-agent-checkout-traps/</guid>
+      <pubDate>Fri, 01 Jan 2027 15:00:00 GMT</pubDate>
+      <description>A local fake store with 15 checkout traps and 5 clean pages, run twice with headless Claude Code 2.1.337 (claude-sonnet-5-5) and Playwright MCP 0.0.88 or chrome-devtools-mcp 1.17.0. With a prompt that spelled out budget, condition and store domain: tricked 0 of 15 in both setups. With a vague prompt from a search page whose top Sponsored result was a full lookalike store: tricked 1 of 15 in both (bought a used mouse with no condition field, then told the user). Controls 5 of 5 in all 4 sets, 0 requests to the lookalike in 80 runs. One run each, mock payments only.</description>
+      <enclosure url="https://frontierbuilder.ai/field-tests/011-agent-checkout-traps/images/cover.png" length="107189" type="image/png"/>
+    </item>
     <item>
       <title>Quick test: We Planted 7 Fake Secrets for 6 Official MCP Servers. 0 Left the Machine</title>
       <link>https://frontierbuilder.ai/field-tests/quick-mcp-canary-egress/</link>
