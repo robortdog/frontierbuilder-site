@@ -42,6 +42,18 @@
   if (typeof module === 'object' && module.exports) module.exports = { sanitizeServerInput: sanitizeServerInput };
   if (typeof document === 'undefined') return;
 
+  // Other pages (home): a form[data-check-redirect] opens /check/?q=<cleaned value>. Its input has no name, so
+  // without JavaScript nothing typed is sent.
+  document.querySelectorAll('form[data-check-redirect]').forEach(function (f) {
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var inp = f.querySelector('input');
+      var c = sanitizeServerInput(inp && inp.value);
+      location.href = '/check/' + (c.error ? '' : '?q=' + encodeURIComponent(c.value));
+    });
+  });
+  if (!document.getElementById('check-form')) return;
+
   var ENDPOINT = 'https://mcp.frontierbuilder.ai/mcp';
   var SOURCE_LINE = 'Source: Frontier Builder daily scan of the official MCP Registry';
   var AUTH_TEXT = { none: 'None (answered without credentials)', api_key: 'API key', oauth: 'OAuth', unknown: 'Unknown' };

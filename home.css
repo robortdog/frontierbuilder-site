@@ -486,3 +486,35 @@ body {
     margin-top: 0;
   }
 }
+
+/* Data-first hero: check box, live numbers, newest tests */
+.intro-check { grid-template-columns: 1.35fr 1fr; align-items: start; margin: 40px 0 28px; }
+.intro-check h1 { font-size: clamp(38px, 4.2vw, 60px); line-height: 1.08; margin: 0 0 22px; }
+.intro-check .finder { margin-bottom: 0; }
+.intro-check .finder small { display: block; margin-bottom: 8px; }
+.intro-check .query { height: 62px; }
+.intro-check .query input { font-size: 17px; }
+.intro-check .query button { padding: 12px 22px; font-size: 16px; }
+.check-note { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+.stats a > span { display: flex; flex-direction: column; color: var(--ink); font-size: 15px; }
+.stats a > span small { color: var(--muted); font: 12.5px/1.35 "Segoe UI", sans-serif; text-transform: none; letter-spacing: 0; font-weight: normal; margin-top: 2px; }
+.stats a:hover > span { color: var(--accent); }
+.intro-check .stats b { font-size: 24px; white-space: nowrap; }
+.latest { border-top: 2px solid; padding: 22px 0 6px; margin-bottom: 36px; }
+.latest > small { display: block; text-transform: uppercase; letter-spacing: 1.5px; font-size: 12px; color: var(--accent); font-weight: bold; margin-bottom: 12px; }
+.results { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.results li { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.results small { font: 12px Consolas, monospace; color: var(--muted); letter-spacing: .04em; }
+.results a { font: 19px/1.2 Georgia, serif; color: var(--ink); }
+.results a:hover { color: var(--accent); text-decoration: underline; }
+.results p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.45; }
+.about { border-top: 1px solid var(--line); padding: 26px 0 8px; margin-bottom: 40px; }
+.about h2 { font-size: 28px; margin: 0 0 8px; }
+.about p { margin: 0 0 14px; color: var(--muted); max-width: 68ch; }
+@media (max-width: 1150px) { .results { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 880px) {
+  .intro-check { grid-template-columns: 1fr; margin: 24px 0 20px; }
+  .intro-check h1 { font-size: 36px; }
+  .intro-check .query { height: 56px; }
+  .results { grid-template-columns: 1fr; }
+}

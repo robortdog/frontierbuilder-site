@@ -83,6 +83,11 @@ jobs:
         if: steps.fetch.outputs.skip != 'true'
         run: node scripts/build-deep-tests.mjs
 
+      - name: Count the live homepage numbers (data/scan-stats.json) from servers.json, its part files and meta.json
+        if: steps.fetch.outputs.skip != 'true'
+        continue-on-error: true
+        run: node scripts/build-scan-stats.mjs
+
       - name: Rebuild homepage entry row from the data files
         if: steps.fetch.outputs.skip != 'true'
         run: node scripts/build-home-entry.mjs --as-of="$(date -u +%F)"

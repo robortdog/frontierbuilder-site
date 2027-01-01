@@ -1,0 +1,35 @@
+{
+  "latestScan": "2027-01-01",
+  "serversTracked": 62416,
+  "latestStatus": {
+    "answeredToolsList": 36831,
+    "credentialsRequired": 21750,
+    "credentialsRequiredByAuth": {
+      "oauth": 18879,
+      "unknown": 2871
+    },
+    "unreachable": 1239,
+    "error": 2596
+  },
+  "toolListSeen": 37056,
+  "toolListWithWriteTools": 14791,
+  "toolChanges": {
+    "run": "2027-01-01",
+    "previous": "2026-12-31",
+    "serversCompared": 586,
+    "answeredBoth": 564,
+    "serversChanged": 79,
+    "toolsAdded": 17,
+    "toolsRemoved": 1,
+    "newWriteTools": 5,
+    "report": "https://github.com/robortdog/frontierbuilder-mcp/blob/drift-data/reports/2027-01-01/drift-summary.md"
+  },
+  "definitions": {
+    "serversTracked": "Remote servers listed in the official MCP Registry that our daily read-only scan tracks (same count as check_mcp_server's servers_tracked).",
+    "credentialsRequired": "Servers whose latest scan got an HTTP 401/403 or an auth error before tools/list (they ask for credentials).",
+    "toolChanges": "Daily tool-list diff of the servers re-scanned for drift: servers whose tools, parameters, descriptions, annotations or server version changed between the two latest runs."
+  },
+  "source": "Frontier Builder daily scan of the official MCP Registry (https://registry.modelcontextprotocol.io)",
+  "data": "https://raw.githubusercontent.com/robortdog/frontierbuilder-mcp/drift-data/latest/servers.json",
+  "generatedBy": "scripts/build-scan-stats.mjs"
+}
