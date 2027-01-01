@@ -17,6 +17,13 @@
       "description": "One page per scanned remote MCP server, plus the scan method (#method)."
     },
     {
+      "id": "state",
+      "title": "State of remote MCP servers",
+      "url": "https://frontierbuilder.ai/state/",
+      "description": "Today's numbers, rebuilt daily: official MCP Registry size, servers we track, share that answer / ask for login / error / unreachable, servers with write or delete-type tools, tool changes and new registry entries this week, and daily trend charts. Each number links its source file.",
+      "data": "https://frontierbuilder.ai/data/state.json"
+    },
+    {
       "id": "deadlines",
       "title": "AI Tool Deadline Calendar",
       "url": "https://frontierbuilder.ai/deadlines/",
@@ -69,6 +76,8 @@
   "data": [
     { "url": "https://frontierbuilder.ai/data/radar.json", "description": "Pain-Point Radar entries" },
     { "url": "https://frontierbuilder.ai/data/deadlines.json", "description": "AI tool deadline calendar" },
+    { "url": "https://frontierbuilder.ai/data/state.json", "description": "State of remote MCP servers: every number on /state/, its source URL and the daily history (CC BY 4.0)" },
+    { "url": "https://frontierbuilder.ai/data/scan-stats.json", "description": "Today's scan counts over every tracked MCP server" },
     { "url": "https://frontierbuilder.ai/data/mcp-servers.json", "description": "MCP scan coverage summary (servers tracked, latest scan)" },
     { "url": "https://frontierbuilder.ai/data/deep-test-versions.json", "description": "Daily registry check of each deep-tested package" },
     { "url": "https://frontierbuilder.ai/field-tests/index.json", "description": "Field tests and quick tests (article feed)" }

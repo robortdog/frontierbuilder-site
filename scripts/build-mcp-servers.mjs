@@ -213,6 +213,7 @@ ${jsonLd ? `  <script type="application/ld+json">${ldJson(jsonLd)}</script>\n` :
       <nav class="nav nav-sub" aria-label="Sections">
         <a href="/check/">Check</a>
         <a href="/mcp/servers/">Servers</a>
+        <a href="/state/">State</a>
         <a href="/deadlines/">Deadlines</a>
         <a href="/radar/">Radar</a>
         <a href="/deep-tests/">Deep Tests</a>

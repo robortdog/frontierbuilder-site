@@ -17,11 +17,15 @@ const partPath = (path, n) => path.replace("{n}", String(n).padStart(3, "0"));
 export function stats(index, parts, meta) {
   const all = [...index.servers, ...parts.flatMap((p) => p.servers)];
   const status = {}, auth = {};
-  let withTools = 0, writeTools = 0;
+  let withTools = 0, writeTools = 0, destructiveTools = 0;
   for (const s of all) {
     status[s.lastStatus] = (status[s.lastStatus] ?? 0) + 1;
     if (s.lastStatus === "auth_required") auth[s.auth] = (auth[s.auth] ?? 0) + 1;
-    if (Number.isInteger(s.toolCount)) { withTools++; if ((s.writeTools ?? []).length) writeTools++; }
+    if (Number.isInteger(s.toolCount)) {
+      withTools++;
+      if ((s.writeTools ?? []).length) writeTools++;
+      if ((s.destructiveTools ?? []).length) destructiveTools++;
+    }
   }
   const h = meta?.headline ?? {};
   return {
@@ -36,6 +40,7 @@ export function stats(index, parts, meta) {
     },
     toolListSeen: withTools,
     toolListWithWriteTools: writeTools,
+    toolListWithDestructiveTools: destructiveTools,
     toolChanges: meta ? {
       run: meta.run,
       previous: meta.prev,
