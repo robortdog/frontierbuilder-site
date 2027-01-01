@@ -58,7 +58,8 @@
       "id": "weekly",
       "title": "Weekly MCP Change Report",
       "url": "https://frontierbuilder.ai/weekly/",
-      "description": "What changed in MCP servers listed in the official MCP Registry, week by week."
+      "description": "What changed in MCP servers listed in the official MCP Registry, week by week.",
+      "feed": "https://frontierbuilder.ai/weekly/feed.xml"
     },
     {
       "id": "tools",
