@@ -45,7 +45,7 @@
       <p class="kicker">Privacy · English only</p>
       <h1>Privacy</h1>
       <p class="lede">This page lists what Frontier Builder collects on the website <a href="https://frontierbuilder.ai">frontierbuilder.ai</a> and on our MCP server at <code>https://mcp.frontierbuilder.ai/mcp</code>, and what we do not collect. It describes the code as it runs today; both repositories are public, so you can check it.</p>
-      <p class="note">Last updated: <time datetime="2027-01-01">2027-01-01</time>. Change on 2027-01-01: added the <a href="/check/">/check/</a> page (sends only the cleaned server name or URL to our MCP server). Change on 2026-12-30: the MCP server no longer logs call arguments and keeps no request logs (Workers Logs off); the call counter is unchanged.</p>
+      <p class="note">Last updated: <time datetime="2027-01-01">2027-01-01</time>. Change on 2027-01-01: the call counter also records the client's major.minor version and a fixed User-Agent family label (not the User-Agent string), to see which kinds of clients call the MCP server. Also on 2027-01-01: added the <a href="/check/">/check/</a> page (sends only the cleaned server name or URL to our MCP server). Change on 2026-12-30: the MCP server no longer logs call arguments and keeps no request logs (Workers Logs off); the call counter is unchanged.</p>
 
       <section aria-labelledby="short-h">
         <h2 id="short-h">In short</h2>
@@ -87,9 +87,11 @@
           <li>the outcome: <code>ok</code>, <code>not_found</code> or <code>error</code>;</li>
           <li><code>real</code> or <code>test</code>: <code>test</code> when the request carries our own test marker (header <code>X-FB-Test: 1</code> or <code>?fb_test=1</code>);</li>
           <li>a coarse client name from the MCP <code>clientInfo.name</code> your client sends, lowercased, with version numbers removed and cut to 32 characters (for example <code>claude-code</code>), or <code>unknown</code>;</li>
+          <li>the client's version from <code>clientInfo.version</code>, cut to major.minor (<code>2.3.4</code> becomes <code>2.3</code>), or <code>unknown</code>;</li>
+          <li>a User-Agent family: a fixed label from a list in the code (for example <code>claude-user</code>, <code>chatgpt-user</code>, <code>curl</code>, <code>node</code>, <code>browser</code>), <code>other</code> when nothing matches, or <code>none</code>; never any part of the header itself. The plain HTTP API (<code>/check</code>, <code>/data/</code>) is counted the same way, with the client name <code>http</code>;</li>
           <li>the time of the call, which Analytics Engine adds.</li>
         </ul>
-        <p>The counter does not store your IP address, user agent string, client version, session ID or any call argument (no search text, no tool or server names you look up).</p>
+        <p>The counter does not store your IP address, User-Agent string, full client version, session ID or any call argument (no search text, no tool or server names you look up).</p>
         <p><b>No request logs.</b> Workers Logs, invocation logs, traces and log export (Logpush) are turned off for this Worker (<a href="https://github.com/robortdog/frontierbuilder-mcp/blob/main/wrangler.jsonc"><code>wrangler.jsonc</code></a>), and our code does not log call arguments. So we do not store your IP address, user agent, request headers or what you looked up. Cloudflare still handles each request, including your IP address, to run the Worker and deliver the answer; that is part of serving the traffic, not a record we keep.</p>
         <p>Do not put secrets in tool arguments or in the server URL.</p>
       </section>
