@@ -1,0 +1,22 @@
+# Unit tests for scripts/indexnow.mjs and the key file, plus a dry run over the PR's own changes. No network calls.
+name: IndexNow check
+
+on:
+  pull_request:
+    paths: ['scripts/indexnow*.mjs', '*.txt', 'sitemap.xml', '.github/workflows/indexnow*.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test scripts/indexnow.test.mjs
+      - run: node scripts/indexnow.mjs --before "${{ github.event.pull_request.base.sha }}" --after HEAD --dry-run
