@@ -2,6 +2,7 @@
 # (02:00 UTC) has published drift-data/latest/servers.json:
 #   - mcp/servers/** and the sitemap block, rebuilt from servers.json (scripts/build-mcp-servers.mjs)
 #   - corrections/index.html and the server-page corrections blocks, from data/corrections.json (scripts/build-corrections.mjs)
+#   - state/index.html and data/state.json, the State of remote MCP servers page (scripts/build-state.mjs)
 #   - deadlines/index.html, rebuilt with today's date so "in N days" and "next 30 days" stay right
 #   - sitemap.xml <lastmod> for other pages whose output changed
 # Commits to main only if something changed; Cloudflare Pages deploys on that push.
@@ -88,6 +89,11 @@ jobs:
         continue-on-error: true
         run: node scripts/build-scan-stats.mjs
 
+      - name: Rebuild /state/ (data/state.json and state/index.html) from scan-stats.json and the drift-data daily files
+        if: steps.fetch.outputs.skip != 'true'
+        continue-on-error: true
+        run: node scripts/build-state.mjs
+
       - name: Rebuild homepage entry row from the data files
         if: steps.fetch.outputs.skip != 'true'
         run: node scripts/build-home-entry.mjs --as-of="$(date -u +%F)"
@@ -103,6 +109,7 @@ jobs:
           node scripts/build-corrections.mjs --check
           node scripts/build-deadlines.mjs --check
           node scripts/build-deep-tests.mjs --check
+          node scripts/build-state.mjs --check
 
       - name: Commit and push if changed
         if: steps.fetch.outputs.skip != 'true'

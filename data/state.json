@@ -1,0 +1,240 @@
+{
+  "title": "State of remote MCP servers",
+  "latestScan": "2027-01-01",
+  "url": "https://frontierbuilder.ai/state/",
+  "registry": {
+    "date": "2027-01-01",
+    "entries": 113784,
+    "remote": 83317,
+    "source": "https://raw.githubusercontent.com/robortdog/frontierbuilder-mcp/drift-data/registry/2027-01-01.json",
+    "registry": "https://registry.modelcontextprotocol.io"
+  },
+  "tracked": {
+    "servers": 75027,
+    "source": "https://frontierbuilder.ai/data/scan-stats.json",
+    "data": "https://raw.githubusercontent.com/robortdog/frontierbuilder-mcp/drift-data/latest/servers.json"
+  },
+  "status": {
+    "answered": {
+      "count": 42929,
+      "pct": 57.2
+    },
+    "login": {
+      "count": 25261,
+      "pct": 33.7
+    },
+    "loginOAuth": {
+      "count": 21775,
+      "pct": 29
+    },
+    "loginOther": {
+      "count": 3486,
+      "pct": 4.6
+    },
+    "error": {
+      "count": 4465,
+      "pct": 6
+    },
+    "unreachable": {
+      "count": 2372,
+      "pct": 3.2
+    },
+    "down": {
+      "count": 6837,
+      "pct": 9.1
+    },
+    "source": "https://frontierbuilder.ai/data/scan-stats.json"
+  },
+  "reprobe": {
+    "date": "2027-01-01",
+    "sampled": 100,
+    "population": 6292,
+    "reallyDown": 93,
+    "runProbed": 69842,
+    "reportedPct": 9,
+    "estimatePct": 8.4,
+    "interval95": "7.8–8.7%",
+    "source": "https://github.com/robortdog/frontierbuilder-mcp/blob/main/reports/2027-01-01-error-sample.md"
+  },
+  "tools": {
+    "toolListSeen": 43239,
+    "withWriteTools": {
+      "count": 17654,
+      "pct": 40.8
+    },
+    "withDeleteTools": {
+      "count": 8101,
+      "pct": 18.7
+    },
+    "source": "https://frontierbuilder.ai/data/scan-stats.json"
+  },
+  "changesThisWeek": {
+    "from": "2026-12-26",
+    "to": "2027-01-01",
+    "runs": 11,
+    "cohort": 586,
+    "serversChanged": 145,
+    "toolsAdded": 163,
+    "toolsRemoved": 5,
+    "newWriteTools": 57,
+    "source": "https://raw.githubusercontent.com/robortdog/frontierbuilder-mcp/drift-data/latest/timeline.json",
+    "latestReport": "https://github.com/robortdog/frontierbuilder-mcp/blob/drift-data/reports/2027-01-01/drift-summary.md"
+  },
+  "newThisWeek": {
+    "from": "2026-12-28",
+    "to": "2027-01-01",
+    "entries": 4449,
+    "remote": 3769,
+    "source": [
+      "https://raw.githubusercontent.com/robortdog/frontierbuilder-mcp/drift-data/registry/2026-12-28.json",
+      "https://raw.githubusercontent.com/robortdog/frontierbuilder-mcp/drift-data/registry/2027-01-01.json"
+    ]
+  },
+  "history": {
+    "registry": [
+      {
+        "date": "2026-12-28",
+        "entries": 109335,
+        "remote": 79548,
+        "source": "https://raw.githubusercontent.com/robortdog/frontierbuilder-mcp/drift-data/registry/2026-12-28.json"
+      },
+      {
+        "date": "2026-12-29",
+        "entries": 110761,
+        "remote": 80771,
+        "source": "https://raw.githubusercontent.com/robortdog/frontierbuilder-mcp/drift-data/registry/2026-12-29.json"
+      },
+      {
+        "date": "2026-12-30",
+        "entries": 111602,
+        "remote": 81489,
+        "source": "https://raw.githubusercontent.com/robortdog/frontierbuilder-mcp/drift-data/registry/2026-12-30.json"
+      },
+      {
+        "date": "2026-12-31",
+        "entries": 112955,
+        "remote": 82656,
+        "source": "https://raw.githubusercontent.com/robortdog/frontierbuilder-mcp/drift-data/registry/2026-12-31.json"
+      },
+      {
+        "date": "2027-01-01",
+        "entries": 113784,
+        "remote": 83317,
+        "source": "https://raw.githubusercontent.com/robortdog/frontierbuilder-mcp/drift-data/registry/2027-01-01.json"
+      }
+    ],
+    "scanStatus": [
+      {
+        "date": "2026-12-28",
+        "ok": 663,
+        "authRequired": 290,
+        "error": 47,
+        "unreachable": 0,
+        "scanned": 1000,
+        "source": "https://raw.githubusercontent.com/robortdog/frontierbuilder-mcp/drift-data/expand/runs/2026-12-28.json"
+      },
+      {
+        "date": "2026-12-29",
+        "ok": 3959,
+        "authRequired": 1920,
+        "error": 109,
+        "unreachable": 9,
+        "scanned": 5997,
+        "source": "https://raw.githubusercontent.com/robortdog/frontierbuilder-mcp/drift-data/expand/runs/2026-12-29.json"
+      },
+      {
+        "date": "2026-12-30",
+        "ok": 19669,
+        "authRequired": 11312,
+        "error": 834,
+        "unreachable": 419,
+        "scanned": 32234,
+        "source": "https://raw.githubusercontent.com/robortdog/frontierbuilder-mcp/drift-data/expand/runs/2026-12-30.json"
+      },
+      {
+        "date": "2026-12-31",
+        "ok": 34654,
+        "authRequired": 20604,
+        "error": 2187,
+        "unreachable": 1206,
+        "scanned": 58651,
+        "source": "https://raw.githubusercontent.com/robortdog/frontierbuilder-mcp/drift-data/expand/runs/2026-12-31.json"
+      },
+      {
+        "date": "2027-01-01",
+        "ok": 39911,
+        "authRequired": 23625,
+        "error": 3933,
+        "unreachable": 2359,
+        "scanned": 69828,
+        "source": "https://raw.githubusercontent.com/robortdog/frontierbuilder-mcp/drift-data/expand/runs/2027-01-01.json"
+      }
+    ],
+    "toolChanges": [
+      {
+        "date": "2026-12-26",
+        "serversChanged": 8,
+        "toolsAdded": 3,
+        "toolsRemoved": 0,
+        "cohort": 581
+      },
+      {
+        "date": "2026-12-27",
+        "serversChanged": 28,
+        "toolsAdded": 47,
+        "toolsRemoved": 0,
+        "cohort": 584
+      },
+      {
+        "date": "2026-12-28",
+        "serversChanged": 65,
+        "toolsAdded": 44,
+        "toolsRemoved": 3,
+        "cohort": 586
+      },
+      {
+        "date": "2026-12-29",
+        "serversChanged": 53,
+        "toolsAdded": 22,
+        "toolsRemoved": 0,
+        "cohort": 586
+      },
+      {
+        "date": "2026-12-30",
+        "serversChanged": 61,
+        "toolsAdded": 13,
+        "toolsRemoved": 1,
+        "cohort": 586
+      },
+      {
+        "date": "2026-12-31",
+        "serversChanged": 69,
+        "toolsAdded": 17,
+        "toolsRemoved": 0,
+        "cohort": 586
+      },
+      {
+        "date": "2027-01-01",
+        "serversChanged": 79,
+        "toolsAdded": 17,
+        "toolsRemoved": 1,
+        "cohort": 586
+      }
+    ]
+  },
+  "definitions": {
+    "registryEntries": "Server names in the official MCP Registry's public API (/v0/servers), latest version of each.",
+    "remote": "Registry servers that list at least one remote (HTTP) endpoint.",
+    "tracked": "Remote servers from the registry that our daily read-only scan tracks (initialize and tools/list only, no credentials).",
+    "answered": "Latest scan: tools/list answered without credentials.",
+    "login": "Latest scan: HTTP 401/403 or an auth error before tools/list. OAuth = the challenge led to published OAuth protected-resource metadata (RFC 9728); other = any other refusal.",
+    "error": "Latest scan: an HTTP or protocol error (for example HTTP 5xx or a reply that is not MCP).",
+    "unreachable": "Latest scan: no answer (DNS failure, timeout or connection error).",
+    "writeTools": "Servers whose last tool list has at least one write-type tool (by the server's annotations or a write verb in the name or description). Delete-type is the subset with destructiveHint or a destructive verb.",
+    "toolChanges": "Servers in the daily drift cohort whose tool list, parameters, descriptions, annotations or server version changed in a drift run in the period.",
+    "newThisWeek": "Growth of the official MCP Registry between the earliest and latest registry counts we hold inside the last 7 days."
+  },
+  "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); credit \"Frontier Builder (frontierbuilder.ai)\". Registry metadata and counts of registry entries describe the official MCP Registry (https://registry.modelcontextprotocol.io) and keep its terms.",
+  "method": "https://frontierbuilder.ai/mcp/servers/#method",
+  "generatedBy": "scripts/build-state.mjs"
+}

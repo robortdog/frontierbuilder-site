@@ -4,10 +4,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { stats } from "./build-scan-stats.mjs";
 
-const s = (lastStatus, auth, toolCount = null, writeTools = []) => ({ lastStatus, auth, toolCount, writeTools });
+const s = (lastStatus, auth, toolCount = null, writeTools = [], destructiveTools = []) => ({ lastStatus, auth, toolCount, writeTools, destructiveTools });
 
 test("counts every server in the index and its part files by latest status", () => {
-  const index = { latestScan: "2027-01-01", servers: [s("ok", "none", 3, ["create_x"]), s("auth_required", "oauth")] };
+  const index = { latestScan: "2027-01-01", servers: [s("ok", "none", 3, ["create_x", "delete_x"], ["delete_x"]), s("auth_required", "oauth")] };
   const parts = [{ servers: [s("auth_required", "unknown"), s("unreachable", "unknown"), s("ok", "none", 0)] }, { servers: [s("error", "unknown")] }];
   const meta = { run: "2027-01-01", prev: "2026-12-31", headline: { tracked: 586, stillAnswer: 564, changed: 79, toolsAdded: 17, toolsRemoved: 1, newWriteTools: 5 } };
   const r = stats(index, parts, meta);
@@ -15,6 +15,7 @@ test("counts every server in the index and its part files by latest status", () 
   assert.deepEqual(r.latestStatus, { answeredToolsList: 2, credentialsRequired: 2, credentialsRequiredByAuth: { oauth: 1, unknown: 1 }, unreachable: 1, error: 1 });
   assert.equal(r.toolListSeen, 2);
   assert.equal(r.toolListWithWriteTools, 1);
+  assert.equal(r.toolListWithDestructiveTools, 1);
   assert.equal(r.toolChanges.serversChanged, 79);
   assert.equal(r.toolChanges.answeredBoth, 564);
   assert.match(r.source, /official MCP Registry/);

@@ -1,0 +1,13 @@
+/* State of remote MCP servers (/state/): page-specific styles on top of /styles.css and drift.css */
+.st-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.st-tile { background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.st-num { font: 700 28px/1.1 var(--font); color: var(--text); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.st-num:hover { color: var(--accent); text-decoration: none; }
+.st-label { color: #C7CFDC; font-size: 14px; }
+.st-note { color: var(--muted); font-size: 13px; }
+.st-chart { display: block; width: 100%; height: auto; margin-top: 6px; }
+.st-legend { list-style: none; margin: 0 0 4px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: #C7CFDC; }
+.st-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.st-table { margin-top: 8px; font-size: 13px; }
+.st-table summary { cursor: pointer; color: var(--muted); }
+.st-src { font-size: 13px; }
