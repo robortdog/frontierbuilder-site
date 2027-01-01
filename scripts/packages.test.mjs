@@ -31,10 +31,10 @@ async function fixture({ manifest = true } = {}) {
   const dir = await mkdtemp(join(tmpdir(), "pk-"));
   await mkdir(join(dir, "latest", "packages"), { recursive: true });
   if (manifest) {
-    await writeFile(join(dir, "latest", "packages.json"), JSON.stringify({ latestRun: "2027-01-01", parts: { count: 64, path: "latest/packages/part-{n}.json" }, names: { count: 16, path: "latest/packages/names-{n}.json" } }));
+    await writeFile(join(dir, "latest", "packages.json"), JSON.stringify({ latestRun: "2027-01-01", parts: { count: 64, path: "packages/part-{n}.json" }, names: { count: 16, path: "packages/names-{n}.json" } }));
   }
   const n = registryIdPart(ID, 64);
-  await writeFile(join(dir, partPath("latest/packages/part-{n}.json", n)), JSON.stringify({ part: n, latestRun: "2027-01-01", servers: { [ID]: [pkg(), { junk: true }] } }));
+  await writeFile(join(dir, "latest", partPath("packages/part-{n}.json", n)), JSON.stringify({ part: n, latestRun: "2027-01-01", servers: { [ID]: [pkg(), { junk: true }] } }));
   return dir;
 }
 

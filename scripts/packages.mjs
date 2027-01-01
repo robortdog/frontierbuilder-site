@@ -1,7 +1,7 @@
 // npm / PyPI package facts for server pages, read from the package profiles that frontierbuilder-mcp publishes
 // (.github/workflows/packages.yml) on its drift-data branch:
 //
-//   latest/packages.json             manifest: latestRun, counts, part layout ({ parts: { count, path } })
+//   latest/packages.json             manifest: latestRun, counts, part layout ({ parts: { count, path } }, path relative to latest/)
 //   latest/packages/part-NNN.json    { part, latestRun, servers: { <registryId>: PackageFacts[] } }, NNN = registryIdPart()
 //
 // Facts only, as reported by the official MCP Registry and by npm / PyPI: versions, release dates, maintainers,
@@ -12,6 +12,8 @@ import { join } from "node:path";
 import { DRIFT_BASE } from "./scan-history.mjs";
 
 export const MANIFEST_PATH = "latest/packages.json";
+/** Part paths in the manifest are relative to the manifest's folder. */
+export const MANIFEST_DIR = "latest/";
 export const MCP_REGISTRY_URL = "https://registry.modelcontextprotocol.io";
 export const CADENCE_DAYS = 90;
 const LABEL = { npm: "npm", pypi: "PyPI" };
@@ -61,7 +63,7 @@ export async function loadPackages(registryIds, { dir, fetchImpl = fetch } = {})
   const byId = new Map();
   for (const n of [...parts].sort((a, b) => a - b)) {
     let part;
-    try { part = await get(partPath(m.parts.path, n)); } catch { continue; /* a missing part leaves its servers without packages */ }
+    try { part = await get(`${MANIFEST_DIR}${partPath(m.parts.path, n)}`); } catch { continue; /* a missing part leaves its servers without packages */ }
     for (const [id, list] of Object.entries(part?.servers ?? {})) {
       if (Array.isArray(list)) byId.set(id.trim().toLowerCase(), list.filter(validPackage));
     }
