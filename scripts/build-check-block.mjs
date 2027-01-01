@@ -93,7 +93,9 @@ function main() {
   const stale = [];
   for (const p of pages) {
     if (!existsSync(p.file)) { stale.push(`${p.file}: page missing`); continue; }
-    const html = readFileSync(p.file, "utf8");
+    // --check compares with LF line endings, so a CRLF checkout (Windows core.autocrlf) is not reported as stale.
+    const raw = readFileSync(p.file, "utf8");
+    const html = CHECK ? raw.split(String.fromCharCode(13)).join("") : raw;
     const next = withBlock(html, block(relatedFor(p, pages)));
     if (next === html) continue;
     if (CHECK) stale.push(`${p.file}: check-block missing or out of date`);
