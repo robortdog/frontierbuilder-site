@@ -395,8 +395,7 @@ ${tile(fmt(st.registry.remote), "of them list a remote endpoint", st.registry.so
 ${tile(fmt(st.tracked.servers), "remote servers we track", st.tracked.source, `${src(st.tracked.data, "servers.json")}`)}
 ${tile(`${s.answered.pct.toFixed(1)}%`, `answer tools/list without login (${fmt(s.answered.count)})`, s.source)}
 ${tile(`${s.login.pct.toFixed(1)}%`, `ask for login (${fmt(s.login.count)})`, s.source, `OAuth ${s.loginOAuth.pct.toFixed(1)}% (${fmt(s.loginOAuth.count)}) · other ${s.loginOther.pct.toFixed(1)}% (${fmt(s.loginOther.count)})`)}
-${s.paymentRequired?.count ? tile(`${s.paymentRequired.pct.toFixed(1)}%`, `ask for payment, HTTP 402 with a payment offer (${fmt(s.paymentRequired.count)})`, s.source) + "
-" : ""}${tile(`${s.error.pct.toFixed(1)}%`, `error (${fmt(s.error.count)})`, s.source)}
+${s.paymentRequired?.count ? tile(`${s.paymentRequired.pct.toFixed(1)}%`, `ask for payment, HTTP 402 with a payment offer (${fmt(s.paymentRequired.count)})`, s.source) + "\n" : ""}${tile(`${s.error.pct.toFixed(1)}%`, `error (${fmt(s.error.count)})`, s.source)}
 ${tile(`${s.unreachable.pct.toFixed(1)}%`, `unreachable (${fmt(s.unreachable.count)})`, s.source)}
 ${tile(fmt(t.withWriteTools.count), `servers with write-type tools seen (${t.withWriteTools.pct.toFixed(1)}% of ${fmt(t.toolListSeen)} with a tool list)`, t.source)}
 ${t.withDeleteTools ? tile(fmt(t.withDeleteTools.count), `with delete-type tools seen (${t.withDeleteTools.pct.toFixed(1)}%)`, t.source) : ""}
