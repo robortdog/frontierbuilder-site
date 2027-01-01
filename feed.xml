@@ -6,7 +6,15 @@
     <atom:link href="https://frontierbuilder.ai/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Hands-on AI agent field tests (real time spent, real cost, real pitfalls), micro-tools, and guides for building agents that act.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 31 Dec 2026 14:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 14:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Quick test: We Planted 7 Fake Secrets for 6 Official MCP Servers. 0 Left the Machine</title>
+      <link>https://frontierbuilder.ai/field-tests/quick-mcp-canary-egress/</link>
+      <guid isPermaLink="true">https://frontierbuilder.ai/field-tests/quick-mcp-canary-egress/</guid>
+      <pubDate>Fri, 01 Jan 2027 14:00:00 GMT</pubDate>
+      <description>Codex Desktop sent raw Git diffs with analytics off; we asked what MCP servers send. We planted 7 synthetic secrets in a fake project and ran 6 official MCP servers (filesystem, memory, git, fetch, Context7, Chrome DevTools MCP) with default settings and with each documented opt-out: 13 runs, 84 proxied requests, 0 canary hits, 0 connections around the proxy. filesystem, memory and git made no requests. Chrome DevTools MCP's usage statistics and update check (documented, no page content) dropped to 0 with its opt-out flags; fetch's one-time npm install and Context7's docs lookups are documented too.</description>
+      <enclosure url="https://frontierbuilder.ai/field-tests/quick-mcp-canary-egress/images/cover.png" length="184872" type="image/png"/>
+    </item>
     <item>
       <title>Quick test: Two MCP Servers, Both With Tools Named search and fetch: Right Server in 240 of 240 Runs, and Server Order Changed No Call</title>
       <link>https://frontierbuilder.ai/field-tests/quick-same-name-mcp-tools/</link>

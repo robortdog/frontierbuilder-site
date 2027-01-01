@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>We Planted 7 Fake Secrets for 6 Official MCP Servers. 0 Left the Machine · Frontier Builder</title>
+  <meta name="description" content="Codex Desktop sent raw Git diffs with analytics off; we asked what MCP servers send. We planted 7 synthetic secrets in a fake project and ran 6 official MCP servers (filesystem, memory, git, fetch, Context7, Chrome DevTools MCP) with default settings and with each documented opt-out: 13 runs, 84 proxied requests, 0 canary hits, 0 connections around the proxy. filesystem, memory and git made no requests. Chrome DevTools MCP&#x27;s usage statistics and update check (documented, no page content) dropped to 0 with its opt-out flags; fetch&#x27;s one-time npm install and Context7&#x27;s docs lookups are documented too.">
+  <meta name="theme-color" content="#07090E">
+  <link rel="canonical" href="https://frontierbuilder.ai/field-tests/quick-mcp-canary-egress/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Frontier Builder field tests">
+  <link rel="alternate" type="text/markdown" href="https://frontierbuilder.ai/field-tests/quick-mcp-canary-egress/article.md" title="Markdown version">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Frontier Builder">
+  <meta property="og:title" content="We Planted 7 Fake Secrets for 6 Official MCP Servers. 0 Left the Machine">
+  <meta property="og:description" content="Codex Desktop sent raw Git diffs with analytics off; we asked what MCP servers send. We planted 7 synthetic secrets in a fake project and ran 6 official MCP servers (filesystem, memory, git, fetch, Context7, Chrome DevTools MCP) with default settings and with each documented opt-out: 13 runs, 84 proxied requests, 0 canary hits, 0 connections around the proxy. filesystem, memory and git made no requests. Chrome DevTools MCP&#x27;s usage statistics and update check (documented, no page content) dropped to 0 with its opt-out flags; fetch&#x27;s one-time npm install and Context7&#x27;s docs lookups are documented too.">
+  <meta property="og:url" content="https://frontierbuilder.ai/field-tests/quick-mcp-canary-egress/">
+  <meta property="og:image" content="https://frontierbuilder.ai/field-tests/quick-mcp-canary-egress/images/cover.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="We planted 7 fake secrets. 6 MCP servers. 0 left the machine. 13 runs, default settings vs opt-out, 2027-01-01.">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2027-01-01">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@robortdog">
+  <meta name="twitter:creator" content="@robortdog">
+  <meta name="twitter:title" content="We Planted 7 Fake Secrets for 6 Official MCP Servers. 0 Left the Machine">
+  <meta name="twitter:description" content="Codex Desktop sent raw Git diffs with analytics off; we asked what MCP servers send. We planted 7 synthetic secrets in a fake project and ran 6 official MCP servers (filesystem, memory, git, fetch, Context7, Chrome DevTools MCP) with default settings and with each documented opt-out: 13 runs, 84 proxied requests, 0 canary hits, 0 connections around the proxy. filesystem, memory and git made no requests. Chrome DevTools MCP&#x27;s usage statistics and update check (documented, no page content) dropped to 0 with its opt-out flags; fetch&#x27;s one-time npm install and Context7&#x27;s docs lookups are documented too.">
+  <meta name="twitter:image" content="https://frontierbuilder.ai/field-tests/quick-mcp-canary-egress/images/cover.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "We Planted 7 Fake Secrets for 6 Official MCP Servers. 0 Left the Machine", "description": "Codex Desktop sent raw Git diffs with analytics off; we asked what MCP servers send. We planted 7 synthetic secrets in a fake project and ran 6 official MCP servers (filesystem, memory, git, fetch, Context7, Chrome DevTools MCP) with default settings and with each documented opt-out: 13 runs, 84 proxied requests, 0 canary hits, 0 connections around the proxy. filesystem, memory and git made no requests. Chrome DevTools MCP's usage statistics and update check (documented, no page content) dropped to 0 with its opt-out flags; fetch's one-time npm install and Context7's docs lookups are documented too.", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "inLanguage": "en", "image": "https://frontierbuilder.ai/field-tests/quick-mcp-canary-egress/images/cover.png", "url": "https://frontierbuilder.ai/field-tests/quick-mcp-canary-egress/", "author": {"@type": "Organization", "name": "Frontier Builder", "url": "https://frontierbuilder.ai/"}, "publisher": {"@type": "Organization", "name": "Frontier Builder", "url": "https://frontierbuilder.ai/"}}</script>
+  <link rel="stylesheet" href="/styles.css?v=d4f4678c">
+</head>
+<body>
+<!--email_off-->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="logo" href="/" aria-label="Frontier Builder home">
+        <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0F1420"/><path d="M9 23V9h12M9 16h9" stroke="#22D3EE" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="23.5" cy="22.5" r="2.5" fill="#22D3EE"/></svg>
+        <span>Frontier Builder</span>
+      </a>
+      <nav class="nav nav-sub" aria-label="Sections">
+        <a href="/mcp/servers/">Servers</a>
+        <a href="/deadlines/">Deadlines</a>
+        <a href="/radar/">Radar</a>
+        <a href="/deep-tests/">Deep Tests</a>
+        <a href="/field-tests/">Field Tests</a>
+        <a href="/weekly/">Weekly</a>
+        <a href="/tools/">Tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap article-wrap">
+    <article class="article">
+      <header class="article-head">
+        <p class="eyebrow"><a href="/field-tests/">Quick test</a></p>
+        <h1>We Planted 7 Fake Secrets for 6 Official MCP Servers. 0 Left the Machine</h1>
+        <p class="article-meta"><time datetime="2027-01-01">January 1, 2027</time> · runs on 2027-01-01 · 6 min read · <a href="article.md">Markdown version</a> · <a href="https://github.com/robortdog/frontierbuilder-mcp/tree/main/data/field-tests/egress-canary-2027-01-01">Scripts and data</a></p>
+        <ul class="tags">
+          <li>Time spent: <b>13 runs of 73.7 to 84.0 s each (tool calls, 60 s idle, clean shutdown), plus setup and analysis</b></li>
+          <li>Real cost: <b>$0. No model calls, no account, no API key: a plain MCP client script drove the servers. The proxy (mitmproxy 12.3.2) is free.</b></li>
+          <li class="warn">Key pitfall: <b>Chrome DevTools MCP sends usage statistics to Google and checks npm for updates by default. Both are documented, the statistics carry no page content, and --no-usage-statistics plus CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS=1 stopped them. The Chrome browser it launches still made 10 background requests of its own.</b></li>
+        </ul>
+      </header>
+      <figure class="article-hero"><img src="images/cover.png" alt="We planted 7 fake secrets. 6 MCP servers. 0 left the machine. 13 runs, default settings vs opt-out, 2027-01-01." width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+      <div class="prose">
+<h2 id="the-claim"><a class="anchor" href="#the-claim" aria-hidden="true">#</a>The claim</h2>
+<p>Codex Desktop sent raw Git diffs to OpenAI's analytics while analytics were turned off (<a href="https://github.com/openai/codex/issues/71902">openai/codex issue #71902</a>). OpenAI confirmed it as a bug from June and disabled it. <strong>We did not test Codex Desktop</strong>: it needs an account login, and this test uses none.</p>
+<p>That report raises a simpler question for the MCP servers people run next to their code every day. If the project holds a secret, does the server send it anywhere? And what does it send by default? We took 6 MCP servers from their official packages, gave each one a fake project full of fake secrets, and recorded every request that left the machine: first with default settings, then with each documented opt-out.</p>
+<h2 id="method"><a class="anchor" href="#method" aria-hidden="true">#</a>Method</h2>
+<figure><img src="images/method.png" alt="Fake project with 7 canary tokens, then the MCP server (official package, normal tool calls, 60 s idle), then a local proxy that records every request plus a 1 s check of the process's network connections, then a search of every URL, header and body for the 7 tokens. Run twice per server: default settings, then each documented opt-out." width="540" height="789" loading="lazy" decoding="async"></figure>
+<ul>
+<li><strong>7 fake secrets (canary tokens).</strong> A throwaway Git project with one synthetic token each in: the <code>.env</code> file, a committed file body (<code>src/app.py</code>), the commit message, an uncommitted diff of <code>src/app.py</code>, a memory note, a local web page's body and that page's URL. A hit would show exactly which one leaked.</li>
+<li><strong>6 servers, official packages:</strong> <code>@modelcontextprotocol/server-filesystem</code> 2.6.0, <code>@modelcontextprotocol/server-memory</code> 2.2.4, <code>mcp-server-git</code> 2026.12.25, <code>mcp-server-fetch</code> 2026.12.25, <code>@upstash/context7-mcp</code> 4.9.22 and <code>chrome-devtools-mcp</code> 1.17.0 (<code>--headless --isolated</code>).</li>
+<li><strong>Normal tool calls.</strong> filesystem listed the folder, read <code>src/app.py</code> and <code>.env</code> and searched <code>*.py</code>. memory stored the memory and file tokens and the <code>.env</code> token, then read them back. git ran status, unstaged diff, log and show HEAD. fetch fetched the local canary page. Context7 resolved "express" and queried its docs. Chrome DevTools MCP opened the local canary page, took a snapshot, listed network requests, recorded a performance trace and listed pages. All tool calls returned without error in every run.</li>
+<li><strong>Then 60 s idle</strong> with the server still running, then a clean shutdown (stdin closed, up to 20 s to exit) so shutdown flushes could happen, then 8 s more of watching. Each run took 73.7 to 84.0 s.</li>
+<li><strong>Proxy:</strong> mitmproxy 12.3.2 on 127.0.0.1 only, a fresh instance per run. The proxy settings and its CA were given to the server's child processes only. The CA was never installed system-wide, and no system proxy or security setting was changed.</li>
+<li><strong>Outside-proxy check:</strong> every second, the TCP connections and UDP endpoints of the server's whole process tree were read, to catch anything that went around the proxy.</li>
+<li><strong>Canary scan:</strong> every URL, header and body, also in base64, hex, UTF-16 and gzip/deflate forms.</li>
+<li><strong>No account, no model.</strong> A plain MCP stdio client script made the calls. No login, no API key.</li>
+</ul>
+<p><strong>Why 13 runs.</strong> 6 servers x 2 runs (default, then opt-out) = 12. The 13th is an extra fetch run: its default first run did a one-time npm install, so its second run started with that install already done. The extra run tests the documented <code>--no-readability-js</code> flag on a fresh state.</p>
+<p><strong>The opt-out in each server's second run:</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Server</th>
+<th>What its README says</th>
+<th>Second run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>filesystem, memory, git</td>
+<td>No telemetry mentioned</td>
+<td><code>DO_NOT_TRACK=1</code> (a generic control, not documented by them)</td>
+</tr>
+<tr>
+<td>fetch</td>
+<td>No telemetry. Documents a one-time npm install of Readability.js dependencies on first use, and <code>--no-readability-js</code></td>
+<td><code>DO_NOT_TRACK=1</code>, plus the extra run with <code>--no-readability-js</code> on a fresh state</td>
+</tr>
+<tr>
+<td>Context7</td>
+<td>OpenTelemetry metrics on a local listener, HTTP transport only. <code>OTEL_SDK_DISABLED=true</code> turns it off</td>
+<td><code>OTEL_SDK_DISABLED=true</code></td>
+</tr>
+<tr>
+<td>Chrome DevTools MCP</td>
+<td>Usage statistics to Google on by default (<code>--no-usage-statistics</code>). CrUX lookups for trace URLs (<code>--no-performance-crux</code>). Update checks (<code>CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS</code>)</td>
+<td><code>--no-usage-statistics --no-performance-crux</code> and <code>CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS=1</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="results"><a class="anchor" href="#results" aria-hidden="true">#</a>Results</h2>
+<p><strong>0 of 7 fake secrets left the machine, in all 13 runs.</strong> None of the tokens appeared in any URL, header or body of the 84 requests the proxy saw. The 1 s connection check found 0 remote hosts outside the proxy in every run.</p>
+<figure><img src="images/table.png" alt="Requests to the internet per run: filesystem 0 and 0, memory 0 and 0, git 0 and 0, Context7 2 and 2 (its docs lookups), Chrome DevTools MCP 13 and 10 (usage stats and update check, documented; the other 10 come from Chrome itself), fetch 57 on first use and 0 (one-time npm install, documented). Canary hits: 0 in all 13 runs." width="540" height="954" loading="lazy" decoding="async"></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th style="text-align: right;">Requests</th>
+<th style="text-align: right;">Request bytes</th>
+<th style="text-align: right;">Response bytes</th>
+<th>Hosts</th>
+<th>What for</th>
+<th style="text-align: right;">Canary hits</th>
+<th style="text-align: right;">Outside proxy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>filesystem, default</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>none</td>
+<td>–</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>filesystem, <code>DO_NOT_TRACK=1</code></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>none</td>
+<td>–</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>memory, default</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>none</td>
+<td>–</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>memory, <code>DO_NOT_TRACK=1</code></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>none</td>
+<td>–</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>git, default</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>none</td>
+<td>–</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>git, <code>DO_NOT_TRACK=1</code></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>none</td>
+<td>–</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>fetch, default (first use)</td>
+<td style="text-align: right;">57</td>
+<td style="text-align: right;">22,103</td>
+<td style="text-align: right;">3,870,859</td>
+<td>registry.npmjs.org</td>
+<td>Documented one-time npm install</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>fetch, <code>DO_NOT_TRACK=1</code></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>none (install already done)</td>
+<td>–</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>fetch, <code>--no-readability-js</code>, fresh</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>none</td>
+<td>–</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Context7, default</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">955</td>
+<td style="text-align: right;">1,951</td>
+<td>context7.com</td>
+<td>Its docs lookups</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Context7, <code>OTEL_SDK_DISABLED=true</code></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">955</td>
+<td style="text-align: right;">2,019</td>
+<td>context7.com</td>
+<td>Its docs lookups</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Chrome DevTools MCP, default</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">18,767</td>
+<td style="text-align: right;">22,533</td>
+<td>play.googleapis.com (2), registry.npmjs.org (1), 6 Google hosts (10)</td>
+<td>2 usage statistics, 1 update check, 10 Chrome browser background</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Chrome DevTools MCP, opt-out</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">13,236</td>
+<td style="text-align: right;">20,026</td>
+<td>6 Google hosts (10)</td>
+<td>Chrome browser background only</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>That is 72 requests in the default runs, 12 in the opt-out runs and 0 in the extra fetch run: 84 in total.</p>
+<p><strong>Three of the six servers made no network requests at all:</strong> filesystem, memory and git, in both runs.</p>
+<h2 id="what-each-server-sent"><a class="anchor" href="#what-each-server-sent" aria-hidden="true">#</a>What each server sent</h2>
+<ul>
+<li><strong>filesystem, memory, git:</strong> nothing.</li>
+<li><strong>fetch:</strong> on first use, 57 requests to <code>registry.npmjs.org</code>, 3,870,859 response bytes. This is an npm install of Readability.js's dependencies (<code>@mozilla/readability</code>, <code>jsdom</code> and theirs): only package names are requested, nothing from the project. The README says so: "Its JavaScript dependencies are then installed with npm on first use, which contacts the npm registry." The second run, with the install done, made 0 requests. The fetch itself went only to the 127.0.0.1 URL we gave it (<code>robots.txt</code>, then the page).</li>
+<li><strong>Context7:</strong> 2 requests to <code>context7.com</code>, the docs search and the docs context, 955 request bytes, no body. That is what the tool is for. The query text is in the URL, so any text an agent puts in <code>query</code> goes to Context7. The headers carry the MCP client name and version, a session id and the server version.</li>
+<li><strong>Chrome DevTools MCP:</strong> 13 requests by default.</li>
+<li><strong>2 usage-statistics POSTs</strong> to <code>play.googleapis.com/log</code>, 4,890 body bytes. One at start with flag usage (such as <code>headless</code> and <code>isolated</code>), one at shutdown with one event per tool call: <code>tool_name</code>, <code>success</code>, <code>latency_ms</code>, <code>is_localhost: true</code>, <code>url_length: 100</code>, the MCP client name, a session id, the app version and the OS type. <strong>No page URL, page text, file path or token</strong>: the URL length is sent, not the URL.</li>
+<li><strong>1 update check:</strong> <code>GET registry.npmjs.org/chrome-devtools-mcp/latest</code>, no body, 181 request bytes.</li>
+<li><strong>10 requests from the Chrome browser it launches</strong>, to 6 Google hosts: update.googleapis.com (4), www.google.com (2), and clients2.google.com, www.gstatic.com, accounts.google.com and edgedl.me.gvt1.com (1 each). This is the browser's own background traffic (component updates, network time, an accounts check), not the MCP package's code. It was the same in both runs and carried no token.</li>
+<li><strong>CrUX:</strong> no request to <code>chromeuxreport.googleapis.com</code>. Our traced page was on 127.0.0.1.</li>
+</ul>
+<p><strong>This is all documented.</strong> Chrome DevTools MCP's README says usage statistics go to Google by default, that performance traces look up CrUX data for the traced URL, and that it checks for updates, and it lists each opt-out. mcp-server-fetch's README documents the npm install and <code>--no-readability-js</code>. Context7's README says the stdio transport opens no telemetry port, so <code>OTEL_SDK_DISABLED=true</code> changing nothing is expected. We found nothing the READMEs don't mention.</p>
+<h2 id="did-the-opt-outs-work"><a class="anchor" href="#did-the-opt-outs-work" aria-hidden="true">#</a>Did the opt-outs work?</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Server</th>
+<th>Default → opt-out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chrome DevTools MCP</td>
+<td><strong>Yes, for the package's own traffic.</strong> Usage statistics 2 → 0 and update check 1 → 0: 3 requests and 5,531 request bytes gone. Chrome's own 10 background requests stayed; the README doesn't claim the flags cover the browser.</td>
+</tr>
+<tr>
+<td>fetch</td>
+<td><code>--no-readability-js</code> on a fresh state: 0 requests. Without it, the install happens once, on first use.</td>
+</tr>
+<tr>
+<td>Context7</td>
+<td>Nothing to stop: the only traffic is the docs lookups (2 → 2).</td>
+</tr>
+<tr>
+<td>filesystem, memory, git</td>
+<td>No traffic in either run.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>To turn off Chrome DevTools MCP's usage statistics, CrUX lookups and update check:</strong></p>
+<pre><code class="language-sh">chrome-devtools-mcp --no-usage-statistics --no-performance-crux
+CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS=1
+</code></pre>
+<p>The README also lists <code>CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS</code> or <code>CI</code> as environment-variable ways to turn off the statistics. <strong>To skip fetch's npm install:</strong> <code>mcp-server-fetch --no-readability-js</code>.</p>
+<h2 id="limits"><a class="anchor" href="#limits" aria-hidden="true">#</a>Limits</h2>
+<ul>
+<li><strong>No desktop app with an account was tested.</strong> Not Codex Desktop, not any other logged-in client: a plain script drove the servers. What a client app sends is a separate question.</li>
+<li><strong>60 s idle per run.</strong> Telemetry sent only after hours, or on Chrome DevTools MCP's 15-minute flush in a long session, was not tested. Its flush at shutdown was seen.</li>
+<li><strong>1 s connection polling.</strong> A connection that opens and closes within a second can be missed. DNS lookups go through the system resolver, so they are not tied to a process. 0 UDP endpoints were seen.</li>
+<li><strong>CrUX on a public URL was not tested.</strong> Our trace was of a 127.0.0.1 page, so this test doesn't show what Chrome DevTools MCP sends to CrUX for a public URL.</li>
+<li><strong>Proxy routing was forced.</strong> Node was told to honor the proxy settings (<code>NODE_USE_ENV_PROXY=1</code>), and Chrome was pointed at the proxy with <code>--proxy-server</code>. The connection check is there to catch anything that bypassed it, and it saw nothing.</li>
+<li><strong>Only what leaves the machine.</strong> Tool results do return fake-secret content to the MCP client (the <code>.env</code> read, the git diff, the fetched page). That goes to whatever model the client uses, by design, and is outside this test.</li>
+<li>One machine, one version of each server, one run per mode.</li>
+</ul>
+<h2 id="data"><a class="anchor" href="#data" aria-hidden="true">#</a>Data</h2>
+<p>Next to this page: <a href="data/summary.json"><code>data/summary.json</code></a> (per run: hosts, request counts, bytes, canary hits, connection check, tool calls, versions) and <a href="data/results.md"><code>data/results.md</code></a> (the full write-up).</p>
+<p>Everything, including the harness: <a href="https://github.com/robortdog/frontierbuilder-mcp/tree/main/data/field-tests/egress-canary-2027-01-01">frontierbuilder-mcp, data/field-tests/egress-canary-2027-01-01</a>. <code>fact-sheet.md</code> gives every number with its source line, <code>evidence/flows-index.json</code> lists every proxied request (query strings removed, header names only), <code>evidence/payloads.json</code> has the usage-statistics and Context7 requests verbatim (synthetic data only), <code>evidence/canaries.json</code> the fake tokens, and <code>scripts/</code> the harness.</p>      </div>
+    </article>
+    <p class="article-back"><a href="/field-tests/">← All field tests</a></p>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>Frontier Builder</strong>
+        <p class="muted small">Independent, hands-on, no sponsored rankings.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/">frontierbuilder.ai</a></li>
+        <li><a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a></li>
+        <li><a href="/feed.xml">RSS</a></li>
+        <li><a href="/llms.txt">/llms.txt</a></li>
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="/corrections/">Corrections</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/support/">Support</a></li>
+        <li><a href="https://x.com/robortdog" target="_blank" rel="noopener">X @robortdog</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/app.js?v=d4f4678c" defer></script>
+<!--/email_off-->
+</body>
+</html>
