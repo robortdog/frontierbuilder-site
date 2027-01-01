@@ -193,6 +193,12 @@ Owner plan item 89. Every server page under `/mcp/servers/<slug>/` has a "README
 3. Optional: redirect `www` to the apex. Cloudflare dashboard → the `frontierbuilder.ai` zone → **Rules** → **Redirect Rules** → create a rule: hostname equals `www.frontierbuilder.ai` → dynamic redirect to `concat("https://frontierbuilder.ai", http.request.uri.path)`, status 301, preserve query string.
 4. SSL/TLS is issued automatically; wait until both domains show **Active**.
 
+## MCP config check (/check/config/)
+
+`check/config/` lets a visitor paste a `claude_desktop_config.json`, `.mcp.json` or Cursor / VS Code `mcp.json`. `check/mcp-config.js` parses it in the browser; the only values sent are the remote server URLs after cleaning (credentials, query string, fragment and key-like path segments removed), one `GET https://mcp.frontierbuilder.ai/check?server=` each, without cookies or referrer. Headers, env values, commands, arguments and local (stdio) servers are never sent; local servers are shown as not scanned with the package name (npx, uvx, pipx, docker run). Remote servers behind `npx mcp-remote <URL>` are looked up by that URL.
+
+The block between `// shared:start` and `// shared:end` in `check/mcp-config.js` is a verbatim copy of `stripJsonc`, `serversFromConfig`, `secretLike`, `cleanUrl` and `safeDecode` from the GitHub Action (`robortdog/frontierbuilder-mcp` `action/check.mjs`). `node --test scripts/mcp-config.test.mjs` (run by the Check page workflow) fetches the Action's current source and fails when the copy differs; set `FB_ACTION_SRC=<path to check.mjs>` to compare offline. When the Action changes, copy the functions over.
+
 ## Deep Tests
 
 `deep-tests/index.html` and the homepage "Deep Tests" section are generated from `data/deep-tests/*.json` (newest first, homepage shows the latest 3). Each JSON needs `id` (`NNN-slug`, same as the file name), `title`, `url`, `date` and `card.summary`, `card.target`, `card.key_pitfall`. After adding one, run `node scripts/build-deep-tests.mjs`; CI (`--check`) fails until you do, and the daily refresh also runs it.
