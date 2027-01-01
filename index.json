@@ -5,6 +5,12 @@
   "updated": "2027-01-01",
   "pages": [
     {
+      "id": "check-config",
+      "title": "Check your MCP config file",
+      "url": "https://frontierbuilder.ai/check/config/",
+      "description": "Paste claude_desktop_config.json, .mcp.json or mcp.json: our scan facts per remote server. Parsed in the browser; only cleaned server URLs are sent to /check. Local stdio servers listed as not scanned."
+    },
+    {
       "id": "check",
       "title": "Check an MCP server",
       "url": "https://frontierbuilder.ai/check/",
@@ -58,7 +64,8 @@
       "id": "weekly",
       "title": "Weekly MCP Change Report",
       "url": "https://frontierbuilder.ai/weekly/",
-      "description": "What changed in MCP servers listed in the official MCP Registry, week by week."
+      "description": "What changed in MCP servers listed in the official MCP Registry, week by week.",
+      "feed": "https://frontierbuilder.ai/weekly/feed.xml"
     },
     {
       "id": "tools",

@@ -1,0 +1,26 @@
+# /weekly/feed.xml: RSS feed of the Weekly MCP Change Report, built from the issue cards on weekly/index.html
+# (node scripts/build-weekly-feed.mjs). Fails when the feed or its sitemap entry is out of date. No secrets needed.
+name: Weekly feed check
+
+on:
+  pull_request:
+    paths: ['weekly/**', 'sitemap.xml', 'llms.txt', 'scripts/build-weekly-feed*.mjs', '.github/workflows/weekly-feed-check.yml']
+  push:
+    branches: [main]
+    paths: ['weekly/**', 'sitemap.xml', 'llms.txt', 'scripts/build-weekly-feed*.mjs', '.github/workflows/weekly-feed-check.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test scripts/build-weekly-feed.test.mjs
+      - run: node scripts/build-weekly-feed.mjs --check
+      - name: Feed is well-formed XML
+        run: python3 -c "import xml.etree.ElementTree as E; r=E.parse('weekly/feed.xml').getroot(); assert r.tag=='rss' and r.get('version')=='2.0'; print(len(r.findall('channel/item')),'items')"
