@@ -1,0 +1,23 @@
+# Usage beacon (/beacon.js): only fixed labels are sent (never a /check/ search value), every page that loads it
+# allows its endpoint in the CSP, and the privacy page documents each label. No secrets needed.
+name: Usage beacon
+
+on:
+  pull_request:
+    paths: ['beacon.js', 'check/**', 'state/**', 'downloads/**', 'mcp/servers/index.html', 'privacy/**', '_headers', 'scripts/beacon.test.mjs', 'scripts/build-state.mjs', 'scripts/build-mcp-servers.mjs', '.github/workflows/usage-beacon-check.yml']
+  push:
+    branches: [main]
+    paths: ['beacon.js', 'check/**', 'state/**', 'downloads/**', 'mcp/servers/index.html', 'privacy/**', '_headers', 'scripts/beacon.test.mjs', 'scripts/build-state.mjs', 'scripts/build-mcp-servers.mjs', '.github/workflows/usage-beacon-check.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test scripts/beacon.test.mjs

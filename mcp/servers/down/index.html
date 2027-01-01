@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://mcp.frontierbuilder.ai; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>MCP servers that failed several daily scans in a row: 12 of 1,000 (updated 2027-01-01) · Frontier Builder</title>
   <meta name="description" content="12 of the 1,000 remote MCP servers with a Frontier Builder page. Servers whose last 3 or more daily scans in a row got no answer (DNS, timeout, connection error) or an HTTP or protocol error (HTTP 429, rate limiting of our scanner, does not count). From our daily read-only scan of the official MCP R">
   <meta name="theme-color" content="#07090E">
@@ -100,6 +100,7 @@
     </div>
   </footer>
   <script src="/app.js?v=d4f4678c" defer></script>
+  <script src="/beacon.js?v=1" defer></script>
 <!--/email_off-->
 </body>
 </html>

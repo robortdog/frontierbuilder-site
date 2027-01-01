@@ -29,6 +29,7 @@ export const METHOD_PATH = `${BASE_PATH}#method`;
 export const REGISTRY_SOURCE =
   "Data source: the official MCP Registry (<a href=\"https://registry.modelcontextprotocol.io\">https://registry.modelcontextprotocol.io</a>), public API <code>/v0/servers</code>; we re-scan the listed remote servers that answer without credentials read-only every day.";
 const CSS_VERSION = "d4f4678c";
+export const BEACON_VERSION = "1";
 
 export const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -187,7 +188,7 @@ function layout({ title, description, path, noindex, body, jsonLd }) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://mcp.frontierbuilder.ai; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
 ${noindex ? '  <meta name="robots" content="noindex">\n' : ""}  <meta name="theme-color" content="#07090E">
@@ -249,6 +250,7 @@ ${body}
     </div>
   </footer>
   <script src="/app.js?v=${CSS_VERSION}" defer></script>
+  <script src="/beacon.js?v=${BEACON_VERSION}" defer></script>
 <!--/email_off-->
 </body>
 </html>
