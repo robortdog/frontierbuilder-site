@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Montreal Events: MCP tool changes · Frontier Builder</title>
+    <link>https://frontierbuilder.ai/mcp/servers/io-github-pipeworx-io-montreal-events/</link>
+    <atom:link href="https://frontierbuilder.ai/mcp/servers/io-github-pipeworx-io-montreal-events/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Tool changes the Frontier Builder daily read-only scan recorded for Montreal Events (https://gateway.pipeworx.io/montreal-events/mcp): tools added or removed, parameter, description and annotation edits, server version. One item per daily run with a change. Facts only, no scores; a change is a signal, not an accusation.</description>
+    <language>en</language>
+    <lastBuildDate>Fri, 01 Jan 2027 02:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Montreal Events: edits only (description changed 2)</title>
+      <link>https://frontierbuilder.ai/mcp/servers/io-github-pipeworx-io-montreal-events/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/io-github-pipeworx-io-montreal-events/#change-2027-01-01</guid>
+      <pubDate>Fri, 01 Jan 2027 02:00:00 GMT</pubDate>
+      <description>2026-12-31 → 2027-01-01: edits only (description changed 2). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+    <item>
+      <title>Montreal Events: edits only (description changed 2)</title>
+      <link>https://frontierbuilder.ai/mcp/servers/io-github-pipeworx-io-montreal-events/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/io-github-pipeworx-io-montreal-events/#change-2026-12-31</guid>
+      <pubDate>Thu, 31 Dec 2026 02:00:00 GMT</pubDate>
+      <description>2026-12-30 → 2026-12-31: edits only (description changed 2). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+    <item>
+      <title>Montreal Events: edits only (description changed 2)</title>
+      <link>https://frontierbuilder.ai/mcp/servers/io-github-pipeworx-io-montreal-events/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/io-github-pipeworx-io-montreal-events/#change-2026-12-30</guid>
+      <pubDate>Wed, 30 Dec 2026 02:00:00 GMT</pubDate>
+      <description>2026-12-29 14:56 UTC → 2026-12-30: edits only (description changed 2). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+    <item>
+      <title>Montreal Events: edits only (description changed 2)</title>
+      <link>https://frontierbuilder.ai/mcp/servers/io-github-pipeworx-io-montreal-events/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/io-github-pipeworx-io-montreal-events/#change-2026-12-29</guid>
+      <pubDate>Tue, 29 Dec 2026 02:00:00 GMT</pubDate>
+      <description>2026-12-28 14:30 UTC → 2026-12-29: edits only (description changed 2). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+    <item>
+      <title>Montreal Events: edits only (description changed 2)</title>
+      <link>https://frontierbuilder.ai/mcp/servers/io-github-pipeworx-io-montreal-events/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/io-github-pipeworx-io-montreal-events/#change-2026-12-28</guid>
+      <pubDate>Mon, 28 Dec 2026 02:00:00 GMT</pubDate>
+      <description>2026-12-27 07:57 UTC → 2026-12-28: edits only (description changed 2). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+  </channel>
+</rss>

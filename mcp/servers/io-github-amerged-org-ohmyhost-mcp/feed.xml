@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>ohmyho.st: MCP tool changes · Frontier Builder</title>
+    <link>https://frontierbuilder.ai/mcp/servers/io-github-amerged-org-ohmyhost-mcp/</link>
+    <atom:link href="https://frontierbuilder.ai/mcp/servers/io-github-amerged-org-ohmyhost-mcp/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Tool changes the Frontier Builder daily read-only scan recorded for ohmyho.st (https://app.ohmyho.st/mcp): tools added or removed, parameter, description and annotation edits, server version. One item per daily run with a change. Facts only, no scores; a change is a signal, not an accusation.</description>
+    <language>en</language>
+    <lastBuildDate>Fri, 01 Jan 2027 02:00:00 GMT</lastBuildDate>
+    <item>
+      <title>ohmyho.st: edits only (description changed 1)</title>
+      <link>https://frontierbuilder.ai/mcp/servers/io-github-amerged-org-ohmyhost-mcp/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/io-github-amerged-org-ohmyhost-mcp/#change-2027-01-01</guid>
+      <pubDate>Fri, 01 Jan 2027 02:00:00 GMT</pubDate>
+      <description>2026-12-31 → 2027-01-01: edits only (description changed 1). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+    <item>
+      <title>ohmyho.st: 1 tool added: deployment_delete; 1 new write/delete-type (1 destructive-looking): deployment_delete (tool added 1, description changed 7, annotations changed 1)</title>
+      <link>https://frontierbuilder.ai/mcp/servers/io-github-amerged-org-ohmyhost-mcp/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/io-github-amerged-org-ohmyhost-mcp/#change-2026-12-31</guid>
+      <pubDate>Thu, 31 Dec 2026 02:00:00 GMT</pubDate>
+      <description>2026-12-30 → 2026-12-31: 1 tool added: deployment_delete; 1 new write/delete-type (1 destructive-looking): deployment_delete (tool added 1, description changed 7, annotations changed 1). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+    <item>
+      <title>ohmyho.st: edits only (annotations changed 1)</title>
+      <link>https://frontierbuilder.ai/mcp/servers/io-github-amerged-org-ohmyhost-mcp/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/io-github-amerged-org-ohmyhost-mcp/#change-2026-12-28</guid>
+      <pubDate>Mon, 28 Dec 2026 02:00:00 GMT</pubDate>
+      <description>2026-12-27 07:57 UTC → 2026-12-28: edits only (annotations changed 1). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+    <item>
+      <title>ohmyho.st: 12 tools added: shared_backend_list, shared_backend_create, shared_backend_get, shared_backend_update, shared_backend_revoke, shared_backend_approve, shared_backend_events, shared_backen...</title>
+      <link>https://frontierbuilder.ai/mcp/servers/io-github-amerged-org-ohmyhost-mcp/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/io-github-amerged-org-ohmyhost-mcp/#change-2026-12-27.0757</guid>
+      <pubDate>Sun, 27 Dec 2026 07:57:00 GMT</pubDate>
+      <description>2026-12-27 → 2026-12-27 07:57 UTC: 12 tools added: shared_backend_list, shared_backend_create, shared_backend_get, shared_backend_update, shared_backend_revoke, shared_backend_approve, shared_backend_events, shared_backend_people_list, shared_backend_roles_set, shared_backend_person_update; 7 new write/delete-type (5 destructive-looking): shared_backend_create, shared_backend_update, shared_backend_revoke, shared_backend_approve, shared_backend_roles_set, shared_backend_person_update, shared_identity_set (tool added 12). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+    <item>
+      <title>ohmyho.st: 1 new write/delete-type (1 destructive-looking): database_migrate (annotations changed 1, became destructive 1, description changed 4)</title>
+      <link>https://frontierbuilder.ai/mcp/servers/io-github-amerged-org-ohmyhost-mcp/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/io-github-amerged-org-ohmyhost-mcp/#change-2026-12-27</guid>
+      <pubDate>Sun, 27 Dec 2026 02:00:00 GMT</pubDate>
+      <description>2026-12-26 07:57 UTC → 2026-12-27: 1 new write/delete-type (1 destructive-looking): database_migrate (annotations changed 1, became destructive 1, description changed 4). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+    <item>
+      <title>ohmyho.st: edits only (text or schema edited 1)</title>
+      <link>https://frontierbuilder.ai/mcp/servers/io-github-amerged-org-ohmyhost-mcp/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/io-github-amerged-org-ohmyhost-mcp/#change-2026-12-26</guid>
+      <pubDate>Sat, 26 Dec 2026 02:00:00 GMT</pubDate>
+      <description>2026-12-19 → 2026-12-26: edits only (text or schema edited 1). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+  </channel>
+</rss>

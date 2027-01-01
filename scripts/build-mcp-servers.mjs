@@ -5,6 +5,7 @@
 //   mcp/servers/index.html            index of every scanned server + method section (#method)
 //   mcp/servers/<slug>/index.html     one page per server (facts only, plain table)
 //   mcp/servers/<slug>/badge.svg      README badge for the server's maintainer (scan date, auth seen)
+//   mcp/servers/<slug>/feed.xml       RSS feed of the server's tool changes (scripts/server-feed.mjs)
 //   sitemap.xml                       block between the mcp-servers markers is rewritten
 //   data/mcp-servers.json             coverage summary (servers tracked, pages, latest scan) for the homepage
 //
@@ -18,6 +19,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { DATA_PATH as CORRECTIONS_DATA, serverBlock, validateCorrections } from "./corrections.mjs";
 import { changesHtml, historyFor, historyHtml, loadHistory, runLabel, scanJson } from "./scan-history.mjs";
+import { FEED_FILE, serverFeed } from "./server-feed.mjs";
 
 export const SCAN_FILE = "scan.json";
 
@@ -183,7 +185,7 @@ export function factRows(s) {
   return rows;
 }
 
-function layout({ title, description, path, noindex, body, jsonLd }) {
+function layout({ title, description, path, noindex, body, jsonLd, feed }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -196,7 +198,8 @@ ${noindex ? '  <meta name="robots" content="noindex">\n' : ""}  <meta name="them
   <link rel="canonical" href="${SITE}${path}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Frontier Builder">
-  <meta property="og:site_name" content="Frontier Builder">
+${feed ? `  <link rel="alternate" type="application/rss+xml" href="${esc(feed.href)}" title="${esc(feed.title)}">
+` : ""}  <meta property="og:site_name" content="Frontier Builder">
   <meta property="og:type" content="website">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
@@ -491,7 +494,8 @@ ${changesHtml(opts.history)}
       <p>The same facts are available over MCP: connect to <code>${MCP_ENDPOINT}</code> (no auth) and call <code>check_mcp_server(${esc(call)})</code>. Claude Code: <code>claude mcp add --transport http frontierbuilder ${MCP_ENDPOINT}</code>.</p>
       <p>How these fields are measured: <a href="${METHOD_PATH}">method</a>. All scanned servers: <a href="${BASE_PATH}">MCP servers</a>. Daily changes across servers: <a href="/tools/mcp-drift/">MCP Schema Drift Radar</a>. Think something here is wrong? <a href="/corrections/">Corrections</a> explains how we check reports and lists every correction.</p>
     </div>`;
-  return layout({ title, description, path, noindex: !isIndexable(s), body, jsonLd: checkedLd(serverJsonLd(s, text)) });
+  const feed = { href: `${path}${FEED_FILE}`, title: `${s.name}: tool changes` };
+  return layout({ title, description, path, noindex: !isIndexable(s), body, jsonLd: checkedLd(serverJsonLd(s, text)), feed });
 }
 
 export function indexPage(full) {
@@ -557,6 +561,7 @@ ${sourceLine(idx.latestScan)}
         <li><strong>Recent changes.</strong> Tool names in the latest successful <code>tools/list</code> compared with the newest one at least 7 days older (or the oldest we have), plus whether <code>serverInfo.version</code> changed. The two dates compared are shown.</li>
         <li><strong>Data and code.</strong> <a href="${esc(SERVERS_URL)}">servers.json</a> (regenerated daily) · <a href="https://github.com/robortdog/frontierbuilder-mcp/blob/main/audit/src/serverindex.ts">index builder</a> · <a href="https://github.com/robortdog/frontierbuilder-mcp/blob/main/audit/src/checks.ts">classification rules</a>. These pages are rebuilt from servers.json with <code>scripts/build-mcp-servers.mjs</code>, so the scan date on each page shows how fresh it is.</li>
         <li><strong>README badge.</strong> Every server page has a badge its maintainer can paste into a README: one Markdown line showing "Frontier Builder: scanned &lt;date&gt; · auth seen: &lt;none, OAuth or unknown&gt;" and linking to the page. It is a static SVG regenerated with the pages after each daily scan. It states facts only, never a score, rating or pass/fail, and showing it is not an endorsement.</li>
+        <li id="claim"><strong>Claim your server.</strong> Every server page has a line <i>Is this your server? Claim it</i>. It opens a public GitHub issue form in our site repository (no account with us, no email collected by us) where a maintainer can send corrections, get the README badge snippet, and follow the server's tool changes through its RSS feed at <code>/mcp/servers/&lt;slug&gt;/${FEED_FILE}</code> (one item per daily run with a tool-list change; servers outside the daily drift re-scan have an empty feed). <a href="/corrections/#claim">How claims work</a>.</li>
         <li><strong>Corrections.</strong> Think a fact is wrong? Use <i>Report a correction</i> on the server's page. <a href="/corrections/">Corrections</a> explains how we re-check a report, how maintainers show they own a server (GitHub account in the <code>io.github.&lt;user&gt;</code> registry namespace, a verify file or a README line), and lists every correction with its date and source issue.</li>
         <li>Want a server added? <a href="https://github.com/robortdog/frontierbuilder-mcp/issues">Open an issue</a> or email <a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a>.</li>
       </ul>
@@ -658,6 +663,7 @@ export async function build(full, root, hist = null) {
     await writeFile(join(dir, s.slug, "index.html"), serverPage(s, corrections, { disambiguate: dup.has(s.name.trim().toLowerCase()), history }));
     await writeFile(join(dir, s.slug, SCAN_FILE), `${JSON.stringify(scanJson(s, history, { site: SITE, license: `CC BY 4.0 (${DATA_LICENSE})`, registry: REGISTRY_URL }), null, 2)}\n`);
     await writeFile(join(dir, s.slug, BADGE_FILE), badgeSvg(s));
+    await writeFile(join(dir, s.slug, FEED_FILE), serverFeed(s, history && history.tracked ? history.events : null));
   }
   await writeFile(join(dir, "index.html"), indexPage(full));
   const lists = await buildLists(full, dir, hist);

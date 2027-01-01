@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Dialvett: Bulk Phone Number Validator &amp; Carrier Lookup: MCP tool changes · Frontier Builder</title>
+    <link>https://frontierbuilder.ai/mcp/servers/dev-workers-cybermax-tools-cybermax-phone-number-validator/</link>
+    <atom:link href="https://frontierbuilder.ai/mcp/servers/dev-workers-cybermax-tools-cybermax-phone-number-validator/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Dialvett: Bulk Phone Number Validator &amp; Carrier Lookup (https://mcp.apify.com/?tools=cybermax/phone-number-validator&amp;via=mcp-registry) is not in the daily drift re-scan, so no per-run tool changes are recorded for it and this feed has no items. Its page still shows the latest scan.</description>
+    <language>en</language>
+    <lastBuildDate>Sat, 19 Dec 2026 02:00:00 GMT</lastBuildDate>
+  </channel>
+</rss>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>UTC ISO weekday 1-7: MCP tool changes · Frontier Builder</title>
+    <link>https://frontierbuilder.ai/mcp/servers/io-github-sadri-dridi-iso-wd/</link>
+    <atom:link href="https://frontierbuilder.ai/mcp/servers/io-github-sadri-dridi-iso-wd/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Tool changes the Frontier Builder daily read-only scan recorded for UTC ISO weekday 1-7 (https://agent-observatory-sensor.nolimit-observatory.workers.dev/s/iso-wd/mcp): tools added or removed, parameter, description and annotation edits, server version. One item per daily run with a change. Facts only, no scores; a change is a signal, not an accusation.</description>
+    <language>en</language>
+    <lastBuildDate>Fri, 01 Jan 2027 02:00:00 GMT</lastBuildDate>
+  </channel>
+</rss>

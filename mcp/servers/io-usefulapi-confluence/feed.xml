@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Atlassian Confluence MCP by usefulapi: MCP tool changes · Frontier Builder</title>
+    <link>https://frontierbuilder.ai/mcp/servers/io-usefulapi-confluence/</link>
+    <atom:link href="https://frontierbuilder.ai/mcp/servers/io-usefulapi-confluence/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Tool changes the Frontier Builder daily read-only scan recorded for Atlassian Confluence MCP by usefulapi (https://confluence.usefulapi.io/mcp): tools added or removed, parameter, description and annotation edits, server version. One item per daily run with a change. Facts only, no scores; a change is a signal, not an accusation.</description>
+    <language>en</language>
+    <lastBuildDate>Fri, 01 Jan 2027 02:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Atlassian Confluence MCP by usefulapi: 12 tools added: confluence_list_page_labels, confluence_add_page_labels, confluence_list_child_pages, confluence_list_page_descendants, confluence_list_blog_p...</title>
+      <link>https://frontierbuilder.ai/mcp/servers/io-usefulapi-confluence/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/io-usefulapi-confluence/#change-2027-01-01</guid>
+      <pubDate>Fri, 01 Jan 2027 02:00:00 GMT</pubDate>
+      <description>2026-12-31 → 2027-01-01: 12 tools added: confluence_list_page_labels, confluence_add_page_labels, confluence_list_child_pages, confluence_list_page_descendants, confluence_list_blog_posts, confluence_get_blog_post, confluence_create_blog_post, confluence_list_blog_post_attachments, confluence_list_tasks, confluence_get_page_restrictions; 4 new write/delete-type: confluence_add_page_labels, confluence_create_blog_post, confluence_add_inline_comment, confluence_copy_page (tool added 12, annotations changed 13, description changed 1). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+  </channel>
+</rss>

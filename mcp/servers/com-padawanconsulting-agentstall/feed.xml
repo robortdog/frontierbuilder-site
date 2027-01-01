@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>AgentStall: Africa and global data for agents: MCP tool changes · Frontier Builder</title>
+    <link>https://frontierbuilder.ai/mcp/servers/com-padawanconsulting-agentstall/</link>
+    <atom:link href="https://frontierbuilder.ai/mcp/servers/com-padawanconsulting-agentstall/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Tool changes the Frontier Builder daily read-only scan recorded for AgentStall: Africa and global data for agents (https://agentstall.padawanconsulting.com/mcp): tools added or removed, parameter, description and annotation edits, server version. One item per daily run with a change. Facts only, no scores; a change is a signal, not an accusation.</description>
+    <language>en</language>
+    <lastBuildDate>Fri, 01 Jan 2027 02:00:00 GMT</lastBuildDate>
+    <item>
+      <title>AgentStall: Africa and global data for agents: 2 tools added: paris_agreement_parties, trafficking_protocol_parties (tool added 2)</title>
+      <link>https://frontierbuilder.ai/mcp/servers/com-padawanconsulting-agentstall/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/com-padawanconsulting-agentstall/#change-2027-01-01</guid>
+      <pubDate>Fri, 01 Jan 2027 02:00:00 GMT</pubDate>
+      <description>2026-12-31 → 2027-01-01: 2 tools added: paris_agreement_parties, trafficking_protocol_parties (tool added 2). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+    <item>
+      <title>AgentStall: Africa and global data for agents: 2 tools added: untoc_parties, terrorist_financing_convention (tool added 2)</title>
+      <link>https://frontierbuilder.ai/mcp/servers/com-padawanconsulting-agentstall/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/com-padawanconsulting-agentstall/#change-2026-12-31</guid>
+      <pubDate>Thu, 31 Dec 2026 02:00:00 GMT</pubDate>
+      <description>2026-12-30 → 2026-12-31: 2 tools added: untoc_parties, terrorist_financing_convention (tool added 2). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+    <item>
+      <title>AgentStall: Africa and global data for agents: 2 tools added: evidence_convention, uncac_parties (tool added 2)</title>
+      <link>https://frontierbuilder.ai/mcp/servers/com-padawanconsulting-agentstall/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/com-padawanconsulting-agentstall/#change-2026-12-30</guid>
+      <pubDate>Wed, 30 Dec 2026 02:00:00 GMT</pubDate>
+      <description>2026-12-29 14:56 UTC → 2026-12-30: 2 tools added: evidence_convention, uncac_parties (tool added 2). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+    <item>
+      <title>AgentStall: Africa and global data for agents: 2 tools added: icsid_member_states, service_convention (tool added 2)</title>
+      <link>https://frontierbuilder.ai/mcp/servers/com-padawanconsulting-agentstall/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/com-padawanconsulting-agentstall/#change-2026-12-29</guid>
+      <pubDate>Tue, 29 Dec 2026 02:00:00 GMT</pubDate>
+      <description>2026-12-28 14:30 UTC → 2026-12-29: 2 tools added: icsid_member_states, service_convention (tool added 2). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+    <item>
+      <title>AgentStall: Africa and global data for agents: 2 tools added: apostille_countries, new_york_convention (tool added 2)</title>
+      <link>https://frontierbuilder.ai/mcp/servers/com-padawanconsulting-agentstall/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/com-padawanconsulting-agentstall/#change-2026-12-28</guid>
+      <pubDate>Mon, 28 Dec 2026 02:00:00 GMT</pubDate>
+      <description>2026-12-27 07:57 UTC → 2026-12-28: 2 tools added: apostille_countries, new_york_convention (tool added 2). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+    <item>
+      <title>AgentStall: Africa and global data for agents: 2 tools added: icc_jurisdiction, m49_regions (tool added 2)</title>
+      <link>https://frontierbuilder.ai/mcp/servers/com-padawanconsulting-agentstall/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/com-padawanconsulting-agentstall/#change-2026-12-27.0757</guid>
+      <pubDate>Sun, 27 Dec 2026 07:57:00 GMT</pubDate>
+      <description>2026-12-27 → 2026-12-27 07:57 UTC: 2 tools added: icc_jurisdiction, m49_regions (tool added 2). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+    <item>
+      <title>AgentStall: Africa and global data for agents: 2 tools added: voting_ages, list_formats (tool added 2)</title>
+      <link>https://frontierbuilder.ai/mcp/servers/com-padawanconsulting-agentstall/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/com-padawanconsulting-agentstall/#change-2026-12-26.0757</guid>
+      <pubDate>Sat, 26 Dec 2026 07:57:00 GMT</pubDate>
+      <description>2026-12-26 01:37 UTC → 2026-12-26 07:57 UTC: 2 tools added: voting_ages, list_formats (tool added 2). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+    <item>
+      <title>AgentStall: Africa and global data for agents: 12 tools added: country_finance, language_alphabets, phone_carrier_lookup, country_telecoms, country_environment, military_spending, country_industrie...</title>
+      <link>https://frontierbuilder.ai/mcp/servers/com-padawanconsulting-agentstall/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/com-padawanconsulting-agentstall/#change-2026-12-26</guid>
+      <pubDate>Sat, 26 Dec 2026 02:00:00 GMT</pubDate>
+      <description>2026-12-19 → 2026-12-26: 12 tools added: country_finance, language_alphabets, phone_carrier_lookup, country_telecoms, country_environment, military_spending, country_industries, mcc_codes, country_demonyms, month_names (tool added 12). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
+  </channel>
+</rss>

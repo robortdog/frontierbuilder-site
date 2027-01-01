@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>ai.smithery/eliu243-oura-mcp-server-eliu: MCP tool changes · Frontier Builder</title>
+    <link>https://frontierbuilder.ai/mcp/servers/ai-smithery-eliu243-oura-mcp-server-eliu/</link>
+    <atom:link href="https://frontierbuilder.ai/mcp/servers/ai-smithery-eliu243-oura-mcp-server-eliu/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>ai.smithery/eliu243-oura-mcp-server-eliu (https://server.smithery.ai/@eliu243/oura-mcp-server-eliu/mcp) is not in the daily drift re-scan, so no per-run tool changes are recorded for it and this feed has no items. Its page still shows the latest scan.</description>
+    <language>en</language>
+    <lastBuildDate>Fri, 01 Jan 2027 02:00:00 GMT</lastBuildDate>
+  </channel>
+</rss>
