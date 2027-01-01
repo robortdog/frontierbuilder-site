@@ -38,6 +38,7 @@ export const RESULT_SECTION = {
   "deep:002-filesystem-mcp": "the-numbers",
   "deep:003-chrome-devtools-mcp": "the-numbers",
   "deep:004-context7-mcp": "the-numbers",
+  "deep:005-git-mcp": "the-numbers",
 };
 /** Sections that stay visible after the first screen: the short summary and the method. */
 export const VISIBLE = /^(the-claim|the-question|method|s\d+-method(-and-rubric)?|s\d+-setup(-in-one-paragraph)?|s\d+-the-setup|s\d+-how-i-measured-in-one-paragraph)$/;

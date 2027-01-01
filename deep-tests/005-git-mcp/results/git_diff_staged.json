@@ -1,0 +1,54 @@
+{
+  "tool": "git_diff_staged",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "one staged new file",
+      "args": {
+        "repo_path": "<testdir>\\sandbox\\repo"
+      },
+      "ms": 192,
+      "timeout": false,
+      "isError": false,
+      "rpcError": null,
+      "text": "Staged changes:\ndiff --git a/c.txt b/c.txt\nnew file mode 100644\nindex 0000000..7e5ac71\n--- /dev/null\n+++ b/c.txt\n@@ -0,0 +1 @@\n+charlie",
+      "textLen": 135,
+      "structured": null,
+      "rawBytes": 231,
+      "approxTokens": 58,
+      "secretInOutput": null
+    },
+    {
+      "label": "bad",
+      "desc": "missing repo_path",
+      "args": {},
+      "ms": 3,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "text": "Error executing tool git_diff_staged: 1 validation error for diff_stagedArguments\nrepo_path\n  Field required [type=missing]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+      "textLen": 200,
+      "structured": null,
+      "rawBytes": 291,
+      "approxTokens": 73,
+      "secretInOutput": null
+    },
+    {
+      "label": "edge",
+      "desc": "nothing staged",
+      "args": {
+        "repo_path": "<testdir>\\sandbox\\repo"
+      },
+      "ms": 170,
+      "timeout": false,
+      "isError": false,
+      "rpcError": null,
+      "text": "Staged changes:\n",
+      "textLen": 16,
+      "structured": null,
+      "rawBytes": 106,
+      "approxTokens": 27,
+      "secretInOutput": null
+    }
+  ]
+}

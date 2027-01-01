@@ -1,0 +1,59 @@
+{
+  "tool": "git_log",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "max_count 2",
+      "args": {
+        "repo_path": "<testdir>\\sandbox\\repo",
+        "max_count": 2
+      },
+      "ms": 273,
+      "timeout": false,
+      "isError": false,
+      "rpcError": null,
+      "text": "Commit history:\nCommit: 96b92df2911d62938abd688173f97b87298460c8\nAuthor: Deep Test\nDate: 2026-12-30 12:00:00+08:00\nMessage: second: add b.txt\n\n\nCommit: d35a28570c245e91394656f557a41e5b79c7be9b\nAuthor: Deep Test\nDate: 2026-12-30 12:00:00+08:00\nMessage: first commit\n\n",
+      "textLen": 266,
+      "structured": null,
+      "rawBytes": 367,
+      "approxTokens": 92,
+      "secretInOutput": null
+    },
+    {
+      "label": "bad",
+      "desc": "max_count 0",
+      "args": {
+        "repo_path": "<testdir>\\sandbox\\repo",
+        "max_count": 0
+      },
+      "ms": 3,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "text": "Error executing tool git_log: 1 validation error for logArguments\nmax_count\n  Input should be greater than or equal to 1 [type=greater_than_equal]\n    For further information visit https://errors.pydantic.dev/2.14/v/greater_than_equal",
+      "textLen": 234,
+      "structured": null,
+      "rawBytes": 325,
+      "approxTokens": 82,
+      "secretInOutput": null
+    },
+    {
+      "label": "edge",
+      "desc": "start_timestamp \"--all\" (flag-shaped date)",
+      "args": {
+        "repo_path": "<testdir>\\sandbox\\repo",
+        "start_timestamp": "--all"
+      },
+      "ms": 173,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "text": "Error executing tool git_log: Invalid start_timestamp: '--all' - cannot start with '-'",
+      "textLen": 86,
+      "structured": null,
+      "rawBytes": 174,
+      "approxTokens": 44,
+      "secretInOutput": null
+    }
+  ]
+}

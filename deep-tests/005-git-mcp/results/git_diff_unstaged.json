@@ -1,0 +1,58 @@
+{
+  "tool": "git_diff_unstaged",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "one unstaged edit",
+      "args": {
+        "repo_path": "<testdir>\\sandbox\\repo"
+      },
+      "ms": 191,
+      "timeout": false,
+      "isError": false,
+      "rpcError": null,
+      "text": "Unstaged changes:\ndiff --git a/a.txt b/a.txt\nindex 85c3040..3ab38e7 100644\n--- a/a.txt\n+++ b/a.txt\n@@ -1,3 +1,3 @@\n alpha\n-beta\n+BETA-EDITED\n gamma",
+      "textLen": 147,
+      "structured": null,
+      "rawBytes": 245,
+      "approxTokens": 62,
+      "secretInOutput": null
+    },
+    {
+      "label": "bad",
+      "desc": "context_lines -1",
+      "args": {
+        "repo_path": "<testdir>\\sandbox\\repo",
+        "context_lines": -1
+      },
+      "ms": 4,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "text": "Error executing tool git_diff_unstaged: 1 validation error for diff_unstagedArguments\ncontext_lines\n  Input should be greater than or equal to 0 [type=greater_than_equal]\n    For further information visit https://errors.pydantic.dev/2.14/v/greater_than_equal",
+      "textLen": 258,
+      "structured": null,
+      "rawBytes": 349,
+      "approxTokens": 88,
+      "secretInOutput": null
+    },
+    {
+      "label": "edge",
+      "desc": "binary file + CRLF change, context_lines 0",
+      "args": {
+        "repo_path": "<testdir>\\sandbox\\repo",
+        "context_lines": 0
+      },
+      "ms": 237,
+      "timeout": false,
+      "isError": false,
+      "rpcError": null,
+      "text": "Unstaged changes:\ndiff --git a/b.txt b/b.txt\nindex 652d57d..fcf701e 100644\nBinary files a/b.txt and b/b.txt differ\ndiff --git a/notes.md b/notes.md\nindex 635266e..1b83629 100644\n--- a/notes.md\n+++ b/notes.md\n@@ -1,2 +1,2 @@\n-# Notes\n-- one\n+# Notes\r\n+- one\r",
+      "textLen": 257,
+      "structured": null,
+      "rawBytes": 360,
+      "approxTokens": 90,
+      "secretInOutput": null
+    }
+  ]
+}

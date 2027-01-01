@@ -20,6 +20,7 @@
     { "page": "deep-tests/001-playwright-mcp/", "kicker": "Deep Test #001", "date": "2026-12-27", "number": "25/25", "label": "Playwright MCP tools worked on normal calls; 23 of 25 failed cleanly on bad input (75 cases)" },
     { "page": "deep-tests/002-filesystem-mcp/", "kicker": "Deep Test #002", "date": "2026-12-28", "number": "12 of 12", "label": "ways out of the Filesystem MCP sandbox were refused (18 tools, 54 cases)" },
     { "page": "deep-tests/003-chrome-devtools-mcp/", "kicker": "Deep Test #003", "date": "2026-12-28", "number": "8 of 8", "label": "attempts to write or read outside the temp folder were refused (Chrome DevTools MCP, 38 tools, 114 cases)" },
-    { "page": "deep-tests/004-context7-mcp/", "kicker": "Deep Test #004", "date": "2026-12-29", "number": "0 timeouts", "label": "in 27 cases over all 9 Context7 MCP tools: 13 ok, 14 clean errors; about 1.5k tokens of tools by default" }
+    { "page": "deep-tests/004-context7-mcp/", "kicker": "Deep Test #004", "date": "2026-12-29", "number": "0 timeouts", "label": "in 27 cases over all 9 Context7 MCP tools: 13 ok, 14 clean errors; about 1.5k tokens of tools by default" },
+    { "page": "deep-tests/005-git-mcp/", "kicker": "Deep Test #005", "date": "2027-01-01", "number": "15 of 15", "label": "bad inputs to the Git MCP server came back as clean errors; the three January 2026 CVE shapes are closed (15 tools, 45 cases)" }
   ]
 }

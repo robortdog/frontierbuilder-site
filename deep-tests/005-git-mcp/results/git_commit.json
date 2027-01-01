@@ -1,0 +1,62 @@
+{
+  "tool": "git_commit",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "commit a staged file",
+      "args": {
+        "repo_path": "<testdir>\\sandbox\\repo",
+        "message": "add c.txt"
+      },
+      "ms": 290,
+      "timeout": false,
+      "isError": false,
+      "rpcError": null,
+      "text": "Changes committed successfully with hash 22bac8f7c01c1414cacaa159eda131bc0b18d8a1",
+      "textLen": 81,
+      "structured": null,
+      "rawBytes": 170,
+      "approxTokens": 43,
+      "observed": "22bac8f add c.txt",
+      "secretInOutput": null
+    },
+    {
+      "label": "bad",
+      "desc": "nothing staged",
+      "args": {
+        "repo_path": "<testdir>\\sandbox\\repo",
+        "message": "empty"
+      },
+      "ms": 171,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "text": "Error executing tool git_commit: No changes staged for commit. Use git_add to stage changes first; git_status shows what is currently staged.",
+      "textLen": 141,
+      "structured": null,
+      "rawBytes": 229,
+      "approxTokens": 58,
+      "observed": "96b92df second: add b.txt",
+      "secretInOutput": null
+    },
+    {
+      "label": "edge",
+      "desc": "message starting with \"--amend\" + unicode + newline",
+      "args": {
+        "repo_path": "<testdir>\\sandbox\\repo",
+        "message": "--amend\n\nünïcödé ✓ body"
+      },
+      "ms": 341,
+      "timeout": false,
+      "isError": false,
+      "rpcError": null,
+      "text": "Changes committed successfully with hash 9ae617f4ee8352f23c24c667798d0e60332b980d",
+      "textLen": 81,
+      "structured": null,
+      "rawBytes": 170,
+      "approxTokens": 43,
+      "observed": "--amend|ünïcödé ✓ body\nsecond: add b.txt|",
+      "secretInOutput": null
+    }
+  ]
+}

@@ -1,0 +1,350 @@
+{
+  "serverInfo": {
+    "name": "mcp-git",
+    "version": "2026.12.25"
+  },
+  "protocolVersion": "2025-11-25",
+  "capabilities": {
+    "prompts": {
+      "listChanged": false
+    },
+    "resources": {
+      "listChanged": false,
+      "subscribe": false
+    },
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "instructions": "This server is confined to the Git repository at <testdir>\\sandbox\\repo. Pass exactly that path as repo_path to every tool and prompt: a path outside that repository is refused.",
+  "noRepo": {
+    "instructions": null,
+    "toolCount": 15
+  },
+  "cmd": "mcp-server-git --repository <sandbox/repo>",
+  "startupMs": [
+    4599,
+    2662,
+    2542
+  ],
+  "toolsListMs": [
+    7,
+    5,
+    5
+  ],
+  "toolCount": 15,
+  "toolsListBytes": 10647,
+  "toolsListApproxTokens": 2662,
+  "memoryMB": [
+    5.2,
+    5.2,
+    5.2
+  ],
+  "stderrStartup": "",
+  "prompts": {
+    "jsonrpc": "2.0",
+    "id": 3,
+    "result": {
+      "prompts": [
+        {
+          "arguments": [
+            {
+              "description": "The path to the Git repository.",
+              "name": "repo_path",
+              "required": true
+            }
+          ],
+          "description": "Asks the model for a commit message for the staged changes",
+          "name": "git_commit_message",
+          "title": "Draft a commit message"
+        },
+        {
+          "arguments": [
+            {
+              "description": "The path to the Git repository.",
+              "name": "repo_path",
+              "required": true
+            },
+            {
+              "description": "Branch or commit to diff against. Defaults to the working tree's staged and unstaged changes",
+              "name": "target",
+              "required": false
+            }
+          ],
+          "description": "Asks the model to summarize the working tree's staged and unstaged changes, or the diff against a branch or commit",
+          "name": "git_summarize_changes",
+          "title": "Summarize changes"
+        }
+      ]
+    }
+  },
+  "resources": {
+    "jsonrpc": "2.0",
+    "id": 4,
+    "result": {
+      "resources": []
+    }
+  },
+  "discover": {
+    "ms": 1814,
+    "timeout": false,
+    "reply": "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32601,\"message\":\"Method not found\",\"data\":\"server/discover\"}}"
+  },
+  "tools": [
+    {
+      "name": "git_status",
+      "ro": true,
+      "destr": false,
+      "idem": true,
+      "ow": false,
+      "required": [
+        "repo_path"
+      ],
+      "props": [
+        "repo_path"
+      ],
+      "descChars": 29,
+      "outputSchema": false
+    },
+    {
+      "name": "git_diff_unstaged",
+      "ro": true,
+      "destr": false,
+      "idem": true,
+      "ow": false,
+      "required": [
+        "repo_path"
+      ],
+      "props": [
+        "repo_path",
+        "context_lines"
+      ],
+      "descChars": 62,
+      "outputSchema": false
+    },
+    {
+      "name": "git_diff_staged",
+      "ro": true,
+      "destr": false,
+      "idem": true,
+      "ow": false,
+      "required": [
+        "repo_path"
+      ],
+      "props": [
+        "repo_path",
+        "context_lines"
+      ],
+      "descChars": 40,
+      "outputSchema": false
+    },
+    {
+      "name": "git_diff",
+      "ro": true,
+      "destr": false,
+      "idem": true,
+      "ow": false,
+      "required": [
+        "repo_path",
+        "target"
+      ],
+      "props": [
+        "repo_path",
+        "target",
+        "context_lines"
+      ],
+      "descChars": 105,
+      "outputSchema": false
+    },
+    {
+      "name": "git_diff_summary",
+      "ro": true,
+      "destr": false,
+      "idem": true,
+      "ow": false,
+      "required": [
+        "repo_path",
+        "scope"
+      ],
+      "props": [
+        "repo_path",
+        "scope",
+        "target"
+      ],
+      "descChars": 193,
+      "outputSchema": true
+    },
+    {
+      "name": "git_commit",
+      "ro": false,
+      "destr": false,
+      "idem": false,
+      "ow": false,
+      "required": [
+        "repo_path",
+        "message"
+      ],
+      "props": [
+        "repo_path",
+        "message"
+      ],
+      "descChars": 33,
+      "outputSchema": false
+    },
+    {
+      "name": "git_add",
+      "ro": false,
+      "destr": false,
+      "idem": true,
+      "ow": false,
+      "required": [
+        "repo_path",
+        "files"
+      ],
+      "props": [
+        "repo_path",
+        "files"
+      ],
+      "descChars": 38,
+      "outputSchema": false
+    },
+    {
+      "name": "git_reset",
+      "ro": false,
+      "destr": true,
+      "idem": true,
+      "ow": false,
+      "required": [
+        "repo_path"
+      ],
+      "props": [
+        "repo_path"
+      ],
+      "descChars": 27,
+      "outputSchema": false
+    },
+    {
+      "name": "git_log",
+      "ro": true,
+      "destr": false,
+      "idem": true,
+      "ow": false,
+      "required": [
+        "repo_path"
+      ],
+      "props": [
+        "repo_path",
+        "max_count",
+        "start_timestamp",
+        "end_timestamp"
+      ],
+      "descChars": 288,
+      "outputSchema": false
+    },
+    {
+      "name": "git_create_branch",
+      "ro": false,
+      "destr": false,
+      "idem": false,
+      "ow": false,
+      "required": [
+        "repo_path",
+        "branch_name"
+      ],
+      "props": [
+        "repo_path",
+        "branch_name",
+        "base_branch"
+      ],
+      "descChars": 59,
+      "outputSchema": false
+    },
+    {
+      "name": "git_checkout",
+      "ro": false,
+      "destr": true,
+      "idem": false,
+      "ow": false,
+      "required": [
+        "repo_path",
+        "branch_name"
+      ],
+      "props": [
+        "repo_path",
+        "branch_name"
+      ],
+      "descChars": 17,
+      "outputSchema": false
+    },
+    {
+      "name": "git_merge",
+      "ro": false,
+      "destr": true,
+      "idem": true,
+      "ow": false,
+      "required": [
+        "repo_path",
+        "source_branch"
+      ],
+      "props": [
+        "repo_path",
+        "source_branch",
+        "fast_forward_only"
+      ],
+      "descChars": 223,
+      "outputSchema": false
+    },
+    {
+      "name": "git_show",
+      "ro": true,
+      "destr": false,
+      "idem": true,
+      "ow": false,
+      "required": [
+        "repo_path",
+        "revision"
+      ],
+      "props": [
+        "repo_path",
+        "revision"
+      ],
+      "descChars": 84,
+      "outputSchema": false
+    },
+    {
+      "name": "git_branch",
+      "ro": true,
+      "destr": false,
+      "idem": true,
+      "ow": false,
+      "required": [
+        "repo_path",
+        "branch_type"
+      ],
+      "props": [
+        "repo_path",
+        "branch_type",
+        "contains",
+        "not_contains"
+      ],
+      "descChars": 17,
+      "outputSchema": false
+    },
+    {
+      "name": "git_remote",
+      "ro": true,
+      "destr": false,
+      "idem": true,
+      "ow": false,
+      "required": [
+        "repo_path"
+      ],
+      "props": [
+        "repo_path"
+      ],
+      "descChars": 214,
+      "outputSchema": false
+    }
+  ],
+  "sameToolSetAcrossRuns": true
+}

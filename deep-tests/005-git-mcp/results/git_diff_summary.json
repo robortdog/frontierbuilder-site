@@ -1,0 +1,69 @@
+{
+  "tool": "git_diff_summary",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "scope revision, target main...feature",
+      "args": {
+        "repo_path": "<testdir>\\sandbox\\repo",
+        "scope": "revision",
+        "target": "main...feature"
+      },
+      "ms": 208,
+      "timeout": false,
+      "isError": false,
+      "rpcError": null,
+      "text": "{\"files\":[{\"path\":\"feature.txt\",\"added\":1,\"deleted\":0}]}",
+      "textLen": 56,
+      "structured": {
+        "files": [
+          {
+            "path": "feature.txt",
+            "added": 1,
+            "deleted": 0
+          }
+        ]
+      },
+      "rawBytes": 232,
+      "approxTokens": 58,
+      "secretInOutput": null
+    },
+    {
+      "label": "bad",
+      "desc": "scope not in enum",
+      "args": {
+        "repo_path": "<testdir>\\sandbox\\repo",
+        "scope": "everything"
+      },
+      "ms": 2,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "text": "Error executing tool git_diff_summary: 1 validation error for diff_summaryArguments\nscope\n  Input should be 'unstaged', 'staged' or 'revision' [type=literal_error]\n    For further information visit https://errors.pydantic.dev/2.14/v/literal_error",
+      "textLen": 246,
+      "structured": null,
+      "rawBytes": 337,
+      "approxTokens": 85,
+      "secretInOutput": null
+    },
+    {
+      "label": "edge",
+      "desc": "scope staged with a target (refused per schema text)",
+      "args": {
+        "repo_path": "<testdir>\\sandbox\\repo",
+        "scope": "staged",
+        "target": "HEAD"
+      },
+      "ms": 102,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "text": "Error executing tool git_diff_summary: target 'HEAD' cannot be used with scope 'staged': pass scope 'revision' to compare with it, or omit target",
+      "textLen": 145,
+      "structured": null,
+      "rawBytes": 233,
+      "approxTokens": 59,
+      "secretInOutput": null
+    }
+  ]
+}

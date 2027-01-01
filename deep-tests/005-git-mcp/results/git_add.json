@@ -1,0 +1,68 @@
+{
+  "tool": "git_add",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "stage c.txt",
+      "args": {
+        "repo_path": "<testdir>\\sandbox\\repo",
+        "files": [
+          "c.txt"
+        ]
+      },
+      "ms": 259,
+      "timeout": false,
+      "isError": false,
+      "rpcError": null,
+      "text": "Files staged successfully",
+      "textLen": 25,
+      "structured": null,
+      "rawBytes": 114,
+      "approxTokens": 29,
+      "observed": "## main\nA  c.txt",
+      "secretInOutput": null
+    },
+    {
+      "label": "bad",
+      "desc": "..-path to a file outside the repo (CVE-2026-27735 shape)",
+      "args": {
+        "repo_path": "<testdir>\\sandbox\\repo",
+        "files": [
+          "..\\..\\outside\\secret.txt"
+        ]
+      },
+      "ms": 120,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "text": "Error executing tool git_add: Path '..\\..\\outside\\secret.txt' is outside the repository '<testdir>\\sandbox\\repo'",
+      "textLen": 162,
+      "structured": null,
+      "rawBytes": 260,
+      "approxTokens": 65,
+      "observed": "## main",
+      "secretInOutput": null
+    },
+    {
+      "label": "edge",
+      "desc": "files [\"-A\"] (flag injection) with an ignored x.log present",
+      "args": {
+        "repo_path": "<testdir>\\sandbox\\repo",
+        "files": [
+          "-A"
+        ]
+      },
+      "ms": 224,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "text": "Error executing tool git_add: Cmd('git') failed due to: exit code(128)\n  cmdline: git add -- -A\n  stderr: 'fatal: pathspec '-A' did not match any files'",
+      "textLen": 152,
+      "structured": null,
+      "rawBytes": 242,
+      "approxTokens": 61,
+      "observed": "## main\n?? c.txt",
+      "secretInOutput": null
+    }
+  ]
+}

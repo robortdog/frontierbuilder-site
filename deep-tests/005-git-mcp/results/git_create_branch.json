@@ -1,0 +1,63 @@
+{
+  "tool": "git_create_branch",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "new branch from feature",
+      "args": {
+        "repo_path": "<testdir>\\sandbox\\repo",
+        "branch_name": "newb",
+        "base_branch": "feature"
+      },
+      "ms": 216,
+      "timeout": false,
+      "isError": false,
+      "rpcError": null,
+      "text": "Created branch 'newb' from 'feature'",
+      "textLen": 36,
+      "structured": null,
+      "rawBytes": 125,
+      "approxTokens": 32,
+      "observed": "conflict\n  feature\n* main\n  newb",
+      "secretInOutput": null
+    },
+    {
+      "label": "bad",
+      "desc": "branch_name \"-D\" (flag shape)",
+      "args": {
+        "repo_path": "<testdir>\\sandbox\\repo",
+        "branch_name": "-D",
+        "base_branch": "feature"
+      },
+      "ms": 103,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "text": "Error executing tool git_create_branch: Invalid branch name: '-D' - cannot start with '-'",
+      "textLen": 89,
+      "structured": null,
+      "rawBytes": 177,
+      "approxTokens": 45,
+      "observed": "conflict\n  feature\n* main",
+      "secretInOutput": null
+    },
+    {
+      "label": "edge",
+      "desc": "invalid ref name \"a..b\"",
+      "args": {
+        "repo_path": "<testdir>\\sandbox\\repo",
+        "branch_name": "a..b"
+      },
+      "ms": 137,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "text": "Error executing tool git_create_branch: Invalid branch name: 'a..b' - not a valid git branch name",
+      "textLen": 97,
+      "structured": null,
+      "rawBytes": 185,
+      "approxTokens": 47,
+      "secretInOutput": null
+    }
+  ]
+}

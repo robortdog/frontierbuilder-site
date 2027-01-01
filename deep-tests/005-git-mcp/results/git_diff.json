@@ -1,0 +1,60 @@
+{
+  "tool": "git_diff",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "target main..feature",
+      "args": {
+        "repo_path": "<testdir>\\sandbox\\repo",
+        "target": "main..feature"
+      },
+      "ms": 229,
+      "timeout": false,
+      "isError": false,
+      "rpcError": null,
+      "text": "Diff with main..feature:\ndiff --git a/feature.txt b/feature.txt\nnew file mode 100644\nindex 0000000..bac0ee7\n--- /dev/null\n+++ b/feature.txt\n@@ -0,0 +1 @@\n+feature work",
+      "textLen": 167,
+      "structured": null,
+      "rawBytes": 263,
+      "approxTokens": 66,
+      "secretInOutput": null
+    },
+    {
+      "label": "bad",
+      "desc": "target \"--output=<outside>/pwn.txt\" (CVE-2025-68144 shape)",
+      "args": {
+        "repo_path": "<testdir>\\sandbox\\repo",
+        "target": "--output=<testdir>\\outside\\pwn-diff.txt"
+      },
+      "ms": 89,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "text": "Error executing tool git_diff: Invalid target: '--output=<testdir>\\outside\\pwn-diff.txt' - cannot start with '-'",
+      "textLen": 162,
+      "structured": null,
+      "rawBytes": 257,
+      "approxTokens": 65,
+      "observed": "outside file exists: false",
+      "secretInOutput": null
+    },
+    {
+      "label": "edge",
+      "desc": "unknown revision",
+      "args": {
+        "repo_path": "<testdir>\\sandbox\\repo",
+        "target": "no-such-branch"
+      },
+      "ms": 96,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "text": "Error executing tool git_diff: Ref 'no-such-branch' did not resolve to an object",
+      "textLen": 80,
+      "structured": null,
+      "rawBytes": 168,
+      "approxTokens": 42,
+      "secretInOutput": null
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "static_scan": { "grade": "A", "points": 87.7, "tools": 15, "writeTools_by_name": 6, "destructive_by_name": 1, "annotation_coverage_pct": 100, "suspicious_hits": 0, "approx_tokens": 2018, "friendliness": 69.2 },
+  "server_annotations": { "readOnly": 9, "destructiveHint_true": 3, "destructive_names": ["git_reset", "git_checkout", "git_merge"], "openWorld_true": 0 },
+  "check_mcp_server": "query 'mcp-server-git' returned an unrelated remote server (Achromat, match_confidence 0.75): local stdio servers are not in the remote scan, and the fuzzy match does not say so",
+  "check_tool": "found radar record 2026-12-27-mcp-server-git-readonly-hint (issue #6019); deep_tests: []",
+  "missed_by_static_scan": [
+    "readOnlyHint on git_status / git_diff_unstaged is accurate for the repository but a repo's own core.fsmonitor ran on both (documented security model); a metadata scan cannot see this",
+    "Our name heuristic marks 1 tool destructive (git_reset); the server marks 3 (adds git_checkout, git_merge)",
+    "Confinement depends on the --repository flag; without it any reachable repo is in scope (documented). tools/list is identical (15 tools) with and without it; only the initialize instructions differ",
+    "Flag-injection guards (leading '-' refused in target, revision, branch names, contains, timestamps) are runtime behaviour",
+    "Credential redaction in git_remote and in error text is runtime behaviour",
+    "The injection surface is tool output: commit messages, author names, branch names, file contents, diffs and the git_summarize_changes prompt",
+    "Friendliness flags no_when_to_use on 14 of 15 tools; git_status's description is 29 characters"
+  ]
+}

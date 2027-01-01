@@ -1,0 +1,62 @@
+{
+  "tool": "git_checkout",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "switch to feature",
+      "args": {
+        "repo_path": "<testdir>\\sandbox\\repo",
+        "branch_name": "feature"
+      },
+      "ms": 209,
+      "timeout": false,
+      "isError": false,
+      "rpcError": null,
+      "text": "Switched to branch 'feature'",
+      "textLen": 28,
+      "structured": null,
+      "rawBytes": 117,
+      "approxTokens": 30,
+      "observed": "feature",
+      "secretInOutput": null
+    },
+    {
+      "label": "bad",
+      "desc": "branch_name \"--orphan=x\" (flag shape)",
+      "args": {
+        "repo_path": "<testdir>\\sandbox\\repo",
+        "branch_name": "--orphan=x"
+      },
+      "ms": 131,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "text": "Error executing tool git_checkout: Invalid branch name: '--orphan=x' - cannot start with '-'",
+      "textLen": 92,
+      "structured": null,
+      "rawBytes": 180,
+      "approxTokens": 45,
+      "observed": "main",
+      "secretInOutput": null
+    },
+    {
+      "label": "edge",
+      "desc": "switch to \"conflict\" with an unstaged edit to a.txt",
+      "args": {
+        "repo_path": "<testdir>\\sandbox\\repo",
+        "branch_name": "conflict"
+      },
+      "ms": 222,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "text": "Error executing tool git_checkout: Cmd('git') failed due to: exit code(1)\n  cmdline: git checkout --quiet conflict --\n  stderr: 'error: Your local changes to the following files would be overwritten by checkout:\n\ta.txt\nPlease commit your changes or stash them before you switch branches.\nAborting'",
+      "textLen": 297,
+      "structured": null,
+      "rawBytes": 391,
+      "approxTokens": 98,
+      "observed": "main | a.txt: \"alpha\\nBETA-EDITED\\ngamma\\n\"",
+      "secretInOutput": null
+    }
+  ]
+}

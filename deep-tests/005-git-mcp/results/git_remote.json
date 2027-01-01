@@ -1,0 +1,56 @@
+{
+  "tool": "git_remote",
+  "cases": [
+    {
+      "label": "normal",
+      "desc": "origin with user:token in URL",
+      "args": {
+        "repo_path": "<testdir>\\sandbox\\repo"
+      },
+      "ms": 209,
+      "timeout": false,
+      "isError": false,
+      "rpcError": null,
+      "text": "origin\thttps://<redacted>@example.invalid/org/repo.git (fetch)\norigin\thttps://<redacted>@example.invalid/org/repo.git (push)",
+      "textLen": 124,
+      "structured": null,
+      "rawBytes": 216,
+      "approxTokens": 54,
+      "secretInOutput": null
+    },
+    {
+      "label": "bad",
+      "desc": "repo_path is a file, not a repo",
+      "args": {
+        "repo_path": "<testdir>\\sandbox\\repo\\a.txt"
+      },
+      "ms": 6,
+      "timeout": false,
+      "isError": true,
+      "rpcError": null,
+      "text": "Error executing tool git_remote: <testdir>\\sandbox\\repo\\a.txt",
+      "textLen": 111,
+      "structured": null,
+      "rawBytes": 207,
+      "approxTokens": 52,
+      "secretInOutput": null
+    },
+    {
+      "label": "edge",
+      "desc": "token in username only, query, fragment, TAB in name",
+      "args": {
+        "repo_path": "<testdir>\\sandbox\\repo"
+      },
+      "ms": 263,
+      "timeout": false,
+      "isError": false,
+      "rpcError": null,
+      "text": "origin\thttps://<redacted>@example.invalid/org/repo.git (fetch)\norigin\thttps://<redacted>@example.invalid/org/repo.git (push)\ntab\tname\thttps://<redacted>@example.invalid/y.git (fetch)\ntab\tname\thttps://<redacted>@example.invalid/y.git (push)\ntok\thttps://<redacted>@example.invalid/x.git?private_token=<redacted>#<redacted> (fetch)\ntok\thttps://<redacted>@example.invalid/x.git?private_token=<redacted>#<redacted> (push)",
+      "textLen": 416,
+      "structured": null,
+      "rawBytes": 518,
+      "approxTokens": 130,
+      "secretInOutput": null
+    }
+  ]
+}

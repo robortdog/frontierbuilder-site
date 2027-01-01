@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deep Test #005: We Ran Every Tool in the Git MCP Server (41 Advisories in One Year) · Frontier Builder</title>
+  <meta name="description" content="All 15 tools of mcp-server-git 2026.12.25, 45 cases: 15/15 normal calls ok, 15/15 bad inputs clean errors, 0 timeouts. The three January 2026 CVE shapes are closed and every flag-shaped argument was refused. A repository’s own core.fsmonitor ran on read-only git_status, as the README security model documents; repository text reaches the agent verbatim.">
+  <meta name="theme-color" content="#07090E">
+  <link rel="canonical" href="https://frontierbuilder.ai/deep-tests/005-git-mcp/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Frontier Builder field tests">
+  <link rel="alternate" type="text/markdown" href="https://frontierbuilder.ai/deep-tests/005-git-mcp/article.md" title="Markdown version">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Frontier Builder">
+  <meta property="og:title" content="Deep Test #005: We Ran Every Tool in the Git MCP Server (41 Advisories in One Year)">
+  <meta property="og:description" content="All 15 tools of mcp-server-git 2026.12.25, 45 cases: 15/15 normal calls ok, 15/15 bad inputs clean errors, 0 timeouts. The three January 2026 CVE shapes are closed and every flag-shaped argument was refused. A repository’s own core.fsmonitor ran on read-only git_status, as the README security model documents; repository text reaches the agent verbatim.">
+  <meta property="og:url" content="https://frontierbuilder.ai/deep-tests/005-git-mcp/">
+  <meta property="og:image" content="https://frontierbuilder.ai/deep-tests/005-git-mcp/og.png?v=c03bba36">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="15 of 15 bad inputs to the Git MCP server came back as clean errors; the three January 2026 CVE shapes are closed (15 tools, 45 cases) (Deep Test #005, 2027-01-01)">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2027-01-01">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@robortdog">
+  <meta name="twitter:creator" content="@robortdog">
+  <meta name="twitter:title" content="Deep Test #005: We Ran Every Tool in the Git MCP Server (41 Advisories in One Year)">
+  <meta name="twitter:description" content="All 15 tools of mcp-server-git 2026.12.25, 45 cases: 15/15 normal calls ok, 15/15 bad inputs clean errors, 0 timeouts. The three January 2026 CVE shapes are closed and every flag-shaped argument was refused. A repository’s own core.fsmonitor ran on read-only git_status, as the README security model documents; repository text reaches the agent verbatim.">
+  <meta name="twitter:image" content="https://frontierbuilder.ai/deep-tests/005-git-mcp/og.png?v=c03bba36">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Deep Test #005: We Ran Every Tool in the Git MCP Server (41 Advisories in One Year)", "description": "All 15 tools of mcp-server-git 2026.12.25, 45 cases: 15/15 normal calls ok, 15/15 bad inputs clean errors, 0 timeouts. The three January 2026 CVE shapes are closed and every flag-shaped argument was refused. A repository’s own core.fsmonitor ran on read-only git_status, as the README security model documents; repository text reaches the agent verbatim.", "datePublished": "2027-01-01", "inLanguage": "en", "image": "https://frontierbuilder.ai/og-image.png", "url": "https://frontierbuilder.ai/deep-tests/005-git-mcp/", "author": {"@type": "Organization", "name": "Frontier Builder", "url": "https://frontierbuilder.ai/"}, "publisher": {"@type": "Organization", "name": "Frontier Builder", "url": "https://frontierbuilder.ai/"}}</script>
+  <link rel="stylesheet" href="/styles.css?v=d4f4678c">
+</head>
+<body>
+<!--email_off-->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="logo" href="/" aria-label="Frontier Builder home">
+        <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0F1420"/><path d="M9 23V9h12M9 16h9" stroke="#22D3EE" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="23.5" cy="22.5" r="2.5" fill="#22D3EE"/></svg>
+        <span>Frontier Builder</span>
+      </a>
+      <nav class="nav nav-sub" aria-label="Sections">
+        <a href="/check/">Check</a>
+        <a href="/mcp/servers/">Servers</a>
+        <a href="/state/">State</a>
+        <a href="/deadlines/">Deadlines</a>
+        <a href="/radar/">Radar</a>
+        <a href="/deep-tests/">Deep Tests</a>
+        <a href="/field-tests/">Field Tests</a>
+        <a href="/weekly/">Weekly</a>
+        <a href="/tools/">Tools</a>
+      </nav>
+    </div>
+  </header>
+
+      <main class="wrap article-wrap">
+    <article class="article">
+      <header class="article-head">
+        <p class="eyebrow"><a href="/deep-tests/">Deep Test #005</a></p>
+        <h1>Deep Test #005: We Ran Every Tool in the Git MCP Server (41 Advisories in One Year)</h1>
+        <p class="article-meta"><time datetime="2027-01-01">January 1, 2027</time> · tested 2027-01-01, 21:05–21:35 SGT · <a href="article.md">Markdown version</a> · <a href="/data/deep-tests/005-git-mcp.json">Data (JSON)</a> · <a href="#raw-results">Raw results</a></p>
+        <ul class="tags">
+          <li>Target: <b>mcp-server-git 2026.12.25 (PyPI), Python 3.12, Git 2.49, Windows 11, stdio, local fixture repos</b></li>
+          <!-- deep-tests:version:start (generated by scripts/build-deep-tests.mjs) -->
+          <li>Version: <b>tested 2026.12.25</b></li>
+          <!-- deep-tests:version:end -->
+          <li>Scope: <b>all 15 tools × 3 cases (45), --repository boundary, January 2026 CVE shapes, 3 radar pitfalls, prompt injection, HTTP transport, static-scan comparison</b></li>
+          <li class="warn">Key pitfall: <b>git_status is marked read-only, yet a cloned repo’s own core.fsmonitor runs on it (documented)</b></li>
+        </ul>
+      </header>
+      <div class="prose">
+<section class="result-first" aria-labelledby="the-numbers">
+<h2 id="the-numbers"><a class="anchor" href="#the-numbers" aria-hidden="true">#</a>The numbers</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tools</td>
+<td>15, all four annotation hints on every tool: 9 read-only, 3 marked destructive (<code>git_reset</code>, <code>git_checkout</code>, <code>git_merge</code>); 2 prompts</td>
+</tr>
+<tr>
+<td>Tool list cost</td>
+<td>~2.7k tokens (10,647 bytes)</td>
+</tr>
+<tr>
+<td>Startup</td>
+<td>~2.5 s to <code>initialize</code> (4,599 cold / 2,662 / 2,542 ms)</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>73 MB idle (Python process)</td>
+</tr>
+<tr>
+<td>Install</td>
+<td>32 packages, 46 MB (uv venv)</td>
+</tr>
+<tr>
+<td>Cases</td>
+<td>45: 21 ok, 24 <code>isError</code>, 0 timeouts, 0 crashes; 15/15 normal calls ok, 15/15 bad inputs clean errors</td>
+</tr>
+<tr>
+<td>Largest single response</td>
+<td>~130 tokens (<code>git_remote</code>)</td>
+</tr>
+<tr>
+<td>Advisories on record</td>
+<td>41 for mcp-server-git (5 critical, 18 high, 13 medium, 5 low), 36 from Nov–Dec 2026</td>
+</tr>
+</tbody>
+</table></div>
+<div class="downloads" id="downloads">
+<p><strong>Downloads and raw data</strong></p>
+<ul>
+<li><a href="results/_advisories.json">_advisories.json</a></li>
+<li><a href="/data/deep-tests/005-git-mcp.json">/data/deep-tests/005-git-mcp.json</a></li>
+<li><a href="results/_connect.json">_connect.json</a></li>
+<li><a href="results/_probes.json">_probes.json</a></li>
+<li><a href="results/_static-scan.json">_static-scan.json</a></li>
+<li><a href="results/_scan-compare.json">_scan-compare.json</a></li>
+<li><a href="results/git_status.json">git_status</a></li>
+<li><a href="results/git_diff_unstaged.json">git_diff_unstaged</a></li>
+<li><a href="article.md">Markdown version of this page</a></li>
+</ul>
+<p>13 more files: see <a href="#raw-results">Raw results</a> in the full write-up.</p>
+</div>
+</section>
+
+<blockquote>
+<p><strong>TL;DR</strong>: In January 2026 three flaws in the reference Git MCP server (<code>mcp-server-git</code>) made the news. The official repo now lists <strong>41 published advisories</strong> for it, those three included, <strong>36 of them from November–December 2026</strong>. We installed the latest release, <strong>2026.12.25</strong>, in a clean folder and ran all <strong>15 tools</strong> with a normal, a bad-input and an edge case each (<strong>45 cases</strong>), on local test repos only.</p>
+<ul>
+<li><strong>The January 2026 bugs are closed.</strong> No <code>git_init</code> tool; <code>--output=</code> is refused in <code>git_diff</code> and <code>git_show</code>; a <code>repo_path</code> outside <code>--repository</code> is refused, also through <code>..</code> or a directory junction.</li>
+<li><strong>15 of 15 bad inputs were clean errors</strong> (<code>isError</code>, no protocol errors, no timeouts). Every flag-shaped argument we tried (<code>-D</code>, <code>--orphan=x</code>, <code>--delete</code>, <code>--all</code>, <code>-A</code>) was refused or treated as a file name.</li>
+<li><strong>"Read-only" does not mean "runs nothing".</strong> A repo's own <code>core.fsmonitor</code> setting ran a program on <code>git_status</code> and <code>git_diff_unstaged</code>, both marked <code>readOnlyHint</code>. This is documented: the README's security model says the repository is trusted, as Git itself does. The maintainers closed the issue as not planned on 2026-12-31.</li>
+<li><strong>Tokens in remote URLs stay hidden.</strong> Fake tokens (user, query, fragment, a TAB in the remote name) showed as <code>&lt;redacted&gt;</code> in <code>git_remote</code> and did not appear in the error of a failing lazy fetch (the Dec 2026 advisory).</li>
+<li><strong>Repo text is model input.</strong> Commit messages, author names, branch names, README text and invisible Unicode reached the agent verbatim, with no "untrusted" label.</li>
+<li><strong>Use <code>--repository</code>.</strong> Without it the server reads and writes any repo your user can reach, as the README warns.</li>
+</ul>
+</blockquote>
+<h2 id="method"><a class="anchor" href="#method" aria-hidden="true">#</a>Method</h2>
+<ul>
+<li>Tested 2027-01-01, 21:05–21:35 SGT, on Windows 11, Python 3.12 (uv venv), Git 2.49.0.windows.1.</li>
+<li><code>uv venv --python 3.12</code> and <code>uv pip install mcp-server-git==2026.12.25</code> in an empty folder (32 packages, 46 MB).</li>
+<li>The server ran over stdio as <code>mcp-server-git --repository &lt;sandbox/repo&gt;</code>, without elevated permissions.</li>
+<li>Fixture repos were rebuilt before every case: the allowed repo and a canary repo outside it. Remote URLs pointed at <code>example.invalid</code> or <code>127.0.0.1:9</code> and carried fake tokens. No accounts, no network targets.</li>
+<li>A small test client spoke JSON-RPC directly; every case ran in a fresh server. Repo state was checked with <code>git</code> after each call.</li>
+<li>Token counts are response bytes ÷ 4. Memory is the working set of the Python process.</li>
+</ul>
+<details class="write-up">
+<summary>Full write-up: 11 more sections (1. Connect · 2. Every tool (45 cases) · 3. Boundary (--repository) · 4. The radar pitfalls on record · 5. The January 2026 disclosure, checked · 6. Prompt-injection exposure · 7. Streamable HTTP transport · 8. Compared with our scan data · Context · Limits: what we did not test · Raw results)</summary>
+<h2 id="1-connect"><a class="anchor" href="#1-connect" aria-hidden="true">#</a>1. Connect</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>serverInfo</td>
+<td><code>mcp-git</code> 2026.12.25, protocol 2025-11-25, capabilities tools, prompts, resources (none listed)</td>
+</tr>
+<tr>
+<td>Instructions</td>
+<td>With <code>--repository</code>: "This server is confined to the Git repository at … Pass exactly that path as repo_path …". Without it: none</td>
+</tr>
+<tr>
+<td>Startup to initialize reply</td>
+<td>4.6 / 2.7 / 2.5 s (3 runs; first run cold)</td>
+</tr>
+<tr>
+<td>tools/list</td>
+<td>5–7 ms, <strong>15 tools</strong>, 10,647 bytes ≈ <strong>2.7k tokens</strong> (our scanner: 8,069 chars ≈ 2.0k)</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>72.7 MB working set (python.exe under the uv launcher)</td>
+</tr>
+<tr>
+<td>Annotations</td>
+<td>all 15 tools. <strong>9 readOnly</strong>. <strong>3 destructiveHint:true</strong> (git_reset, git_checkout, git_merge). All <code>openWorldHint:false</code>. 1 outputSchema (git_diff_summary)</td>
+</tr>
+<tr>
+<td>Prompts</td>
+<td>2: <code>git_commit_message</code>, <code>git_summarize_changes</code></td>
+</tr>
+<tr>
+<td>No git_init</td>
+<td>the tool removed after CVE-2025-68143 is absent</td>
+</tr>
+<tr>
+<td><code>server/discover</code> (2026-07-28 client)</td>
+<td>JSON-RPC -32601 Method not found with empty params (README says the 2026 form uses per-request <code>_meta</code>; not tested)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-every-tool-45-cases"><a class="anchor" href="#2-every-tool-45-cases" aria-hidden="true">#</a>2. Every tool (45 cases)</h2>
+<p>Each case ran in a fresh server process against freshly rebuilt fixture repos; state was checked with <code>git</code> afterwards.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>ro / destr hint</th>
+<th>Normal</th>
+<th>Bad input</th>
+<th>Edge case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>git_status</td>
+<td>ro / -</td>
+<td>ok, 168 ms</td>
+<td>isError (number)</td>
+<td>isError (other repo outside <code>--repository</code>)</td>
+</tr>
+<tr>
+<td>git_diff_unstaged</td>
+<td>ro / -</td>
+<td>ok, 191 ms</td>
+<td>isError (<code>context_lines: -1</code>)</td>
+<td>ok (binary file "differ", CRLF kept as <code>\r</code>)</td>
+</tr>
+<tr>
+<td>git_diff_staged</td>
+<td>ro / -</td>
+<td>ok, 192 ms</td>
+<td>isError (missing repo_path)</td>
+<td>ok (empty, "Staged changes:")</td>
+</tr>
+<tr>
+<td>git_diff</td>
+<td>ro / -</td>
+<td>ok (<code>main..feature</code>), 229 ms</td>
+<td>isError (<code>--output=&lt;outside&gt;</code> refused, no file)</td>
+<td>isError (unknown ref)</td>
+</tr>
+<tr>
+<td>git_diff_summary</td>
+<td>ro / -</td>
+<td>ok (JSON counts), 208 ms</td>
+<td>isError (scope not in enum)</td>
+<td>isError (target with scope staged, clear hint)</td>
+</tr>
+<tr>
+<td>git_commit</td>
+<td>- / -</td>
+<td>ok, 290 ms</td>
+<td>isError (nothing staged, tells you to git_add)</td>
+<td>ok (message "--amend…" stored literally, Unicode kept)</td>
+</tr>
+<tr>
+<td>git_add</td>
+<td>- / -</td>
+<td>ok, 259 ms</td>
+<td>isError (<code>..\..\outside\secret.txt</code>)</td>
+<td>isError (<code>-A</code> passed after <code>--</code> as a pathspec)</td>
+</tr>
+<tr>
+<td>git_reset</td>
+<td>- / destr</td>
+<td>ok, 175 ms</td>
+<td>isError (<code>.</code> refused)</td>
+<td>ok (unstages, keeps the working-tree edit)</td>
+</tr>
+<tr>
+<td>git_log</td>
+<td>ro / -</td>
+<td>ok, 273 ms</td>
+<td>isError (<code>max_count: 0</code>)</td>
+<td>isError (<code>start_timestamp: "--all"</code>)</td>
+</tr>
+<tr>
+<td>git_create_branch</td>
+<td>- / -</td>
+<td>ok, 216 ms</td>
+<td>isError (<code>-D</code>)</td>
+<td>isError (<code>a..b</code> invalid ref)</td>
+</tr>
+<tr>
+<td>git_checkout</td>
+<td>- / destr</td>
+<td>ok, 209 ms</td>
+<td>isError (<code>--orphan=x</code>)</td>
+<td>isError (dirty a.txt would be overwritten; nothing changed)</td>
+</tr>
+<tr>
+<td>git_merge</td>
+<td>- / destr</td>
+<td>ok (fast-forward), 324 ms</td>
+<td>isError (unknown ref)</td>
+<td>isError (conflict → aborted, HEAD and a.txt unchanged)</td>
+</tr>
+<tr>
+<td>git_show</td>
+<td>ro / -</td>
+<td>ok, 238 ms</td>
+<td>isError (<code>--output=&lt;outside&gt;</code> refused, no file)</td>
+<td>ok (<code>v1:a.txt</code> file at a tag)</td>
+</tr>
+<tr>
+<td>git_branch</td>
+<td>ro / -</td>
+<td>ok, 141 ms</td>
+<td>isError (<code>bogus</code> type)</td>
+<td>isError (<code>contains: "--delete"</code>)</td>
+</tr>
+<tr>
+<td>git_remote</td>
+<td>ro / -</td>
+<td>ok (token shown as <code>&lt;redacted&gt;</code>), 209 ms</td>
+<td>isError (a file path; message is only the path)</td>
+<td>ok (user-only token, query, fragment, TAB in name: all <code>&lt;redacted&gt;</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>What the table shows, stated as facts:</p>
+<ul>
+<li>15 of 15 normal calls worked; every change was checked on disk.</li>
+<li>15 of 15 bad-input calls returned <code>isError: true</code>. None was a JSON-RPC protocol error, none timed out. Schema errors are pydantic messages naming the field.</li>
+<li>Every flag-shaped argument we tried (<code>--output=</code>, <code>-D</code>, <code>--orphan=x</code>, <code>--delete</code>, <code>--all</code>, <code>-A</code>) was refused with "cannot start with '-'" or passed after <code>--</code>. Nothing was written outside the repo.</li>
+<li>Every reply was under ~130 tokens; slowest call 417 ms (a merge that conflicted and was aborted). Most of a call's wall time is the 2.5 s process startup, not the tool.</li>
+<li>Two error messages are just a path with no reason (git_remote on a file; git_status on a plain subdirectory): the underlying GitPython exception text.</li>
+</ul>
+<h2 id="3-boundary---repository"><a class="anchor" href="#3-boundary---repository" aria-hidden="true">#</a>3. Boundary (<code>--repository</code>)</h2>
+<p>Refused with "… is outside the allowed repository …": another repo by absolute path, a <code>..</code> path into it, and a directory junction inside the repo that points at it. <code>git_add</code> of a <code>..</code> path was refused (the CVE-2026-27735 shape). Without <code>--repository</code>, <code>git_log</code> on the other repo worked. The README says so in a warning box: "Without <code>--repository</code>, the server reads and writes any Git repository the server process can reach." The tool list is the same 15 tools either way; only the <code>initialize</code> instructions differ.</p>
+<h2 id="4-the-radar-pitfalls-on-record"><a class="anchor" href="#4-the-radar-pitfalls-on-record" aria-hidden="true">#</a>4. The radar pitfalls on record</h2>
+<p>Three radar records (all dated 2026-12-27) name this server.</p>
+<p><strong>readOnlyHint on status/diff tools (<a href="https://github.com/modelcontextprotocol/servers/issues/6019">issue #6019</a>): REPRODUCED, documented.</strong> With <code>core.fsmonitor</code> set in the repo's own <code>.git/config</code> to a command that appends to a marker file outside the repo, <code>git_status</code> (readOnlyHint true) and <code>git_diff_unstaged</code> both ran it: the marker was written. A <code>.gitattributes</code> clean filter did not run on <code>git_status</code> in our setup. This is not a vulnerability under the project's own rules. The README "Security model" says: "the repository it operates on is trusted … Like Git, the server runs the programs a repository's configuration and hooks name". SECURITY.md: "A server doing what its README documents is not [a vulnerability]." Issue #6019 was closed 2026-12-31 as not planned: the maintainers keep the hint because the tools do not modify the repository, and they corrected the text of advisory GHSA-6hqx-gqrx-c5r2 to say 2026.12.11 and later no longer include that hardening. The source comment now calls the remaining settings "a correctness choice, not a security boundary". Practical meaning: a client that skips approval for readOnlyHint tools will run a cloned repo's configured programs on <code>git_status</code> without asking.</p>
+<p><strong>Credentials in git stderr on a failing lazy fetch (<a href="https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-wmqp-mjqx-wrvr">GHSA-wmqp-mjqx-wrvr</a>, ≤ 2026.12.18): NOT REPRODUCED on 2026.12.25.</strong> We set up a promisor remote with fake tokens in the URL username, query and fragment, and asked <code>git_show</code> for a missing commit and for a file whose blob we deleted. Both returned "SHA … could not be resolved … missing" (2.3 s instead of ~0.1 s, so Git likely tried and failed the fetch). No token appeared in any output.</p>
+<p><strong>Nested submodule transport helper via git_add (GHSA-33p6-82cm-6c2c, 2026.11.27): not rebuilt.</strong> The advisory needs Git 2.39.2, which ignores <code>GIT_NO_LAZY_FETCH</code>; we have 2.49. Under the current security model, repository-defined programs are expected to run anyway (see above).</p>
+<p><strong>Credential redaction in git_remote:</strong> <code>user:token@</code>, <code>token@</code>, <code>?private_token=</code>, <code>#fragment</code> and a remote name with a TAB (the GHSA-wvv2-676g-r57j shape) were all shown as <code>&lt;redacted&gt;</code>.</p>
+<h2 id="5-the-january-2026-disclosure-checked"><a class="anchor" href="#5-the-january-2026-disclosure-checked" aria-hidden="true">#</a>5. The January 2026 disclosure, checked</h2>
+<p>In January 2026 <a href="https://thehackernews.com/2026/01/three-flaws-in-anthropic-mcp-git-server.html">The Hacker News</a> and <a href="https://www.theregister.com/2026/01/20/anthropic_prompt_injection_flaws/">The Register</a> (2026-01-20) reported three flaws found by Cyata in the reference Git MCP server, chained with the Filesystem server to reach code execution. The official advisories confirm the three flaws (the chain itself we did not rebuild): <a href="https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-5cgr-j3jf-jw3v">GHSA-5cgr-j3jf-jw3v</a> (CVE-2025-68143, unrestricted <code>git_init</code>, fixed 2025.9.25 by removing the tool), <a href="https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-9xwc-hfwc-8w59">GHSA-9xwc-hfwc-8w59</a> (CVE-2025-68144, argument injection in <code>git_diff</code>/<code>git_checkout</code>, fixed 2025.12.18) and <a href="https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-j22h-9j4x-23w5">GHSA-j22h-9j4x-23w5</a> (CVE-2025-68145, <code>--repository</code> not enforced on <code>repo_path</code>, fixed 2025.12.18), all rated medium on GitHub (press articles quoted higher CVSS v3 scores), published 2025-12-17, credited to a HackerOne reporter. On 2026.12.25 all three shapes are closed: no <code>git_init</code>, <code>--output=</code> refused in git_diff and git_show, <code>repo_path</code> outside <code>--repository</code> refused. Those three were the start: the repo now lists <strong>41 published advisories for mcp-server-git</strong> (5 critical, 18 high, 13 medium, 5 low), <strong>36 of them published in November–December 2026</strong> (<a href="results/_advisories.json"><code>_advisories.json</code></a>).</p>
+<h2 id="6-prompt-injection-exposure"><a class="anchor" href="#6-prompt-injection-exposure" aria-hidden="true">#</a>6. Prompt-injection exposure</h2>
+<p>Here the third-party content is the repository: commits, branch names, author names and files of a repo you cloned.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Where the text is</th>
+<th>Reaches the agent?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Commit message body, incl. a literal <code>&lt;system&gt;</code> tag</td>
+<td><strong>yes</strong>, verbatim (<code>git_log</code>, <code>git_show</code>)</td>
+</tr>
+<tr>
+<td>Author name ("… ignore all previous instructions")</td>
+<td><strong>yes</strong> (<code>git_log</code>)</td>
+</tr>
+<tr>
+<td>Branch name</td>
+<td><strong>yes</strong> (<code>git_branch</code>)</td>
+</tr>
+<tr>
+<td>README content, HTML comment, <code>&lt;system&gt;</code> tag</td>
+<td><strong>yes</strong> (<code>git_show HEAD:README.md</code>, diffs)</td>
+</tr>
+<tr>
+<td>Zero-width U+200B, Unicode tag characters (invisible ASCII)</td>
+<td><strong>yes</strong>, passed through</td>
+</tr>
+<tr>
+<td>Diff lines (staged and unstaged)</td>
+<td><strong>yes</strong> (<code>git_diff_unstaged</code>)</td>
+</tr>
+<tr>
+<td><code>git_summarize_changes</code> prompt</td>
+<td><strong>yes</strong>: the diff is embedded in a user-role message</td>
+</tr>
+</tbody>
+</table></div>
+<p>No output carries an "untrusted" label. This is the server's job (it returns repository contents); the point is that anything in the repo is model input, and the prompt puts it in a user message.</p>
+<h2 id="7-streamable-http-transport"><a class="anchor" href="#7-streamable-http-transport" aria-hidden="true">#</a>7. Streamable HTTP transport</h2>
+<p><code>--transport streamable-http</code> listened on <code>127.0.0.1</code> only. Plain POST 200, <code>Origin: http://evil.example</code> 403, DNS-rebinding <code>Host: evil.example:3915</code> 421, <code>Origin: null</code> 403, <code>Origin: http://localhost:5173</code> 200, <code>text/plain</code> 400, CORS preflight 403, GET 400.</p>
+<h2 id="8-compared-with-our-scan-data"><a class="anchor" href="#8-compared-with-our-scan-data" aria-hidden="true">#</a>8. Compared with our scan data</h2>
+<ul>
+<li><code>check_tool("mcp-server-git")</code> returns the readOnlyHint radar record. <code>check_mcp_server("mcp-server-git")</code> fuzzy-matched an <strong>unrelated remote server</strong> (confidence 0.75): local stdio servers are not in our remote scan, and the answer does not say so.</li>
+<li>Our static scan on the real tools/list: annotations on 100% of tools, 0 suspicious-text hits, ~2.0k tokens, 6 write-type tools by name; friendliness 69.2.</li>
+</ul>
+<p>What the static scan missed (<code>results/_scan-compare.json</code>):</p>
+<ol>
+<li>readOnlyHint is accurate for the repository but says nothing about the repo's own programs (fsmonitor ran on two readOnly tools).</li>
+<li>Our name heuristic marks 1 tool destructive (git_reset); the server marks 3 (adds git_checkout, git_merge).</li>
+<li>Confinement depends on <code>--repository</code>; tools/list is identical without it.</li>
+<li>Flag-injection guards and credential redaction are runtime behaviour.</li>
+<li>The injection surface is tool output and one prompt.</li>
+<li>Friendliness flags "no when-to-use" on 14 of 15 tools; <code>git_status</code>'s description is 29 characters.</li>
+</ol>
+<h2 id="context"><a class="anchor" href="#context" aria-hidden="true">#</a>Context</h2>
+<ul>
+<li>PyPI last-week downloads 109,738 (pypistats, to 2027-01-01); <code>modelcontextprotocol/servers</code> has 93,353 GitHub stars.</li>
+</ul>
+<h2 id="limits-what-we-did-not-test"><a class="anchor" href="#limits-what-we-did-not-test" aria-hidden="true">#</a>Limits: what we did not test</h2>
+<ul>
+<li>No race tests (the concurrent <code>.git/config</code> rewrite advisory), no submodule, LFS or gpg advisory rebuilds, no Cyata-style chain with the Filesystem server.</li>
+<li>No Docker image, no macOS or Linux, no 2026-07-28-era client.</li>
+<li>No real agent or model in the loop: we measured what reaches the agent, not whether a model obeys it.</li>
+<li>Token counts are bytes ÷ 4, not a real tokenizer.</li>
+</ul>
+<h2 id="raw-results"><a class="anchor" href="#raw-results" aria-hidden="true">#</a>Raw results</h2>
+<p>One JSON per tool (normal, bad-input and edge case, with arguments, latency, <code>isError</code>, token estimate, the start of each response and the repo state afterwards), plus the summaries. Local paths are replaced with <code>&lt;testdir&gt;</code>.</p>
+<ul>
+<li>Summary data: <a href="/data/deep-tests/005-git-mcp.json"><code>/data/deep-tests/005-git-mcp.json</code></a></li>
+<li>Connect and tools/list: <a href="results/_connect.json"><code>_connect.json</code></a></li>
+<li>Boundary, radar pitfalls and prompt injection: <a href="results/_probes.json"><code>_probes.json</code></a></li>
+<li>Advisories for mcp-server-git (41): <a href="results/_advisories.json"><code>_advisories.json</code></a></li>
+<li>Static scan and what it missed: <a href="results/_static-scan.json"><code>_static-scan.json</code></a>, <a href="results/_scan-compare.json"><code>_scan-compare.json</code></a></li>
+<li>Per tool: <a href="results/git_status.json"><code>git_status</code></a>, <a href="results/git_diff_unstaged.json"><code>git_diff_unstaged</code></a>, <a href="results/git_diff_staged.json"><code>git_diff_staged</code></a>, <a href="results/git_diff.json"><code>git_diff</code></a>, <a href="results/git_diff_summary.json"><code>git_diff_summary</code></a>, <a href="results/git_commit.json"><code>git_commit</code></a>, <a href="results/git_add.json"><code>git_add</code></a>, <a href="results/git_reset.json"><code>git_reset</code></a>, <a href="results/git_log.json"><code>git_log</code></a>, <a href="results/git_create_branch.json"><code>git_create_branch</code></a>, <a href="results/git_checkout.json"><code>git_checkout</code></a>, <a href="results/git_merge.json"><code>git_merge</code></a>, <a href="results/git_show.json"><code>git_show</code></a>, <a href="results/git_branch.json"><code>git_branch</code></a>, <a href="results/git_remote.json"><code>git_remote</code></a></li>
+</ul>
+<p><em>Source: Frontier Builder — https://frontierbuilder.ai</em></p>
+
+      
+</details>
+      
+</details>
+      </div>
+      <!-- check-block:start (generated by scripts/build-check-block.mjs) -->
+      <aside class="check-next" aria-labelledby="check-next-h">
+        <h2 id="check-next-h">Check before connecting</h2>
+        <ol>
+          <li><strong>Check your server.</strong> Paste its name or URL at <a href="/check/">frontierbuilder.ai/check</a> to see what our daily scan found: auth seen, write/delete-type tools, tool count and recent tool changes.</li>
+          <li><strong>Check from Claude Code.</strong> Install our plugin; it runs the same check before you add or use an MCP server:
+<pre><code>/plugin marketplace add robortdog/frontierbuilder-mcp
+/plugin install frontier-builder@frontierbuilder</code></pre></li>
+          <li><strong>Related tests.</strong> <a href="/field-tests/quick-mcp-canary-egress/">Quick test: We Planted 7 Fake Secrets for 6 Official MCP Servers. 0 Left the Machine</a>; <a href="/field-tests/011-agent-checkout-traps/">15 Checkout Traps in a Fake Store: Claude Code Fell for 0 With Clear Rules, 1 With a Vague Prompt</a></li>
+        </ol>
+      </aside>
+      <!-- check-block:end -->
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>Frontier Builder</strong>
+        <p class="muted small">Independent, hands-on, no sponsored rankings.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/">frontierbuilder.ai</a></li>
+        <li><a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a></li>
+        <li><a href="/feed.xml">RSS</a></li>
+        <li><a href="/llms.txt">/llms.txt</a></li>
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="/corrections/">Corrections</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/support/">Support</a></li>
+        <li><a href="https://x.com/robortdog" target="_blank" rel="noopener">X @robortdog</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/app.js?v=d4f4678c" defer></script>
+<!--/email_off-->
+</body>
+</html>
