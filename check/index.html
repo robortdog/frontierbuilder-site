@@ -47,7 +47,7 @@
             <a href="/check/" aria-current="page">Server check</a>
             <a href="/check/config/">Config check</a>
             <a href="/check/#diagnose">Connection diagnosis</a>
-            <a href="/check/#payment">Payment endpoint check (coming soon)</a>
+            <a href="/check/x402/">Payment endpoint check</a>
             <a href="/check/#ci">GitHub Action and CI rules</a>
             <a href="/check/#install">MCP install</a>
             <a href="/tools/">All check tools</a>
@@ -92,7 +92,7 @@
       <p class="article-meta">Nothing to install and nothing runs on your machine: the facts come from our daily read-only scan (<code>initialize</code> and <code>tools/list</code>, no tool calls) of the remote servers in the official MCP Registry. From an agent or script, one GET returns them as JSON: <code>https://mcp.frontierbuilder.ai/check?server=&lt;name or URL&gt;</code>.</p>
       <p class="article-meta">About to pay an x402 endpoint? <a href="/check/x402/">Check its published price, asset and payTo first</a>.</p>
       <p class="article-meta">Several servers at once: <a href="/check/config/">check your whole MCP config file</a> (<code>claude_desktop_config.json</code>, <code>.mcp.json</code>, <code>mcp.json</code>), parsed in your browser.</p>
-      <p class="article-meta check-index">Also under Check: <a href="/check/config/">Config check</a> · <a href="#diagnose">Connection diagnosis</a> · <a href="#payment">Payment endpoint check (coming soon)</a> · <a href="#ci">GitHub Action and CI rules</a> · <a href="#install">MCP install</a> · <a href="/tools/">All check tools</a></p>
+      <p class="article-meta check-index">Also under Check: <a href="/check/config/">Config check</a> · <a href="#diagnose">Connection diagnosis</a> · <a href="/check/x402/">Payment endpoint check</a> · <a href="#ci">GitHub Action and CI rules</a> · <a href="#install">MCP install</a> · <a href="/tools/">All check tools</a></p>
     </header>
 
     <form class="check-form" id="check-form" role="search" novalidate>
@@ -136,8 +136,8 @@
       <p>The Action reads the same config files as the <a href="/check/config/">config check</a>, with the same parsing and URL cleaning.</p>
       <h2 id="diagnose">Connection diagnosis</h2>
       <p>If your agent cannot connect to a remote MCP server, the <code>diagnose_mcp_connection</code> tool on our MCP server (<code>https://mcp.frontierbuilder.ai/mcp</code>) takes the server's name or URL and returns what our scans saw for it: down, asks for credentials, asks for payment, protocol or transport mismatch, or rate limited. It can also run an optional live probe. Connect our MCP server as shown above, then ask your agent to call it.</p>
-      <h2 id="payment">Payment endpoint check <small class="muted">(coming soon)</small></h2>
-      <p>Not built yet. What exists today: our daily scan records servers that answer HTTP 402 with a payment offer for the caller (for example x402) before <code>tools/list</code>. The server check and the config check show them as <strong>payment required</strong>. Our scanner never pays. The count across every tracked server is on the <a href="/">home page</a> and in <a href="/data/scan-stats.json">scan-stats.json</a>.</p>
+      <h2 id="payment">Payment endpoint check</h2>
+      <p>About to pay an x402 endpoint? <a href="/check/x402/">Check it first</a>: the payment terms on record (network, asset, amount, payTo, max timeout) and their day-to-day changes, from the Coinbase x402 Bazaar catalog and our daily read-only scan. Same data as <code>GET https://mcp.frontierbuilder.ai/check?resource=&lt;URL&gt;</code>. The server check and the config check also show servers that answer HTTP 402 as <strong>payment required</strong>. Our scanner never pays. The count across every tracked server is on the <a href="/">home page</a> and in <a href="/data/scan-stats.json">scan-stats.json</a>.</p>
     </div>
   </main>
 

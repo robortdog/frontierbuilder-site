@@ -46,7 +46,7 @@
             <a href="/check/">Server check</a>
             <a href="/check/config/">Config check</a>
             <a href="/check/#diagnose">Connection diagnosis</a>
-            <a href="/check/#payment">Payment endpoint check (coming soon)</a>
+            <a href="/check/x402/">Payment endpoint check</a>
             <a href="/check/#ci">GitHub Action and CI rules</a>
             <a href="/check/#install">MCP install</a>
             <a href="/tools/">All check tools</a>
@@ -94,7 +94,7 @@
           <li>Real cost: <b>$0. No model calls, no account, no API key: a plain MCP client script drove the servers. The proxy (mitmproxy 12.3.2) is free.</b></li>
           <li class="warn">Key pitfall: <b>Chrome DevTools MCP sends usage statistics to Google and checks npm for updates by default. Both are documented, the statistics carry no page content, and --no-usage-statistics plus CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS=1 stopped them. The Chrome browser it launches still made 10 background requests of its own.</b></li>
         </ul>
-      </header>
+      </header>
       <div class="prose">
 <section class="result-first" aria-labelledby="results">
 <h2 id="results"><a class="anchor" href="#results" aria-hidden="true">#</a>Results</h2>
