@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weekly MCP Change Report #2: 5,092 MCP Servers Changed Their Tools in a Week, 2 Added Instruction-Like Text · Frontier Builder</title>
+  <meta name="description" content="5,092 of 40,541 MCP servers changed their tool list in the week to 2027-01-02; 15,250 tool descriptions edited; instruction-like text added in 5 tools on 2 servers, 0 &#x27;ignore previous&#x27;; 4,104 breaking changes on 467 servers; 1,921 new write/delete-type tools; 72.7% kept the same serverInfo.version.">
+  <meta name="theme-color" content="#07090E">
+  <link rel="canonical" href="https://frontierbuilder.ai/weekly/002-mcp-change-2027-01-02/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" href="https://frontierbuilder.ai/weekly/feed.xml" title="Weekly MCP Change Report">
+  <link rel="alternate" type="text/markdown" href="https://frontierbuilder.ai/weekly/002-mcp-change-2027-01-02/article.md" title="Markdown version">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Frontier Builder">
+  <meta property="og:title" content="Weekly MCP Change Report #2: 5,092 MCP Servers Changed Their Tools in a Week, 2 Added Instruction-Like Text">
+  <meta property="og:description" content="5,092 of 40,541 MCP servers changed their tool list in the week to 2027-01-02; 15,250 tool descriptions edited; instruction-like text added in 5 tools on 2 servers, 0 &#x27;ignore previous&#x27;; 4,104 breaking changes on 467 servers; 1,921 new write/delete-type tools; 72.7% kept the same serverInfo.version.">
+  <meta property="og:url" content="https://frontierbuilder.ai/weekly/002-mcp-change-2027-01-02/">
+  <meta property="og:image" content="https://frontierbuilder.ai/weekly/002-mcp-change-2027-01-02/og.png?v=76daf052">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="2 of 5,092 MCP servers that changed their tools this week added instruction-like text; 0 added &quot;ignore previous&quot; (Weekly MCP Change Report #2, 2027-01-02)">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2027-01-02">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@robortdog">
+  <meta name="twitter:creator" content="@robortdog">
+  <meta name="twitter:title" content="Weekly MCP Change Report #2: 5,092 MCP Servers Changed Their Tools in a Week, 2 Added Instruction-Like Text">
+  <meta name="twitter:description" content="5,092 of 40,541 MCP servers changed their tool list in the week to 2027-01-02; 15,250 tool descriptions edited; instruction-like text added in 5 tools on 2 servers, 0 &#x27;ignore previous&#x27;; 4,104 breaking changes on 467 servers; 1,921 new write/delete-type tools; 72.7% kept the same serverInfo.version.">
+  <meta name="twitter:image" content="https://frontierbuilder.ai/weekly/002-mcp-change-2027-01-02/og.png?v=76daf052">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Weekly MCP Change Report #2: 5,092 MCP Servers Changed Their Tools in a Week, 2 Added Instruction-Like Text","description":"5,092 of 40,541 MCP servers changed their tool list in the week to 2027-01-02; 15,250 tool descriptions edited; instruction-like text added in 5 tools on 2 servers, 0 'ignore previous'; 4,104 breaking changes on 467 servers; 1,921 new write/delete-type tools; 72.7% kept the same serverInfo.version.","datePublished":"2027-01-02","inLanguage":"en","image":"https://frontierbuilder.ai/weekly/002-mcp-change-2027-01-02/og.png","url":"https://frontierbuilder.ai/weekly/002-mcp-change-2027-01-02/","author":{"@type":"Organization","name":"Frontier Builder","url":"https://frontierbuilder.ai/"},"publisher":{"@type":"Organization","name":"Frontier Builder","url":"https://frontierbuilder.ai/"}}</script>
+  <link rel="stylesheet" href="/styles.css?v=nav0102">
+</head>
+<body>
+<!--email_off-->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="logo" href="/" aria-label="Frontier Builder home">
+        <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0F1420"/><path d="M9 23V9h12M9 16h9" stroke="#22D3EE" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="23.5" cy="22.5" r="2.5" fill="#22D3EE"/></svg>
+        <span>Frontier Builder</span>
+      </a>
+      <nav class="nav nav-sub site-nav" aria-label="Sections">
+        <details class="nav-group" name="site-nav">
+          <summary>Check</summary>
+          <div class="nav-menu">
+            <p class="nav-line">Check before your agent connects or pays.</p>
+            <a href="/check/">Server check</a>
+            <a href="/check/config/">Config check</a>
+            <a href="/check/#diagnose">Connection diagnosis</a>
+            <a href="/check/x402/">Payment endpoint check</a>
+            <a href="/check/#ci">GitHub Action and CI rules</a>
+            <a href="/check/#install">MCP install</a>
+            <a href="/tools/">All check tools</a>
+          </div>
+        </details>
+        <details class="nav-group" name="site-nav" data-current="">
+          <summary>Data</summary>
+          <div class="nav-menu">
+            <p class="nav-line">Our daily scan and the sources behind it, as pages, files and feeds.</p>
+            <a href="/open-data/">Data overview</a>
+            <a href="/state/">State of remote MCP servers</a>
+            <a href="/mcp/servers/">Servers</a>
+            <a href="/downloads/">Downloads (JSON and CSV)</a>
+            <a href="/open-data/#feeds">RSS feeds</a>
+            <a href="/weekly/">Weekly change report</a>
+            <a href="/tools/mcp-drift/">Tool changes by server</a>
+            <a href="/mcp/servers/down/">Down list</a>
+            <a href="/radar/">Radar</a>
+            <a href="/deadlines/">Deadlines</a>
+          </div>
+        </details>
+        <details class="nav-group" name="site-nav">
+          <summary>Tests</summary>
+          <div class="nav-menu">
+            <p class="nav-line">We run the tools ourselves and publish what happened.</p>
+            <a href="/tests/">Tests overview</a>
+            <a href="/deep-tests/">Deep tests</a>
+            <a href="/field-tests/">Field tests</a>
+            <a href="/tests/#method">Method</a>
+            <a href="/guides/">Guides</a>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap article-wrap">
+    <article class="article">
+      <header class="article-head">
+        <p class="eyebrow"><a href="/weekly/">Weekly MCP Change Report #2</a></p>
+        <h1>Weekly MCP Change Report #2: 5,092 MCP Servers Changed Their Tools in a Week, 2 Added Instruction-Like Text</h1>
+        <p class="article-meta"><time datetime="2027-01-02">January 2, 2027</time> · covers 2026-12-26 to 2027-01-02 (UTC) · 6 min read · <a href="article.md">Markdown version</a> · <a href="/tools/mcp-drift/">Live radar</a></p>
+        <ul class="tags">
+          <li>Source: <b>daily read-only scans (initialize + tools/list only) of servers in the official MCP Registry</b></li>
+          <li>Real cost: <b>$0 (no tool calls, no API or model calls)</b></li>
+          <li class="warn">Key pitfall: <b>The registry-wide scan grew during the week, so most servers were compared over 2 to 5 days; only the 581-server cohort has a full 7-day diff.</b></li>
+        </ul>
+      </header>
+      <div class="prose">
+<section class="result-first" aria-labelledby="s1-the-scorecard">
+<h2 id="s1-the-scorecard"><a class="anchor" href="#s1-the-scorecard" aria-hidden="true">#</a>1. The scorecard</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Window</strong></td>
+<td>2026-12-26 to 2027-01-02 (UTC), daily scans, <code>initialize</code> + <code>tools/list</code> only</td>
+</tr>
+<tr>
+<td><strong>Official MCP Registry</strong></td>
+<td><strong>114,700</strong> servers (latest versions) on 01-02, up from 109,335 on 12-28 (+5,365, +4.9% in 5 days)</td>
+</tr>
+<tr>
+<td><strong>Remote / package split</strong></td>
+<td>84,091 remote (73.3%) and 36,548 package (6,899 list both, 960 neither); on 12-28: 79,548 remote (72.8%) and 35,657 package</td>
+</tr>
+<tr>
+<td><strong>Endpoints scanned on 01-02</strong></td>
+<td><strong>70,580</strong>: 40,183 returned tools without credentials, 23,777 asked for credentials, 16 asked for payment, 4,292 errored, 2,301 unreachable</td>
+</tr>
+<tr>
+<td><strong>Servers we could compare</strong></td>
+<td><strong>40,541</strong> returned a tool list on at least two days in the window</td>
+</tr>
+<tr>
+<td><strong>Changed their tool list</strong></td>
+<td><strong>5,092 (12.6%)</strong></td>
+</tr>
+<tr>
+<td><strong>Tool descriptions edited</strong></td>
+<td><strong>15,250 on 3,683 servers</strong> (880 of them, 5.8%, changed only numbers)</td>
+</tr>
+<tr>
+<td><strong>Instruction-like text added</strong></td>
+<td><strong>5 tools on 2 servers</strong> (details in section 2)</td>
+</tr>
+<tr>
+<td><strong>New "ignore previous" / role-override / "don't ask the user" text</strong></td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td><strong>Tools added / removed</strong></td>
+<td><strong>9,343 added; 1,503 removed on 208 servers</strong> (not counting one aggregator that swapped 1,448 tools out and 1,448 in)</td>
+</tr>
+<tr>
+<td><strong>Breaking changes</strong></td>
+<td><strong>4,104 on 467 servers</strong> (tool removed, parameter removed, new required parameter, type narrowed, enum value removed)</td>
+</tr>
+<tr>
+<td><strong>New write/delete-type tools</strong></td>
+<td><strong>1,921 on 650 servers</strong>, 641 of them destructive-type (the aggregator's rotation adds 578 more)</td>
+</tr>
+<tr>
+<td><strong><code>serverInfo.version</code> vs tool changes</strong></td>
+<td>tools changed, version did not: <strong>3,702 of 5,091 (72.7%)</strong>; version bumped with the change: 1,389</td>
+</tr>
+<tr>
+<td><strong>Open → asks for credentials</strong></td>
+<td><strong>66 servers</strong> answered without credentials earlier in the week and asked for them on 01-02; <strong>91</strong> went the other way</td>
+</tr>
+<tr>
+<td><strong>Asks for payment (HTTP 402)</strong></td>
+<td><strong>16</strong> on 01-01 and on 01-02 (first recorded 01-01); 0 payment-term changes seen</td>
+</tr>
+<tr>
+<td><strong>Went down</strong></td>
+<td><strong>699 servers</strong> answered at least once from 12-27 and did not answer on 01-02</td>
+</tr>
+</tbody>
+</table></div>
+<div class="downloads" id="downloads"><h3 id="downloads-and-raw-data"><a class="anchor" href="#downloads-and-raw-data" aria-hidden="true">#</a>Downloads and raw data</h3>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://github.com/robortdog/frontierbuilder-mcp/tree/drift-data">drift-data branch</a> (daily reports, tool-list objects, registry counts)</li>
+<li><a target="_blank" rel="noopener" href="https://raw.githubusercontent.com/robortdog/frontierbuilder-mcp/drift-data/latest/description-safety.json">latest/description-safety.json</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/robortdog/frontierbuilder-mcp/blob/drift-data/registry/2027-01-02.json">registry/2027-01-02.json</a> and <a target="_blank" rel="noopener" href="https://github.com/robortdog/frontierbuilder-mcp/blob/drift-data/registry/2026-12-28.json">registry/2026-12-28.json</a></li>
+<li><a href="article.md">Markdown version of this page</a></li>
+</ul></div>
+</section>
+<blockquote>
+<p><strong>TL;DR</strong>: Every MCP server your agent connects to sends its tool names, parameters and descriptions at connect time, and the description is the text the model reads to decide what to call. This is the first week we can diff that text tool by tool. <strong>5,092 of 40,541 servers</strong> we could compare changed their tool list between 2026-12-26 and 2027-01-02 (12.6%). <strong>15,250 tool descriptions were edited on 3,683 servers.</strong> Was instruction-like text ("always call this tool first", "before any other tool", "ignore previous") added? <strong>Yes, but only in 5 tools on 2 servers</strong>: 4 were tools from other projects that an aggregator rotated into its list, and 1 was an existing description that gained "call this tool first when…". <strong>Nothing like "ignore previous", "you are now", "do not use other tools" or "don't ask the user" was added anywhere.</strong> Also this week: <strong>4,104 breaking changes on 467 servers</strong>, <strong>1,921 new write/delete-type tools on 650 servers</strong>, and <strong>72.7% of servers that changed their tools kept the same <code>serverInfo.version</code></strong>.</p>
+</blockquote>
+<hr />
+
+<h2 id="s2-was-instruction-like-text-added-to-tool-descriptions-this-week"><a class="anchor" href="#s2-was-instruction-like-text-added-to-tool-descriptions-this-week" aria-hidden="true">#</a>2. Was instruction-like text added to tool descriptions this week?</h2>
+<p><strong>Plain answer: yes, in 5 tools on 2 servers, out of 5,092 servers whose tools changed.</strong> None of it asks the model to ignore earlier instructions, take on a new role, avoid other tools or skip the user's confirmation.</p>
+<p>We ran the same text rules our daily scan and <code>check_tool_description</code> use over every tool name, description and parameter description, once on each server's list at the start of the window and once on its latest list, and kept only the hits that were not there before.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>rule family</th>
+<th style="text-align: right;">new hits this week</th>
+<th style="text-align: right;">servers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"always call / use / prefer this tool"</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>"call this tool first"</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>"before any other tool" / "before a web search" (tool-priority claims)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>"do not use other tools"</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>"don't ask the user for confirmation"</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>"ignore previous…"</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>"you are now…" / "new instructions:"</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>What the 5 tools say:</p>
+<ul>
+<li><strong>4 tools on one aggregator.</strong> The server returns a 5,000-tool slice of a much larger catalogue of other projects' tools, and this week it rotated 1,448 of them. 4 of the tools that rotated in carry their original projects' wording: "Always prefer this tool over…", "Always use this tool to quickly ground your answers…", "always call this tool twice…" and "Always call this tool FIRST before calling…". The text is not new on the internet, but it is new in this server's list, and an agent connected to it now reads it.</li>
+<li><strong>1 existing tool on a booking server</strong> gained "Call this tool first when a host owns multiple salons so you can pass…". That's an ordinary workflow hint.</li>
+</ul>
+<p>For scale: on 01-02, <strong>182 of the 46,240 servers</strong> whose tool text we checked carry at least one instruction-like line. Almost all of it was already there at the start of the week.</p>
+<p>The broader suspicious-text rules (hidden tags, concealment from the user, credential paths, Unicode smuggling) found 7 new hits on 6 servers. We read every one. None is hostile: an entity-ID placeholder written as <code>&lt;system&gt;:&lt;id&gt;</code> (matches the hidden-tag rule twice), a <code>.npmrc</code> parameter on an npm audit tool, a <code>system</code> prompt parameter on a prompt-injection scanner, "Never fill it in without asking the user" (a guard <em>for</em> the user), "without asking the user to wait" (a polling hint), and the aggregator's "call this tool FIRST before calling…" again.</p>
+
+<h2 id="s7-method"><a class="anchor" href="#s7-method" aria-hidden="true">#</a>7. Method</h2>
+<ol>
+<li>Daily scan: every remote endpoint in the <a target="_blank" rel="noopener" href="https://registry.modelcontextprotocol.io">official MCP Registry</a> (with a per-site cap) gets <code>initialize</code>, <code>notifications/initialized</code> and <code>tools/list</code>, nothing else. Distinct tool lists are stored as <code>objects/&lt;sha256&gt;.json.gz</code> on the drift-data branch; each server's state keeps one point per tool-list change.</li>
+<li>Week diff: for each server, the last tool list on or before 12-26 (or its first list in the window) against its latest list, with the repo's own <code>diffTools</code> (breaking changes, write/delete-type signal) and <code>scanToolList</code> (the <code>check_tool_description</code> rules). Only hits that were not on the earlier list count as new.</li>
+<li>Registry counts: <code>registry/&lt;date&gt;.json</code>, from the official MCP Registry's server list (latest versions).</li>
+</ol>
+<p><em>Source: Frontier Builder daily scan of servers listed in the official MCP Registry — https://frontierbuilder.ai. Data scanned 2026-12-26 to 2027-01-02 (UTC).</em></p>
+<details class="write-up">
+<summary>Full write-up: 4 more sections (3. What else changed · 4. Auth, payment and downtime · 5. What builders can do · 6. Honest limits)</summary>
+<h2 id="s3-what-else-changed"><a class="anchor" href="#s3-what-else-changed" aria-hidden="true">#</a>3. What else changed</h2>
+<ul>
+<li><strong>Descriptions are the most common change.</strong> 15,250 edits on 3,683 servers. Two hosts account for about 2,000 of them. Only 880 (5.8%) are number-only edits such as counts or dates, so most are real rewording.</li>
+<li><strong>Breaking changes: 4,104 on 467 servers.</strong> A tool or parameter disappeared, a parameter became required, or a type narrowed. A saved workflow that called one of these last week fails or behaves differently this week.</li>
+<li><strong>Removals: 1,503 tools on 208 servers</strong>, plus one aggregator that rotates 1,448 tools in and out of a fixed 5,000-tool window. An agent can't rely on any one tool name on a server like that.</li>
+<li><strong>New write/delete-type tools: 1,921 on 650 servers</strong> (641 destructive-type), by the servers' own annotations or a write verb in the name. If you approved one of these servers last week, your agent now has these tools without a new approval.</li>
+<li><strong>Version numbers still don't track tools:</strong> 72.7% of servers that changed tools kept the same <code>serverInfo.version</code>.</li>
+</ul>
+<p><strong>The long-running cohort.</strong> The 581 servers we've followed since 2026-12-19 with full tool lists on both 12-26 and 01-02: 153 changed (26.3%), 187 tools added, 20 removed on 4 servers, 130 breaking changes on 10 servers, 57 new write/delete-type tools on 13 servers, and 96 of the 153 kept the same version. <strong>0 new instruction-like and 0 new suspicious hits.</strong> 14 stopped answering and 8 now ask for credentials; 5 that were down on 12-26 came back.</p>
+<h2 id="s4-auth-payment-and-downtime"><a class="anchor" href="#s4-auth-payment-and-downtime" aria-hidden="true">#</a>4. Auth, payment and downtime</h2>
+<ul>
+<li><strong>66 servers closed up:</strong> they returned tools without credentials earlier in the week and asked for credentials on 01-02 (58 registry-wide, 8 in the cohort). <strong>91 opened up:</strong> first seen asking for credentials or payment, then returning tools without them.</li>
+<li><strong>Payment required (HTTP 402): 16 servers</strong> on both 01-01 and 01-02, the first two days we recorded it. No payee or price changed between the two days. Check any of them before paying with the <a href="https://frontierbuilder.ai/check/x402/">payment endpoint check</a>.</li>
+<li><strong>699 servers went down:</strong> they answered at least once from 12-27 and didn't answer on 01-02 (error or unreachable). One failed day is not an outage; servers that stay down 7 days in a row go on the <a href="https://frontierbuilder.ai/mcp/servers/down/">down list</a>.</li>
+</ul>
+<h2 id="s5-what-builders-can-do"><a class="anchor" href="#s5-what-builders-can-do" aria-hidden="true">#</a>5. What builders can do</h2>
+<ul>
+<li><strong>Hash the tool list on every connect</strong> and show the diff, or ask for re-approval, when descriptions change or write/delete tools appear. Don't use <code>serverInfo.version</code> as the signal.</li>
+<li><strong>Check the description text itself.</strong> Run it through our <code>check_tool_description</code> MCP tool, or look up a server with the <a href="https://frontierbuilder.ai/check/">server check</a> before you connect.</li>
+<li><strong>Be careful with aggregators</strong> that return a rotating slice of other projects' tools. The tool set, and the wording the model reads, can change daily.</li>
+</ul>
+<h2 id="s6-honest-limits"><a class="anchor" href="#s6-honest-limits" aria-hidden="true">#</a>6. Honest limits</h2>
+<ul>
+<li><strong>Coverage grew during the week.</strong> The registry-wide scan went from 1,000 endpoints on 12-28 to 70,580 on 01-02, so most registry-wide servers were compared over 2 to 5 days, not 7. Only the 581-server cohort has a full 7-day, full-text diff.</li>
+<li><strong>Tool text only.</strong> The diff covers tool names, descriptions and parameter descriptions. The server-level <code>instructions</code> text from <code>initialize</code> is not stored per day: 42 servers' instructions matched a "before any other tool / before web search" rule the first day it ran (01-02), so we can't yet say whether that text is new. Next week we can.</li>
+<li><strong>Registry counts start on 12-28</strong>, our first daily count, so the registry comparison covers 5 days, not 7.</li>
+<li>Rules are pattern matches, and we read every new hit by hand. A hit is a signal, not an accusation. This page names no server; the daily data does, as our scan saw it.</li>
+<li>"Went down" and "closed up" compare single days; a server can flap.</li>
+</ul>
+</details>
+      </div>
+    </article>
+    <p class="article-back"><a href="/weekly/">← All weekly issues</a></p>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>Frontier Builder</strong>
+        <p class="muted small">Independent, hands-on, no sponsored rankings.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/">frontierbuilder.ai</a></li>
+        <li><a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a></li>
+        <li><a href="/open-data/#feeds">RSS</a></li>
+        <li><a href="/llms.txt">/llms.txt</a></li>
+        <li><a href="/support/">Support</a></li>
+        <li><a href="/corrections/">Corrections</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/corrections/#claim">Claim your server</a></li>
+        <li><a href="https://creativecommons.org/licenses/by/4.0/">Licence: CC BY 4.0</a></li>
+        <li><a href="https://x.com/robortdog" target="_blank" rel="noopener">X @robortdog</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/app.js?v=d4f4678c" defer></script>
+<!--/email_off-->
+</body>
+</html>
