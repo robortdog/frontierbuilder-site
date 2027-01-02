@@ -26,7 +26,7 @@ const urlPath = (file) => {
 let changed = 0, pages = 0;
 const missing = [];
 for (const file of walk(root)) {
-  const html = readFileSync(file, "utf8");
+  const html = readFileSync(file, "utf8").replace(/\r\n/g, "\n"); // Windows checkouts may have CRLF
   if (!html.includes('<ul class="footer-links">')) continue;
   pages++;
   if (!/aria-label="Sections">/.test(html)) missing.push(urlPath(file));
