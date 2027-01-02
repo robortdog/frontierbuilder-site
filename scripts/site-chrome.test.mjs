@@ -32,7 +32,7 @@ test("nav marks the current page and section; works without JavaScript (details/
   assert.equal(html.match(/aria-current/g).length, 1);
   assert.equal(html.match(/data-current/g).length, 1);
   assert.equal(html.match(/<details class="nav-group" name="site-nav"/g).length, 3);
-  assert.match(html, /Payment endpoint check \(coming soon\)/);
+  assert.match(html, /<a href="\/check\/x402\/">Payment endpoint check<\/a>/);
   assert.doesNotMatch(html, /<script/);
 });
 

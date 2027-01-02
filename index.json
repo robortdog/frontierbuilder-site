@@ -1,7 +1,7 @@
 {
   "name": "Frontier Builder",
   "url": "https://frontierbuilder.ai/",
-  "description": "Independent risk data for AI agent tools: read-only scans of remote MCP servers from the official MCP Registry, a pain-point radar of reported AI tool pitfalls, deadlines, deep tests and field tests. Facts only, no scores. English only.",
+  "description": "Check a remote MCP server before you connect: read-only daily scans of remote MCP servers from the official MCP Registry (auth seen, write/delete-type tools, tool changes, x402 payment terms), a pain-point radar of reported AI tool pitfalls, deadlines, deep tests and field tests. Facts only, no scores. English only.",
   "updated": "2027-01-01",
   "pages": [
     {
@@ -9,6 +9,12 @@
       "title": "Check your MCP config file",
       "url": "https://frontierbuilder.ai/check/config/",
       "description": "Paste claude_desktop_config.json, .mcp.json or mcp.json: our scan facts per remote server. Parsed in the browser; only cleaned server URLs are sent to /check. Local stdio servers listed as not scanned."
+    },
+    {
+      "id": "check-x402",
+      "title": "Check an x402 endpoint before your agent pays",
+      "url": "https://frontierbuilder.ai/check/x402/",
+      "description": "Paste an x402 endpoint URL: payment terms on record (network, asset, amount, payTo, max timeout), day-to-day changes and payTo shared across hosts, from the Coinbase x402 Bazaar catalog and our daily read-only scan. Same data as GET https://mcp.frontierbuilder.ai/check?resource=<URL>."
     },
     {
       "id": "check",

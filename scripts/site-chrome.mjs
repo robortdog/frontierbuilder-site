@@ -15,7 +15,7 @@ export const SECTIONS = [
       ["/check/", "Server check"],
       ["/check/config/", "Config check"],
       ["/check/#diagnose", "Connection diagnosis"],
-      ["/check/#payment", "Payment endpoint check (coming soon)"],
+      ["/check/x402/", "Payment endpoint check"],
       ["/check/#ci", "GitHub Action and CI rules"],
       ["/check/#install", "MCP install"],
       ["/tools/", "All check tools"],

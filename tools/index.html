@@ -42,7 +42,7 @@
             <a href="/check/">Server check</a>
             <a href="/check/config/">Config check</a>
             <a href="/check/#diagnose">Connection diagnosis</a>
-            <a href="/check/#payment">Payment endpoint check (coming soon)</a>
+            <a href="/check/x402/">Payment endpoint check</a>
             <a href="/check/#ci">GitHub Action and CI rules</a>
             <a href="/check/#install">MCP install</a>
             <a href="/tools/" aria-current="page">All check tools</a>
@@ -101,6 +101,14 @@
           <p>Paste a <code>claude_desktop_config.json</code>, <code>.mcp.json</code> or Cursor <code>mcp.json</code> and see our scan facts for every server in it. Parsed in your browser; only cleaned server URLs are sent. Local servers are listed as not scanned.</p>
           <div class="card-actions">
             <a class="btn btn-primary btn-sm" href="/check/config/">Check a config</a>
+          </div>
+        </article>
+        <article class="card">
+          <p class="label"><span>Check</span> · <span>before an agent pays</span></p>
+          <h3><a href="/check/x402/">Check an x402 endpoint</a></h3>
+          <p>Paste an x402 endpoint URL and see the payment terms on record (network, asset, amount, payTo) and day-to-day changes, from the Coinbase x402 Bazaar catalog and our daily read-only scan. We never pay or contact the endpoint.</p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="/check/x402/">Check an endpoint</a>
           </div>
         </article>
         <article class="card">
