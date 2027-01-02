@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
   "name": "io.github.robortdog/frontierbuilder-radar",
   "title": "Frontier Builder Radar",
-  "description": "Check MCP servers before connecting: auth seen, write/delete tools, tool changes; AI tool pitfalls.",
-  "version": "0.2.1",
+  "description": "Check a remote MCP server before connecting: auth, write/delete tools, tool changes, x402 terms.",
+  "version": "0.3.0",
   "websiteUrl": "https://frontierbuilder.ai",
   "repository": {
     "url": "https://github.com/robortdog/frontierbuilder-mcp",
@@ -13,15 +13,32 @@
     {
       "type": "streamable-http",
       "url": "https://mcp.frontierbuilder.ai/mcp",
-      "supportedProtocolVersions": ["2025-03-26", "2025-06-18", "2025-11-25"]
+      "supportedProtocolVersions": [
+        "2025-03-26",
+        "2025-06-18",
+        "2025-11-25"
+      ]
     }
   ],
   "_meta": {
     "ai.frontierbuilder/radar": {
       "auth": "none",
       "readOnly": true,
-      "tools": ["check_tool", "search_radar", "list_categories", "check_mcp_server", "upcoming_deadlines", "check_tool_description", "verify_tool_list", "alternatives"],
-      "note": "Advisory. The live tools/list is authoritative; all eight tools are annotated readOnlyHint: true, destructiveHint: false, idempotentHint: true, and return structuredContent with a published outputSchema."
+      "tools": [
+        "alternatives",
+        "check_mcp_server",
+        "check_payment_endpoint",
+        "check_tool",
+        "check_tool_description",
+        "diagnose_mcp_connection",
+        "list_categories",
+        "search_radar",
+        "upcoming_deadlines",
+        "verify_tool_list"
+      ],
+      "httpApi": "https://mcp.frontierbuilder.ai/check?server={server}",
+      "openapi": "https://mcp.frontierbuilder.ai/openapi.json",
+      "note": "Advisory. The live tools/list is authoritative; all 10 tools are annotated readOnlyHint: true, destructiveHint: false, idempotentHint: true."
     }
   }
 }

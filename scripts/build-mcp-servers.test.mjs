@@ -183,7 +183,7 @@ const ldOf = (html) => JSON.parse(/<script type="application\/ld\+json">([\s\S]*
 
 test("search landing: title, description, H1 and a 2-sentence summary from scan fields only", () => {
   const html = serverPage(srv({ name: "Acme" }));
-  assert.ok(html.includes("<title>Acme MCP server: auth, tools and changes (scanned 2026-12-27)</title>"));
+  assert.ok(html.includes("<title>Acme MCP server (x.example): tools, write/delete tools and auth (scanned 2026-12-27)</title>"));
   assert.ok(html.includes("<h1>Acme MCP server</h1>"));
   const d = /<meta name="description" content="([^"]*)"/.exec(html)[1];
   assert.equal(d, "Acme MCP server at x.example: auth seen: none, 3 tools (2 write/delete-type), 1 tool added and server version changed between 2026-12-19 and 2026-12-27. Read-only scan on 2026-12-27; facts only, no ratings.");
@@ -192,10 +192,10 @@ test("search landing: title, description, H1 and a 2-sentence summary from scan 
   assert.ok(sum.startsWith("Acme is a remote MCP server listed in the official MCP Registry as com.x/x, at x.example."));
   assert.ok(sum.includes("it listed 3 tools, 2 of them write/delete-type"));
   const no = pageText(never);
-  assert.equal(no.title, "Y MCP server: auth and scan result (scanned 2026-12-19)");
+  assert.equal(no.title, `Y MCP server (${new URL(never.url).hostname}): auth and scan result (scanned 2026-12-19)`);
   assert.ok(no.summary[1].includes("never answered tools/list"));
   assert.deepEqual(serverLabel("Foo MCP Server"), { label: "Foo MCP server", plain: false });
-  assert.equal(pageText(srv({ name: "Arclan MCP Registry" })).title, "Arclan MCP Registry: MCP server auth, tools and changes (scanned 2026-12-27)");
+  assert.equal(pageText(srv({ name: "Arclan MCP Registry" })).title, "Arclan MCP Registry (x.example): MCP server tools, write/delete tools and auth (scanned 2026-12-27)");
 });
 
 test("canonical, method link and the server's MCP Registry entry as source", () => {
@@ -252,7 +252,7 @@ test("duplicate names get the registry name in the title so titles stay unique",
   await build({ latestScan: "2026-12-27", servers: [a, b] }, root);
   const ta = /<title>([^<]*)</.exec(await readFile(join(root, "mcp", "servers", "com-a-orbit", "index.html"), "utf8"))[1];
   const tb = /<title>([^<]*)</.exec(await readFile(join(root, "mcp", "servers", "com-b-orbit", "index.html"), "utf8"))[1];
-  assert.equal(ta, "Orbit MCP server (com.a/orbit): auth, tools and changes (scanned 2026-12-27)");
+  assert.equal(ta, "Orbit MCP server (com.a/orbit): tools, write/delete tools and auth (scanned 2026-12-27)");
   assert.notEqual(ta, tb);
 });
 

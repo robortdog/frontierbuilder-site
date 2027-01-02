@@ -8,10 +8,16 @@
   "entries": [
     {
       "identifier": "urn:air:frontierbuilder.ai:frontierbuilder-radar:mcp",
+      "title": "Frontier Builder Radar",
+      "description": "Check a remote MCP server before connecting: auth, write/delete tools, tool changes, x402 terms.",
       "type": "application/mcp-server-card+json",
       "url": "https://frontierbuilder.ai/server-cards/frontierbuilder-radar.json",
       "tags": [
         "mcp",
+        "mcp-server-check",
+        "pre-connection",
+        "x402",
+        "security",
         "ai-tools",
         "read-only"
       ]

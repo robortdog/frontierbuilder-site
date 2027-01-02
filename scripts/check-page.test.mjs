@@ -61,3 +61,17 @@ test("related tests fall back to date neighbours when an id has no entry", () =>
   const pages = ["n1", "n2", "n3"].map((key, i) => ({ key, path: `/${key}/`, title: key, date: `2027-01-0${3 - i}` }));
   assert.deepEqual(relatedFor(pages[1], pages).map((p) => p.key), ["n3", "n1"]);
 });
+
+// /check/x402/: only scheme, host, port and path of the endpoint URL may leave the browser.
+const { sanitizeEndpointInput: cleanX402 } = require("../check/x402/x402.js");
+test("x402 endpoint: credentials, query string and fragment are stripped; bare hosts get https", () => {
+  const r = cleanX402("https://u:s3cret@pay.example.com/paid/resource?api_key=abc#frag");
+  assert.equal(r.value, "https://pay.example.com/paid/resource");
+  assert.deepEqual(r.removed, ["credentials", "query string", "fragment"]);
+  for (const s of ["s3cret", "api_key", "abc", "frag"]) assert.ok(!r.value.includes(s), s);
+  assert.equal(cleanX402("pay.example.com/x").value, "https://pay.example.com/x");
+  assert.equal(cleanX402("ftp://pay.example.com/").error, "scheme");
+  assert.equal(cleanX402("not a url").error, "bad-url");
+  assert.equal(cleanX402("").error, "empty");
+  assert.equal(cleanX402(`https://pay.example.com/${"a".repeat(400)}`).error, "too-long");
+});

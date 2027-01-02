@@ -296,13 +296,16 @@ export function pageText(s, { disambiguate = false } = {}) {
   const auth = AUTH_TEXT[s.auth] ?? s.auth;
   const status = STATUS_TEXT[s.lastStatus] ?? s.lastStatus;
   const tools = hasTools(s) ? `${plural(s.toolCount, "tool")} (${s.writeTools.length} write/delete-type)` : "tools not seen";
+  // Agents search "<name> MCP server tools" / "... delete or write" (stranger-agent test, 2027-01-02): lead with the
+  // name and host, then "tools, write/delete tools". Duplicate names already carry the registry ID instead of the host.
+  const where = disambiguate || !host ? "" : ` (${host})`;
   const title = s.lastOk
-    ? `${who}${plain ? ": MCP server" : ":"} auth, tools and changes (scanned ${s.lastScanned})`
-    : `${who}${plain ? ": MCP server" : ":"} auth and scan result (scanned ${s.lastScanned})`;
+    ? `${who}${where}: ${plain ? "MCP server " : ""}tools, write/delete tools and auth (scanned ${s.lastScanned})`
+    : `${who}${where}: ${plain ? "MCP server " : ""}auth and scan result (scanned ${s.lastScanned})`;
   const description = `${label} at ${host}: auth seen: ${auth}, ${tools}, ${changesText(s)}. Read-only scan on ${s.lastScanned}; facts only, no ratings.`;
   const s1 = `${s.name} is a remote MCP server listed in the official MCP Registry ${s.registryId && s.registryId !== s.name ? `as ${s.registryId}` : "under that name"}, at ${host}.`;
   const s2 = hasTools(s)
-    ? `Our read-only scan on ${s.lastScanned} got: ${status}, auth seen: ${auth}; ${s.lastOk && s.lastOk !== s.lastScanned ? `its last tool list (${s.lastOk}) had` : "it listed"} ${plural(s.toolCount, "tool")}, ${s.writeTools.length} of them write/delete-type by name or annotation, with ${changesText(s)}.`
+    ? `Our read-only scan on ${s.lastScanned} got: ${status}, auth seen: ${auth}; ${s.lastOk && s.lastOk !== s.lastScanned ? `its last tool list (${s.lastOk}) had` : "it listed"} ${plural(s.toolCount, "tool")}, ${s.writeTools.length} of them write/delete-type by name or annotation${(s.destructiveTools ?? []).length ? ` (${s.destructiveTools.length} delete-type)` : ""}, with ${changesText(s)}.`
     : `Our read-only scan on ${s.lastScanned} got: ${status}, auth seen: ${auth}; it has never answered tools/list to our scanner, so no tools are listed.`;
   return { label, title, description, summary: [s1, s2] };
 }
