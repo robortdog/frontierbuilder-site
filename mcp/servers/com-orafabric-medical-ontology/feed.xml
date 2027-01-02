@@ -6,7 +6,7 @@
     <atom:link href="https://frontierbuilder.ai/mcp/servers/com-orafabric-medical-ontology/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Tool changes the Frontier Builder daily read-only scan recorded for OraFabric Medical Ontology Knowledge Base (https://orafabric.com/api/dev/mcp): tools added or removed, parameter, description and annotation edits, server version. One item per daily run with a change. Facts only, no scores; a change is a signal, not an accusation.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 01 Jan 2027 02:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 02:00:00 GMT</lastBuildDate>
     <item>
       <title>OraFabric Medical Ontology Knowledge Base: 6 tools added: lookup_depmap, lookup_hpa, lookup_gtex, lookup_biogrid, lookup_gdsc, lookup_ctrp (tool added 6)</title>
       <link>https://frontierbuilder.ai/mcp/servers/com-orafabric-medical-ontology/#tool-changes</link>

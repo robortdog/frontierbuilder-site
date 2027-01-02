@@ -6,6 +6,6 @@
     <atom:link href="https://frontierbuilder.ai/mcp/servers/io-github-gcuadros-hevy-coach-mcp/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Hevy Coach (https://hevy-mcp-alpha.vercel.app/mcp) is not in the daily drift re-scan, so no per-run tool changes are recorded for it and this feed has no items. Its page still shows the latest scan.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 01 Jan 2027 02:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 02:00:00 GMT</lastBuildDate>
   </channel>
 </rss>

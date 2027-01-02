@@ -6,7 +6,14 @@
     <atom:link href="https://frontierbuilder.ai/mcp/servers/io-github-pipeworx-io-arcgis-allegheny/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Tool changes the Frontier Builder daily read-only scan recorded for Arcgis Allegheny (https://gateway.pipeworx.io/arcgis-allegheny/mcp): tools added or removed, parameter, description and annotation edits, server version. One item per daily run with a change. Facts only, no scores; a change is a signal, not an accusation.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 01 Jan 2027 02:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 02:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Arcgis Allegheny: edits only (description changed 2)</title>
+      <link>https://frontierbuilder.ai/mcp/servers/io-github-pipeworx-io-arcgis-allegheny/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/io-github-pipeworx-io-arcgis-allegheny/#change-2027-01-02</guid>
+      <pubDate>Sat, 02 Jan 2027 02:00:00 GMT</pubDate>
+      <description>2027-01-01 16:19 UTC → 2027-01-02: edits only (description changed 2). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
     <item>
       <title>Arcgis Allegheny: edits only (description changed 2)</title>
       <link>https://frontierbuilder.ai/mcp/servers/io-github-pipeworx-io-arcgis-allegheny/#tool-changes</link>

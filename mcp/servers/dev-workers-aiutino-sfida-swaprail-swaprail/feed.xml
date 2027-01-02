@@ -6,7 +6,7 @@
     <atom:link href="https://frontierbuilder.ai/mcp/servers/dev-workers-aiutino-sfida-swaprail-swaprail/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Tool changes the Frontier Builder daily read-only scan recorded for SwapRail (https://swaprail.aiutino-sfida.workers.dev/mcp): tools added or removed, parameter, description and annotation edits, server version. One item per daily run with a change. Facts only, no scores; a change is a signal, not an accusation.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 01 Jan 2027 02:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 02:00:00 GMT</lastBuildDate>
     <item>
       <title>SwapRail: 1 tool added: swap_encode_validate; 1 breaking change (tool added 1, description changed 1, param became optional 1, param added optional 13, param added required 1)</title>
       <link>https://frontierbuilder.ai/mcp/servers/dev-workers-aiutino-sfida-swaprail-swaprail/#tool-changes</link>

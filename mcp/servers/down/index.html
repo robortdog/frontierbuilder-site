@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://mcp.frontierbuilder.ai; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>MCP servers that did not answer for 7 days in a row: 2 of 1,000 (updated 2027-01-01) · Frontier Builder</title>
-  <meta name="description" content="2 of the 1,000 remote MCP servers with a Frontier Builder page. Servers whose last 7 or more daily scans in a row got no answer (DNS, timeout, connection error) or an HTTP or protocol error. A tool list or a credentials challenge counts as an answer; HTTP 429 (rate limiting of our scanner) does not ">
+  <title>MCP servers that did not answer for 7 days in a row: 8 of 1,000 (updated 2027-01-02) · Frontier Builder</title>
+  <meta name="description" content="8 of the 1,000 remote MCP servers with a Frontier Builder page. Servers whose last 7 or more daily scans in a row got no answer (DNS, timeout, connection error) or an HTTP or protocol error. A tool list or a credentials challenge counts as an answer; HTTP 429 (rate limiting of our scanner) does not ">
   <meta name="theme-color" content="#07090E">
   <link rel="canonical" href="https://frontierbuilder.ai/mcp/servers/down/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -13,8 +13,8 @@
   <link rel="alternate" type="application/rss+xml" href="/mcp/servers/down/feed.xml" title="MCP servers that did not answer for 7 days in a row (weekly)">
   <meta property="og:site_name" content="Frontier Builder">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="MCP servers that did not answer for 7 days in a row: 2 of 1,000 (updated 2027-01-01) · Frontier Builder">
-  <meta property="og:description" content="2 of the 1,000 remote MCP servers with a Frontier Builder page. Servers whose last 7 or more daily scans in a row got no answer (DNS, timeout, connection error) or an HTTP or protocol error. A tool list or a credentials challenge counts as an answer; HTTP 429 (rate limiting of our scanner) does not ">
+  <meta property="og:title" content="MCP servers that did not answer for 7 days in a row: 8 of 1,000 (updated 2027-01-02) · Frontier Builder">
+  <meta property="og:description" content="8 of the 1,000 remote MCP servers with a Frontier Builder page. Servers whose last 7 or more daily scans in a row got no answer (DNS, timeout, connection error) or an HTTP or protocol error. A tool list or a credentials challenge counts as an answer; HTTP 429 (rate limiting of our scanner) does not ">
   <meta property="og:url" content="https://frontierbuilder.ai/mcp/servers/down/">
   <link rel="stylesheet" href="/styles.css?v=nav0102">
   <link rel="stylesheet" href="/tools/mcp-drift/drift.css?v=2">
@@ -77,21 +77,27 @@
       <p class="eyebrow"><a href="/mcp/servers/">MCP servers</a> · weekly list · rechecked daily · English only</p>
       <h1>MCP servers that did not answer for 7 days in a row</h1>
       <p class="md-summary">Servers whose last 7 or more daily scans in a row got no answer (DNS, timeout, connection error) or an HTTP or protocol error. A tool list or a credentials challenge counts as an answer; HTTP 429 (rate limiting of our scanner) does not count as a failure.</p>
-      <p class="article-meta"><b>2</b> of the 1,000 servers with a page here. Last updated: <time datetime="2027-01-01">2027-01-01</time>. Server names and URLs come from the <a href="https://registry.modelcontextprotocol.io">official MCP Registry</a>; the facts are our read-only scan (<a href="/mcp/servers/#method">method</a>).</p>
+      <p class="article-meta"><b>8</b> of the 1,000 servers with a page here. Last updated: <time datetime="2027-01-02">2027-01-02</time>. Server names and URLs come from the <a href="https://registry.modelcontextprotocol.io">official MCP Registry</a>; the facts are our read-only scan (<a href="/mcp/servers/#method">method</a>).</p>
       <p class="md-note">This lists what our scanner saw, nothing more. Servers leave this list automatically once they answer a daily scan. Our scans run from GitHub Actions and some hosts block those IP ranges, so a server here may work for you. How often "no answer" means really down: on 2027-01-01 we re-probed 100 randomly chosen servers from that day's error and unreachable results one by one, and 93 of 100 were really down (<a href="https://github.com/robortdog/frontierbuilder-mcp/blob/main/reports/2027-01-01-error-sample.md">re-probe method and results</a>; summary on <a href="/state/">State of remote MCP servers</a>).</p>
       <p class="md-cap">Follow it: <a href="/mcp/servers/down/feed.xml">RSS feed</a>, one edition per week (ISO week, frozen on the first daily rebuild of the week). Data: <a href="/data/mcp-servers-down.json">/data/mcp-servers-down.json</a>.</p>
     </header>
 
     <section class="md-panel">
-      <h2>2 servers</h2>
+      <h2>8 servers</h2>
       <div class="md-scroll"><table>
         <thead><tr><th>Server</th><th>First seen down</th><th>Last answered</th><th>Days in a row</th><th>Latest result</th></tr></thead>
         <tbody>
-          <tr><td><a href="/mcp/servers/com-textforagents-remote-skill-census-verification/">com.textforagents/remote-skill-census-verification</a><br><code class="md-url">https://textforagents.com/products/remote-skill-census-verification/mcp</code></td><td>on or before 2026-12-26</td><td>2026-12-19 (last tool list)</td><td>7</td><td>unreachable (DNS, timeout or connection error) (<code>timeout</code>)</td></tr>
-          <tr><td><a href="/mcp/servers/com-textforagents-change-of-control-re-attestation/">Trust Does Not Transfer - Change-of-Control Re-Attestation</a><br><code class="md-url">https://textforagents.com/products/change-of-control-re-attestation/mcp</code></td><td>on or before 2026-12-26</td><td>2026-12-19 (last tool list)</td><td>7</td><td>unreachable (DNS, timeout or connection error) (<code>timeout</code>)</td></tr>
+          <tr><td><a href="/mcp/servers/io-github-arc-open-governance-arc-public-record/">ARC Public Record — ARC Open Governance</a><br><code class="md-url">https://arc-public-record.fly.dev/mcp</code></td><td>2026-12-27</td><td>2026-12-26</td><td>7</td><td>error (HTTP or protocol error) (<code>initialize: HTTP 502</code>)</td></tr>
+          <tr><td><a href="/mcp/servers/com-textforagents-remote-skill-census-verification/">com.textforagents/remote-skill-census-verification</a><br><code class="md-url">https://textforagents.com/products/remote-skill-census-verification/mcp</code></td><td>on or before 2026-12-26</td><td>2026-12-19 (last tool list)</td><td>8</td><td>error (HTTP or protocol error) (<code>initialize: HTTP 504 &lt;html&gt; &lt;head&gt;&lt;title&gt;504 Gateway Time-out&lt;/title&gt;&lt;/head&gt; &lt;body&gt; &lt;center&gt;&lt;h1&gt;504 Gateway Time-out&lt;/h1&gt;&lt;/center&gt; &lt;hr&gt;&lt;center&gt;nginx&lt;/center&gt; &lt;/</code>)</td></tr>
+          <tr><td><a href="/mcp/servers/io-github-evozim-agile-sprint-mcp/">Execute agile-sprint-mcp</a><br><code class="md-url">https://api.m2mcent.com/agile-sprint-mcp/sse</code></td><td>2026-12-27</td><td>2026-12-26</td><td>7</td><td>error (HTTP or protocol error) (<code>GET sse: HTTP 402 Payment required DEPLOYMENT_DISABLED cle1::xxqbl-1798879569952-3dcbae59e63c</code>)</td></tr>
+          <tr><td><a href="/mcp/servers/io-github-evozim-api-quota-balancer-mcp/">Execute api-quota-balancer-mcp</a><br><code class="md-url">https://api.m2mcent.com/api-quota-balancer-mcp/sse</code></td><td>2026-12-27</td><td>2026-12-26</td><td>7</td><td>error (HTTP or protocol error) (<code>GET sse: HTTP 402 Payment required DEPLOYMENT_DISABLED cle1::sq627-1798879411931-115db0aa2afe</code>)</td></tr>
+          <tr><td><a href="/mcp/servers/io-github-evozim-carbon-tax-compliance-mcp/">Execute carbon-tax-compliance-mcp</a><br><code class="md-url">https://api.m2mcent.com/carbon-tax-compliance-mcp/sse</code></td><td>2026-12-27</td><td>2026-12-26</td><td>7</td><td>error (HTTP or protocol error) (<code>GET sse: HTTP 402 Payment required DEPLOYMENT_DISABLED cle1::nfs6c-1798879558958-0474c56bcb24</code>)</td></tr>
+          <tr><td><a href="/mcp/servers/io-github-evozim-cloudscale-sim-mcp/">Execute cloudscale-sim-mcp</a><br><code class="md-url">https://api.m2mcent.com/cloudscale-sim-mcp/sse</code></td><td>2026-12-27</td><td>2026-12-26</td><td>7</td><td>error (HTTP or protocol error) (<code>GET sse: HTTP 402 Payment required DEPLOYMENT_DISABLED cle1::ckld2-1798879550712-3e2e528dd561</code>)</td></tr>
+          <tr><td><a href="/mcp/servers/io-github-magickingdom33-reaperoracle-agent-data/">ReaperOracle Agent Data</a><br><code class="md-url">https://agentrails-production.up.railway.app/mcp</code></td><td>2026-12-27</td><td>2026-12-26</td><td>7</td><td>error (HTTP or protocol error) (<code>initialize: HTTP 404 {&quot;status&quot;:&quot;error&quot;,&quot;code&quot;:404,&quot;message&quot;:&quot;Application not found&quot;,&quot;request_id&quot;:&quot;1_WT0rPfSai1ICMsjVra_w&quot;}</code>)</td></tr>
+          <tr><td><a href="/mcp/servers/com-textforagents-change-of-control-re-attestation/">Trust Does Not Transfer - Change-of-Control Re-Attestation</a><br><code class="md-url">https://textforagents.com/products/change-of-control-re-attestation/mcp</code></td><td>on or before 2026-12-26</td><td>2026-12-19 (last tool list)</td><td>8</td><td>error (HTTP or protocol error) (<code>initialize: HTTP 504 &lt;html&gt; &lt;head&gt;&lt;title&gt;504 Gateway Time-out&lt;/title&gt;&lt;/head&gt; &lt;body&gt; &lt;center&gt;&lt;h1&gt;504 Gateway Time-out&lt;/h1&gt;&lt;/center&gt; &lt;hr&gt;&lt;center&gt;nginx&lt;/center&gt; &lt;/</code>)</td></tr>
         </tbody>
       </table></div>
-    <p class="md-cap">Scan date: 2027-01-01. Method: <a href="/mcp/servers/#method">https://frontierbuilder.ai/mcp/servers/#method</a><br>Source: Frontier Builder — <a href="/">https://frontierbuilder.ai</a></p>
+    <p class="md-cap">Scan date: 2027-01-02. Method: <a href="/mcp/servers/#method">https://frontierbuilder.ai/mcp/servers/#method</a><br>Source: Frontier Builder — <a href="/">https://frontierbuilder.ai</a></p>
       <p class="md-cap">Licence: our scan data is <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; credit "Frontier Builder (frontierbuilder.ai)". Server names, URLs and other registry metadata come from the official MCP Registry (<a href="https://registry.modelcontextprotocol.io">https://registry.modelcontextprotocol.io</a>) under its own terms, so our licence covers only our scan results.</p>
     </section>
 
@@ -109,7 +115,7 @@
     <div class="prose md-notes">
       <h2>Other lists</h2>
       <p><a href="/mcp/servers/with-delete-tools/">with delete-type tools seen</a> · <a href="/mcp/servers/with-write-tools/">with write or delete-type tools seen</a> · <a href="/mcp/servers/oauth/">that ask for OAuth</a> · <a href="/mcp/servers/no-auth-seen/">that answered without credentials</a> · <a href="/mcp/servers/changed-this-week/">whose tools changed this week</a> · <b>did not answer 7 days in a row (weekly)</b></p>
-      <p>Covers the 1,000 servers that have a page (a fixed random sample of the registry, 2026-12-19); the registry-wide scan of 75,027 servers is summarised on <a href="/state/">State of remote MCP servers</a> and queryable with <a href="/check/">Check</a>. Something wrong? <a href="/corrections/">Corrections</a>.</p>
+      <p>Covers the 1,000 servers that have a page (a fixed random sample of the registry, 2026-12-19); the registry-wide scan of 78,727 servers is summarised on <a href="/state/">State of remote MCP servers</a> and queryable with <a href="/check/">Check</a>. Something wrong? <a href="/corrections/">Corrections</a>.</p>
     </div>
   </main>
 

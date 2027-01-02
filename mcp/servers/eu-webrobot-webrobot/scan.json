@@ -6,12 +6,12 @@
     "url": "https://mcp-pro.webrobot.eu/mcp",
     "transport": "streamable-http",
     "tracking": "daily",
-    "lastScanned": "2027-01-01",
+    "lastScanned": "2027-01-02",
     "lastStatus": "auth_required",
     "lastStatusDetail": "initialize: HTTP 401 + WWW-Authenticate",
     "lastOk": "2026-12-27",
     "auth": "oauth",
-    "authEvidence": "credentials required on 2027-01-01 (initialize: HTTP 401 + WWW-Authenticate); advertised: Bearer; OAuth protected-resource metadata lists https://www.webrobot.eu (from the server's own published metadata; no credentials were tried)",
+    "authEvidence": "credentials required on 2027-01-02 (initialize: HTTP 401 + WWW-Authenticate); advertised: Bearer; OAuth protected-resource metadata lists https://www.webrobot.eu (from the server's own published metadata; no credentials were tried)",
     "serverVersion": "2.14.7",
     "toolCount": 160,
     "writeTools": [
@@ -100,27 +100,15 @@
     ],
     "suspiciousRules": [],
     "recent": {
-      "from": "2026-12-19",
+      "from": "2026-12-26",
       "to": "2026-12-27",
-      "added": [
-        "agentSchedulePause",
-        "agentSchedules",
-        "delete_7",
-        "get_8",
-        "listAgenticSchedules",
-        "list_18",
-        "pauseAgenticSchedule",
-        "resumeAgenticSchedule"
-      ],
-      "removed": [
-        "delete_6",
-        "get_7",
-        "list_17"
-      ],
+      "added": [],
+      "removed": [],
       "versionFrom": "2.14.7",
       "versionTo": "2.14.7",
       "versionChanged": false
     },
+    "lastToolChange": "2026-12-26",
     "snapshot": "full",
     "toolNames": [
       "addJobToProject",
@@ -302,14 +290,24 @@
       "asMetadataUrl": "https://www.webrobot.eu/.well-known/oauth-authorization-server"
     },
     "uptime7d": {
-      "from": "2026-12-26",
-      "to": "2027-01-01",
+      "from": "2026-12-27",
+      "to": "2027-01-02",
       "daysScanned": 7,
       "daysUp": 7,
       "pct": 100
     },
+    "edge": {
+      "date": "2027-01-02",
+      "providers": []
+    },
+    "dryRun": {
+      "toolCount": 0,
+      "writeToolCount": 0,
+      "destructiveToolCount": 0,
+      "tools": []
+    },
     "descriptionSafety": {
-      "rulesetDate": "2026-12-26",
+      "rulesetDate": "2027-01-01",
       "toolsChecked": "2026-12-27",
       "instructionsChecked": null,
       "hitCount": 0,
@@ -387,9 +385,47 @@
       "serverVersion": null,
       "toolListSha256": null,
       "toolListChanged": null
+    },
+    {
+      "date": "2027-01-02",
+      "inScan": true,
+      "status": "auth_required",
+      "httpStatus": 401,
+      "toolCount": null,
+      "serverVersion": null,
+      "toolListSha256": null,
+      "toolListChanged": null
     }
   ],
   "toolChangeEvents": [
+    {
+      "run": "2027-01-02",
+      "previous": "2027-01-01.1619",
+      "status": "auth_required",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {},
+      "examples": {}
+    },
+    {
+      "run": "2027-01-01.1619",
+      "previous": "2027-01-01",
+      "status": "auth_required",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {},
+      "examples": {}
+    },
     {
       "run": "2027-01-01",
       "previous": "2026-12-31",

@@ -6,7 +6,14 @@
     <atom:link href="https://frontierbuilder.ai/mcp/servers/com-vermarco-marketplace/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Tool changes the Frontier Builder daily read-only scan recorded for Vermarco (https://vermarco.com/api/mcp): tools added or removed, parameter, description and annotation edits, server version. One item per daily run with a change. Facts only, no scores; a change is a signal, not an accusation.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 01 Jan 2027 02:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 02:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Vermarco: 2 tools added: change_room_lead, remove_room_members; 16 tools removed: become_seller, bulk_purchase, buy_data, configure_auto_recharge, deactivate_listing, fund_wallet, get_purchase, get...</title>
+      <link>https://frontierbuilder.ai/mcp/servers/com-vermarco-marketplace/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/com-vermarco-marketplace/#change-2027-01-02</guid>
+      <pubDate>Sat, 02 Jan 2027 02:00:00 GMT</pubDate>
+      <description>2027-01-01 16:19 UTC → 2027-01-02: 2 tools added: change_room_lead, remove_room_members; 16 tools removed: become_seller, bulk_purchase, buy_data, configure_auto_recharge, deactivate_listing, fund_wallet, get_purchase, get_wallet_balance, list_health_data, rate_listing; 2 new write/delete-type (2 destructive-looking): change_room_lead, remove_room_members; 22 breaking changes (tool removed 16, tool added 2, description changed 8, param removed 6, param added optional 2). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
     <item>
       <title>Vermarco: edits only (description changed 1, param added optional 1)</title>
       <link>https://frontierbuilder.ai/mcp/servers/com-vermarco-marketplace/#tool-changes</link>

@@ -6,7 +6,7 @@
     <atom:link href="https://frontierbuilder.ai/mcp/servers/fr-laplacedesbornes-recharge-domicile/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Tool changes the Frontier Builder daily read-only scan recorded for La Place des Bornes (https://laplacedesbornes.fr/api/mcp): tools added or removed, parameter, description and annotation edits, server version. One item per daily run with a change. Facts only, no scores; a change is a signal, not an accusation.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 01 Jan 2027 02:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 02:00:00 GMT</lastBuildDate>
     <item>
       <title>La Place des Bornes: 3 tools added: chercher_bornes, search, fetch (tool added 3, description changed 1, param added optional 5)</title>
       <link>https://frontierbuilder.ai/mcp/servers/fr-laplacedesbornes-recharge-domicile/#tool-changes</link>

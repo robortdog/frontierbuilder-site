@@ -6,11 +6,11 @@
     "url": "https://mcp.zovo.one/mcp/bill-of-sale",
     "transport": "streamable-http",
     "tracking": "daily",
-    "lastScanned": "2027-01-01",
+    "lastScanned": "2027-01-02",
     "lastStatus": "ok",
-    "lastOk": "2027-01-01",
+    "lastOk": "2027-01-02",
     "auth": "none",
-    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "authEvidence": "tools/list answered without credentials on 2027-01-02",
     "serverVersion": "0.22.6",
     "toolCount": 10,
     "writeTools": [
@@ -26,14 +26,15 @@
     ],
     "suspiciousRules": [],
     "recent": {
-      "from": "2026-12-19",
-      "to": "2027-01-01",
+      "from": "2026-12-26",
+      "to": "2027-01-02",
       "added": [],
       "removed": [],
       "versionFrom": "0.22.6",
       "versionTo": "0.22.6",
       "versionChanged": false
     },
+    "lastToolChange": null,
     "snapshot": "full",
     "toolNames": [
       "license_activate",
@@ -53,20 +54,58 @@
     "trackedSince": "2026-12-19",
     "reachable": true,
     "httpStatus": 200,
-    "initializeMs": 81,
-    "toolsListMs": 66,
+    "initializeMs": 84,
+    "toolsListMs": 58,
     "latencyTries": 3,
     "uptime7d": {
-      "from": "2026-12-26",
-      "to": "2027-01-01",
+      "from": "2026-12-27",
+      "to": "2027-01-02",
       "daysScanned": 7,
       "daysUp": 7,
       "pct": 100
     },
+    "latencyHistory": {
+      "d7": {
+        "from": "2026-12-27",
+        "to": "2027-01-02",
+        "days": 6,
+        "initializeMs": 74,
+        "toolsListMs": 40
+      },
+      "d30": {
+        "from": "2026-12-04",
+        "to": "2027-01-02",
+        "days": 6,
+        "initializeMs": 74,
+        "toolsListMs": 40
+      }
+    },
+    "edge": {
+      "date": "2027-01-02",
+      "providers": [
+        "cloudflare"
+      ]
+    },
+    "dryRun": {
+      "toolCount": 1,
+      "writeToolCount": 1,
+      "destructiveToolCount": 1,
+      "tools": [
+        {
+          "tool": "sale_delete",
+          "params": [
+            {
+              "name": "confirm_finalized",
+              "kind": "confirm"
+            }
+          ]
+        }
+      ]
+    },
     "descriptionSafety": {
-      "rulesetDate": "2026-12-26",
-      "toolsChecked": "2027-01-01",
-      "instructionsChecked": "2027-01-01",
+      "rulesetDate": "2027-01-01",
+      "toolsChecked": "2027-01-02",
+      "instructionsChecked": "2027-01-02",
       "hitCount": 0,
       "rules": [],
       "hits": []
@@ -135,6 +174,16 @@
     },
     {
       "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 10,
+      "serverVersion": "0.22.6",
+      "toolListSha256": "aaf173e60ef22a232cb463d4bf6f840add05c73ac484c63c67830f137a16ad21",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-02",
       "inScan": true,
       "status": "ok",
       "httpStatus": 200,

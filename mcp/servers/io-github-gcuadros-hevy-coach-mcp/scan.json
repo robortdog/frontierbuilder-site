@@ -6,17 +6,18 @@
     "url": "https://hevy-mcp-alpha.vercel.app/mcp",
     "transport": "streamable-http",
     "tracking": "daily",
-    "lastScanned": "2027-01-01",
+    "lastScanned": "2027-01-02",
     "lastStatus": "auth_required",
     "lastStatusDetail": "initialize: HTTP 401 + WWW-Authenticate",
     "lastOk": null,
     "auth": "oauth",
-    "authEvidence": "credentials required on 2027-01-01 (initialize: HTTP 401 + WWW-Authenticate); advertised: Bearer; OAuth protected-resource metadata lists https://hevy-mcp-alpha.vercel.app (from the server's own published metadata; no credentials were tried)",
+    "authEvidence": "credentials required on 2027-01-02 (initialize: HTTP 401 + WWW-Authenticate); advertised: Bearer; OAuth protected-resource metadata lists https://hevy-mcp-alpha.vercel.app (from the server's own published metadata; no credentials were tried)",
     "toolCount": null,
     "writeTools": [],
     "destructiveTools": [],
     "suspiciousRules": [],
     "recent": null,
+    "lastToolChange": null,
     "snapshot": "none",
     "toolNames": [],
     "scanList": "registry",
@@ -36,11 +37,17 @@
       "asMetadataUrl": "https://hevy-mcp-alpha.vercel.app/.well-known/oauth-authorization-server"
     },
     "uptime7d": {
-      "from": "2026-12-26",
-      "to": "2027-01-01",
-      "daysScanned": 1,
-      "daysUp": 1,
+      "from": "2026-12-27",
+      "to": "2027-01-02",
+      "daysScanned": 2,
+      "daysUp": 2,
       "pct": null
+    },
+    "edge": {
+      "date": "2027-01-02",
+      "providers": [
+        "vercel"
+      ]
     }
   },
   "dailyHistory": null,

@@ -6,25 +6,26 @@
     "url": "https://gateway.pipeworx.io/bis/mcp",
     "transport": "streamable-http",
     "tracking": "daily",
-    "lastScanned": "2027-01-01",
+    "lastScanned": "2027-01-02",
     "lastStatus": "ok",
-    "lastOk": "2027-01-01",
+    "lastOk": "2027-01-02",
     "auth": "none",
-    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "authEvidence": "tools/list answered without credentials on 2027-01-02",
     "serverVersion": "0.1.0",
     "toolCount": 9,
     "writeTools": [],
     "destructiveTools": [],
     "suspiciousRules": [],
     "recent": {
-      "from": "2026-12-19",
-      "to": "2027-01-01",
+      "from": "2026-12-26",
+      "to": "2027-01-02",
       "added": [],
       "removed": [],
       "versionFrom": "0.1.0",
       "versionTo": "0.1.0",
       "versionChanged": false
     },
+    "lastToolChange": "2027-01-02",
     "snapshot": "full",
     "toolNames": [
       "ask_pipeworx",
@@ -37,26 +38,54 @@
       "company_register_search",
       "discover_tools"
     ],
-    "toolsSha": "e557d37fd62e7a05b2db984e1904b75da0dc8f2f46b31e95e06e2884e78c4283",
+    "toolsSha": "dc174eb80549973bab853c5d6090b4b6ba49851904692f774fcba14a5a78c5c8",
     "scanList": "cohort",
     "inSample": true,
     "trackedSince": "2026-12-19",
     "reachable": true,
     "httpStatus": 200,
-    "initializeMs": 332,
-    "toolsListMs": 429,
+    "initializeMs": 18,
+    "toolsListMs": 13,
     "latencyTries": 3,
     "uptime7d": {
-      "from": "2026-12-26",
-      "to": "2027-01-01",
+      "from": "2026-12-27",
+      "to": "2027-01-02",
       "daysScanned": 7,
       "daysUp": 7,
       "pct": 100
     },
+    "latencyHistory": {
+      "d7": {
+        "from": "2026-12-27",
+        "to": "2027-01-02",
+        "days": 6,
+        "initializeMs": 25,
+        "toolsListMs": 29
+      },
+      "d30": {
+        "from": "2026-12-04",
+        "to": "2027-01-02",
+        "days": 6,
+        "initializeMs": 25,
+        "toolsListMs": 29
+      }
+    },
+    "edge": {
+      "date": "2027-01-02",
+      "providers": [
+        "cloudflare"
+      ]
+    },
+    "dryRun": {
+      "toolCount": 0,
+      "writeToolCount": 0,
+      "destructiveToolCount": 0,
+      "tools": []
+    },
     "descriptionSafety": {
-      "rulesetDate": "2026-12-26",
-      "toolsChecked": "2027-01-01",
-      "instructionsChecked": "2027-01-01",
+      "rulesetDate": "2027-01-01",
+      "toolsChecked": "2027-01-02",
+      "instructionsChecked": "2027-01-02",
       "hitCount": 0,
       "rules": [],
       "hits": []
@@ -132,9 +161,35 @@
       "serverVersion": "0.1.0",
       "toolListSha256": "e557d37fd62e7a05b2db984e1904b75da0dc8f2f46b31e95e06e2884e78c4283",
       "toolListChanged": true
+    },
+    {
+      "date": "2027-01-02",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 9,
+      "serverVersion": "0.1.0",
+      "toolListSha256": "dc174eb80549973bab853c5d6090b4b6ba49851904692f774fcba14a5a78c5c8",
+      "toolListChanged": true
     }
   ],
   "toolChangeEvents": [
+    {
+      "run": "2027-01-02",
+      "previous": "2027-01-01.1619",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {
+        "description_changed": 2
+      },
+      "examples": {}
+    },
     {
       "run": "2027-01-01",
       "previous": "2026-12-31",

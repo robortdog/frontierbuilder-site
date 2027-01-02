@@ -6,12 +6,12 @@
     "url": "https://api.m2mcent.com/carbon-tax-compliance-mcp/sse",
     "transport": "sse",
     "tracking": "daily",
-    "lastScanned": "2027-01-01",
+    "lastScanned": "2027-01-02",
     "lastStatus": "error",
-    "lastStatusDetail": "GET sse: HTTP 402 Payment required DEPLOYMENT_DISABLED pdx1::9l84j-1798794434335-8b1483e62ef7",
+    "lastStatusDetail": "GET sse: HTTP 402 Payment required DEPLOYMENT_DISABLED cle1::nfs6c-1798879558958-0474c56bcb24",
     "lastOk": "2026-12-26",
     "auth": "unknown",
-    "authEvidence": "not determined on 2027-01-01 (server did not answer); it answered without credentials on 2026-12-26",
+    "authEvidence": "not determined on 2027-01-02 (server did not answer); it answered without credentials on 2026-12-26",
     "serverVersion": "2.1.0",
     "toolCount": 1,
     "writeTools": [],
@@ -26,6 +26,7 @@
       "versionTo": "2.1.0",
       "versionChanged": false
     },
+    "lastToolChange": null,
     "snapshot": "full",
     "toolNames": [
       "carbon-tax-compliance-mcp"
@@ -37,14 +38,26 @@
     "reachable": true,
     "httpStatus": 402,
     "uptime7d": {
-      "from": "2026-12-26",
-      "to": "2027-01-01",
+      "from": "2026-12-27",
+      "to": "2027-01-02",
       "daysScanned": 7,
-      "daysUp": 1,
-      "pct": 14.3
+      "daysUp": 0,
+      "pct": 0
+    },
+    "edge": {
+      "date": "2027-01-02",
+      "providers": [
+        "vercel"
+      ]
+    },
+    "dryRun": {
+      "toolCount": 0,
+      "writeToolCount": 0,
+      "destructiveToolCount": 0,
+      "tools": []
     },
     "descriptionSafety": {
-      "rulesetDate": "2026-12-26",
+      "rulesetDate": "2027-01-01",
       "toolsChecked": "2026-12-26",
       "instructionsChecked": null,
       "hitCount": 0,
@@ -122,9 +135,47 @@
       "serverVersion": null,
       "toolListSha256": null,
       "toolListChanged": null
+    },
+    {
+      "date": "2027-01-02",
+      "inScan": true,
+      "status": "error",
+      "httpStatus": 402,
+      "toolCount": null,
+      "serverVersion": null,
+      "toolListSha256": null,
+      "toolListChanged": null
     }
   ],
   "toolChangeEvents": [
+    {
+      "run": "2027-01-02",
+      "previous": "2027-01-01.1619",
+      "status": "error",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {},
+      "examples": {}
+    },
+    {
+      "run": "2027-01-01.1619",
+      "previous": "2027-01-01",
+      "status": "error",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {},
+      "examples": {}
+    },
     {
       "run": "2027-01-01",
       "previous": "2026-12-31",

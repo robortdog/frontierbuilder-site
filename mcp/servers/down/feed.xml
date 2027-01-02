@@ -6,7 +6,7 @@
     <atom:link href="https://frontierbuilder.ai/mcp/servers/down/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Weekly list of remote MCP servers (from the official MCP Registry, with a Frontier Builder page) that got no answer or an HTTP/protocol error on 7+ daily read-only scans in a row. Facts only; servers leave the list once they answer.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 01 Jan 2027 03:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 03:00:00 GMT</lastBuildDate>
     <item>
       <title>Week 2026-W53: 2 MCP servers did not answer for 7 days in a row</title>
       <link>https://frontierbuilder.ai/mcp/servers/down/</link>

@@ -6,7 +6,7 @@
     "url": "https://ironcladverified.com/mcp",
     "transport": "streamable-http",
     "tracking": "daily",
-    "lastScanned": "2027-01-01",
+    "lastScanned": "2027-01-02",
     "lastStatus": "unreachable",
     "lastStatusDetail": "dns: EAI_AGAIN",
     "lastOk": null,
@@ -17,6 +17,7 @@
     "destructiveTools": [],
     "suspiciousRules": [],
     "recent": null,
+    "lastToolChange": null,
     "snapshot": "none",
     "toolNames": [],
     "scanList": "registry",
@@ -24,9 +25,9 @@
     "trackedSince": "2027-01-01",
     "reachable": false,
     "uptime7d": {
-      "from": "2026-12-26",
-      "to": "2027-01-01",
-      "daysScanned": 1,
+      "from": "2026-12-27",
+      "to": "2027-01-02",
+      "daysScanned": 2,
       "daysUp": 0,
       "pct": null
     }

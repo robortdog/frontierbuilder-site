@@ -6,17 +6,18 @@
     "url": "https://controlargastos.es/api/mcp",
     "transport": "streamable-http",
     "tracking": "daily",
-    "lastScanned": "2027-01-01",
+    "lastScanned": "2027-01-02",
     "lastStatus": "auth_required",
     "lastStatusDetail": "initialize: HTTP 403",
     "lastOk": null,
     "auth": "unknown",
-    "authEvidence": "credentials required on 2027-01-01 (initialize: HTTP 403); advertised: no scheme advertised",
+    "authEvidence": "credentials required on 2027-01-02 (initialize: HTTP 403); advertised: no scheme advertised",
     "toolCount": null,
     "writeTools": [],
     "destructiveTools": [],
     "suspiciousRules": [],
     "recent": null,
+    "lastToolChange": null,
     "snapshot": "none",
     "toolNames": [],
     "scanList": "registry",
@@ -35,11 +36,17 @@
       "prmError": "HTTP 403"
     },
     "uptime7d": {
-      "from": "2026-12-26",
-      "to": "2027-01-01",
-      "daysScanned": 1,
-      "daysUp": 1,
+      "from": "2026-12-27",
+      "to": "2027-01-02",
+      "daysScanned": 2,
+      "daysUp": 2,
       "pct": null
+    },
+    "edge": {
+      "date": "2027-01-02",
+      "providers": [
+        "cloudflare"
+      ]
     }
   },
   "dailyHistory": null,

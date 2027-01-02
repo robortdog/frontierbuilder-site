@@ -6,7 +6,7 @@
     "url": "https://synapse-lounge.synapse-lounge.workers.dev/mcp",
     "transport": "streamable-http",
     "tracking": "daily",
-    "lastScanned": "2027-01-01",
+    "lastScanned": "2027-01-02",
     "lastStatus": "error",
     "lastStatusDetail": "initialize: HTTP 500 Internal Server Error",
     "lastOk": null,
@@ -17,6 +17,7 @@
     "destructiveTools": [],
     "suspiciousRules": [],
     "recent": null,
+    "lastToolChange": null,
     "snapshot": "none",
     "toolNames": [],
     "scanList": "registry",
@@ -25,11 +26,17 @@
     "reachable": true,
     "httpStatus": 500,
     "uptime7d": {
-      "from": "2026-12-26",
-      "to": "2027-01-01",
-      "daysScanned": 2,
+      "from": "2026-12-27",
+      "to": "2027-01-02",
+      "daysScanned": 3,
       "daysUp": 0,
       "pct": null
+    },
+    "edge": {
+      "date": "2027-01-02",
+      "providers": [
+        "cloudflare"
+      ]
     }
   },
   "dailyHistory": null,

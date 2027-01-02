@@ -6,7 +6,7 @@
     <atom:link href="https://frontierbuilder.ai/mcp/servers/com-gddynb-xingdao-manage/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Tool changes the Frontier Builder daily read-only scan recorded for 制造业管理工具箱 · Manufacturing Management Toolkit (https://polyester-appease-bulldog.ngrok-free.dev/mcp): tools added or removed, parameter, description and annotation edits, server version. One item per daily run with a change. Facts only, no scores; a change is a signal, not an accusation.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 01 Jan 2027 02:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 02:00:00 GMT</lastBuildDate>
     <item>
       <title>制造业管理工具箱 · Manufacturing Management Toolkit: edits only</title>
       <link>https://frontierbuilder.ai/mcp/servers/com-gddynb-xingdao-manage/#tool-changes</link>

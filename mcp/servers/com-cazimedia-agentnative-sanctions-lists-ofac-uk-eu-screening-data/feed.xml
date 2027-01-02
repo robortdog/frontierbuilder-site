@@ -6,7 +6,7 @@
     <atom:link href="https://frontierbuilder.ai/mcp/servers/com-cazimedia-agentnative-sanctions-lists-ofac-uk-eu-screening-data/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Tool changes the Frontier Builder daily read-only scan recorded for Dennery AgentNative sanctions screening: OFAC, UK, EU, Canada, UN (https://agentnative.dennery.ai/mcp/sanctions): tools added or removed, parameter, description and annotation edits, server version. One item per daily run with a change. Facts only, no scores; a change is a signal, not an accusation.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 01 Jan 2027 02:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 02:00:00 GMT</lastBuildDate>
     <item>
       <title>Dennery AgentNative sanctions screening: OFAC, UK, EU, Canada, UN: edits only (description changed 4, title changed 2, annotations changed 1)</title>
       <link>https://frontierbuilder.ai/mcp/servers/com-cazimedia-agentnative-sanctions-lists-ofac-uk-eu-screening-data/#tool-changes</link>

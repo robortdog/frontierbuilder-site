@@ -6,6 +6,6 @@
     <atom:link href="https://frontierbuilder.ai/mcp/servers/io-github-akhilrajesh213-google-play-reviews/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Google Play Reviews (reviews, installs, charts) (https://akhil-rajesh--google-play-reviews-scraper.apify.actor/mcp) is not in the daily drift re-scan, so no per-run tool changes are recorded for it and this feed has no items. Its page still shows the latest scan.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 31 Dec 2026 02:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 02:00:00 GMT</lastBuildDate>
   </channel>
 </rss>

@@ -6,6 +6,6 @@
     <atom:link href="https://frontierbuilder.ai/mcp/servers/io-github-mcp-dir-pref-pr-curitiba-cnd-mcp/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Tool changes the Frontier Builder daily read-only scan recorded for Prefeitura PR Curitiba: Certidão Negativa de Débitos (https://api.mcp.ai/p_pref_pr_curitiba_cnd): tools added or removed, parameter, description and annotation edits, server version. One item per daily run with a change. Facts only, no scores; a change is a signal, not an accusation.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 01 Jan 2027 02:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 02:00:00 GMT</lastBuildDate>
   </channel>
 </rss>

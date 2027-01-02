@@ -6,11 +6,11 @@
     "url": "https://faultydata.com/mcp",
     "transport": "streamable-http",
     "tracking": "daily",
-    "lastScanned": "2027-01-01",
+    "lastScanned": "2027-01-02",
     "lastStatus": "ok",
-    "lastOk": "2027-01-01",
+    "lastOk": "2027-01-02",
     "auth": "none",
-    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "authEvidence": "tools/list answered without credentials on 2027-01-02",
     "serverVersion": "1.0.0",
     "toolCount": 5,
     "writeTools": [
@@ -19,14 +19,15 @@
     "destructiveTools": [],
     "suspiciousRules": [],
     "recent": {
-      "from": "2026-12-19",
-      "to": "2027-01-01",
+      "from": "2026-12-26",
+      "to": "2027-01-02",
       "added": [],
       "removed": [],
       "versionFrom": "1.0.0",
       "versionTo": "1.0.0",
       "versionChanged": false
     },
+    "lastToolChange": null,
     "snapshot": "full",
     "toolNames": [
       "get_report",
@@ -41,20 +42,46 @@
     "trackedSince": "2026-12-19",
     "reachable": true,
     "httpStatus": 200,
-    "initializeMs": 142,
-    "toolsListMs": 143,
+    "initializeMs": 93,
+    "toolsListMs": 93,
     "latencyTries": 3,
     "uptime7d": {
-      "from": "2026-12-26",
-      "to": "2027-01-01",
+      "from": "2026-12-27",
+      "to": "2027-01-02",
       "daysScanned": 7,
       "daysUp": 7,
       "pct": 100
     },
+    "latencyHistory": {
+      "d7": {
+        "from": "2026-12-27",
+        "to": "2027-01-02",
+        "days": 6,
+        "initializeMs": 123,
+        "toolsListMs": 123
+      },
+      "d30": {
+        "from": "2026-12-04",
+        "to": "2027-01-02",
+        "days": 6,
+        "initializeMs": 123,
+        "toolsListMs": 123
+      }
+    },
+    "edge": {
+      "date": "2027-01-02",
+      "providers": []
+    },
+    "dryRun": {
+      "toolCount": 0,
+      "writeToolCount": 0,
+      "destructiveToolCount": 0,
+      "tools": []
+    },
     "descriptionSafety": {
-      "rulesetDate": "2026-12-26",
-      "toolsChecked": "2027-01-01",
-      "instructionsChecked": "2027-01-01",
+      "rulesetDate": "2027-01-01",
+      "toolsChecked": "2027-01-02",
+      "instructionsChecked": "2027-01-02",
       "hitCount": 0,
       "rules": [],
       "hits": []
@@ -123,6 +150,16 @@
     },
     {
       "date": "2027-01-01",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 5,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "c3098c7ee27b10633cdaf6f6eb2823a6354eb93f15f36a67c5fc79579056a47b",
+      "toolListChanged": false
+    },
+    {
+      "date": "2027-01-02",
       "inScan": true,
       "status": "ok",
       "httpStatus": 200,

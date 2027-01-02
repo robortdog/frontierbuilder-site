@@ -6,7 +6,7 @@
     <atom:link href="https://frontierbuilder.ai/mcp/servers/ai-voxell-forge/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Tool changes the Frontier Builder daily read-only scan recorded for Voxell Forge (Primary-Source Filings, Patents, Spaces &amp; Contradiction X-Ray) (https://api.voxell.ai/mcp): tools added or removed, parameter, description and annotation edits, server version. One item per daily run with a change. Facts only, no scores; a change is a signal, not an accusation.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 01 Jan 2027 02:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 02:00:00 GMT</lastBuildDate>
     <item>
       <title>Voxell Forge (Primary-Source Filings, Patents, Spaces &amp; Contradiction X-Ray): 2 tools added: unlock_dashboard, dashboard_exec; 2 new write/delete-type: unlock_dashboard, dashboard_exec (tool added 2)</title>
       <link>https://frontierbuilder.ai/mcp/servers/ai-voxell-forge/#tool-changes</link>

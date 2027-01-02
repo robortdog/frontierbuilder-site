@@ -6,7 +6,7 @@
     <atom:link href="https://frontierbuilder.ai/mcp/servers/com-textforagents-change-of-control-re-attestation/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Tool changes the Frontier Builder daily read-only scan recorded for Trust Does Not Transfer - Change-of-Control Re-Attestation (https://textforagents.com/products/change-of-control-re-attestation/mcp): tools added or removed, parameter, description and annotation edits, server version. One item per daily run with a change. Facts only, no scores; a change is a signal, not an accusation.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 01 Jan 2027 02:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 02:00:00 GMT</lastBuildDate>
     <item>
       <title>Trust Does Not Transfer - Change-of-Control Re-Attestation: edits only</title>
       <link>https://frontierbuilder.ai/mcp/servers/com-textforagents-change-of-control-re-attestation/#tool-changes</link>

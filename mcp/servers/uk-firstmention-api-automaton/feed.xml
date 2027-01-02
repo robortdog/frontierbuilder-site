@@ -6,7 +6,14 @@
     <atom:link href="https://frontierbuilder.ai/mcp/servers/uk-firstmention-api-automaton/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Tool changes the Frontier Builder daily read-only scan recorded for uk.firstmention.api/automaton (https://api.firstmention.uk/mcp): tools added or removed, parameter, description and annotation edits, server version. One item per daily run with a change. Facts only, no scores; a change is a signal, not an accusation.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 01 Jan 2027 02:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 02:00:00 GMT</lastBuildDate>
+    <item>
+      <title>uk.firstmention.api/automaton: 1 tool removed: x402index__demandreport_json; 28 breaking changes (tool removed 1, description changed 19, param removed 15, param added required 8, param added optio...</title>
+      <link>https://frontierbuilder.ai/mcp/servers/uk-firstmention-api-automaton/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/uk-firstmention-api-automaton/#change-2027-01-02</guid>
+      <pubDate>Sat, 02 Jan 2027 02:00:00 GMT</pubDate>
+      <description>2027-01-01 16:19 UTC → 2027-01-02: 1 tool removed: x402index__demandreport_json; 28 breaking changes (tool removed 1, description changed 19, param removed 15, param added required 8, param added optional 26, param became required 4). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
     <item>
       <title>uk.firstmention.api/automaton: 1 tool added: pageaudit__peek; 1 tool removed: pageaudit__deadline; 1 new write/delete-type: pageaudit__batch; 48 breaking changes (tool removed 1, tool added 1, desc...</title>
       <link>https://frontierbuilder.ai/mcp/servers/uk-firstmention-api-automaton/#tool-changes</link>

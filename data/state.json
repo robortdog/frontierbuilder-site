@@ -1,46 +1,50 @@
 {
   "title": "State of remote MCP servers",
-  "latestScan": "2027-01-01",
+  "latestScan": "2027-01-02",
   "url": "https://frontierbuilder.ai/state/",
   "registry": {
-    "date": "2027-01-01",
-    "entries": 113784,
-    "remote": 83317,
-    "source": "https://raw.githubusercontent.com/robortdog/frontierbuilder-mcp/drift-data/registry/2027-01-01.json",
+    "date": "2027-01-02",
+    "entries": 114700,
+    "remote": 84091,
+    "source": "https://raw.githubusercontent.com/robortdog/frontierbuilder-mcp/drift-data/registry/2027-01-02.json",
     "registry": "https://registry.modelcontextprotocol.io"
   },
   "tracked": {
-    "servers": 75027,
+    "servers": 78727,
     "source": "https://frontierbuilder.ai/data/scan-stats.json",
     "data": "https://raw.githubusercontent.com/robortdog/frontierbuilder-mcp/drift-data/latest/servers.json"
   },
   "status": {
     "answered": {
-      "count": 42929,
-      "pct": 57.2
+      "count": 45556,
+      "pct": 57.9
     },
     "login": {
-      "count": 25261,
-      "pct": 33.7
+      "count": 25999,
+      "pct": 33
     },
     "loginOAuth": {
-      "count": 21775,
-      "pct": 29
+      "count": 22526,
+      "pct": 28.6
     },
     "loginOther": {
-      "count": 3486,
-      "pct": 4.6
+      "count": 3473,
+      "pct": 4.4
+    },
+    "paymentRequired": {
+      "count": 16,
+      "pct": 0
     },
     "error": {
-      "count": 4465,
-      "pct": 6
+      "count": 4841,
+      "pct": 6.1
     },
     "unreachable": {
-      "count": 2372,
-      "pct": 3.2
+      "count": 2315,
+      "pct": 2.9
     },
     "down": {
-      "count": 6837,
+      "count": 7156,
       "pct": 9.1
     },
     "source": "https://frontierbuilder.ai/data/scan-stats.json"
@@ -57,37 +61,37 @@
     "source": "https://github.com/robortdog/frontierbuilder-mcp/blob/main/reports/2027-01-01-error-sample.md"
   },
   "tools": {
-    "toolListSeen": 43239,
+    "toolListSeen": 46243,
     "withWriteTools": {
-      "count": 17654,
-      "pct": 40.8
+      "count": 19469,
+      "pct": 42.1
     },
     "withDeleteTools": {
-      "count": 8101,
-      "pct": 18.7
+      "count": 8596,
+      "pct": 18.6
     },
     "source": "https://frontierbuilder.ai/data/scan-stats.json"
   },
   "changesThisWeek": {
     "from": "2026-12-26",
-    "to": "2027-01-01",
-    "runs": 11,
+    "to": "2027-01-02",
+    "runs": 13,
     "cohort": 586,
-    "serversChanged": 145,
-    "toolsAdded": 163,
-    "toolsRemoved": 5,
-    "newWriteTools": 57,
+    "serversChanged": 149,
+    "toolsAdded": 189,
+    "toolsRemoved": 22,
+    "newWriteTools": 68,
     "source": "https://raw.githubusercontent.com/robortdog/frontierbuilder-mcp/drift-data/latest/timeline.json",
-    "latestReport": "https://github.com/robortdog/frontierbuilder-mcp/blob/drift-data/reports/2027-01-01/drift-summary.md"
+    "latestReport": "https://github.com/robortdog/frontierbuilder-mcp/blob/drift-data/reports/2027-01-02/drift-summary.md"
   },
   "newThisWeek": {
     "from": "2026-12-28",
-    "to": "2027-01-01",
-    "entries": 4449,
-    "remote": 3769,
+    "to": "2027-01-02",
+    "entries": 5365,
+    "remote": 4543,
     "source": [
       "https://raw.githubusercontent.com/robortdog/frontierbuilder-mcp/drift-data/registry/2026-12-28.json",
-      "https://raw.githubusercontent.com/robortdog/frontierbuilder-mcp/drift-data/registry/2027-01-01.json"
+      "https://raw.githubusercontent.com/robortdog/frontierbuilder-mcp/drift-data/registry/2027-01-02.json"
     ]
   },
   "history": {
@@ -118,9 +122,15 @@
       },
       {
         "date": "2027-01-01",
-        "entries": 113784,
-        "remote": 83317,
+        "entries": 114052,
+        "remote": 83534,
         "source": "https://raw.githubusercontent.com/robortdog/frontierbuilder-mcp/drift-data/registry/2027-01-01.json"
+      },
+      {
+        "date": "2027-01-02",
+        "entries": 114700,
+        "remote": 84091,
+        "source": "https://raw.githubusercontent.com/robortdog/frontierbuilder-mcp/drift-data/registry/2027-01-02.json"
       }
     ],
     "scanStatus": [
@@ -168,6 +178,15 @@
         "unreachable": 2359,
         "scanned": 69828,
         "source": "https://raw.githubusercontent.com/robortdog/frontierbuilder-mcp/drift-data/expand/runs/2027-01-01.json"
+      },
+      {
+        "date": "2027-01-02",
+        "ok": 40183,
+        "authRequired": 23777,
+        "error": 4292,
+        "unreachable": 2301,
+        "scanned": 70569,
+        "source": "https://raw.githubusercontent.com/robortdog/frontierbuilder-mcp/drift-data/expand/runs/2027-01-02.json"
       }
     ],
     "toolChanges": [
@@ -215,9 +234,16 @@
       },
       {
         "date": "2027-01-01",
-        "serversChanged": 79,
-        "toolsAdded": 17,
+        "serversChanged": 83,
+        "toolsAdded": 28,
         "toolsRemoved": 1,
+        "cohort": 586
+      },
+      {
+        "date": "2027-01-02",
+        "serversChanged": 49,
+        "toolsAdded": 15,
+        "toolsRemoved": 17,
         "cohort": 586
       }
     ]
@@ -228,6 +254,7 @@
     "tracked": "Remote servers from the registry that our daily read-only scan tracks (initialize and tools/list only, no credentials).",
     "answered": "Latest scan: tools/list answered without credentials.",
     "login": "Latest scan: HTTP 401/403 or an auth error before tools/list. OAuth = the challenge led to published OAuth protected-resource metadata (RFC 9728); other = any other refusal.",
+    "paymentRequired": "Latest scan: HTTP 402 with a payment offer for the caller (for example x402). Nothing is paid; a 402 from a hosting platform that disabled the project counts as error.",
     "error": "Latest scan: an HTTP or protocol error (for example HTTP 5xx or a reply that is not MCP).",
     "unreachable": "Latest scan: no answer (DNS failure, timeout or connection error).",
     "writeTools": "Servers whose last tool list has at least one write-type tool (by the server's annotations or a write verb in the name or description). Delete-type is the subset with destructiveHint or a destructive verb.",

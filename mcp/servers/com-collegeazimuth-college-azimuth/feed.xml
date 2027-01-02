@@ -6,7 +6,14 @@
     <atom:link href="https://frontierbuilder.ai/mcp/servers/com-collegeazimuth-college-azimuth/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Tool changes the Frontier Builder daily read-only scan recorded for College Cost Calculator by College Azimuth (https://mcp.collegeazimuth.com/mcp): tools added or removed, parameter, description and annotation edits, server version. One item per daily run with a change. Facts only, no scores; a change is a signal, not an accusation.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 01 Jan 2027 02:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 02:00:00 GMT</lastBuildDate>
+    <item>
+      <title>College Cost Calculator by College Azimuth: 3 tools added: get_school_cds, compare_school_cds, search_schools_by_cds (tool added 3)</title>
+      <link>https://frontierbuilder.ai/mcp/servers/com-collegeazimuth-college-azimuth/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/com-collegeazimuth-college-azimuth/#change-2027-01-02</guid>
+      <pubDate>Sat, 02 Jan 2027 02:00:00 GMT</pubDate>
+      <description>2027-01-01 16:19 UTC → 2027-01-02: 3 tools added: get_school_cds, compare_school_cds, search_schools_by_cds (tool added 3). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
     <item>
       <title>College Cost Calculator by College Azimuth: edits only (output schema changed 4, description changed 3, param added optional 1, enum values added 1)</title>
       <link>https://frontierbuilder.ai/mcp/servers/com-collegeazimuth-college-azimuth/#tool-changes</link>

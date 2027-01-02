@@ -6,7 +6,7 @@
     "url": "https://hs-code-classifier-mcp-server-production.up.railway.app",
     "transport": "streamable-http",
     "tracking": "daily",
-    "lastScanned": "2027-01-01",
+    "lastScanned": "2027-01-02",
     "lastStatus": "error",
     "lastStatusDetail": "initialize: HTTP 404 <!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /</pre> </body> </html>",
     "lastOk": null,
@@ -17,6 +17,7 @@
     "destructiveTools": [],
     "suspiciousRules": [],
     "recent": null,
+    "lastToolChange": null,
     "snapshot": "none",
     "toolNames": [],
     "scanList": "registry",
@@ -25,11 +26,15 @@
     "reachable": true,
     "httpStatus": 404,
     "uptime7d": {
-      "from": "2026-12-26",
-      "to": "2027-01-01",
-      "daysScanned": 1,
+      "from": "2026-12-27",
+      "to": "2027-01-02",
+      "daysScanned": 2,
       "daysUp": 0,
       "pct": null
+    },
+    "edge": {
+      "date": "2027-01-02",
+      "providers": []
     }
   },
   "dailyHistory": null,

@@ -6,17 +6,18 @@
     "url": "https://mcp.telesherpa.com/mcp",
     "transport": "streamable-http",
     "tracking": "daily",
-    "lastScanned": "2027-01-01",
+    "lastScanned": "2027-01-02",
     "lastStatus": "auth_required",
     "lastStatusDetail": "tools/list: HTTP 401 + WWW-Authenticate",
     "lastOk": null,
     "auth": "oauth",
-    "authEvidence": "credentials required on 2027-01-01 (tools/list: HTTP 401 + WWW-Authenticate); advertised: Bearer, XXXX-XXXX, legt, das, Konto, sofort, aktiv, an, und, vergibt, die, Rechte, des, Codes, ohne, Aktivierungsschritt., 3, MENSCH, MIT, POSTFACH, -, register, username, password, password_confirm, 7-stelliger, Voucher, per, E-Mail, diese (from the server's own published metadata; no credentials were tried)",
+    "authEvidence": "credentials required on 2027-01-02 (tools/list: HTTP 401 + WWW-Authenticate); advertised: Bearer, XXXX-XXXX, legt, das, Konto, sofort, aktiv, an, und, vergibt, die, Rechte, des, Codes, ohne, Aktivierungsschritt., 3, MENSCH, MIT, POSTFACH, -, register, username, password, password_confirm, 7-stelliger, Voucher, per, E-Mail, diese (from the server's own published metadata; no credentials were tried)",
     "toolCount": null,
     "writeTools": [],
     "destructiveTools": [],
     "suspiciousRules": [],
     "recent": null,
+    "lastToolChange": null,
     "snapshot": "none",
     "toolNames": [],
     "scanList": "registry",
@@ -24,7 +25,7 @@
     "trackedSince": "2026-12-30",
     "reachable": true,
     "httpStatus": 401,
-    "initializeMs": 368,
+    "initializeMs": 346,
     "latencyTries": 1,
     "authScheme": "Bearer, XXXX-XXXX, legt, das, Konto, sofort, aktiv, an, und, vergibt, die, Rechte, des, Codes, ohne, Aktivierungsschritt., 3, MENSCH, MIT, POSTFACH, -, register, username, password, password_confirm, 7-stelliger, Voucher, per, E-Mail, diese",
     "authCheck": {
@@ -38,11 +39,31 @@
       "asMetadataUrl": "https://mcp.telesherpa.com/.well-known/oauth-authorization-server"
     },
     "uptime7d": {
-      "from": "2026-12-26",
-      "to": "2027-01-01",
-      "daysScanned": 3,
-      "daysUp": 3,
+      "from": "2026-12-27",
+      "to": "2027-01-02",
+      "daysScanned": 4,
+      "daysUp": 4,
       "pct": null
+    },
+    "latencyHistory": {
+      "d7": {
+        "from": "2026-12-27",
+        "to": "2027-01-02",
+        "days": 2,
+        "initializeMs": 367,
+        "toolsListMs": null
+      },
+      "d30": {
+        "from": "2026-12-04",
+        "to": "2027-01-02",
+        "days": 2,
+        "initializeMs": 367,
+        "toolsListMs": null
+      }
+    },
+    "edge": {
+      "date": "2027-01-02",
+      "providers": []
     }
   },
   "dailyHistory": null,

@@ -6,26 +6,26 @@
     "url": "https://dmjv.x10.mx/dmjv-mcp.php",
     "transport": "streamable-http",
     "tracking": "daily",
-    "lastScanned": "2027-01-01",
-    "lastStatus": "auth_required",
-    "lastStatusDetail": "initialize: HTTP 403",
-    "lastOk": "2026-12-31",
-    "auth": "unknown",
-    "authEvidence": "credentials required on 2027-01-01 (initialize: HTTP 403); advertised: no scheme advertised",
+    "lastScanned": "2027-01-02",
+    "lastStatus": "ok",
+    "lastOk": "2027-01-02",
+    "auth": "none",
+    "authEvidence": "tools/list answered without credentials on 2027-01-02",
     "serverVersion": "1.0.1",
     "toolCount": 8,
     "writeTools": [],
     "destructiveTools": [],
     "suspiciousRules": [],
     "recent": {
-      "from": "2026-12-19",
-      "to": "2026-12-31",
+      "from": "2026-12-26",
+      "to": "2027-01-02",
       "added": [],
       "removed": [],
       "versionFrom": "1.0.1",
       "versionTo": "1.0.1",
       "versionChanged": false
     },
+    "lastToolChange": null,
     "snapshot": "full",
     "toolNames": [
       "get_contact",
@@ -42,28 +42,47 @@
     "inSample": true,
     "trackedSince": "2026-12-19",
     "reachable": true,
-    "httpStatus": 403,
-    "authScheme": "no scheme advertised",
-    "authCheck": {
-      "prmOk": false,
-      "prmSource": "well-known",
-      "asReachable": null,
-      "pkceS256": null,
-      "dcr": null,
-      "prmUrl": "https://dmjv.x10.mx/.well-known/oauth-protected-resource",
-      "prmError": "HTTP 403"
-    },
+    "httpStatus": 200,
+    "initializeMs": 27,
+    "toolsListMs": 27,
+    "latencyTries": 3,
     "uptime7d": {
-      "from": "2026-12-26",
-      "to": "2027-01-01",
+      "from": "2026-12-27",
+      "to": "2027-01-02",
       "daysScanned": 7,
       "daysUp": 7,
       "pct": 100
     },
+    "latencyHistory": {
+      "d7": {
+        "from": "2026-12-27",
+        "to": "2027-01-02",
+        "days": 6,
+        "initializeMs": 57,
+        "toolsListMs": 48
+      },
+      "d30": {
+        "from": "2026-12-04",
+        "to": "2027-01-02",
+        "days": 6,
+        "initializeMs": 57,
+        "toolsListMs": 48
+      }
+    },
+    "edge": {
+      "date": "2027-01-02",
+      "providers": []
+    },
+    "dryRun": {
+      "toolCount": 0,
+      "writeToolCount": 0,
+      "destructiveToolCount": 0,
+      "tools": []
+    },
     "descriptionSafety": {
-      "rulesetDate": "2026-12-26",
-      "toolsChecked": "2026-12-31",
-      "instructionsChecked": "2026-12-31",
+      "rulesetDate": "2027-01-01",
+      "toolsChecked": "2027-01-02",
+      "instructionsChecked": "2027-01-02",
       "hitCount": 0,
       "rules": [],
       "hits": []
@@ -139,9 +158,33 @@
       "serverVersion": null,
       "toolListSha256": null,
       "toolListChanged": null
+    },
+    {
+      "date": "2027-01-02",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 8,
+      "serverVersion": "1.0.1",
+      "toolListSha256": "05f4d53a2f61633eba238a301f2598657a0bc81d1d64148e2b33bdcc8ad50b46",
+      "toolListChanged": false
     }
   ],
   "toolChangeEvents": [
+    {
+      "run": "2027-01-01.1619",
+      "previous": "2027-01-01",
+      "status": "ok",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {},
+      "examples": {}
+    },
     {
       "run": "2027-01-01",
       "previous": "2026-12-31",

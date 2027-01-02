@@ -2,7 +2,7 @@
   "list": "https://frontierbuilder.ai/mcp/servers/down/",
   "definition": "Servers with a Frontier Builder page whose last 7+ daily scans in a row got no answer or an HTTP/protocol error (HTTP 429 excluded). Servers leave the list once they answer.",
   "minDays": 7,
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "source": "Frontier Builder daily read-only scan; server names and URLs from the official MCP Registry (https://registry.modelcontextprotocol.io)",
   "reprobe": {
     "date": "2027-01-01",
@@ -13,6 +13,18 @@
   "license": "Our scan results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
   "current": [
     {
+      "slug": "io-github-arc-open-governance-arc-public-record",
+      "name": "ARC Public Record — ARC Open Governance",
+      "registryId": "io.github.arc-open-governance/arc-public-record",
+      "url": "https://arc-public-record.fly.dev/mcp",
+      "firstSeenDown": "2026-12-27",
+      "firstSeenDownAtLeast": false,
+      "lastAnswered": "2026-12-26",
+      "lastAnsweredBasis": "daily records",
+      "daysInARow": 7,
+      "latestResult": "error"
+    },
+    {
       "slug": "com-textforagents-remote-skill-census-verification",
       "name": "com.textforagents/remote-skill-census-verification",
       "registryId": "com.textforagents/remote-skill-census-verification",
@@ -21,8 +33,68 @@
       "firstSeenDownAtLeast": true,
       "lastAnswered": "2026-12-19",
       "lastAnsweredBasis": "tools/list",
+      "daysInARow": 8,
+      "latestResult": "error"
+    },
+    {
+      "slug": "io-github-evozim-agile-sprint-mcp",
+      "name": "Execute agile-sprint-mcp",
+      "registryId": "io.github.Evozim/agile-sprint-mcp",
+      "url": "https://api.m2mcent.com/agile-sprint-mcp/sse",
+      "firstSeenDown": "2026-12-27",
+      "firstSeenDownAtLeast": false,
+      "lastAnswered": "2026-12-26",
+      "lastAnsweredBasis": "daily records",
       "daysInARow": 7,
-      "latestResult": "unreachable"
+      "latestResult": "error"
+    },
+    {
+      "slug": "io-github-evozim-api-quota-balancer-mcp",
+      "name": "Execute api-quota-balancer-mcp",
+      "registryId": "io.github.Evozim/api-quota-balancer-mcp",
+      "url": "https://api.m2mcent.com/api-quota-balancer-mcp/sse",
+      "firstSeenDown": "2026-12-27",
+      "firstSeenDownAtLeast": false,
+      "lastAnswered": "2026-12-26",
+      "lastAnsweredBasis": "daily records",
+      "daysInARow": 7,
+      "latestResult": "error"
+    },
+    {
+      "slug": "io-github-evozim-carbon-tax-compliance-mcp",
+      "name": "Execute carbon-tax-compliance-mcp",
+      "registryId": "io.github.Evozim/carbon-tax-compliance-mcp",
+      "url": "https://api.m2mcent.com/carbon-tax-compliance-mcp/sse",
+      "firstSeenDown": "2026-12-27",
+      "firstSeenDownAtLeast": false,
+      "lastAnswered": "2026-12-26",
+      "lastAnsweredBasis": "daily records",
+      "daysInARow": 7,
+      "latestResult": "error"
+    },
+    {
+      "slug": "io-github-evozim-cloudscale-sim-mcp",
+      "name": "Execute cloudscale-sim-mcp",
+      "registryId": "io.github.Evozim/cloudscale-sim-mcp",
+      "url": "https://api.m2mcent.com/cloudscale-sim-mcp/sse",
+      "firstSeenDown": "2026-12-27",
+      "firstSeenDownAtLeast": false,
+      "lastAnswered": "2026-12-26",
+      "lastAnsweredBasis": "daily records",
+      "daysInARow": 7,
+      "latestResult": "error"
+    },
+    {
+      "slug": "io-github-magickingdom33-reaperoracle-agent-data",
+      "name": "ReaperOracle Agent Data",
+      "registryId": "io.github.MagicKingdom33/reaperoracle-agent-data",
+      "url": "https://agentrails-production.up.railway.app/mcp",
+      "firstSeenDown": "2026-12-27",
+      "firstSeenDownAtLeast": false,
+      "lastAnswered": "2026-12-26",
+      "lastAnsweredBasis": "daily records",
+      "daysInARow": 7,
+      "latestResult": "error"
     },
     {
       "slug": "com-textforagents-change-of-control-re-attestation",
@@ -33,8 +105,8 @@
       "firstSeenDownAtLeast": true,
       "lastAnswered": "2026-12-19",
       "lastAnsweredBasis": "tools/list",
-      "daysInARow": 7,
-      "latestResult": "unreachable"
+      "daysInARow": 8,
+      "latestResult": "error"
     }
   ],
   "editions": [

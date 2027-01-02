@@ -6,25 +6,26 @@
     "url": "https://harrisoncormier.com/mcp",
     "transport": "streamable-http",
     "tracking": "daily",
-    "lastScanned": "2027-01-01",
+    "lastScanned": "2027-01-02",
     "lastStatus": "ok",
-    "lastOk": "2027-01-01",
+    "lastOk": "2027-01-02",
     "auth": "none",
-    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "authEvidence": "tools/list answered without credentials on 2027-01-02",
     "serverVersion": "1.6.6",
     "toolCount": 8,
     "writeTools": [],
     "destructiveTools": [],
     "suspiciousRules": [],
     "recent": {
-      "from": "2026-12-19",
-      "to": "2027-01-01",
+      "from": "2026-12-26",
+      "to": "2027-01-02",
       "added": [],
       "removed": [],
-      "versionFrom": "1.6.3",
+      "versionFrom": "1.6.5",
       "versionTo": "1.6.6",
       "versionChanged": true
     },
+    "lastToolChange": "2027-01-01",
     "snapshot": "full",
     "toolNames": [
       "fetch",
@@ -42,20 +43,48 @@
     "trackedSince": "2026-12-19",
     "reachable": true,
     "httpStatus": 200,
-    "initializeMs": 40,
-    "toolsListMs": 25,
+    "initializeMs": 23,
+    "toolsListMs": 36,
     "latencyTries": 3,
     "uptime7d": {
-      "from": "2026-12-26",
-      "to": "2027-01-01",
+      "from": "2026-12-27",
+      "to": "2027-01-02",
       "daysScanned": 7,
       "daysUp": 7,
       "pct": 100
     },
+    "latencyHistory": {
+      "d7": {
+        "from": "2026-12-27",
+        "to": "2027-01-02",
+        "days": 6,
+        "initializeMs": 29,
+        "toolsListMs": 34
+      },
+      "d30": {
+        "from": "2026-12-04",
+        "to": "2027-01-02",
+        "days": 6,
+        "initializeMs": 29,
+        "toolsListMs": 34
+      }
+    },
+    "edge": {
+      "date": "2027-01-02",
+      "providers": [
+        "cloudflare"
+      ]
+    },
+    "dryRun": {
+      "toolCount": 0,
+      "writeToolCount": 0,
+      "destructiveToolCount": 0,
+      "tools": []
+    },
     "descriptionSafety": {
-      "rulesetDate": "2026-12-26",
-      "toolsChecked": "2027-01-01",
-      "instructionsChecked": "2027-01-01",
+      "rulesetDate": "2027-01-01",
+      "toolsChecked": "2027-01-02",
+      "instructionsChecked": "2027-01-02",
       "hitCount": 0,
       "rules": [],
       "hits": []
@@ -131,6 +160,16 @@
       "serverVersion": "1.6.6",
       "toolListSha256": "4a0e83d5e398a545ad4f27830917f040b14a96f3eff5fae89ea723a76bf91c79",
       "toolListChanged": true
+    },
+    {
+      "date": "2027-01-02",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 8,
+      "serverVersion": "1.6.6",
+      "toolListSha256": "4a0e83d5e398a545ad4f27830917f040b14a96f3eff5fae89ea723a76bf91c79",
+      "toolListChanged": false
     }
   ],
   "toolChangeEvents": [

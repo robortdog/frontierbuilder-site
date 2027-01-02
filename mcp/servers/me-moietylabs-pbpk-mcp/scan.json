@@ -6,12 +6,12 @@
     "url": "https://moietylabs.me/mcp",
     "transport": "streamable-http",
     "tracking": "daily",
-    "lastScanned": "2027-01-01",
+    "lastScanned": "2027-01-02",
     "lastStatus": "auth_required",
     "lastStatusDetail": "initialize: HTTP 401 + WWW-Authenticate",
     "lastOk": "2026-12-19",
     "auth": "oauth",
-    "authEvidence": "credentials required on 2027-01-01 (initialize: HTTP 401 + WWW-Authenticate); advertised: Bearer; OAuth protected-resource metadata lists https://moietylabs.me (from the server's own published metadata; no credentials were tried)",
+    "authEvidence": "credentials required on 2027-01-02 (initialize: HTTP 401 + WWW-Authenticate); advertised: Bearer; OAuth protected-resource metadata lists https://moietylabs.me (from the server's own published metadata; no credentials were tried)",
     "serverVersion": "19.15.19",
     "toolCount": 6,
     "writeTools": [
@@ -21,6 +21,7 @@
     "destructiveTools": [],
     "suspiciousRules": [],
     "recent": null,
+    "lastToolChange": null,
     "snapshot": "names",
     "toolNames": [
       "export_pksim_pbpk",
@@ -47,11 +48,15 @@
       "asMetadataUrl": "https://moietylabs.me/.well-known/oauth-authorization-server"
     },
     "uptime7d": {
-      "from": "2026-12-26",
-      "to": "2027-01-01",
+      "from": "2026-12-27",
+      "to": "2027-01-02",
       "daysScanned": 7,
       "daysUp": 7,
       "pct": 100
+    },
+    "edge": {
+      "date": "2027-01-02",
+      "providers": []
     }
   },
   "dailyHistory": [
@@ -117,6 +122,16 @@
     },
     {
       "date": "2027-01-01",
+      "inScan": true,
+      "status": "auth_required",
+      "httpStatus": 401,
+      "toolCount": null,
+      "serverVersion": null,
+      "toolListSha256": null,
+      "toolListChanged": null
+    },
+    {
+      "date": "2027-01-02",
       "inScan": true,
       "status": "auth_required",
       "httpStatus": 401,

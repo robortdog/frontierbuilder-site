@@ -6,19 +6,19 @@
     "url": "https://tickerinside.com/mcp",
     "transport": "streamable-http",
     "tracking": "daily",
-    "lastScanned": "2027-01-01",
+    "lastScanned": "2027-01-02",
     "lastStatus": "error",
     "lastStatusDetail": "initialize: HTTP 500 {\"type\":\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/\",\"title\":\"Error 1103: Error\",\"",
     "lastOk": "2026-12-31",
     "auth": "unknown",
-    "authEvidence": "not determined on 2027-01-01 (server did not answer); it answered without credentials on 2026-12-31",
+    "authEvidence": "not determined on 2027-01-02 (server did not answer); it answered without credentials on 2026-12-31",
     "serverVersion": "1.14.1",
     "toolCount": 13,
     "writeTools": [],
     "destructiveTools": [],
     "suspiciousRules": [],
     "recent": {
-      "from": "2026-12-19",
+      "from": "2026-12-26",
       "to": "2026-12-31",
       "added": [],
       "removed": [],
@@ -26,6 +26,7 @@
       "versionTo": "1.14.1",
       "versionChanged": false
     },
+    "lastToolChange": null,
     "snapshot": "full",
     "toolNames": [
       "compare_etfs",
@@ -49,14 +50,42 @@
     "reachable": true,
     "httpStatus": 500,
     "uptime7d": {
-      "from": "2026-12-26",
-      "to": "2027-01-01",
+      "from": "2026-12-27",
+      "to": "2027-01-02",
       "daysScanned": 7,
-      "daysUp": 6,
-      "pct": 85.7
+      "daysUp": 5,
+      "pct": 71.4
+    },
+    "latencyHistory": {
+      "d7": {
+        "from": "2026-12-27",
+        "to": "2027-01-02",
+        "days": 4,
+        "initializeMs": 39,
+        "toolsListMs": 40
+      },
+      "d30": {
+        "from": "2026-12-04",
+        "to": "2027-01-02",
+        "days": 4,
+        "initializeMs": 39,
+        "toolsListMs": 40
+      }
+    },
+    "edge": {
+      "date": "2027-01-02",
+      "providers": [
+        "cloudflare"
+      ]
+    },
+    "dryRun": {
+      "toolCount": 0,
+      "writeToolCount": 0,
+      "destructiveToolCount": 0,
+      "tools": []
     },
     "descriptionSafety": {
-      "rulesetDate": "2026-12-26",
+      "rulesetDate": "2027-01-01",
       "toolsChecked": "2026-12-31",
       "instructionsChecked": "2026-12-31",
       "hitCount": 0,
@@ -134,9 +163,47 @@
       "serverVersion": null,
       "toolListSha256": null,
       "toolListChanged": null
+    },
+    {
+      "date": "2027-01-02",
+      "inScan": true,
+      "status": "error",
+      "httpStatus": 500,
+      "toolCount": null,
+      "serverVersion": null,
+      "toolListSha256": null,
+      "toolListChanged": null
     }
   ],
   "toolChangeEvents": [
+    {
+      "run": "2027-01-02",
+      "previous": "2027-01-01.1619",
+      "status": "error",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {},
+      "examples": {}
+    },
+    {
+      "run": "2027-01-01.1619",
+      "previous": "2027-01-01",
+      "status": "error",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {},
+      "examples": {}
+    },
     {
       "run": "2027-01-01",
       "previous": "2026-12-31",

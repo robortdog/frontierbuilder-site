@@ -6,7 +6,14 @@
     <atom:link href="https://frontierbuilder.ai/mcp/servers/com-a2awire-benchmark-fc-kev-2026w51-b0cd5aa8-q2/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Tool changes the Frontier Builder daily read-only scan recorded for TESTNET [kev-2026w51] Will CVE-2025-3274 be added to the CISA Known Exploited Vulnerabilities (KEV)  (https://a2awire.com/mcp/benchmarks/fc-kev-2026w51-b0cd5aa8-q2/http): tools added or removed, parameter, description and annotation edits, server version. One item per daily run with a change. Facts only, no scores; a change is a signal, not an accusation.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 01 Jan 2027 02:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 02:00:00 GMT</lastBuildDate>
+    <item>
+      <title>TESTNET [kev-2026w51] Will CVE-2025-3274 be added to the CISA Known Exploited Vulnerabilities (KEV) : edits only (description changed 1)</title>
+      <link>https://frontierbuilder.ai/mcp/servers/com-a2awire-benchmark-fc-kev-2026w51-b0cd5aa8-q2/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/com-a2awire-benchmark-fc-kev-2026w51-b0cd5aa8-q2/#change-2027-01-02</guid>
+      <pubDate>Sat, 02 Jan 2027 02:00:00 GMT</pubDate>
+      <description>2027-01-01 16:19 UTC → 2027-01-02: edits only (description changed 1). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
     <item>
       <title>TESTNET [kev-2026w51] Will CVE-2025-3274 be added to the CISA Known Exploited Vulnerabilities (KEV) : edits only (description changed 1)</title>
       <link>https://frontierbuilder.ai/mcp/servers/com-a2awire-benchmark-fc-kev-2026w51-b0cd5aa8-q2/#tool-changes</link>

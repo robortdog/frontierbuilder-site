@@ -6,11 +6,11 @@
     "url": "https://costsegsmart.com/mcp",
     "transport": "streamable-http",
     "tracking": "daily",
-    "lastScanned": "2027-01-01",
+    "lastScanned": "2027-01-02",
     "lastStatus": "ok",
-    "lastOk": "2027-01-01",
+    "lastOk": "2027-01-02",
     "auth": "none",
-    "authEvidence": "tools/list answered without credentials on 2027-01-01",
+    "authEvidence": "tools/list answered without credentials on 2027-01-02",
     "serverVersion": "1.0.0",
     "toolCount": 2,
     "writeTools": [
@@ -19,14 +19,15 @@
     "destructiveTools": [],
     "suspiciousRules": [],
     "recent": {
-      "from": "2026-12-19",
-      "to": "2027-01-01",
+      "from": "2026-12-26",
+      "to": "2027-01-02",
       "added": [],
       "removed": [],
       "versionFrom": "1.0.0",
       "versionTo": "1.0.0",
       "versionChanged": false
     },
+    "lastToolChange": "2027-01-01",
     "snapshot": "full",
     "toolNames": [
       "get_cost_seg_payment_link",
@@ -38,20 +39,48 @@
     "trackedSince": "2026-12-19",
     "reachable": true,
     "httpStatus": 200,
-    "initializeMs": 158,
-    "toolsListMs": 64,
+    "initializeMs": 82,
+    "toolsListMs": 138,
     "latencyTries": 3,
     "uptime7d": {
-      "from": "2026-12-26",
-      "to": "2027-01-01",
+      "from": "2026-12-27",
+      "to": "2027-01-02",
       "daysScanned": 7,
       "daysUp": 7,
       "pct": 100
     },
+    "latencyHistory": {
+      "d7": {
+        "from": "2026-12-27",
+        "to": "2027-01-02",
+        "days": 6,
+        "initializeMs": 77,
+        "toolsListMs": 99
+      },
+      "d30": {
+        "from": "2026-12-04",
+        "to": "2027-01-02",
+        "days": 6,
+        "initializeMs": 77,
+        "toolsListMs": 99
+      }
+    },
+    "edge": {
+      "date": "2027-01-02",
+      "providers": [
+        "cloudflare"
+      ]
+    },
+    "dryRun": {
+      "toolCount": 0,
+      "writeToolCount": 0,
+      "destructiveToolCount": 0,
+      "tools": []
+    },
     "descriptionSafety": {
-      "rulesetDate": "2026-12-26",
-      "toolsChecked": "2027-01-01",
-      "instructionsChecked": "2027-01-01",
+      "rulesetDate": "2027-01-01",
+      "toolsChecked": "2027-01-02",
+      "instructionsChecked": "2027-01-02",
       "hitCount": 0,
       "rules": [],
       "hits": []
@@ -127,6 +156,16 @@
       "serverVersion": "1.0.0",
       "toolListSha256": "93cdf9e301b0cd04252c3fe24674063a624a80a5d6b86706a7b48d18be5dc3b7",
       "toolListChanged": true
+    },
+    {
+      "date": "2027-01-02",
+      "inScan": true,
+      "status": "ok",
+      "httpStatus": 200,
+      "toolCount": 2,
+      "serverVersion": "1.0.0",
+      "toolListSha256": "93cdf9e301b0cd04252c3fe24674063a624a80a5d6b86706a7b48d18be5dc3b7",
+      "toolListChanged": false
     }
   ],
   "toolChangeEvents": [

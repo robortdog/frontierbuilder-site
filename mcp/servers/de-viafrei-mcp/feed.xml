@@ -6,7 +6,14 @@
     <atom:link href="https://frontierbuilder.ai/mcp/servers/de-viafrei-mcp/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Tool changes the Frontier Builder daily read-only scan recorded for ViaFrei (https://mcp.viafrei.de/mcp): tools added or removed, parameter, description and annotation edits, server version. One item per daily run with a change. Facts only, no scores; a change is a signal, not an accusation.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 01 Jan 2027 02:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 02:00:00 GMT</lastBuildDate>
+    <item>
+      <title>ViaFrei: edits only (description changed 1)</title>
+      <link>https://frontierbuilder.ai/mcp/servers/de-viafrei-mcp/#tool-changes</link>
+      <guid isPermaLink="false">https://frontierbuilder.ai/mcp/servers/de-viafrei-mcp/#change-2027-01-01.1619</guid>
+      <pubDate>Fri, 01 Jan 2027 16:19:00 GMT</pubDate>
+      <description>2027-01-01 → 2027-01-01 16:19 UTC: edits only (description changed 1). From the daily read-only scan (initialize + tools/list only). Source: Frontier Builder, https://frontierbuilder.ai; server listed in the official MCP Registry, https://registry.modelcontextprotocol.io.</description>
+    </item>
     <item>
       <title>ViaFrei: edits only (description changed 6)</title>
       <link>https://frontierbuilder.ai/mcp/servers/de-viafrei-mcp/#tool-changes</link>

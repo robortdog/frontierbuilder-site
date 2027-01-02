@@ -1,30 +1,30 @@
 {
-  "latestScan": "2027-01-01",
-  "serversTracked": 75027,
+  "latestScan": "2027-01-02",
+  "serversTracked": 78727,
   "latestStatus": {
-    "answeredToolsList": 42929,
-    "credentialsRequired": 25261,
+    "answeredToolsList": 45556,
+    "credentialsRequired": 25999,
     "credentialsRequiredByAuth": {
-      "oauth": 21775,
-      "unknown": 3486
+      "oauth": 22526,
+      "unknown": 3473
     },
-    "paymentRequired": 0,
-    "unreachable": 2372,
-    "error": 4465
+    "paymentRequired": 16,
+    "unreachable": 2315,
+    "error": 4841
   },
-  "toolListSeen": 43239,
-  "toolListWithWriteTools": 17654,
-  "toolListWithDestructiveTools": 8101,
+  "toolListSeen": 46243,
+  "toolListWithWriteTools": 19469,
+  "toolListWithDestructiveTools": 8596,
   "toolChanges": {
-    "run": "2027-01-01",
-    "previous": "2026-12-31",
+    "run": "2027-01-02",
+    "previous": "2027-01-01.1619",
     "serversCompared": 586,
     "answeredBoth": 564,
-    "serversChanged": 79,
-    "toolsAdded": 17,
-    "toolsRemoved": 1,
-    "newWriteTools": 5,
-    "report": "https://github.com/robortdog/frontierbuilder-mcp/blob/drift-data/reports/2027-01-01/drift-summary.md"
+    "serversChanged": 49,
+    "toolsAdded": 15,
+    "toolsRemoved": 17,
+    "newWriteTools": 7,
+    "report": "https://github.com/robortdog/frontierbuilder-mcp/blob/drift-data/reports/2027-01-02/drift-summary.md"
   },
   "definitions": {
     "serversTracked": "Remote servers listed in the official MCP Registry that our daily read-only scan tracks (same count as check_mcp_server's servers_tracked).",

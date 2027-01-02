@@ -6,12 +6,12 @@
     "url": "https://agentrails-production.up.railway.app/mcp",
     "transport": "streamable-http",
     "tracking": "daily",
-    "lastScanned": "2027-01-01",
+    "lastScanned": "2027-01-02",
     "lastStatus": "error",
-    "lastStatusDetail": "initialize: HTTP 404 {\"status\":\"error\",\"code\":404,\"message\":\"Application not found\",\"request_id\":\"w3Nqx8qtQe2E58gKBhdwDg\"}",
+    "lastStatusDetail": "initialize: HTTP 404 {\"status\":\"error\",\"code\":404,\"message\":\"Application not found\",\"request_id\":\"1_WT0rPfSai1ICMsjVra_w\"}",
     "lastOk": "2026-12-26",
     "auth": "unknown",
-    "authEvidence": "not determined on 2027-01-01 (server did not answer); it answered without credentials on 2026-12-26",
+    "authEvidence": "not determined on 2027-01-02 (server did not answer); it answered without credentials on 2026-12-26",
     "serverVersion": "1.0.0",
     "toolCount": 8,
     "writeTools": [],
@@ -26,6 +26,7 @@
       "versionTo": "1.0.0",
       "versionChanged": false
     },
+    "lastToolChange": null,
     "snapshot": "full",
     "toolNames": [
       "agentrails_dead",
@@ -44,14 +45,24 @@
     "reachable": true,
     "httpStatus": 404,
     "uptime7d": {
-      "from": "2026-12-26",
-      "to": "2027-01-01",
+      "from": "2026-12-27",
+      "to": "2027-01-02",
       "daysScanned": 7,
       "daysUp": 0,
       "pct": 0
     },
+    "edge": {
+      "date": "2027-01-02",
+      "providers": []
+    },
+    "dryRun": {
+      "toolCount": 0,
+      "writeToolCount": 0,
+      "destructiveToolCount": 0,
+      "tools": []
+    },
     "descriptionSafety": {
-      "rulesetDate": "2026-12-26",
+      "rulesetDate": "2027-01-01",
       "toolsChecked": "2026-12-26",
       "instructionsChecked": null,
       "hitCount": 0,
@@ -129,9 +140,47 @@
       "serverVersion": null,
       "toolListSha256": null,
       "toolListChanged": null
+    },
+    {
+      "date": "2027-01-02",
+      "inScan": true,
+      "status": "error",
+      "httpStatus": 404,
+      "toolCount": null,
+      "serverVersion": null,
+      "toolListSha256": null,
+      "toolListChanged": null
     }
   ],
   "toolChangeEvents": [
+    {
+      "run": "2027-01-02",
+      "previous": "2027-01-01.1619",
+      "status": "error",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {},
+      "examples": {}
+    },
+    {
+      "run": "2027-01-01.1619",
+      "previous": "2027-01-01",
+      "status": "error",
+      "added": 0,
+      "removed": 0,
+      "breaking": 0,
+      "newWrite": 0,
+      "newDestructive": 0,
+      "suspiciousNew": 0,
+      "instructionNew": 0,
+      "kinds": {},
+      "examples": {}
+    },
     {
       "run": "2027-01-01",
       "previous": "2026-12-31",

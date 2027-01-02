@@ -6,18 +6,19 @@
     "url": "https://textforagents.com/products/change-of-control-re-attestation/mcp",
     "transport": "streamable-http",
     "tracking": "daily",
-    "lastScanned": "2027-01-01",
-    "lastStatus": "unreachable",
-    "lastStatusDetail": "timeout",
+    "lastScanned": "2027-01-02",
+    "lastStatus": "error",
+    "lastStatusDetail": "initialize: HTTP 504 <html> <head><title>504 Gateway Time-out</title></head> <body> <center><h1>504 Gateway Time-out</h1></center> <hr><center>nginx</center> </",
     "lastOk": "2026-12-19",
     "auth": "unknown",
-    "authEvidence": "not determined on 2027-01-01 (server did not answer); it answered without credentials on 2026-12-19",
+    "authEvidence": "not determined on 2027-01-02 (server did not answer); it answered without credentials on 2026-12-19",
     "serverVersion": "1.0.12",
     "toolCount": 6,
     "writeTools": [],
     "destructiveTools": [],
     "suspiciousRules": [],
     "recent": null,
+    "lastToolChange": null,
     "snapshot": "names",
     "toolNames": [
       "reattest_account",
@@ -30,13 +31,18 @@
     "scanList": "cohort",
     "inSample": true,
     "trackedSince": "2026-12-19",
-    "reachable": false,
+    "reachable": true,
+    "httpStatus": 504,
     "uptime7d": {
-      "from": "2026-12-26",
-      "to": "2027-01-01",
+      "from": "2026-12-27",
+      "to": "2027-01-02",
       "daysScanned": 7,
       "daysUp": 0,
       "pct": 0
+    },
+    "edge": {
+      "date": "2027-01-02",
+      "providers": []
     }
   },
   "dailyHistory": [
@@ -105,6 +111,16 @@
       "inScan": true,
       "status": "unreachable",
       "httpStatus": null,
+      "toolCount": null,
+      "serverVersion": null,
+      "toolListSha256": null,
+      "toolListChanged": null
+    },
+    {
+      "date": "2027-01-02",
+      "inScan": true,
+      "status": "error",
+      "httpStatus": 504,
       "toolCount": null,
       "serverVersion": null,
       "toolListSha256": null,

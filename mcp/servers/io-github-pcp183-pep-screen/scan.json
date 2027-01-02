@@ -6,9 +6,9 @@
     "url": "https://pep-screen-production.up.railway.app/mcp",
     "transport": "streamable-http",
     "tracking": "daily",
-    "lastScanned": "2027-01-01",
+    "lastScanned": "2027-01-02",
     "lastStatus": "error",
-    "lastStatusDetail": "initialize: HTTP 404 {\"status\":\"error\",\"code\":404,\"message\":\"Application not found\",\"request_id\":\"8didpzh2RVu4C4Esp72HRQ\"}",
+    "lastStatusDetail": "initialize: HTTP 404 {\"status\":\"error\",\"code\":404,\"message\":\"Application not found\",\"request_id\":\"-f8yCl10S16wYDMZtn_jDg\"}",
     "lastOk": null,
     "auth": "unknown",
     "authEvidence": "not determined (server never answered)",
@@ -17,6 +17,7 @@
     "destructiveTools": [],
     "suspiciousRules": [],
     "recent": null,
+    "lastToolChange": null,
     "snapshot": "none",
     "toolNames": [],
     "scanList": "registry",
@@ -25,11 +26,15 @@
     "reachable": true,
     "httpStatus": 404,
     "uptime7d": {
-      "from": "2026-12-26",
-      "to": "2027-01-01",
-      "daysScanned": 2,
+      "from": "2026-12-27",
+      "to": "2027-01-02",
+      "daysScanned": 3,
       "daysUp": 0,
       "pct": null
+    },
+    "edge": {
+      "date": "2027-01-02",
+      "providers": []
     }
   },
   "dailyHistory": null,

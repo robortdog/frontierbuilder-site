@@ -6,6 +6,6 @@
     <atom:link href="https://frontierbuilder.ai/mcp/servers/io-github-kr-data-api-korea-ecommerce-seller-registry/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Korea Online Seller Registration Check (통신판매업 조회) (https://mcp.apify.com?tools=kr-data/korea-ecommerce-seller-registry) is not in the daily drift re-scan, so no per-run tool changes are recorded for it and this feed has no items. Its page still shows the latest scan.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 19 Dec 2026 02:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 02:00:00 GMT</lastBuildDate>
   </channel>
 </rss>

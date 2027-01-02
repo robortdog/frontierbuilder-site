@@ -6,7 +6,7 @@
     "url": "https://galacticbridge.com/api/v1/agent/mcp",
     "transport": "streamable-http",
     "tracking": "daily",
-    "lastScanned": "2027-01-01",
+    "lastScanned": "2027-01-02",
     "lastStatus": "error",
     "lastStatusDetail": "initialize: HTTP 410 <!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"r",
     "lastOk": null,
@@ -17,6 +17,7 @@
     "destructiveTools": [],
     "suspiciousRules": [],
     "recent": null,
+    "lastToolChange": null,
     "snapshot": "none",
     "toolNames": [],
     "scanList": "registry",
@@ -25,11 +26,15 @@
     "reachable": true,
     "httpStatus": 410,
     "uptime7d": {
-      "from": "2026-12-26",
-      "to": "2027-01-01",
-      "daysScanned": 2,
+      "from": "2026-12-27",
+      "to": "2027-01-02",
+      "daysScanned": 3,
       "daysUp": 0,
       "pct": null
+    },
+    "edge": {
+      "date": "2027-01-02",
+      "providers": []
     }
   },
   "dailyHistory": null,

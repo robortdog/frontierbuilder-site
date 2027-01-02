@@ -6,6 +6,6 @@
     <atom:link href="https://frontierbuilder.ai/mcp/servers/kr-co-klisten-api-toolrank/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Klisten ToolRank (https://api.klisten.co.kr/mcp/toolrank) is not in the daily drift re-scan, so no per-run tool changes are recorded for it and this feed has no items. Its page still shows the latest scan.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 01 Jan 2027 02:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 02:00:00 GMT</lastBuildDate>
   </channel>
 </rss>

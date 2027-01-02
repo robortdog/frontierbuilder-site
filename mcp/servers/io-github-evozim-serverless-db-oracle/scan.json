@@ -6,9 +6,9 @@
     "url": "https://serverless-db-oracle-mcp.vercel.app/api/mcp",
     "transport": "sse",
     "tracking": "daily",
-    "lastScanned": "2027-01-01",
+    "lastScanned": "2027-01-02",
     "lastStatus": "error",
-    "lastStatusDetail": "GET sse: HTTP 404 The deployment could not be found on Vercel. DEPLOYMENT_NOT_FOUND iad1::xkmwf-1798794153910-f9e12057a602",
+    "lastStatusDetail": "GET sse: HTTP 404 The deployment could not be found on Vercel. DEPLOYMENT_NOT_FOUND cle1::wdqdw-1798879674483-abe719b3fdfc",
     "lastOk": null,
     "auth": "unknown",
     "authEvidence": "not determined (server never answered)",
@@ -17,6 +17,7 @@
     "destructiveTools": [],
     "suspiciousRules": [],
     "recent": null,
+    "lastToolChange": null,
     "snapshot": "none",
     "toolNames": [],
     "scanList": "registry",
@@ -25,11 +26,17 @@
     "reachable": true,
     "httpStatus": 404,
     "uptime7d": {
-      "from": "2026-12-26",
-      "to": "2027-01-01",
-      "daysScanned": 1,
+      "from": "2026-12-27",
+      "to": "2027-01-02",
+      "daysScanned": 2,
       "daysUp": 0,
       "pct": null
+    },
+    "edge": {
+      "date": "2027-01-02",
+      "providers": [
+        "vercel"
+      ]
     }
   },
   "dailyHistory": null,
