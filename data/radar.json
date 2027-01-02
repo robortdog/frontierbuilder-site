@@ -1165,6 +1165,45 @@
     "status": "tracked"
   },
   {
+    "id": "2027-01-02-metal",
+    "date": "2027-01-02",
+    "tier": "watch",
+    "name": "Metal",
+    "url": "https://metalcomputers.com/",
+    "source": "Metal site; Product Hunt #3 morning board (2027-01-01)",
+    "source_url": "https://metalcomputers.com/",
+    "category": "coding-agent",
+    "pricing": "Free; uses your existing coding agent subscriptions or API keys",
+    "claim": "Runs Claude Code, Codex, OpenCode, Antigravity, Grok Build or Pi in parallel on your Mac or over SSH, with build previews and Git diff review.",
+    "status": "new"
+  },
+  {
+    "id": "2027-01-02-omi-teamup",
+    "date": "2027-01-02",
+    "tier": "watch",
+    "name": "Omi TeamUp",
+    "url": "https://teamup.builditomi.com/",
+    "source": "Omi TeamUp site (BuildItOmi); Product Hunt #9 morning board (2027-01-01)",
+    "source_url": "https://teamup.builditomi.com/",
+    "category": "browser-agent",
+    "pricing": "Free plan; BuildItOmi Plus $20 for a year in a January sale",
+    "claim": "AI teammates with their own computer that work on a routine, hand work to each other and ask for your yes before anything is sent, paid or published.",
+    "status": "new"
+  },
+  {
+    "id": "2027-01-02-hermes-marketplace",
+    "date": "2027-01-02",
+    "tier": "watch",
+    "name": "Hermes Marketplace",
+    "url": "https://hermesagent.com/marketplace?kind=agents",
+    "source": "Hermes Marketplace site; @NousResearch on X (2027-01-01)",
+    "source_url": "https://hermesagent.com/marketplace?kind=agents",
+    "category": "agent-infra",
+    "pricing": "Not stated",
+    "claim": "Catalog of ready-made agents, skills and plugins for Hermes Agent, plus hosted connectors for the apps you use.",
+    "status": "new"
+  },
+  {
     "id": "2027-01-01-0security",
     "date": "2027-01-01",
     "tier": "watch",
