@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data: MCP server scan facts, files and feeds · Frontier Builder</title>
+  <meta name="description" content="Everything Frontier Builder publishes from its daily read-only scan of remote MCP servers: today&#39;s state, one page per server, JSON and CSV downloads, RSS feeds, the weekly change report, the down list, the Pain-Point Radar and AI tool deadlines.">
+  <meta name="theme-color" content="#07090E">
+  <link rel="canonical" href="https://frontierbuilder.ai/open-data/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Frontier Builder">
+  <meta property="og:site_name" content="Frontier Builder">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Data: MCP server scan facts, files and feeds · Frontier Builder">
+  <meta property="og:description" content="Everything Frontier Builder publishes from its daily read-only scan of remote MCP servers: today&#39;s state, one page per server, JSON and CSV downloads, RSS feeds, the weekly change report, the down list, the Pain-Point Radar and AI tool deadlines.">
+  <meta property="og:url" content="https://frontierbuilder.ai/open-data/">
+  <meta property="og:image" content="https://frontierbuilder.ai/og-image.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Frontier Builder: check before your agent connects or pays">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@robortdog">
+  <meta name="twitter:title" content="Data: MCP server scan facts, files and feeds · Frontier Builder">
+  <meta name="twitter:description" content="Everything Frontier Builder publishes from its daily read-only scan of remote MCP servers: today&#39;s state, one page per server, JSON and CSV downloads, RSS feeds, the weekly change report, the down list, the Pain-Point Radar and AI tool deadlines.">
+  <meta name="twitter:image" content="https://frontierbuilder.ai/og-image.png">
+  <link rel="stylesheet" href="/styles.css?v=nav0102">
+</head>
+<body>
+<!--email_off-->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="logo" href="/" aria-label="Frontier Builder home">
+        <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0F1420"/><path d="M9 23V9h12M9 16h9" stroke="#22D3EE" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="23.5" cy="22.5" r="2.5" fill="#22D3EE"/></svg>
+        <span>Frontier Builder</span>
+      </a>
+      <nav class="nav nav-sub site-nav" aria-label="Sections">
+        <details class="nav-group" name="site-nav">
+          <summary>Check</summary>
+          <div class="nav-menu">
+            <p class="nav-line">Check before your agent connects or pays.</p>
+            <a href="/check/">Server check</a>
+            <a href="/check/config/">Config check</a>
+            <a href="/check/#diagnose">Connection diagnosis</a>
+            <a href="/check/#payment">Payment endpoint check (coming soon)</a>
+            <a href="/check/#ci">GitHub Action and CI rules</a>
+            <a href="/check/#install">MCP install</a>
+            <a href="/tools/">All check tools</a>
+          </div>
+        </details>
+        <details class="nav-group" name="site-nav" data-current="">
+          <summary>Data</summary>
+          <div class="nav-menu">
+            <p class="nav-line">Our daily scan and the sources behind it, as pages, files and feeds.</p>
+            <a href="/open-data/" aria-current="page">Data overview</a>
+            <a href="/state/">State of remote MCP servers</a>
+            <a href="/mcp/servers/">Servers</a>
+            <a href="/downloads/">Downloads (JSON and CSV)</a>
+            <a href="/open-data/#feeds">RSS feeds</a>
+            <a href="/weekly/">Weekly change report</a>
+            <a href="/tools/mcp-drift/">Tool changes by server</a>
+            <a href="/mcp/servers/down/">Down list</a>
+            <a href="/radar/">Radar</a>
+            <a href="/deadlines/">Deadlines</a>
+          </div>
+        </details>
+        <details class="nav-group" name="site-nav">
+          <summary>Tests</summary>
+          <div class="nav-menu">
+            <p class="nav-line">We run the tools ourselves and publish what happened.</p>
+            <a href="/tests/">Tests overview</a>
+            <a href="/deep-tests/">Deep tests</a>
+            <a href="/field-tests/">Field tests</a>
+            <a href="/tests/#method">Method</a>
+            <a href="/guides/">Guides</a>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section wrap list-page">
+      <div class="section-head">
+        <p class="eyebrow">frontierbuilder.ai/open-data · CC BY 4.0 · English only</p>
+        <h1>Data</h1>
+        <p>What our daily read-only scan of the remote MCP servers in the <a href="https://registry.modelcontextprotocol.io">official MCP Registry</a> saw (<code>initialize</code> and <code>tools/list</code> only, no credentials, no tool calls), plus two hand-checked lists: reported pitfalls of AI tools and announced deadlines. Facts only, no scores. Our data is <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; credit "Frontier Builder (frontierbuilder.ai)". How each scan field is measured: <a href="/mcp/servers/#method">method</a>.</p>
+      </div>
+      <h2 class="hub-h">Scan data</h2>
+      <div class="grid">
+        <article class="card">
+          <p class="label">Today</p>
+          <h3><a href="/state/">State of remote MCP servers</a></h3>
+          <p>Today's numbers, each linked to the file it comes from: registry entries, servers tracked, how many answered, asked for credentials or did not answer, write- and delete-type tools, tool changes this week.</p>
+        </article>
+        <article class="card">
+          <p class="label">One page per server</p>
+          <h3><a href="/mcp/servers/">Servers</a></h3>
+          <p>Last scan, auth seen, tool count, write- and delete-type tools, suspicious-text rule hits and recent tool changes, with lists such as servers that ask for OAuth or changed their tools this week.</p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="/mcp/servers/">Browse servers</a>
+            <a class="btn btn-ghost btn-sm" href="/mcp/servers/#method">Method</a>
+          </div>
+        </article>
+        <article class="card">
+          <p class="label">Files</p>
+          <h3><a href="/downloads/">Downloads (JSON and CSV)</a></h3>
+          <p>Every tracked server as CSV or JSON, the State numbers, and every daily tool-change run, with a citation line.</p>
+        </article>
+        <article class="card">
+          <p class="label">Lookup</p>
+          <h3><a href="/tools/mcp-drift/">Tool changes by server</a></h3>
+          <p>Paste an MCP server URL and see its tool changes run by run: tools added or removed, parameter changes, new write/delete-type tools.</p>
+        </article>
+        <article class="card">
+          <p class="label">Weekly</p>
+          <h3><a href="/weekly/">Weekly change report</a></h3>
+          <p>What changed in a week across the servers re-scanned for tool changes.</p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="/weekly/">All issues</a>
+            <a class="btn btn-ghost btn-sm" href="/weekly/feed.xml">RSS</a>
+          </div>
+        </article>
+        <article class="card">
+          <p class="label">Weekly list</p>
+          <h3><a href="/mcp/servers/down/">Down list</a></h3>
+          <p>Servers that did not answer our daily scan for 7 days in a row, with the day first seen down and the last day they answered.</p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="/mcp/servers/down/">Open the list</a>
+            <a class="btn btn-ghost btn-sm" href="/mcp/servers/down/feed.xml">RSS</a>
+          </div>
+        </article>
+      </div>
+      <h2 class="hub-h">Hand-checked lists</h2>
+      <div class="grid">
+        <article class="card">
+          <p class="label">Reported pitfalls</p>
+          <h3><a href="/radar/">Pain-Point Radar</a></h3>
+          <p>Reported pitfalls of AI tools, each with a source you can open, the evidence type and a workaround where there is one.</p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="/radar/">Open the radar</a>
+            <a class="btn btn-ghost btn-sm" href="/data/radar.json">JSON</a>
+          </div>
+        </article>
+        <article class="card">
+          <p class="label">Dated changes</p>
+          <h3><a href="/deadlines/">Deadlines</a></h3>
+          <p>Shutdowns, model and endpoint retirements, auth and pricing changes that vendors have announced with a date, each linked to the vendor's page.</p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="/deadlines/">All deadlines</a>
+            <a class="btn btn-ghost btn-sm" href="/data/deadlines.json">JSON</a>
+          </div>
+        </article>
+      </div>
+      <div class="prose md-notes">
+        <h2 id="feeds">RSS feeds</h2>
+        <ul>
+          <li><a href="/feed.xml">/feed.xml</a>: new field tests, quick tests and deep tests.</li>
+          <li><a href="/weekly/feed.xml">/weekly/feed.xml</a>: the Weekly MCP Change Report.</li>
+          <li><a href="/mcp/servers/down/feed.xml">/mcp/servers/down/feed.xml</a>: each weekly edition of the down list.</li>
+          <li>One feed per server: <code>/mcp/servers/&lt;server&gt;/feed.xml</code>, the tool changes our scan recorded for that server. Each server page links its own feed.</li>
+        </ul>
+        <h2 id="machine">For agents and scripts</h2>
+        <ul>
+          <li>MCP server: <code>https://mcp.frontierbuilder.ai/mcp</code> (read-only, no key). Install: <a href="/check/#install">MCP install</a>.</li>
+          <li>HTTP: <code>GET https://mcp.frontierbuilder.ai/check?server=&lt;name or URL&gt;</code> returns one server's facts as JSON.</li>
+          <li>Site files: <a href="/data/scan-stats.json">scan-stats.json</a> (the home page numbers), <a href="/data/state.json">state.json</a>, <a href="/index.json">index.json</a>, <a href="/llms.txt">llms.txt</a>.</li>
+        </ul>
+        <p>A fact is wrong? <a href="/corrections/">Corrections</a>. Maintainers: <a href="/corrections/#claim">claim your server</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>Frontier Builder</strong>
+        <p class="muted small">Independent, hands-on, no sponsored rankings.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/">frontierbuilder.ai</a></li>
+        <li><a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a></li>
+        <li><a href="/open-data/#feeds">RSS</a></li>
+        <li><a href="/llms.txt">/llms.txt</a></li>
+        <li><a href="/support/">Support</a></li>
+        <li><a href="/corrections/">Corrections</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/corrections/#claim">Claim your server</a></li>
+        <li><a href="https://creativecommons.org/licenses/by/4.0/">Licence: CC BY 4.0</a></li>
+        <li><a href="https://x.com/robortdog" target="_blank" rel="noopener">X @robortdog</a></li>
+      </ul>
+    </div>
+  </footer>
+<!--/email_off-->
+</body>
+</html>

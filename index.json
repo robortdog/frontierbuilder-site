@@ -17,6 +17,18 @@
       "description": "Paste an MCP server name, MCP Registry name or remote URL: tracked or not, last scan date, auth seen, write/delete-type tools, tool count, recent tool changes and a link to its server page. Shareable as /check/?q=<name or URL>. Credentials, query string and fragment are removed in the browser before the lookup."
     },
     {
+      "id": "open-data",
+      "title": "Data",
+      "url": "https://frontierbuilder.ai/open-data/",
+      "description": "Overview of everything published from the daily read-only MCP server scan: State, server pages, JSON and CSV downloads, RSS feeds, weekly change report, down list, Pain-Point Radar and deadlines."
+    },
+    {
+      "id": "tests",
+      "title": "Tests",
+      "url": "https://frontierbuilder.ai/tests/",
+      "description": "Overview of Frontier Builder's deep tests, field tests and quick tests, and how they are run (#method)."
+    },
+    {
       "id": "mcp-servers",
       "title": "MCP servers: scan facts",
       "url": "https://frontierbuilder.ai/mcp/servers/",

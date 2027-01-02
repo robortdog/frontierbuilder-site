@@ -23,6 +23,7 @@ import { DATA_PATH as CORRECTIONS_DATA, serverBlock, validateCorrections } from 
 import { changesHtml, historyFor, historyHtml, loadHistory, runLabel, scanJson } from "./scan-history.mjs";
 import { FEED_FILE, serverFeed } from "./server-feed.mjs";
 import { loadPackages, packagesFor, packagesHtml, registryIdsOf } from "./packages.mjs";
+import { navHtml, footerLinksHtml, STYLES_VERSION } from "./site-chrome.mjs";
 
 export const SCAN_FILE = "scan.json";
 
@@ -206,7 +207,7 @@ ${feed ? `  <link rel="alternate" type="application/rss+xml" href="${esc(feed.hr
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${SITE}${path}">
-  <link rel="stylesheet" href="/styles.css?v=${CSS_VERSION}">
+  <link rel="stylesheet" href="/styles.css?v=${STYLES_VERSION}">
   <link rel="stylesheet" href="/tools/mcp-drift/drift.css?v=2">
 ${jsonLd ? `  <script type="application/ld+json">${ldJson(jsonLd)}</script>\n` : ""}</head>
 <body>
@@ -217,17 +218,7 @@ ${jsonLd ? `  <script type="application/ld+json">${ldJson(jsonLd)}</script>\n` :
         <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0F1420"/><path d="M9 23V9h12M9 16h9" stroke="#22D3EE" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="23.5" cy="22.5" r="2.5" fill="#22D3EE"/></svg>
         <span>Frontier Builder</span>
       </a>
-      <nav class="nav nav-sub" aria-label="Sections">
-        <a href="/check/">Check</a>
-        <a href="/mcp/servers/">Servers</a>
-        <a href="/state/">State</a>
-        <a href="/deadlines/">Deadlines</a>
-        <a href="/radar/">Radar</a>
-        <a href="/deep-tests/">Deep Tests</a>
-        <a href="/field-tests/">Field Tests</a>
-        <a href="/weekly/">Weekly</a>
-        <a href="/tools/">Tools</a>
-      </nav>
+${navHtml(path, "topbar")}
     </div>
   </header>
 
@@ -242,17 +233,7 @@ ${body}
         <p class="muted small" data-i18n="footer.note">Independent, hands-on, no sponsored rankings.</p>
         <p class="muted small">${REGISTRY_SOURCE}</p>
       </div>
-      <ul class="footer-links">
-        <li><a href="/">frontierbuilder.ai</a></li>
-        <li><a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a></li>
-        <li><a href="/feed.xml">RSS</a></li>
-        <li><a href="/llms.txt">/llms.txt</a></li>
-        <li><a href="/guides/">Guides</a></li>
-        <li><a href="/corrections/">Corrections</a></li>
-        <li><a href="/privacy/">Privacy</a></li>
-        <li><a href="/support/">Support</a></li>
-        <li><a href="https://x.com/robortdog" target="_blank" rel="noopener">X @robortdog</a></li>
-      </ul>
+${footerLinksHtml()}
     </div>
   </footer>
   <script src="/app.js?v=${CSS_VERSION}" defer></script>

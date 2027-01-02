@@ -103,11 +103,13 @@ test("build writes pages and removes pages of servers that left the index", asyn
   assert.ok((await readFile(join(root, "sitemap.xml"), "utf8")).includes("com-x-x"));
 });
 
-test("shared head and nav: RSS alternate, Servers and Deadlines links, one X account (@robortdog)", () => {
+test("shared head and nav: RSS alternate, Check/Data/Tests nav with Servers and Deadlines, footer claim and licence, one X account (@robortdog)", () => {
   for (const html of [serverPage(srv()), indexPage(IDX)]) {
     assert.ok(html.includes('<link rel="alternate" type="application/rss+xml" href="/feed.xml"'));
-    assert.ok(html.includes('<a href="/mcp/servers/">Servers</a>'));
+    assert.match(html, /<a href="\/mcp\/servers\/"( aria-current="page")?>Servers<\/a>/);
     assert.ok(html.includes('<a href="/deadlines/">Deadlines</a>'));
+    for (const s of ["Check", "Data", "Tests"]) assert.ok(html.includes(`<summary>${s}</summary>`), s);
+    assert.ok(html.includes('<a href="/corrections/#claim">Claim your server</a>') && html.includes("Licence: CC BY 4.0"));
     assert.ok(html.includes("https://x.com/robortdog") && !html.includes("fbuilder_ai"));
   }
 });

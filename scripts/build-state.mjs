@@ -20,6 +20,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { REPROBE, datasetProblems, ldJson } from "./build-mcp-servers.mjs";
 import { renderCard, pngSize, W as OG_W, H as OG_H } from "./og-image.mjs";
+import { navHtml, footerLinksHtml, STYLES_VERSION } from "./site-chrome.mjs";
 
 export const SITE = "https://frontierbuilder.ai";
 export const PATH = "/state/";
@@ -230,7 +231,6 @@ function tile(value, label, source, note = "") {
   return `        <li class="st-tile"><a class="st-num" href="${esc(source)}">${value}</a><span class="st-label">${label}</span>${note ? `<span class="st-note">${note}</span>` : ""}</li>`;
 }
 
-const NAV = [["/check/", "Check"], ["/mcp/servers/", "Servers"], ["/state/", "State"], ["/deadlines/", "Deadlines"], ["/radar/", "Radar"], ["/deep-tests/", "Deep Tests"], ["/field-tests/", "Field Tests"], ["/weekly/", "Weekly"], ["/tools/", "Tools"]];
 
 /** Shared page shell (head, nav, footer) for /state/ and /downloads/. */
 function shell({ title, description, path, body, jsonLd = null, head = "", css = [], og = null }) {
@@ -259,7 +259,7 @@ ${head}  <meta property="og:site_name" content="Frontier Builder">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@robortdog">
   <meta name="twitter:image" content="${esc(img.url)}">
-  <link rel="stylesheet" href="/styles.css?v=${CSS_VERSION}">
+  <link rel="stylesheet" href="/styles.css?v=${STYLES_VERSION}">
   <link rel="stylesheet" href="/tools/mcp-drift/drift.css?v=2">
 ${css.map((c) => `  <link rel="stylesheet" href="${c}">
 `).join("")}${jsonLd ? `  <script type="application/ld+json">${ldJson(jsonLd)}</script>
@@ -272,9 +272,7 @@ ${css.map((c) => `  <link rel="stylesheet" href="${c}">
         <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0F1420"/><path d="M9 23V9h12M9 16h9" stroke="#22D3EE" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="23.5" cy="22.5" r="2.5" fill="#22D3EE"/></svg>
         <span>Frontier Builder</span>
       </a>
-      <nav class="nav nav-sub" aria-label="Sections">
-${NAV.map(([href, label]) => `        <a href="${href}"${href === path ? ' aria-current="page"' : ""}>${label}</a>`).join("\n")}
-      </nav>
+${navHtml(path, "topbar")}
     </div>
   </header>
 
@@ -289,17 +287,7 @@ ${body}
         <p class="muted small" data-i18n="footer.note">Independent, hands-on, no sponsored rankings.</p>
         <p class="muted small">Data source: the official MCP Registry (<a href="${REGISTRY_URL}">${REGISTRY_URL}</a>), public API <code>/v0/servers</code>; we scan the listed remote servers read-only every day.</p>
       </div>
-      <ul class="footer-links">
-        <li><a href="/">frontierbuilder.ai</a></li>
-        <li><a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a></li>
-        <li><a href="/feed.xml">RSS</a></li>
-        <li><a href="/llms.txt">/llms.txt</a></li>
-        <li><a href="/guides/">Guides</a></li>
-        <li><a href="/corrections/">Corrections</a></li>
-        <li><a href="/privacy/">Privacy</a></li>
-        <li><a href="/support/">Support</a></li>
-        <li><a href="https://x.com/robortdog" target="_blank" rel="noopener">X @robortdog</a></li>
-      </ul>
+${footerLinksHtml()}
     </div>
   </footer>
   <script src="/app.js?v=${CSS_VERSION}" defer></script>

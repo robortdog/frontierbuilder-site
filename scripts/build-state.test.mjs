@@ -95,7 +95,7 @@ test("page: every headline number is a link to its source; cite, data link, regi
   assert.match(html, /id="cite"/);
   assert.match(html, /href="\/data\/state\.json"/);
   assert.match(html, /href="https:\/\/registry\.modelcontextprotocol\.io"/);
-  assert.match(html, /<a href="\/state\/" aria-current="page">State<\/a>/);
+  assert.match(html, /<a href="\/state\/" aria-current="page">State of remote MCP servers<\/a>/);
   assert.match(html, /CC BY 4\.0/);
   assert.doesNotMatch(html, /style="/);
   assert.doesNotMatch(html, /\b(score|rating|dangerous|unsafe)\b/i);

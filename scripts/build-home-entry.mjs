@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 // Regenerate the homepage blocks (index.html) from the data files:
-//   home-entry    live numbers next to the check box, from data/scan-stats.json (scripts/build-scan-stats.mjs):
+//   home-entry    three live numbers under the check box, from data/scan-stats.json (scripts/build-scan-stats.mjs):
 //                 servers tracked, servers whose tools changed in the latest daily diff, servers that asked for
-//                 credentials in their latest scan, latest scan date; source: official MCP Registry
+//                 payment (HTTP 402) in their latest scan; plus the latest scan date; source: official MCP Registry
+//   changes-today servers (with a page) whose tools changed in the latest daily run, read back from the generated
+//                 list mcp/servers/changed-this-week/index.html (scripts/build-mcp-servers.mjs)
 //   latest-tests  the newest field tests, quick tests and deep tests as short result cards
-//   feature       newest entry in data/deep-tests/*.json (by date, then id)
-//   field-cards   the Field Tests section (scripts/home-field-tests.mjs)
+//   feature       newest entry in data/deep-tests/*.json (by date, then id); only if the markers exist
+//   field-cards   the Field Tests section (scripts/home-field-tests.mjs); only if the markers exist
 //   radar-rows    the newest confirmed Pain-Point Radar entries from data/radar.json, as static rows, so the
 //                 homepage shows them without JavaScript (app.js re-renders the same rows when it loads)
 //   node scripts/build-home-entry.mjs [--as-of=YYYY-MM-DD]          write the blocks
@@ -46,6 +48,9 @@ if (!Number.isInteger(servers) || servers <= 0) fail('data/scan-stats.json: serv
 if (!DAY.test(st.latestScan || '')) fail('data/scan-stats.json: latestScan must be YYYY-MM-DD');
 const creds = st.latestStatus && st.latestStatus.credentialsRequired;
 if (!Number.isInteger(creds)) fail('data/scan-stats.json: latestStatus.credentialsRequired missing');
+// paymentRequired is counted by build-scan-stats.mjs; a scan-stats.json written before that field existed has none.
+const pay = st.latestStatus.paymentRequired;
+const payOk = Number.isInteger(pay);
 const tc = st.toolChanges;
 const tcOk = tc && Number.isInteger(tc.serversChanged) && Number.isInteger(tc.answeredBoth) && DAY.test(tc.run || '') && DAY.test(tc.previous || '');
 
@@ -64,17 +69,43 @@ const block = [
   '      <div class="stats">',
   `        <a href="/mcp/servers/"><span>Servers tracked<small>remote servers in the official MCP Registry</small></span><b>${fmt(servers)}</b></a>`,
   tcOk
-    ? `        <a href="/tools/mcp-drift/"><span>Changed their tools in the latest scan<small>of ${fmt(tc.answeredBoth)} that answered both daily scans, ${short(tc.previous)} → ${short(tc.run)}</small></span><b>${fmt(tc.serversChanged)}</b></a>`
+    ? `        <a href="#changes-today"><span>Tool changes today<small>servers whose tools changed, ${short(tc.previous)} → ${short(tc.run)} daily scans</small></span><b>${fmt(tc.serversChanged)}</b></a>`
     : null,
-  `        <a href="/mcp/servers/#method"><span>Asked for credentials<small>HTTP 401/403 or an auth error in their latest scan</small></span><b>${fmt(creds)}</b></a>`,
-  `        <a href="/data/scan-stats.json"><span>Latest scan<small>read-only, daily</small></span><b>${human(st.latestScan)}</b></a>`,
+  `        <a href="/check/#payment"><span>Payment required<small>HTTP 402 with a payment offer in their latest scan; our scanner never pays</small></span><b>${payOk ? fmt(pay) : 'not counted yet'}</b></a>`,
   '      </div>',
+  `      <p class="stats-note">Latest scan: <a href="/data/scan-stats.json"><time datetime="${esc(st.latestScan)}">${human(st.latestScan)}</time></a>, read-only, daily. ${fmt(creds)} tracked servers asked for credentials (HTTP 401/403 or an auth error).</p>`,
   tcOk
     ? `      <p class="stats-note">Tool changes can only be compared for servers that returned a tool list on both of the last two daily scans: ${fmt(tc.answeredBoth)} of the ${fmt(servers)} tracked. The others asked for credentials, did not answer, or were not in both scans.</p>`
     : null,
   '      <a class="source" href="https://registry.modelcontextprotocol.io/">Source: Frontier Builder daily scan of the official MCP Registry ↗</a>',
   `      ${END}`,
 ].filter(Boolean).join('\n');
+
+// Today's tool changes: rows of the generated "changed this week" list whose newest run is the latest run,
+// most tools added or removed first.
+const CHANGES_COUNT = 8;
+const CHANGED_PAGE = 'mcp/servers/changed-this-week/index.html';
+const unesc = (t) => String(t).replace(/&(amp|lt|gt|quot|#39);/g, (m, k) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" })[k]);
+const ROW_RE = /<tr><td><a href="(\/mcp\/servers\/[a-z0-9-]+\/)">([^<]*)<\/a><br><code class="md-url">[^<]*<\/code><\/td><td>([^<]*)<\/td><td>([^<]*)<\/td><td>\+(\d+) \/ −(\d+)<\/td><\/tr>/g;
+let changedHtml = '';
+try { changedHtml = readFileSync(CHANGED_PAGE, 'utf8'); } catch { /* no list yet: the block says so */ }
+const changedRows = [...changedHtml.matchAll(ROW_RE)]
+  .map((m) => ({ path: m[1], name: unesc(m[2]), runs: m[3], kinds: unesc(m[4]), added: Number(m[5]), removed: Number(m[6]) }));
+const runDay = tcOk ? tc.run : st.latestScan;
+const today = changedRows.filter((r) => r.runs.startsWith(runDay))
+  .sort((a, b) => (b.added + b.removed) - (a.added + a.removed) || a.name.localeCompare(b.name));
+const changes = [
+  '<!-- changes-today:start (generated by scripts/build-home-entry.mjs) -->',
+  today.length
+    ? [
+      `      <p class="changes-head">${fmt(today.length)} servers with a page here changed their tools in the daily run of <time datetime="${esc(runDay)}">${human(runDay)}</time>${today.length > CHANGES_COUNT ? `. The ${CHANGES_COUNT} with the most tools added or removed:` : ':'}</p>`,
+      '      <ol class="changes">',
+      ...today.slice(0, CHANGES_COUNT).map((r) => `        <li><a href="${esc(r.path)}">${esc(r.name)}</a><span>${esc(r.kinds)}</span><b>+${r.added} / −${r.removed}</b></li>`),
+      '      </ol>',
+    ].join('\n')
+    : `      <p class="changes-head">No tool changes listed for the daily run of ${human(runDay)}.</p>`,
+  '      <!-- changes-today:end -->',
+].join('\n');
 
 // Newest tests: field tests, quick tests and deep tests by date, as short result cards
 const feedEntries = json('field-tests/index.json');
@@ -152,19 +183,21 @@ const html = readFileSync(HOME, 'utf8');
 const i = html.indexOf(START);
 const j = html.indexOf(END);
 if (i < 0 || j < i) fail(`${HOME}: home-entry markers not found`);
+// feature and field-cards are optional (the homepage may leave them out); the others are required.
 const featurePattern = /<!-- feature:start -->[\s\S]*?<!-- feature:end -->/;
-if (!featurePattern.test(html)) fail('feature markers not found');
 const latestPattern = /<!-- latest-tests:start[^>]*-->[\s\S]*?<!-- latest-tests:end -->/;
 if (!latestPattern.test(html)) fail('latest-tests markers not found');
 const cards = /<!-- field-cards:start -->[\s\S]*?<!-- field-cards:end -->/;
-if (!cards.test(html)) fail('field card markers not found');
 const radarPattern = /<!-- radar-rows:start[^>]*-->[\s\S]*?<!-- radar-rows:end -->/;
 if (!radarPattern.test(html)) fail('radar-rows markers not found');
+const changesPattern = /<!-- changes-today:start[^>]*-->[\s\S]*?<!-- changes-today:end -->/;
+if (!changesPattern.test(html)) fail('changes-today markers not found');
 const rendered = fieldCards(feedEntries);
 const out = (html.slice(0, i) + block + html.slice(j + END.length))
   .replace(featurePattern, () => feature)
   .replace(latestPattern, () => latest)
   .replace(radarPattern, () => radarRows)
+  .replace(changesPattern, () => changes)
   .replace(cards, () => `<!-- field-cards:start -->
 ${rendered}
         <!-- field-cards:end -->`);
@@ -174,5 +207,5 @@ if (CHECK) {
     : 'ok: home blocks build; committed blocks are behind the data (the daily refresh rewrites them)');
 } else {
   writeFileSync(HOME, out);
-  console.log(`home-entry: ${servers} servers, ${creds} ask for credentials, ${tcOk ? tc.serversChanged : '?'} changed tools, latest scan ${st.latestScan}; newest tests: ${newest.map((t) => t.path).join(', ')}`);
+  console.log(`home-entry: ${servers} servers, ${payOk ? pay : '?'} ask for payment, ${tcOk ? tc.serversChanged : '?'} changed tools (${today.length} listed), latest scan ${st.latestScan}; newest tests: ${newest.map((t) => t.path).join(', ')}`);
 }

@@ -43,11 +43,17 @@
   if (typeof document === 'undefined') return;
 
   // Other pages (home): a form[data-check-redirect] opens /check/?q=<cleaned value>. Its input has no name, so
-  // without JavaScript nothing typed is sent.
+  // without JavaScript nothing typed is sent. On the home page the same box also takes a pasted MCP config
+  // (starts with { or a comment): check/config/config.js checks it right there (form[data-config-ready]);
+  // without that script the visitor is sent to /check/config/ and nothing of the config leaves the page.
   document.querySelectorAll('form[data-check-redirect]').forEach(function (f) {
     f.addEventListener('submit', function (ev) {
       ev.preventDefault();
-      var inp = f.querySelector('input');
+      var inp = f.querySelector('input, textarea');
+      if (/^\s*(\{|\/\/|\/\*)/.test(inp && inp.value)) {
+        if (!f.hasAttribute('data-config-ready')) location.href = '/check/config/';
+        return;
+      }
       var c = sanitizeServerInput(inp && inp.value);
       location.href = '/check/' + (c.error ? '' : '?q=' + encodeURIComponent(c.value));
     });

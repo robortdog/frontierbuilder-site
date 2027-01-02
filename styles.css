@@ -403,3 +403,27 @@ a.rrow-head:hover { text-decoration: none; }
 .prose > details.write-up > h3 { font-size: 1.2em; margin-top: 1.6em; color: #EEF2F7; }
 .prose > details.write-up > h2#contents { font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); border-top: 0; padding-top: 0; }
 .prose > figure.article-hero { margin-top: 1.6em; }
+
+/* Site nav: three sections (Check, Data, Tests), each a <details> menu (scripts/site-chrome.mjs). Opens without JavaScript. */
+.site-nav { align-items: center; }
+.nav-group { position: relative; }
+.nav-group > summary { list-style: none; cursor: pointer; color: var(--muted); font-size: 14px; white-space: nowrap; padding: 4px 0; user-select: none; }
+.nav-group > summary::-webkit-details-marker { display: none; }
+.nav-group > summary::after { content: ""; display: inline-block; width: 5px; height: 5px; margin: 0 0 3px 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); opacity: .7; }
+.nav-group[open] > summary::after { transform: rotate(-135deg); margin-bottom: 0; }
+.nav-group > summary:hover, .nav-group[open] > summary, .nav-group[data-current] > summary { color: var(--text); }
+.nav-group[data-current] > summary { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.nav-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 30; display: flex; flex-direction: column; min-width: 250px; max-width: min(320px, 90vw); padding: 10px 0; background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 12px 32px rgba(0, 0, 0, .28); }
+.nav-menu .nav-line { margin: 0 0 6px; padding: 0 16px 8px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12.5px; line-height: 1.45; white-space: normal; }
+.nav-menu a { display: block; padding: 6px 16px; color: var(--text); font-size: 14px; white-space: normal; }
+.nav-menu a:hover, .nav-menu a:focus-visible { background: var(--card-2); color: var(--accent); text-decoration: none; }
+.nav-menu a[aria-current="page"] { color: var(--accent); font-weight: 600; }
+.sections.site-nav { gap: 25px; }
+@media (max-width: 760px) {
+  .nav-group { position: static; }
+  .site-nav { position: relative; }
+  .nav-menu { left: 0; right: auto; max-width: none; width: 100%; top: calc(100% + 4px); }
+}
+.list-page .hub-h { margin: 40px 0 16px; font-size: 20px; }
+.list-page .section-head + .hub-h { margin-top: 8px; }
+.check-index a { white-space: nowrap; }

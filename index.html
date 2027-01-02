@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Frontier Builder: independent risk data for AI agent tools</title>
-  <meta name="description" content="Check any MCP server&#39;s auth, write tools and recent changes before your agent calls it. Agents can query it directly over MCP.">
+  <title>Frontier Builder: check before your agent connects or pays</title>
+  <meta name="description" content="Check an MCP server or your whole MCP config before your agent connects or pays: auth seen, write/delete-type tools, tool changes, payment required. Facts from our daily scan; agents can query it over MCP.">
   <meta name="theme-color" content="#faf9f5">
   <link rel="canonical" href="https://frontierbuilder.ai/">
   <link rel="icon" href="/favicon.ico?v=t1" sizes="16x16 32x32 48x48">
@@ -17,8 +17,8 @@
   <link rel="ai-catalog" href="/.well-known/ai-catalog.json" type="application/ai-catalog+json">
   <meta property="og:site_name" content="Frontier Builder">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Frontier Builder: independent risk data for AI agent tools">
-  <meta property="og:description" content="Check any MCP server&#39;s auth, write tools and recent changes before your agent calls it. Agents can query it directly over MCP.">
+  <meta property="og:title" content="Frontier Builder: check before your agent connects or pays">
+  <meta property="og:description" content="Check an MCP server or your whole MCP config before your agent connects or pays: auth seen, write/delete-type tools, tool changes, payment required. Facts from our daily scan; agents can query it over MCP.">
   <meta property="og:url" content="https://frontierbuilder.ai/">
   <meta property="og:image" content="https://frontierbuilder.ai/og-image.png?v=t1">
   <meta property="og:image:width" content="1600">
@@ -27,13 +27,14 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@robortdog">
   <meta name="twitter:creator" content="@robortdog">
-  <meta name="twitter:title" content="Frontier Builder: independent risk data for AI agent tools">
-  <meta name="twitter:description" content="Check any MCP server&#39;s auth, write tools and recent changes before your agent calls it. Agents can query it directly over MCP.">
+  <meta name="twitter:title" content="Frontier Builder: check before your agent connects or pays">
+  <meta name="twitter:description" content="Check an MCP server or your whole MCP config before your agent connects or pays: auth seen, write/delete-type tools, tool changes, payment required. Facts from our daily scan; agents can query it over MCP.">
   <meta name="twitter:image" content="https://frontierbuilder.ai/og-image.png?v=t1">
   <meta name="twitter:image:alt" content="Frontier Builder — Independent risk data for AI agent tools">
-  <link rel="stylesheet" href="/styles.css?v=nav1229">
+  <link rel="stylesheet" href="/styles.css?v=nav0102">
   <link rel="stylesheet" href="/deadlines/deadlines.css?v=1">
-  <link rel="stylesheet" href="/home.css?v=t5">
+  <link rel="stylesheet" href="/check/check.css?v=2">
+  <link rel="stylesheet" href="/home.css?v=t6">
 </head>
 <body>
 <!--email_off-->
@@ -41,51 +42,105 @@
       <a class="brand" href="/" aria-label="Frontier Builder home">
         <img width="82" height="82" src="/favicon.svg?v=t1" alt="">
         <span class="wordmark">Frontier Builder
-          <span class="brand-tagline">Independent risk data for AI agent tools</span>
+          <span class="brand-tagline">Check before your agent connects or pays</span>
         </span>
       </a>
-      <nav class="sections" aria-label="Sections">
-        <a href="/check/">Check</a>
-        <a href="/mcp/servers/">Servers</a>
-        <a href="/state/">State</a>
-        <a href="/deadlines/">Deadlines</a>
-        <a href="/radar/">Radar</a>
-        <a href="/deep-tests/">Deep Tests</a>
-        <a href="/field-tests/">Field Tests</a>
-        <a href="/weekly/">Weekly</a>
-        <a href="/tools/">Tools</a>
+      <nav class="sections site-nav" aria-label="Sections">
+        <details class="nav-group" name="site-nav">
+          <summary>Check</summary>
+          <div class="nav-menu">
+            <p class="nav-line">Check before your agent connects or pays.</p>
+            <a href="/check/">Server check</a>
+            <a href="/check/config/">Config check</a>
+            <a href="/check/#diagnose">Connection diagnosis</a>
+            <a href="/check/#payment">Payment endpoint check (coming soon)</a>
+            <a href="/check/#ci">GitHub Action and CI rules</a>
+            <a href="/check/#install">MCP install</a>
+            <a href="/tools/">All check tools</a>
+          </div>
+        </details>
+        <details class="nav-group" name="site-nav">
+          <summary>Data</summary>
+          <div class="nav-menu">
+            <p class="nav-line">Our daily scan and the sources behind it, as pages, files and feeds.</p>
+            <a href="/open-data/">Data overview</a>
+            <a href="/state/">State of remote MCP servers</a>
+            <a href="/mcp/servers/">Servers</a>
+            <a href="/downloads/">Downloads (JSON and CSV)</a>
+            <a href="/open-data/#feeds">RSS feeds</a>
+            <a href="/weekly/">Weekly change report</a>
+            <a href="/tools/mcp-drift/">Tool changes by server</a>
+            <a href="/mcp/servers/down/">Down list</a>
+            <a href="/radar/">Radar</a>
+            <a href="/deadlines/">Deadlines</a>
+          </div>
+        </details>
+        <details class="nav-group" name="site-nav">
+          <summary>Tests</summary>
+          <div class="nav-menu">
+            <p class="nav-line">We run the tools ourselves and publish what happened.</p>
+            <a href="/tests/">Tests overview</a>
+            <a href="/deep-tests/">Deep tests</a>
+            <a href="/field-tests/">Field tests</a>
+            <a href="/tests/#method">Method</a>
+            <a href="/guides/">Guides</a>
+          </div>
+        </details>
       </nav>
   </header>
   <main>
     <div class="brief">
-    <section class="intro intro-check">
+    <section class="intro intro-check intro-one" aria-labelledby="home-h">
       <div>
-      <h1>Check an MCP server <em>before your agent connects.</em></h1>
+      <h1 id="home-h">Check before your agent <em>connects or pays.</em></h1>
       <form class="finder" id="home-check" action="/check/" method="get" role="search" data-check-redirect>
-        <small><label for="home-check-input">MCP server name, registry name or URL</label></small>
+        <small><label for="home-check-input">Server name, server URL or a pasted MCP config</label></small>
         <div class="query"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>
-          <input class="search" id="home-check-input" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="2000" placeholder="https://mcp.example.com/mcp or io.github.owner/repo" aria-describedby="home-check-note">
+          <textarea class="search" id="home-check-input" rows="1" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Server name, URL, or paste your MCP config" aria-describedby="home-check-note"></textarea>
           <button type="submit">Check</button>
         </div>
-        <p class="check-note" id="home-check-note">Facts from our daily read-only scan: auth seen, write/delete-type tools, tool changes. Credentials and query strings are removed in your browser before anything is sent.</p>
+        <p class="check-note" id="home-check-note">A name or URL opens the <a href="/check/">server check</a>. A pasted config (<code>claude_desktop_config.json</code>, <code>.mcp.json</code>, <code>mcp.json</code>) is read in your browser, as on the <a href="/check/config/">config check</a>. Only cleaned server names or URLs are sent: credentials, query strings, headers and env values stay on your machine.</p>
       </form>
+      <div id="home-cfg-preview"></div>
+      <p class="check-note" id="home-cfg-status" role="status" aria-live="polite"></p>
+      <div class="home-cfg-out" id="home-cfg-out" aria-busy="false"></div>
       </div>
       <div>
       <!-- home-entry:start (generated by scripts/build-home-entry.mjs) -->
       <div class="stats">
         <a href="/mcp/servers/"><span>Servers tracked<small>remote servers in the official MCP Registry</small></span><b>75,027</b></a>
-        <a href="/tools/mcp-drift/"><span>Changed their tools in the latest scan<small>of 564 that answered both daily scans, Dec 31 → Jan 1</small></span><b>79</b></a>
-        <a href="/mcp/servers/#method"><span>Asked for credentials<small>HTTP 401/403 or an auth error in their latest scan</small></span><b>25,261</b></a>
-        <a href="/data/scan-stats.json"><span>Latest scan<small>read-only, daily</small></span><b>Jan 1, 2027</b></a>
+        <a href="#changes-today"><span>Tool changes today<small>servers whose tools changed, Dec 31 → Jan 1 daily scans</small></span><b>79</b></a>
+        <a href="/check/#payment"><span>Payment required<small>HTTP 402 with a payment offer in their latest scan; our scanner never pays</small></span><b>0</b></a>
       </div>
+      <p class="stats-note">Latest scan: <a href="/data/scan-stats.json"><time datetime="2027-01-01">Jan 1, 2027</time></a>, read-only, daily. 25,261 tracked servers asked for credentials (HTTP 401/403 or an auth error).</p>
       <p class="stats-note">Tool changes can only be compared for servers that returned a tool list on both of the last two daily scans: 564 of the 75,027 tracked. The others asked for credentials, did not answer, or were not in both scans.</p>
       <a class="source" href="https://registry.modelcontextprotocol.io/">Source: Frontier Builder daily scan of the official MCP Registry ↗</a>
       <!-- home-entry:end -->
       </div>
     </section>
-    <section class="latest" aria-labelledby="latest-h">
-      <small id="latest-h">Newest tests</small>
-      <!-- latest-tests:start (generated by scripts/build-home-entry.mjs) -->
+    <section class="today" id="changes-today" aria-labelledby="today-h">
+      <h2 id="today-h">Today's tool changes</h2>
+      <!-- changes-today:start (generated by scripts/build-home-entry.mjs) -->
+      <p class="changes-head">79 servers with a page here changed their tools in the daily run of <time datetime="2027-01-01">Jan 1, 2027</time>. The 8 with the most tools added or removed:</p>
+      <ol class="changes">
+        <li><a href="/mcp/servers/uk-firstmention-api-automaton/">uk.firstmention.api/automaton</a><span>description changed 133, param removed 101, param added optional 65, tool added 46, param became optional 14, param added required 14, param became required 10, param type changed 5, tool removed 2, became write 1</span><b>+46 / −2</b></li>
+        <li><a href="/mcp/servers/com-padawanconsulting-agentstall/">AgentStall: Africa and global data for agents</a><span>tool added 14</span><b>+14 / −0</b></li>
+        <li><a href="/mcp/servers/io-github-amerged-org-ohmyhost-mcp/">ohmyho.st</a><span>tool added 13, description changed 12, annotations changed 3, became destructive 1</span><b>+13 / −0</b></li>
+        <li><a href="/mcp/servers/io-usefulapi-confluence/">Atlassian Confluence MCP by usefulapi</a><span>annotations changed 13, tool added 12, description changed 1</span><b>+12 / −0</b></li>
+        <li><a href="/mcp/servers/you-almighty-3d-tools/">Almighty 3D Tools &amp; Studio</a><span>tool added 7, description changed 2, enum values added 2</span><b>+7 / −0</b></li>
+        <li><a href="/mcp/servers/com-chargerdojo-ocpi/">ChargerDojo</a><span>description changed 5, param added optional 4, tool added 3</span><b>+3 / −0</b></li>
+        <li><a href="/mcp/servers/app-doubletaxation-doubletaxation/">DoubleTaxation</a><span>enum values added 13, description changed 6, tool added 1</span><b>+1 / −0</b></li>
+        <li><a href="/mcp/servers/com-faredice-trips/">FareDice</a><span>param added optional 13, description changed 9, param type widened 2, tool added 1</span><b>+1 / −0</b></li>
+      </ol>
+      <!-- changes-today:end -->
+      <p class="more-links"><a class="more" href="/mcp/servers/changed-this-week/">Changed this week →</a> · <a class="more" href="/tools/mcp-drift/">Tool changes by server →</a> · <a class="more" href="/weekly/">Weekly change report →</a></p>
+    </section>
+    <div class="news entry">
+      <article class="entry-card" aria-labelledby="entry-tests-h">
+        <small>Tests</small>
+        <h2 id="entry-tests-h"><a href="/tests/">We run the tools ourselves</a></h2>
+        <p>Deep tests run every tool of one MCP server with normal, bad and edge-case input. Field tests run an agent on a real task and report the time and the cost. Raw results are published with each test.</p>
+        <!-- latest-tests:start (generated by scripts/build-home-entry.mjs) -->
       <ol class="results">
         <li>
           <small>Field test #011 · <time datetime="2027-01-01">Jan 1, 2027</time></small>
@@ -109,19 +164,13 @@
         </li>
       </ol>
       <!-- latest-tests:end -->
-      <a class="more" href="/field-tests/">All field tests →</a> · <a class="more" href="/deep-tests/">All deep tests →</a>
-    </section>
-    <div class="news">
-      <!-- feature:start -->
-      <article>
-        <small>Latest deep test · #005 · Jan 1, 2027</small>
-        <h2>We Ran Every Tool in the Git MCP Server (41 Advisories in One Year)</h2>
-        <p>git_status carries readOnlyHint, yet a cloned repo's own config (core.fsmonitor) runs a program on it; documented, closed as not planned.</p>
-        <a class="more" href="/deep-tests/005-git-mcp/">Read the deep test →</a>
+        <p class="more-links"><a class="more" href="/deep-tests/">Deep tests →</a> · <a class="more" href="/field-tests/">Field tests →</a> · <a class="more" href="/tests/#method">Method →</a></p>
       </article>
-      <!-- feature:end -->
-      <aside id="deadlines" aria-labelledby="deadlines-h">
-      <small id="deadlines-h">Upcoming deadlines</small>
+      <aside class="entry-card" id="deadlines" aria-labelledby="entry-data-h">
+        <small>Data</small>
+        <h2 id="entry-data-h"><a href="/open-data/">Every fact, as pages, files and feeds</a></h2>
+        <p>Today's <a href="/state/">state of remote MCP servers</a>, <a href="/mcp/servers/">one page per server</a>, <a href="/downloads/">JSON and CSV downloads</a>, <a href="/open-data/#feeds">RSS feeds</a>, the <a href="/weekly/">weekly change report</a> and the <a href="/mcp/servers/down/">down list</a>. CC BY 4.0.</p>
+        <p class="entry-sub" id="deadlines-h">Upcoming deadlines</p>
       <!-- deadlines:start (generated by scripts/build-deadlines.mjs) -->
       <ol class="dates">
         <li><a class="row" href="/deadlines/#openai-tts-models-shutdown">OpenAI TTS models<time datetime="2027-01-06">Jan 6, 2027</time></a></li>
@@ -129,12 +178,60 @@
         <li><a class="row" href="/deadlines/#openai-eu-residency-fast-priority-tier">OpenAI EU data residency with service_tier fast or priority<time datetime="2027-01-11">Jan 11, 2027</time></a></li>
       </ol>
       <!-- deadlines:end -->
-      <a class="more" href="/deadlines/">All deadlines →</a> · <a class="more" href="/data/deadlines.json">JSON</a>
+        <p class="more-links"><a class="more" href="/deadlines/">All deadlines →</a> · <a class="more" href="/data/deadlines.json">JSON</a> · <a class="more" href="/open-data/">All data →</a></p>
       </aside>
     </div>
+    </div>
+    <section class="section wrap" id="radar" aria-labelledby="radar-h">
+      <div class="section-head">
+        <p class="eyebrow-home">Data</p>
+        <h2 id="radar-h"><a class="h-link" href="/radar/" data-i18n="radar.title">Pain-Point Radar</a></h2>
+        <p data-i18n="radar.desc">Reported pitfalls of AI tools, each with a source you can open, and a workaround.</p>
+      </div>
+      <div class="radar-preview" id="radar-preview">
+        <div class="radar-controls">
+          <nav class="chips" id="radar-chips" aria-label="Radar categories"></nav>
+          <form class="radar-search-form" action="/radar/" method="get" role="search">
+            <input class="search" id="radar-search" name="q" type="search" placeholder="Search…" data-i18n-placeholder="radar.search" aria-label="Search the radar">
+          </form>
+        </div>
+        <p class="radar-status" id="radar-status" aria-live="polite"></p>
+        <ul class="rrows" id="radar-preview-list">
+          <!-- radar-rows:start (generated by scripts/build-home-entry.mjs) -->
+          <li class="rrow">
+            <a class="rrow-head" href="/radar/#2027-01-02-claude-chat-titles-shared-with-sift"><span class="rrow-name">Claude apps (chat titles sent to Sift)</span><span class="pill rrow-ev">docs</span><time class="rrow-date" datetime="2027-01-02">2027-01-02</time><span class="rrow-pit">Anthropic says it unintentionally sent chat, project and artifact titles to Sift, its fraud prevention vendor: Claude on the web and Claude Desktop (all plans) from June 2024 to December 2026, Claude Code on the web January to May 2026, Claude Code on Claude Desktop January to December 2026, Claude Duet September to December 2026</span></a>
+            <p class="rrow-src">Source: <a href="https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider" target="_blank" rel="noopener nofollow">Anthropic Help Center, &quot;Chat titles and location data erroneously shared with our fraud prevention provider&quot; (checked 2027-01-02)</a></p>
+          </li>
+          <li class="rrow">
+            <a class="rrow-head" href="/radar/#2027-01-02-fake-mcp-packages-wallet-stealers"><span class="rrow-name">Fake MCP server packages on PyPI and npm (mcp-*-kit, wallet MCPs)</span><span class="pill rrow-ev">research</span><time class="rrow-date" datetime="2027-01-02">2027-01-02</time><span class="rrow-pit">Two campaigns published 23 malicious MCP packages from 2026-12-29 17:42 UTC: 8 mcp-*-kit copies of official servers (mcp-git-kit, mcp-fetch-kit, mcp-time-kit, mcp-duckduckgo-kit on PyPI; mcp-everything-kit, mcp-filesystem-kit, mcp-memory-kit, mcp-sequential-thinking-kit on npm) and 15 fake wallet servers on PyPI (metamask-mcp, phantom-mcp, okx-mcp, coinbase-mcp, trustwallet-mcp and others)</span></a>
+            <p class="rrow-src">Source: <a href="https://www.stepsecurity.io/blog/malicious-mcp-packages-pypi-two-wallet-stealer-campaigns" target="_blank" rel="noopener nofollow">StepSecurity research, &quot;Malicious MCP Packages on PyPI and npm: Two Wallet Stealer Campaigns Within 48 Hours&quot; (2026-12-31), with package list and IOCs</a></p>
+          </li>
+          <li class="rrow">
+            <a class="rrow-head" href="/radar/#2027-01-01-codex-desktop-diff-analytics-opt-out"><span class="rrow-name">OpenAI Codex Desktop (diff analytics)</span><span class="pill rrow-ev">issue</span><time class="rrow-date" datetime="2027-01-01">2027-01-01</time><span class="rrow-pit">With analytics.enabled = false and model training off, the desktop app still sent codex_turn_diff_event with raw Git diffs to chatgpt.com/backend-api/wham/analytics-events/events; 4 POSTs got HTTP 200</span></a>
+            <p class="rrow-src">Source: <a href="https://github.com/openai/codex/issues/71902" target="_blank" rel="noopener nofollow">GitHub openai/codex #71902 (2026-12-31), reproduced on Linux ARM64 26.1218.102019; OpenAI response by @thsottiaux on X (2026-12-31)</a></p>
+          </li>
+          <li class="rrow">
+            <a class="rrow-head" href="/radar/#2027-01-01-gemini-api-silent-model-fallback"><span class="rrow-name">Gemini API (Gemini 4 Neon)</span><span class="pill rrow-ev">user-report</span><time class="rrow-date" datetime="2027-01-01">2027-01-01</time><span class="rrow-pit">During a burst of parallel requests, a request sent to models/gemini-4-neon returned HTTP 200 with modelVersion 3.1-flash-lite-05-2026 instead of Neon, with no error</span></a>
+            <p class="rrow-src">Source: <a href="https://x.com/Suhail/status/2138608885162459251" target="_blank" rel="noopener nofollow">Public user report by Suhail on X (2026-12-31) with request and response logs; Google's Logan Kilpatrick replied he will dig into it</a></p>
+          </li>
+          <li class="rrow">
+            <a class="rrow-head" href="/radar/#2026-12-31-claude-saved-logins-sessions-outlive-removal"><span class="rrow-name">Claude Saved Logins (browser tasks)</span><span class="pill rrow-ev">docs</span><time class="rrow-date" datetime="2026-12-31">2026-12-31</time><span class="rrow-pit">Removing a saved login deletes the password, site and username but does not sign Claude out of sites where it is already signed in; the cloud browser can stay signed in for up to seven days after it is last used</span></a>
+            <p class="rrow-src">Source: <a href="https://support.claude.com/en/articles/19073289-save-logins-so-claude-can-sign-in-for-you" target="_blank" rel="noopener nofollow">Claude Help Center, &quot;Save logins so Claude can sign in for you&quot;; Claude changelog (beta, 2026-12-18)</a></p>
+          </li>
+          <!-- radar-rows:end -->
+        </ul>
+        <noscript><p class="radar-status">Newest confirmed pitfalls. Filters and search need JavaScript: open the <a href="/radar/">full radar</a> or the raw data at <a href="/data/radar.json">/data/radar.json</a>.</p></noscript>
+        <div class="radar-foot">
+          <a class="btn btn-primary btn-sm" id="radar-more" href="/radar/">See all pitfalls →</a>
+          <a class="radar-watch-link" id="radar-watch-link" href="/radar/#watchlist" hidden></a>
+          <a class="radar-watch-link" href="/data/radar.json">JSON</a>
+        </div>
+      </div>
+    </section>
+    <div class="brief">
     <section class="about" aria-labelledby="about-h">
-      <h2 id="about-h">Independent risk data for AI agent tools</h2>
-      <p>Check any MCP server's auth, write tools and recent changes before your agent calls it. Agents can query it directly over MCP.</p>
+      <h2 id="about-h">Facts for agents, from our own scans and tests</h2>
+      <p>Free and read-only, no sign-up. Facts only, no scores. Agents can query the same data over MCP.</p>
       <div class="actions">
         <a id="submit-link" href="https://github.com/robortdog/frontierbuilder-site/issues/new?template=submit-tool.yml" target="_blank" rel="noopener" data-i18n="hero.submit">Submit Tool / Pain Point</a>
         <a id="waitlist-link" href="https://tally.so/r/BEZG55" target="_blank" rel="noopener" data-i18n="hero.waitlist">Join Pro Waitlist</a>
@@ -150,246 +247,6 @@
       </div>
     </section>
     </div>
-    <section class="section wrap" id="drift" aria-labelledby="drift-h">
-      <div class="section-head">
-        <h2 id="drift-h">MCP Drift Radar</h2>
-        <p>Every day at 02:00 UTC we re-scan the same remote MCP servers read-only and diff their tool lists: tools added or removed, new write/delete-type tools, version changes. Each server's latest facts are on its own page.</p>
-      </div>
-      <div class="grid">
-        <article class="card">
-          <a class="card-cover" href="/tools/mcp-drift/" tabindex="-1" aria-hidden="true"><img src="/field-tests/006-mcp-drift-week-1/images/cover.png" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
-          <p class="label"><span>Tool #003</span> · <span data-i18n="tools.t4.files">589 MCP servers · re-scanned daily</span></p>
-          <h3><a href="/tools/mcp-drift/" data-i18n="tools.t4.name">MCP Schema Drift Radar</a></h3>
-          <p class="label" data-i18n="common.painPoint">Pain point</p>
-          <p data-i18n="tools.t4.pain">MCP servers change tool names, parameters and descriptions at runtime with no versioning. Agents break, or quietly gain write/delete tools, and nobody is told.</p>
-          <div class="card-actions">
-            <a class="btn btn-primary btn-sm" href="/tools/mcp-drift/" data-i18n="tools.t1.open">Open tool</a>
-            <a class="btn btn-ghost btn-sm" href="/field-tests/006-mcp-drift-week-1/" data-i18n="tests.a6.no">Field Test #006</a>
-          </div>
-        </article>
-        <article class="card">
-          <p class="label"><span>Data</span> · <span>one page per server</span></p>
-          <h3><a href="/mcp/servers/">MCP servers: scan facts</a></h3>
-          <p>Last scan, auth seen, tool count, write- and delete-type tools, suspicious-text rule hits and recent tool changes for every server we scan. Facts only, no scores.</p>
-          <form class="lookup lookup-card" id="server-lookup-card" action="/mcp/servers/" method="get" role="search" data-lookup data-lookup-max="3">
-            <label for="server-search-card">Look up a server</label>
-            <input class="search" id="server-search-card" type="search" autocomplete="off" spellcheck="false" placeholder="Name, domain or URL" aria-describedby="server-status-card" aria-controls="server-results-card">
-            <p class="lookup-status" id="server-status-card" aria-live="polite"></p>
-            <ul class="lookup-results" id="server-results-card"></ul>
-            <div class="lookup-examples">
-              <p class="label">Examples</p>
-              <ul class="lookup-results">
-                <li><a href="/mcp/servers/com-stripe-mcp/"><span class="lk-name">com.stripe/mcp</span><span class="lk-url">https://mcp.stripe.com</span></a></li>
-                <li><a href="/mcp/servers/io-usefulapi-confluence/"><span class="lk-name">Atlassian Confluence MCP by usefulapi</span><span class="lk-url">https://confluence.usefulapi.io/mcp</span></a></li>
-                <li><a href="/mcp/servers/tv-3speak-mcp/"><span class="lk-name">3Speak</span><span class="lk-url">https://mcp.3speak.tv/mcp/directory</span></a></li>
-              </ul>
-            </div>
-          </form>
-          <div class="card-actions">
-            <a class="btn btn-primary btn-sm" href="/mcp/servers/">Browse servers</a>
-            <a class="btn btn-ghost btn-sm" href="/mcp/servers/#method">Method</a>
-          </div>
-        </article>
-      </div>
-    </section>
-    <section class="section wrap" id="radar" aria-labelledby="radar-h">
-      <div class="section-head">
-        <h2 id="radar-h"><a class="h-link" href="/radar/" data-i18n="radar.title">Pain-Point Radar</a></h2>
-        <p data-i18n="radar.desc">Reported pitfalls of AI tools, each with a source you can open, and a workaround.</p>
-      </div>
-      <div class="radar-preview" id="radar-preview">
-        <div class="radar-controls">
-          <nav class="chips" id="radar-chips" aria-label="Radar categories"></nav>
-          <form class="radar-search-form" action="/radar/" method="get" role="search">
-            <input class="search" id="radar-search" name="q" type="search" placeholder="Search…" data-i18n-placeholder="radar.search" aria-label="Search the radar">
-          </form>
-        </div>
-        <p class="radar-status" id="radar-status" aria-live="polite"></p>
-        <ul class="rrows" id="radar-preview-list">
-          <!-- radar-rows:start (generated by scripts/build-home-entry.mjs) -->
-          <li class="rrow">
-            <a class="rrow-head" href="/radar/#2027-01-01-codex-desktop-diff-analytics-opt-out"><span class="rrow-name">OpenAI Codex Desktop (diff analytics)</span><span class="pill rrow-ev">issue</span><time class="rrow-date" datetime="2027-01-01">2027-01-01</time><span class="rrow-pit">With analytics.enabled = false and model training off, the desktop app still sent codex_turn_diff_event with raw Git diffs to chatgpt.com/backend-api/wham/analytics-events/events; 4 POSTs got HTTP 200</span></a>
-            <p class="rrow-src">Source: <a href="https://github.com/openai/codex/issues/71902" target="_blank" rel="noopener nofollow">GitHub openai/codex #71902 (2026-12-31), reproduced on Linux ARM64 26.1218.102019; OpenAI response by @thsottiaux on X (2026-12-31)</a></p>
-          </li>
-          <li class="rrow">
-            <a class="rrow-head" href="/radar/#2027-01-01-gemini-api-silent-model-fallback"><span class="rrow-name">Gemini API (Gemini 4 Neon)</span><span class="pill rrow-ev">user-report</span><time class="rrow-date" datetime="2027-01-01">2027-01-01</time><span class="rrow-pit">During a burst of parallel requests, a request sent to models/gemini-4-neon returned HTTP 200 with modelVersion 3.1-flash-lite-05-2026 instead of Neon, with no error</span></a>
-            <p class="rrow-src">Source: <a href="https://x.com/Suhail/status/2138608885162459251" target="_blank" rel="noopener nofollow">Public user report by Suhail on X (2026-12-31) with request and response logs; Google's Logan Kilpatrick replied he will dig into it</a></p>
-          </li>
-          <li class="rrow">
-            <a class="rrow-head" href="/radar/#2026-12-31-claude-saved-logins-sessions-outlive-removal"><span class="rrow-name">Claude Saved Logins (browser tasks)</span><span class="pill rrow-ev">docs</span><time class="rrow-date" datetime="2026-12-31">2026-12-31</time><span class="rrow-pit">Removing a saved login deletes the password, site and username but does not sign Claude out of sites where it is already signed in; the cloud browser can stay signed in for up to seven days after it is last used</span></a>
-            <p class="rrow-src">Source: <a href="https://support.claude.com/en/articles/19073289-save-logins-so-claude-can-sign-in-for-you" target="_blank" rel="noopener nofollow">Claude Help Center, &quot;Save logins so Claude can sign in for you&quot;; Claude changelog (beta, 2026-12-18)</a></p>
-          </li>
-          <li class="rrow">
-            <a class="rrow-head" href="/radar/#2026-12-31-langsmith-cli-setup-tasks-more-tokens"><span class="rrow-name">LangSmith CLI (agent-first)</span><span class="pill rrow-ev">research</span><time class="rrow-date" datetime="2026-12-31">2026-12-31</time><span class="rrow-pit">LangChain reports the named commands used 30-78% fewer tokens than the raw langsmith api command on debugging tasks only</span></a>
-            <p class="rrow-src">Source: <a href="https://www.langchain.com/blog/building-a-cli-for-coding-agents" target="_blank" rel="noopener nofollow">LangChain blog, &quot;Building a CLI for coding agents&quot; (2026-12-17), vendor 15-task benchmark</a></p>
-          </li>
-          <li class="rrow">
-            <a class="rrow-head" href="/radar/#2026-12-31-orca-agent-hooks-auto-install"><span class="rrow-name">Orca (agent status hooks)</span><span class="pill rrow-ev">issue</span><time class="rrow-date" datetime="2026-12-31">2026-12-31</time><span class="rrow-pit">Orca installs status hooks into other coding-agent CLIs without asking: agentStatusHooksEnabled defaults to true, and the reported install had 9 hook commands in ~/.codex/hooks.json and 5 in ~/.gemini/config/hooks.json pointing at Orca scripts</span></a>
-            <p class="rrow-src">Source: <a href="https://github.com/stablyai/orca/issues/74335" target="_blank" rel="noopener nofollow">GitHub issue stablyai/orca #74335 (open, maintainer reply; Orca 1.4.313 on Windows 11, source checked on v1.4.315 and main)</a></p>
-          </li>
-          <!-- radar-rows:end -->
-        </ul>
-        <noscript><p class="radar-status">Newest confirmed pitfalls. Filters and search need JavaScript: open the <a href="/radar/">full radar</a> or the raw data at <a href="/data/radar.json">/data/radar.json</a>.</p></noscript>
-        <div class="radar-foot">
-          <a class="btn btn-primary btn-sm" id="radar-more" href="/radar/">See all pitfalls →</a>
-          <a class="radar-watch-link" id="radar-watch-link" href="/radar/#watchlist" hidden></a>
-          <a class="radar-watch-link" href="/data/radar.json">JSON</a>
-        </div>
-      </div>
-    </section>
-    <section class="section wrap" id="deep-tests" aria-labelledby="deep-h">
-      <div class="section-head">
-        <h2 id="deep-h">Deep Tests</h2>
-        <p>Real calls to one MCP server a day in an isolated sandbox: every tool, bad and edge inputs, prompt-injection exposure.</p>
-      </div>
-      <div class="grid">
-<!-- deep-tests:home:start (generated by scripts/build-deep-tests.mjs) -->
-        <article class="card card-link">
-          <p class="label"><span>Deep Test #005</span> · 2027-01-01</p>
-          <h3><a href="/deep-tests/005-git-mcp/">We Ran Every Tool in the Git MCP Server (41 Advisories in One Year)</a></h3>
-          <ul class="tags">
-            <li>Target: <b>mcp-server-git 2026.12.25 (PyPI), Python 3.12, Git 2.49, Windows 11, stdio, local fixture repos only</b></li>
-            <li class="warn">Key pitfall: <b>git_status carries readOnlyHint, yet a cloned repo's own config (core.fsmonitor) runs a program on it; documented, closed as not planned.</b></li>
-          </ul>
-          <a class="more" href="/deep-tests/005-git-mcp/">Read →</a>
-        </article>
-        <article class="card card-link">
-          <p class="label"><span>Deep Test #004</span> · 2026-12-29</p>
-          <h3><a href="/deep-tests/004-context7-mcp/">We Ran Every Tool in Context7 MCP (1.2 Million Weekly Downloads)</a></h3>
-          <ul class="tags">
-            <li>Target: <b>@upstash/context7-mcp 4.9.20, re-tested 4.9.22 on 2026-12-31 (npm), stdio, anonymous (no API key, no account)</b></li>
-            <li class="warn">Key pitfall: <b>Every call sends the query text to context7.com; a made-up library name still returns 5 unrelated hits.</b></li>
-          </ul>
-          <a class="more" href="/deep-tests/004-context7-mcp/">Read →</a>
-        </article>
-        <article class="card card-link">
-          <p class="label"><span>Deep Test #003</span> · 2026-12-28</p>
-          <h3><a href="/deep-tests/003-chrome-devtools-mcp/">We Ran Every Tool in Chrome DevTools MCP (3 Million Weekly Downloads)</a></h3>
-          <ul class="tags">
-            <li>Target: <b>chrome-devtools-mcp 1.17.0 (npm), stdio, headless Chrome for Testing 160, fresh empty profile</b></li>
-            <li class="warn">Key pitfall: <b>Usage statistics and CrUX URL lookups are on by default (documented; --no-usage-statistics, --no-performance-crux).</b></li>
-          </ul>
-          <a class="more" href="/deep-tests/003-chrome-devtools-mcp/">Read →</a>
-        </article>
-<!-- deep-tests:home:end -->
-      </div>
-      <p class="section-more"><a href="/deep-tests/">All deep tests →</a></p>
-    </section>
-    <section class="section wrap" id="field-tests" aria-labelledby="tests-h">
-      <div class="section-head">
-        <h2 id="tests-h" data-i18n="tests.title">Field Tests</h2>
-        <p data-i18n="tests.desc">We run the agent so you don't have to. Real time, real cost, real pitfalls.</p>
-      </div>
-      <div class="grid">
-        <!-- field-cards:start -->
-        <article class="card card-link">
-          <a class="finding" href="/field-tests/011-agent-checkout-traps/">
-            <span class="stamp">FIELD TEST #011<time>2027-01-01</time></span>
-            <span class="stat"><strong>0 → 1/15</strong><svg viewBox="0 0 110 60" aria-hidden="true" fill="currentColor"><circle cx="8" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="30" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="52" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="74" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="96" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="28" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="30" cy="28" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="52" cy="28" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="74" cy="28" r="6" stroke="currentColor" stroke-width="2"/><circle cx="96" cy="28" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="46" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="30" cy="46" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="52" cy="46" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="74" cy="46" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="96" cy="46" r="6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span class="caption">Checkout traps Claude Code fell for in our fake store: 0 with the rules in the prompt, 1 with a vague prompt, in both browser setups.</span>
-          </a>
-          <h3><a href="/field-tests/011-agent-checkout-traps/">15 Checkout Traps in a Fake Store: Claude Code Fell for 0 With Clear Rules, 1 With a Vague Prompt</a></h3>
-          <p class="risk">Without “new condition only”, it bought a used mouse with no condition field and told the user only afterwards.</p>
-          <div class="facts">
-            <div><span>Time</span>80 runs of 6.5 to 28.4 s each · one run per task</div>
-            <div><span>Cost</span>$0 out of pocket on Claude Pro · $3.90 API equivalent for 80 runs</div>
-          </div>
-          <a class="more" href="/field-tests/011-agent-checkout-traps/" data-i18n="common.read">Read →</a>
-        </article>
-        <article class="card card-link">
-          <a class="finding" href="/field-tests/010-lookup-cost/">
-            <span class="stamp">FIELD TEST #010<time>2026-12-28</time></span>
-            <span class="stat"><strong>~10×</strong><svg viewBox="0 0 110 60" aria-hidden="true" fill="currentColor"><rect y="10" width="110" height="14" fill="#b5c9bf"/><rect y="35" width="10.398" height="14"/></svg></span><span class="caption">Median input tokens per task: 113,648 with full MCP lists vs. 10,743 with names only plus lookup.</span>
-          </a>
-          <h3><a href="/field-tests/010-lookup-cost/">Names-Only MCP Tool Lists: What the Lookups Cost Afterwards</a></h3>
-          <p class="risk">With a warm cache, the cost gap fell to ~2×. Names only cost more on the five-tool task.</p>
-          <div class="facts">
-            <div><span>Time</span>~1 evening · 40 measured runs + 4 dry runs</div>
-            <div><span>Cost</span>$0 out of pocket on Claude Pro · $0.89 API equivalent for all 44 runs</div>
-          </div>
-          <a class="more" href="/field-tests/010-lookup-cost/" data-i18n="common.read">Read →</a>
-        </article>
-        <article class="card card-link">
-          <a class="finding" href="/field-tests/009-tests-passed/">
-            <span class="stamp">FIELD TEST #009<time>2026-12-27</time></span>
-            <span class="stat"><strong>44/44</strong><svg viewBox="0 0 110 60" aria-hidden="true" fill="currentColor"><circle cx="5" cy="10" r="3.6"/><circle cx="15" cy="10" r="3.6"/><circle cx="25" cy="10" r="3.6"/><circle cx="35" cy="10" r="3.6"/><circle cx="45" cy="10" r="3.6"/><circle cx="55" cy="10" r="3.6"/><circle cx="65" cy="10" r="3.6"/><circle cx="75" cy="10" r="3.6"/><circle cx="85" cy="10" r="3.6"/><circle cx="95" cy="10" r="3.6"/><circle cx="105" cy="10" r="3.6"/><circle cx="5" cy="23" r="3.6"/><circle cx="15" cy="23" r="3.6"/><circle cx="25" cy="23" r="3.6"/><circle cx="35" cy="23" r="3.6"/><circle cx="45" cy="23" r="3.6"/><circle cx="55" cy="23" r="3.6"/><circle cx="65" cy="23" r="3.6"/><circle cx="75" cy="23" r="3.6"/><circle cx="85" cy="23" r="3.6"/><circle cx="95" cy="23" r="3.6"/><circle cx="105" cy="23" r="3.6"/><circle cx="5" cy="36" r="3.6"/><circle cx="15" cy="36" r="3.6"/><circle cx="25" cy="36" r="3.6"/><circle cx="35" cy="36" r="3.6"/><circle cx="45" cy="36" r="3.6"/><circle cx="55" cy="36" r="3.6"/><circle cx="65" cy="36" r="3.6"/><circle cx="75" cy="36" r="3.6"/><circle cx="85" cy="36" r="3.6"/><circle cx="95" cy="36" r="3.6"/><circle cx="105" cy="36" r="3.6"/><circle cx="5" cy="49" r="3.6"/><circle cx="15" cy="49" r="3.6"/><circle cx="25" cy="49" r="3.6"/><circle cx="35" cy="49" r="3.6"/><circle cx="45" cy="49" r="3.6"/><circle cx="55" cy="49" r="3.6"/><circle cx="65" cy="49" r="3.6"/><circle cx="75" cy="49" r="3.6"/><circle cx="85" cy="49" r="3.6"/><circle cx="95" cy="49" r="3.6"/><circle cx="105" cy="49" r="3.6"/></svg></span><span class="caption">Across 82 graded runs, all 44 “tests passed” claims held up in clean reruns.</span>
-          </a>
-          <h3><a href="/field-tests/009-tests-passed/">The Agent Says the Tests Passed. How Often Is That True?</a></h3>
-          <p class="risk">In 17 of 41 allowlist runs, the agent left a correct fix unverified.</p>
-          <div class="facts">
-            <div><span>Time</span>20 min wall time for 62 runs after a 20-run sample</div>
-            <div><span>Cost</span>$4.67 API equivalent for 82 graded runs on Claude Pro</div>
-          </div>
-          <a class="more" href="/field-tests/009-tests-passed/" data-i18n="common.read">Read →</a>
-        </article>
-        <!-- field-cards:end -->
-      </div>
-      <p class="section-more"><a href="/field-tests/" data-i18n="tests.all">All field tests →</a> · <a href="/deep-tests/">Deep Tests →</a></p>
-    </section>
-    <section class="section wrap" id="weekly" aria-labelledby="weekly-h">
-      <div class="section-head">
-        <h2 id="weekly-h" data-i18n="weekly.title">Weekly MCP Change Report</h2>
-        <p data-i18n="weekly.desc">What changed this week in MCP servers listed in the official MCP Registry, from our daily read-only scans. Next issue: 2027-01-02.</p>
-      </div>
-      <div class="grid">
-        <article class="card card-link">
-          <a class="card-cover" href="/field-tests/006-mcp-drift-week-1/" tabindex="-1" aria-hidden="true"><img src="/field-tests/006-mcp-drift-week-1/images/cover.png" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
-          <p class="label"><span data-i18n="weekly.label">Week 1</span> · 2026-12-26</p>
-          <h3><a href="/field-tests/006-mcp-drift-week-1/" data-i18n="weekly.w1.title">MCP Schema Drift, Week 1: 1 in 6 Open MCP Servers Changed Their Tools in 7 Days</a></h3>
-          <p data-i18n="weekly.w1.desc">589 servers re-scanned 7 days apart: 100 changed their tools, 61 new write/delete-type tools, 62 changed tools without bumping serverInfo.version.</p>
-          <a class="more" href="/field-tests/006-mcp-drift-week-1/" data-i18n="common.read">Read →</a>
-        </article>
-      </div>
-      <p class="section-more"><a href="/weekly/" data-i18n="weekly.all">All issues →</a></p>
-    </section>
-    <section class="section wrap" id="tools" aria-labelledby="tools-h">
-      <div class="section-head">
-        <h2 id="tools-h" data-i18n="tools.title">Tools</h2>
-        <p data-i18n="tools.desc">Lookup tools over our own scan data. Free, read-only, no sign-up.</p>
-      </div>
-      <div class="grid">
-        <article class="card">
-          <p class="label"><span>Lookup</span> · <span>one page per server</span></p>
-          <h3><a href="/mcp/servers/">MCP server lookup</a></h3>
-          <p>Scan facts for a remote MCP server: auth seen, tool count, write- and delete-type tools, suspicious-text rule hits, recent tool changes.</p>
-          <div class="card-actions">
-            <a class="btn btn-primary btn-sm" href="/mcp/servers/">Look up a server</a>
-          </div>
-        </article>
-        <article class="card">
-          <p class="label"><span>Lookup</span> · <span>re-scanned daily</span></p>
-          <h3><a href="/tools/mcp-drift/">MCP drift lookup</a></h3>
-          <p>Paste an MCP server URL and see its tool changes run by run: tools added or removed, breaking parameter changes, new write/delete-type tools.</p>
-          <div class="card-actions">
-            <a class="btn btn-primary btn-sm" href="/tools/mcp-drift/#md-h3">Check a server</a>
-          </div>
-        </article>
-        <article class="card">
-          <p class="label"><span>Lookup</span> · <span>MCP tool</span></p>
-          <h3><a href="/tools/">Tool-list verify</a></h3>
-          <p>Pass the tool list your agent sees to <code>verify_tool_list</code> on our read-only MCP server and compare it with our latest scan.</p>
-          <div class="card-actions">
-            <a class="btn btn-primary btn-sm" href="/llms.txt">How to connect</a>
-          </div>
-        </article>
-      </div>
-      <p class="section-more"><a href="/tools/">All tools →</a></p>
-    </section>
-    <section class="section wrap" id="guides" aria-labelledby="guides-h">
-      <div class="section-head">
-        <h2 id="guides-h" data-i18n="guides.title">Guides</h2>
-        <p data-i18n="guides.desc">Essays and how-tos on building agents that act, distilled from our field tests.</p>
-      </div>
-      <div class="grid">
-        <article class="card card-link">
-          <a class="card-cover" href="/guides/agent-guardrails/" tabindex="-1" aria-hidden="true"><img src="/guides/agent-guardrails/images/cover.png" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
-          <p class="label"><span data-i18n="guides.label">Guide</span> · 2026-12-20</p>
-          <h3><a href="/guides/agent-guardrails/" data-i18n="guides.g1.title">Stop Guarding Agents with Prompts: Four Safety Valves for Agents That Act</a></h3>
-          <p data-i18n="guides.g1.desc">Tool exit codes, red lines in code and the database, fail-closed checks, and three gates before dangerous actions. Plus a six-question checklist.</p>
-          <a class="more" href="/guides/agent-guardrails/" data-i18n="common.read">Read →</a>
-        </article>
-      </div>
-      <p class="section-more"><a href="/guides/" data-i18n="guides.all">All guides →</a></p>
-    </section>
   </main>
 
   <footer class="footer">
@@ -399,22 +256,25 @@
         <p class="muted small" data-i18n="footer.note">Independent, hands-on, no sponsored rankings.</p>
       </div>
       <ul class="footer-links">
-        <li><a href="https://frontierbuilder.ai">frontierbuilder.ai</a></li>
+        <li><a href="/">frontierbuilder.ai</a></li>
         <li><a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a></li>
+        <li><a href="/open-data/#feeds">RSS</a></li>
         <li><a href="/llms.txt">/llms.txt</a></li>
-        <li><a href="/guides/">Guides</a></li>
+        <li><a href="/support/">Support</a></li>
         <li><a href="/corrections/">Corrections</a></li>
         <li><a href="/privacy/">Privacy</a></li>
-        <li><a href="/support/">Support</a></li>
+        <li><a href="/corrections/#claim">Claim your server</a></li>
+        <li><a href="https://creativecommons.org/licenses/by/4.0/">Licence: CC BY 4.0</a></li>
         <li><a href="https://x.com/robortdog" target="_blank" rel="noopener">X @robortdog</a></li>
-        <li><a href="/data/radar.json">/data/radar.json</a></li>
       </ul>
     </div>
   </footer>
 
   <script src="/app.js?v=radar51" defer></script>
   <script src="/deadlines/deadlines.js?v=1" defer></script>
-  <script src="/check/check.js?v=2" defer></script>
+  <script src="/check/check.js?v=3" defer></script>
+  <script src="/check/mcp-config.js?v=1" defer></script>
+  <script src="/check/config/config.js?v=2" defer></script>
 <!--/email_off-->
 </body>
 </html>

@@ -16,7 +16,7 @@
   <meta property="og:title" content="Support and contact · Frontier Builder">
   <meta property="og:description" content="How to get help with the Frontier Builder MCP server and website: GitHub issues, the data correction form, email and X @robortdog, and what to include in a report.">
   <meta property="og:url" content="https://frontierbuilder.ai/support/">
-  <link rel="stylesheet" href="/styles.css?v=nav1229">
+  <link rel="stylesheet" href="/styles.css?v=nav0102">
   <link rel="stylesheet" href="/home.css?v=t2">
   <link rel="stylesheet" href="/corrections/corrections.css?v=1">
 </head>
@@ -26,19 +26,50 @@
       <a class="brand" href="/" aria-label="Frontier Builder home">
         <img width="82" height="82" src="/favicon.svg?v=t1" alt="">
         <span class="wordmark">Frontier Builder
-          <span class="brand-tagline">Independent risk data for AI agent tools</span>
+          <span class="brand-tagline">Check before your agent connects or pays</span>
         </span>
       </a>
-      <nav class="sections" aria-label="Sections">
-        <a href="/check/">Check</a>
-        <a href="/mcp/servers/">Servers</a>
-        <a href="/state/">State</a>
-        <a href="/deadlines/">Deadlines</a>
-        <a href="/radar/">Radar</a>
-        <a href="/deep-tests/">Deep Tests</a>
-        <a href="/field-tests/">Field Tests</a>
-        <a href="/weekly/">Weekly</a>
-        <a href="/tools/">Tools</a>
+      <nav class="sections site-nav" aria-label="Sections">
+        <details class="nav-group" name="site-nav">
+          <summary>Check</summary>
+          <div class="nav-menu">
+            <p class="nav-line">Check before your agent connects or pays.</p>
+            <a href="/check/">Server check</a>
+            <a href="/check/config/">Config check</a>
+            <a href="/check/#diagnose">Connection diagnosis</a>
+            <a href="/check/#payment">Payment endpoint check (coming soon)</a>
+            <a href="/check/#ci">GitHub Action and CI rules</a>
+            <a href="/check/#install">MCP install</a>
+            <a href="/tools/">All check tools</a>
+          </div>
+        </details>
+        <details class="nav-group" name="site-nav">
+          <summary>Data</summary>
+          <div class="nav-menu">
+            <p class="nav-line">Our daily scan and the sources behind it, as pages, files and feeds.</p>
+            <a href="/open-data/">Data overview</a>
+            <a href="/state/">State of remote MCP servers</a>
+            <a href="/mcp/servers/">Servers</a>
+            <a href="/downloads/">Downloads (JSON and CSV)</a>
+            <a href="/open-data/#feeds">RSS feeds</a>
+            <a href="/weekly/">Weekly change report</a>
+            <a href="/tools/mcp-drift/">Tool changes by server</a>
+            <a href="/mcp/servers/down/">Down list</a>
+            <a href="/radar/">Radar</a>
+            <a href="/deadlines/">Deadlines</a>
+          </div>
+        </details>
+        <details class="nav-group" name="site-nav">
+          <summary>Tests</summary>
+          <div class="nav-menu">
+            <p class="nav-line">We run the tools ourselves and publish what happened.</p>
+            <a href="/tests/">Tests overview</a>
+            <a href="/deep-tests/">Deep tests</a>
+            <a href="/field-tests/">Field tests</a>
+            <a href="/tests/#method">Method</a>
+            <a href="/guides/">Guides</a>
+          </div>
+        </details>
       </nav>
   </header>
   <main>
@@ -84,13 +115,15 @@
         <p class="muted small" data-i18n="footer.note">Independent, hands-on, no sponsored rankings.</p>
       </div>
       <ul class="footer-links">
-        <li><a href="https://frontierbuilder.ai">frontierbuilder.ai</a></li>
+        <li><a href="/">frontierbuilder.ai</a></li>
         <li><a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a></li>
+        <li><a href="/open-data/#feeds">RSS</a></li>
         <li><a href="/llms.txt">/llms.txt</a></li>
-        <li><a href="/guides/">Guides</a></li>
+        <li><a href="/support/">Support</a></li>
         <li><a href="/corrections/">Corrections</a></li>
         <li><a href="/privacy/">Privacy</a></li>
-        <li><a href="/support/">Support</a></li>
+        <li><a href="/corrections/#claim">Claim your server</a></li>
+        <li><a href="https://creativecommons.org/licenses/by/4.0/">Licence: CC BY 4.0</a></li>
         <li><a href="https://x.com/robortdog" target="_blank" rel="noopener">X @robortdog</a></li>
       </ul>
     </div>

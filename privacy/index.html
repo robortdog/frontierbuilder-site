@@ -16,7 +16,7 @@
   <meta property="og:title" content="Privacy · Frontier Builder">
   <meta property="og:description" content="What Frontier Builder collects on frontierbuilder.ai and on its read-only MCP server at mcp.frontierbuilder.ai, what it does not collect, who processes it and how long it is kept.">
   <meta property="og:url" content="https://frontierbuilder.ai/privacy/">
-  <link rel="stylesheet" href="/styles.css?v=nav1229">
+  <link rel="stylesheet" href="/styles.css?v=nav0102">
   <link rel="stylesheet" href="/home.css?v=t2">
   <link rel="stylesheet" href="/corrections/corrections.css?v=1">
 </head>
@@ -26,19 +26,50 @@
       <a class="brand" href="/" aria-label="Frontier Builder home">
         <img width="82" height="82" src="/favicon.svg?v=t1" alt="">
         <span class="wordmark">Frontier Builder
-          <span class="brand-tagline">Independent risk data for AI agent tools</span>
+          <span class="brand-tagline">Check before your agent connects or pays</span>
         </span>
       </a>
-      <nav class="sections" aria-label="Sections">
-        <a href="/check/">Check</a>
-        <a href="/mcp/servers/">Servers</a>
-        <a href="/state/">State</a>
-        <a href="/deadlines/">Deadlines</a>
-        <a href="/radar/">Radar</a>
-        <a href="/deep-tests/">Deep Tests</a>
-        <a href="/field-tests/">Field Tests</a>
-        <a href="/weekly/">Weekly</a>
-        <a href="/tools/">Tools</a>
+      <nav class="sections site-nav" aria-label="Sections">
+        <details class="nav-group" name="site-nav">
+          <summary>Check</summary>
+          <div class="nav-menu">
+            <p class="nav-line">Check before your agent connects or pays.</p>
+            <a href="/check/">Server check</a>
+            <a href="/check/config/">Config check</a>
+            <a href="/check/#diagnose">Connection diagnosis</a>
+            <a href="/check/#payment">Payment endpoint check (coming soon)</a>
+            <a href="/check/#ci">GitHub Action and CI rules</a>
+            <a href="/check/#install">MCP install</a>
+            <a href="/tools/">All check tools</a>
+          </div>
+        </details>
+        <details class="nav-group" name="site-nav">
+          <summary>Data</summary>
+          <div class="nav-menu">
+            <p class="nav-line">Our daily scan and the sources behind it, as pages, files and feeds.</p>
+            <a href="/open-data/">Data overview</a>
+            <a href="/state/">State of remote MCP servers</a>
+            <a href="/mcp/servers/">Servers</a>
+            <a href="/downloads/">Downloads (JSON and CSV)</a>
+            <a href="/open-data/#feeds">RSS feeds</a>
+            <a href="/weekly/">Weekly change report</a>
+            <a href="/tools/mcp-drift/">Tool changes by server</a>
+            <a href="/mcp/servers/down/">Down list</a>
+            <a href="/radar/">Radar</a>
+            <a href="/deadlines/">Deadlines</a>
+          </div>
+        </details>
+        <details class="nav-group" name="site-nav">
+          <summary>Tests</summary>
+          <div class="nav-menu">
+            <p class="nav-line">We run the tools ourselves and publish what happened.</p>
+            <a href="/tests/">Tests overview</a>
+            <a href="/deep-tests/">Deep tests</a>
+            <a href="/field-tests/">Field tests</a>
+            <a href="/tests/#method">Method</a>
+            <a href="/guides/">Guides</a>
+          </div>
+        </details>
       </nav>
   </header>
   <main>
@@ -69,7 +100,7 @@
           <li><b>Search and lookup boxes.</b> The radar search and the server lookup match your text in your browser against data files fetched from this site (for example <code>/data/radar.json</code>); there is no search backend. The radar search box on the home page opens <code>/radar/</code> with your text in the page URL, so that text reaches Cloudflare like any other page request.</li>
           <li><b>Tools.</b> The <a href="/tools/agent-license/">Agent Driver's License</a> reads your local log files in the browser and uploads nothing; its Content-Security-Policy blocks requests to other sites. The <a href="/tools/mcp-drift/">MCP Schema Drift Radar</a> loads its data from <code>raw.githubusercontent.com</code>, so GitHub receives that request from your browser.</li>
           <li><b>Check an MCP server.</b> <a href="/check/">/check/</a> (and the check box on the home page, which opens it) first removes credentials (<code>user:password@</code>), the query string and the fragment from what you typed, in your browser. It then sends only that cleaned name or URL, as one <code>check_mcp_server</code> call, to our MCP server at <code>mcp.frontierbuilder.ai</code> (see below: counted, not logged). After the check, the page address shows <code>/check/?q=</code> with the cleaned value, so a link you share carries no token. If you open a <code>/check/?q=</code> link, its text reaches Cloudflare like any other page request.</li>
-          <li id="check-config"><b>Check an MCP config file.</b> <a href="/check/config/">/check/config/</a> reads the config you paste or choose (<code>claude_desktop_config.json</code>, <code>.mcp.json</code>, <code>mcp.json</code>) in your browser; the file is not uploaded. For each remote server it sends only the URL, with credentials, query string, fragment and key-like path segments removed, as one <code>GET https://mcp.frontierbuilder.ai/check?server=</code> request without cookies or referrer (counted like other <code>/check</code> calls, not logged). Server names, <code>headers</code>, <code>env</code> values, commands, arguments and local (stdio) servers are never sent. The page shows the exact list before you press Check. It loads no usage beacon.</li>
+          <li id="check-config"><b>Check an MCP config file.</b> <a href="/check/config/">/check/config/</a> reads the config you paste or choose (<code>claude_desktop_config.json</code>, <code>.mcp.json</code>, <code>mcp.json</code>) in your browser; the file is not uploaded. For each remote server it sends only the URL, with credentials, query string, fragment and key-like path segments removed, as one <code>GET https://mcp.frontierbuilder.ai/check?server=</code> request without cookies or referrer (counted like other <code>/check</code> calls, not logged). Server names, <code>headers</code>, <code>env</code> values, commands, arguments and local (stdio) servers are never sent. The page shows the exact list before you press Check. It loads no usage beacon. The box at the top of the <a href="/">home page</a> does the same when you paste a config there: it is read in that page, and only the cleaned remote URLs are sent. A server name or URL typed there opens <a href="/check/">/check/</a>.</li>
         </ul>
       </section>
 
@@ -141,13 +172,15 @@
         <p class="muted small" data-i18n="footer.note">Independent, hands-on, no sponsored rankings.</p>
       </div>
       <ul class="footer-links">
-        <li><a href="https://frontierbuilder.ai">frontierbuilder.ai</a></li>
+        <li><a href="/">frontierbuilder.ai</a></li>
         <li><a href="mailto:hi@frontierbuilder.ai">hi@frontierbuilder.ai</a></li>
+        <li><a href="/open-data/#feeds">RSS</a></li>
         <li><a href="/llms.txt">/llms.txt</a></li>
-        <li><a href="/guides/">Guides</a></li>
+        <li><a href="/support/">Support</a></li>
         <li><a href="/corrections/">Corrections</a></li>
         <li><a href="/privacy/">Privacy</a></li>
-        <li><a href="/support/">Support</a></li>
+        <li><a href="/corrections/#claim">Claim your server</a></li>
+        <li><a href="https://creativecommons.org/licenses/by/4.0/">Licence: CC BY 4.0</a></li>
         <li><a href="https://x.com/robortdog" target="_blank" rel="noopener">X @robortdog</a></li>
       </ul>
     </div>
