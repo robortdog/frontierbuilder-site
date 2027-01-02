@@ -1,5 +1,43 @@
 [
   {
+    "id": "2027-01-02-claude-chat-titles-shared-with-sift",
+    "date": "2027-01-02",
+    "tier": "confirmed",
+    "name": "Claude apps (chat titles sent to Sift)",
+    "url": "https://claude.ai",
+    "source": "Anthropic Help Center, \"Chat titles and location data erroneously shared with our fraud prevention provider\" (checked 2027-01-02)",
+    "source_url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+    "evidence": "docs",
+    "category": "agent-security",
+    "pricing": "Free, Pro, Max and other Claude plans",
+    "pain_points": [
+      "Anthropic says it unintentionally sent chat, project and artifact titles to Sift, its fraud prevention vendor: Claude on the web and Claude Desktop (all plans) from June 2024 to December 2026, Claude Code on the web January to May 2026, Claude Code on Claude Desktop January to December 2026, Claude Duet September to December 2026",
+      "Titles are usually short summaries Claude generates but can quote prompts word for word or be edited by users; in some cases page addresses were sent too, including a pre-filled prompt in a link or, on Claude Console, search text, usage filters or the start of a shared Playground prompt",
+      "Sift may have collected device location from Claude mobile apps released between September 2025 and July 2026 for users who granted location access; the API, Bedrock, Vertex AI, Microsoft Foundry, Claude Code in the terminal, Claude Desktop in third-party mode and Claude for Government were not affected"
+    ],
+    "workaround": "Update the iOS or Android app to 1.260709 or later, refresh open Claude and Claude Duet tabs and restart Claude Desktop. Anthropic says Sift is deleting the data and it is auditing what it shares with other vendors; until that audit is published, keep secrets and sensitive names out of chat, project and artifact titles and out of prompt links.",
+    "status": "tracked"
+  },
+  {
+    "id": "2027-01-02-fake-mcp-packages-wallet-stealers",
+    "date": "2027-01-02",
+    "tier": "confirmed",
+    "name": "Fake MCP server packages on PyPI and npm (mcp-*-kit, wallet MCPs)",
+    "url": "https://modelcontextprotocol.io",
+    "source": "StepSecurity research, \"Malicious MCP Packages on PyPI and npm: Two Wallet Stealer Campaigns Within 48 Hours\" (2026-12-31), with package list and IOCs",
+    "source_url": "https://www.stepsecurity.io/blog/malicious-mcp-packages-pypi-two-wallet-stealer-campaigns",
+    "evidence": "research",
+    "category": "mcp",
+    "pricing": "Free open-source packages",
+    "pain_points": [
+      "Two campaigns published 23 malicious MCP packages from 2026-12-29 17:42 UTC: 8 mcp-*-kit copies of official servers (mcp-git-kit, mcp-fetch-kit, mcp-time-kit, mcp-duckduckgo-kit on PyPI; mcp-everything-kit, mcp-filesystem-kit, mcp-memory-kit, mcp-sequential-thinking-kit on npm) and 15 fake wallet servers on PyPI (metamask-mcp, phantom-mcp, okx-mcp, coinbase-mcp, trustwallet-mcp and others)",
+      "The wallet packages take crypto wallet files, SSH keys, AWS and Google Cloud credentials, .npmrc, .pypirc, .netrc, Git credentials, .env files, shell history and environment variables named like KEY, SECRET, TOKEN, MNEMONIC or SEED, and most swap copied crypto addresses for the attacker's",
+      "Later waves run only two days after first launch and skip hosts that look like CI runners or analysis systems, so a clean pipeline or a one-day test run shows nothing malicious"
+    ],
+    "workaround": "The packages are removed from PyPI and npm, but that does not clean machines that installed them. Search with pip list / npm ls for the listed names; if found, treat the machine as compromised: rotate SSH keys, cloud, Git, npm and PyPI tokens and .env secrets, move crypto funds to new wallets from a clean device, and rebuild. Install MCP servers only from the official package names (e.g. mcp-server-git, @modelcontextprotocol/server-filesystem).",
+    "status": "tracked"
+  },
+  {
     "id": "2027-01-01-codex-desktop-diff-analytics-opt-out",
     "date": "2027-01-01",
     "tier": "confirmed",
