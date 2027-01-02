@@ -50,7 +50,7 @@ Frontier Builder is an independent site. Field tests report real time spent, rea
 - [Field Tests](https://frontierbuilder.ai/field-tests/): hands-on agent tests tagged with time spent, real cost, and key pitfall
 - [Deep Tests](https://frontierbuilder.ai/deep-tests/): one popular agent tool at a time, every tool call run, raw results published
 - [Guides](https://frontierbuilder.ai/guides/): essays and how-tos on building agents that act, distilled from the field tests
-- [Weekly MCP Change Report](https://frontierbuilder.ai/weekly/): weekly report of what changed in MCP servers listed in the official MCP Registry (https://registry.modelcontextprotocol.io), from our daily read-only scans: tools added or removed, breaking parameter changes, new write/delete-type tools. Issues newest first; next issue 2027-01-02. RSS feed of the issues: https://frontierbuilder.ai/weekly/feed.xml
+- [Weekly MCP Change Report](https://frontierbuilder.ai/weekly/): weekly report of what changed in MCP servers listed in the official MCP Registry (https://registry.modelcontextprotocol.io), from our daily read-only scans: tools added or removed, breaking parameter changes, new write/delete-type tools. Issues newest first; next issue 2027-01-09. RSS feed of the issues: https://frontierbuilder.ai/weekly/feed.xml
 - [Pain-Point Radar](https://frontierbuilder.ai/radar/): browsable, filterable view of the radar data (the home page shows only the newest entries)
 
 ## Deep tests
@@ -89,7 +89,8 @@ Frontier Builder is an independent site. Field tests report real time spent, rea
 
 ## Weekly MCP Change Report
 
-- [Week 1: MCP Schema Drift, Week 1](https://frontierbuilder.ai/field-tests/006-mcp-drift-week-1/) (2026-12-26, covers 2026-12-19..2026-12-26): Field Test #006. Next issue: 2027-01-02
+- [Week 2: Weekly MCP Change Report #2: 5,092 MCP Servers Changed Their Tools in a Week, 2 Added Instruction-Like Text](https://frontierbuilder.ai/weekly/002-mcp-change-2027-01-02/) (2027-01-02, covers 2026-12-26..2027-01-02): 5,092 of 40,541 servers we could compare changed their tool list from 2026-12-26 to 2027-01-02. 15,250 tool descriptions were edited; instruction-like text was added in 5 tools on 2 servers, and no "ignore previous" or "don't ask the user" text was added anywhere. 4,104 breaking changes on 467 servers, 1,921 new write/delete-type tools, 72.7% kept the same serverInfo.version. Counts only, no server named. [Markdown](https://frontierbuilder.ai/weekly/002-mcp-change-2027-01-02/article.md)
+- [Week 1: MCP Schema Drift, Week 1](https://frontierbuilder.ai/field-tests/006-mcp-drift-week-1/) (2026-12-26, covers 2026-12-19..2026-12-26): Field Test #006. Next issue: 2027-01-09
 
 ## Tools
 

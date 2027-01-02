@@ -6,7 +6,14 @@
     <atom:link href="https://frontierbuilder.ai/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Hands-on AI agent field tests (real time spent, real cost, real pitfalls), micro-tools, and guides for building agents that act.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 01 Jan 2027 15:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 15:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Weekly MCP Change Report #2: 5,092 MCP Servers Changed Their Tools in a Week, 2 Added Instruction-Like Text</title>
+      <link>https://frontierbuilder.ai/weekly/002-mcp-change-2027-01-02/</link>
+      <guid isPermaLink="true">https://frontierbuilder.ai/weekly/002-mcp-change-2027-01-02/</guid>
+      <pubDate>Sat, 02 Jan 2027 15:00:00 GMT</pubDate>
+      <description>5,092 of 40,541 servers we could compare changed their tool list from 2026-12-26 to 2027-01-02. 15,250 tool descriptions were edited; instruction-like text was added in 5 tools on 2 servers, and no &quot;ignore previous&quot; or &quot;don't ask the user&quot; text was added anywhere. 4,104 breaking changes on 467 servers, 1,921 new write/delete-type tools, 72.7% kept the same serverInfo.version.</description>
+    </item>
     <item>
       <title>Deep Test #005: We Ran Every Tool in the Git MCP Server (41 Advisories in One Year)</title>
       <link>https://frontierbuilder.ai/deep-tests/005-git-mcp/</link>
